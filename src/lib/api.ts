@@ -1,0 +1,144 @@
+// Typed wrappers around Supabase tables and RPCs. All game-critical writes go
+// through SECURITY DEFINER RPCs; the client never writes scores/XP/streaks.
+import { supabase } from './supabase'
+import type {
+  AdminUser, FriendsData, UserSearchResult, UserStatus,
+  Achievement, ActivityKind, AnswerResult, AppNotification, DailyChallenge, Dashboard, DuelReviewItem,
+  DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
+  StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
+} from './types'
+
+async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase.rpc(fn, args)
+  if (error) throw error
+  return data as T
+}
+
+function unwrap<T>(res: { data: T | null; error: unknown }): T {
+  if (res.error) throw res.error
+  return res.data as T
+}
+
+export const api = {
+  // ------------------------------------------------------------ dashboard
+  dashboard: () => rpc<Dashboard>('get_dashboard'),
+  profiles: async () => unwrap(await supabase.from('profiles').select('*').order('created_at')) as Profile[],
+  updateProfile: async (id: string, patch: Partial<Pick<Profile, 'display_name' | 'avatar_emoji' | 'avatar_color' | 'username'>>) =>
+    unwrap(await supabase.from('profiles').update(patch).eq('id', id).select().single()) as Profile,
+
+  // ------------------------------------------------------------ vocabulary
+  vocabulary: async () =>
+    unwrap(
+      await supabase.from('vocabulary').select('*, contributor:profiles!vocabulary_contributed_by_fkey(display_name)').order('created_at', { ascending: false }).limit(2000),
+    ).map((v: Vocab & { contributor: { display_name: string } | null }) => ({
+      ...v,
+      contributor_name: v.contributor?.display_name ?? null,
+    })) as Vocab[],
+  myWordStates: async () =>
+    unwrap(await supabase.from('user_word_state').select('*')) as (WordState & { vocab_id: string })[],
+  addWord: (w: {
+    german: string; english: string; word_type: WordType; article: Article | null; plural: string | null
+    example_de: string | null; example_en: string | null; category: string; level: Level
+    pronunciation?: string | null; ai_assisted?: boolean
+  }) =>
+    rpc<Vocab>('add_word', {
+      p_german: w.german, p_english: w.english, p_word_type: w.word_type, p_article: w.article,
+      p_plural: w.plural, p_example_de: w.example_de, p_example_en: w.example_en,
+      p_category: w.category, p_level: w.level, p_pronunciation: w.pronunciation ?? null,
+      p_ai_assisted: w.ai_assisted ?? false,
+    }),
+  updateWord: async (id: string, patch: Partial<Vocab>) => {
+    const allowed = (({ german, english, word_type, article, plural, example_de, example_en, category, level, pronunciation }) =>
+      ({ german, english, word_type, article, plural, example_de, example_en, category, level, pronunciation }))(patch as Vocab)
+    const clean = Object.fromEntries(Object.entries(allowed).filter(([, v]) => v !== undefined))
+    return unwrap(await supabase.from('vocabulary').update(clean).eq('id', id).select().single()) as Vocab
+  },
+  deleteWord: async (id: string) => {
+    const { error } = await supabase.from('vocabulary').delete().eq('id', id)
+    if (error) throw error
+  },
+  importWords: (rows: Record<string, string>[]) => rpc<{ inserted: number; skipped: number }>('import_words', { p_rows: rows }),
+  suggestWord: async (word: string): Promise<WordSuggestion> => {
+    const { data, error } = await supabase.functions.invoke('suggest-word', { body: { word } })
+    if (error) {
+      // FunctionsHttpError carries the JSON body in context
+      const ctx = (error as { context?: Response }).context
+      if (ctx && typeof ctx.json === 'function') {
+        const body = await ctx.json().catch(() => null)
+        if (body?.error) throw new Error(body.error)
+      }
+      throw new Error('AI suggestions are unavailable right now.')
+    }
+    return (data as { suggestion: WordSuggestion }).suggestion
+  },
+  setWordFlags: async (vocabId: string, userId: string, patch: Partial<Pick<WordState, 'is_favourite' | 'is_difficult' | 'note'>>) => {
+    // ensure a state row exists (record_review creates it); fall back to a neutral review-less upsert via RPC
+    const { data, error } = await supabase.from('user_word_state').update(patch).eq('vocab_id', vocabId).eq('user_id', userId).select()
+    if (error) throw error
+    if (!data || data.length === 0) {
+      await rpc('ensure_word_state', { p_vocab: vocabId })
+      unwrap(await supabase.from('user_word_state').update(patch).eq('vocab_id', vocabId).eq('user_id', userId).select())
+    }
+  },
+
+  // ------------------------------------------------------------ learning
+  reviewQueue: (limit = 20, scope: 'due' | 'difficult' | 'favourites' | 'new' | 'all' = 'due') =>
+    rpc<Vocab[]>('get_review_queue', { p_limit: limit, p_scope: scope }),
+  recordReview: (vocabId: string, grade: 0 | 1 | 2 | 3) => rpc<WordState>('record_review', { p_vocab: vocabId, p_grade: grade }),
+  logActivity: (kind: ActivityKind, correct: boolean) => rpc<number>('log_activity', { p_kind: kind, p_correct: correct }),
+  wordOfTheDay: () => rpc<Vocab | null>('get_word_of_the_day'),
+  challenges: () => rpc<DailyChallenge[]>('get_daily_challenges'),
+  claimChallenge: (key: string) => rpc<number>('claim_daily_challenge', { p_key: key }),
+
+  // ------------------------------------------------------------ duel
+  duelState: () => rpc<DuelState>('get_duel_state'),
+  startDuel: () => rpc<StartDuelResult>('start_duel'),
+  answer: (position: number, answer: string) => rpc<AnswerResult>('submit_duel_answer', { p_position: position, p_answer: answer }),
+  duelReview: (quizId: string) => rpc<DuelReviewItem[]>('get_duel_review', { p_quiz: quizId }),
+  matchHistory: (limit = 60) => rpc<MatchHistoryItem[]>('get_match_history', { p_limit: limit }),
+
+  // ------------------------------------------------------------ stats & achievements
+  stats: () => rpc<StatsOverview>('get_stats_overview'),
+  achievements: async () => unwrap(await supabase.from('achievements').select('*').order('sort_order')) as Achievement[],
+  unlocked: async () => unwrap(await supabase.from('user_achievements').select('*')) as UserAchievement[],
+
+  // ------------------------------------------------------------ punishments
+  punishments: async () => unwrap(await supabase.from('punishments').select('*').order('created_at')) as Punishment[],
+  addPunishment: async (p: { title: string; description?: string; emoji: string; created_by: string }) =>
+    unwrap(await supabase.from('punishments').insert(p).select().single()) as Punishment,
+  updatePunishment: async (id: string, patch: Partial<Pick<Punishment, 'title' | 'description' | 'emoji' | 'is_active'>>) =>
+    unwrap(await supabase.from('punishments').update(patch).eq('id', id).select().single()) as Punishment,
+  punishmentCases: async () =>
+    unwrap(await supabase.from('punishment_cases').select('*').order('triggered_at', { ascending: false })) as PunishmentCase[],
+  choosePunishment: (caseId: string, punishmentId: string) => rpc<void>('choose_punishment', { p_case: caseId, p_punishment: punishmentId }),
+  acknowledgePunishment: (caseId: string) => rpc<void>('acknowledge_punishment', { p_case: caseId }),
+  markPunishmentDone: (caseId: string) => rpc<void>('mark_punishment_done', { p_case: caseId }),
+  approvePunishment: (caseId: string) => rpc<void>('approve_punishment', { p_case: caseId }),
+  resetLossStreak: (caseId: string) => rpc<void>('reset_loss_streak', { p_case: caseId }),
+  updateGameSettings: (lossThreshold: number) => rpc<void>('update_game_settings', { p_loss_threshold: lossThreshold }),
+
+  // ------------------------------------------------------------ accounts, friends, admin
+  myStatus: () => rpc<UserStatus | null>('my_status'),
+  friends: () => rpc<FriendsData>('get_friends'),
+  searchUsers: (q: string) => rpc<UserSearchResult[]>('search_users', { p_query: q }),
+  sendFriendRequest: (userId: string) => rpc<void>('send_friend_request', { p_user: userId }),
+  respondFriendRequest: (requestId: string, accept: boolean) => rpc<void>('respond_friend_request', { p_request: requestId, p_accept: accept }),
+  removeFriend: (userId: string) => rpc<void>('remove_friend', { p_user: userId }),
+  adminListUsers: () => rpc<AdminUser[]>('admin_list_users'),
+  adminSetStatus: (userId: string, status: 'approved' | 'rejected' | 'blocked') => rpc<void>('admin_set_user_status', { p_user: userId, p_status: status }),
+
+  // ------------------------------------------------------------ notifications & prefs
+  notifications: async () =>
+    unwrap(await supabase.from('notifications').select('*').order('created_at', { ascending: false }).limit(50)) as AppNotification[],
+  markNotificationsRead: async (ids: number[]) => {
+    if (!ids.length) return
+    const { error } = await supabase.from('notifications').update({ read_at: new Date().toISOString() }).in('id', ids)
+    if (error) throw error
+  },
+  preferences: async (userId: string) =>
+    unwrap(await supabase.from('user_preferences').select('*').eq('user_id', userId).single()) as Preferences,
+  updatePreferences: async (userId: string, patch: Partial<Omit<Preferences, 'user_id'>>) =>
+    unwrap(
+      await supabase.from('user_preferences').update({ ...patch, updated_at: new Date().toISOString() }).eq('user_id', userId).select().single(),
+    ) as Preferences,
+}

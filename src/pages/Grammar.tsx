@@ -1,0 +1,246 @@
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Check, X } from 'lucide-react'
+import clsx from 'clsx'
+import { GRAMMAR, type GrammarExercise } from '../content/grammar'
+import { api } from '../lib/api'
+import { shuffle } from '../lib/text'
+import { haptic } from '../lib/haptics'
+import { useAuth } from '../stores/auth'
+import { PageHeader } from '../components/ui/PageHeader'
+import { Segmented, Chip } from '../components/ui/Segmented'
+import { Button } from '../components/ui/Button'
+import { Card } from '../components/ui/Card'
+import { ProgressBar } from '../components/ui/Progress'
+import { EmptyState } from '../components/ui/States'
+import { Confetti } from '../components/ui/Confetti'
+import type { Level } from '../lib/types'
+
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
+type GLevel = (typeof LEVELS)[number]
+const ROUND = 10
+
+function defaultLevel(l?: Level): GLevel {
+  if (!l) return 'A1'
+  return l === 'C2' ? 'C1' : (l as GLevel)
+}
+
+function buildRound(level: GLevel, topic: string | null): GrammarExercise[] {
+  const idx = LEVELS.indexOf(level)
+  const byTopic = (g: GrammarExercise) => !topic || g.topic === topic
+  let pool = shuffle(GRAMMAR.filter((g) => g.level === level && byTopic(g)))
+  // top up with lower levels (then higher) so a round always has enough questions
+  for (let d = 1; pool.length < ROUND && d < LEVELS.length; d++) {
+    const lower = LEVELS[idx - d]
+    const higher = LEVELS[idx + d]
+    if (lower) pool = pool.concat(shuffle(GRAMMAR.filter((g) => g.level === lower && byTopic(g))))
+    if (pool.length < ROUND && higher) pool = pool.concat(shuffle(GRAMMAR.filter((g) => g.level === higher && byTopic(g))))
+  }
+  return pool.slice(0, ROUND).map((g) => ({ ...g, options: shuffle(g.options) }))
+}
+
+interface Answer {
+  ex: GrammarExercise
+  picked: string
+  correct: boolean
+}
+
+export default function Grammar() {
+  const navigate = useNavigate()
+  const prefs = useAuth((s) => s.prefs)
+  const [level, setLevel] = useState<GLevel>(defaultLevel(prefs?.learning_level))
+  const [topic, setTopic] = useState<string | null>(null)
+  const [round, setRound] = useState<GrammarExercise[] | null>(null)
+  const [i, setI] = useState(0)
+  const [answers, setAnswers] = useState<Answer[]>([])
+  const [picked, setPicked] = useState<string | null>(null)
+  const [xpGained, setXpGained] = useState(0)
+  const [lastXp, setLastXp] = useState(0)
+
+  const topics = useMemo(() => Array.from(new Set(GRAMMAR.filter((g) => g.level === level).map((g) => g.topic))), [level])
+
+  const start = () => {
+    setRound(buildRound(level, topic))
+    setI(0)
+    setAnswers([])
+    setPicked(null)
+    setXpGained(0)
+  }
+
+  const choose = (opt: string) => {
+    if (!round || picked) return
+    const ex = round[i]
+    const correct = opt === ex.answer
+    setPicked(opt)
+    setLastXp(0)
+    haptic(correct ? 'success' : 'error')
+    setAnswers((a) => [...a, { ex, picked: opt, correct }])
+    api
+      .logActivity('grammar', correct)
+      .then((xp) => {
+        if (xp > 0) {
+          setLastXp(xp)
+          setXpGained((x) => x + xp)
+        }
+      })
+      .catch(() => {})
+  }
+
+  const next = () => {
+    setPicked(null)
+    setLastXp(0)
+    setI((n) => n + 1)
+  }
+
+  // ------------------------------------------------------------ setup
+  if (!round) {
+    return (
+      <div>
+        <PageHeader title="Grammar" subtitle="Short challenges, A1 → C1" back="/learn" />
+        <Card>
+          <div className="mb-2 text-sm font-extrabold text-ink-soft">Level</div>
+          <Segmented value={level} onChange={(v) => { setLevel(v); setTopic(null) }} options={LEVELS.map((l) => ({ value: l, label: l }))} />
+          <div className="mb-2 mt-5 text-sm font-extrabold text-ink-soft">Topic</div>
+          <div className="flex flex-wrap gap-2">
+            <Chip active={!topic} onClick={() => setTopic(null)}>
+              Mixed
+            </Chip>
+            {topics.map((t) => (
+              <Chip key={t} active={topic === t} onClick={() => setTopic(t)}>
+                {t}
+              </Chip>
+            ))}
+          </div>
+        </Card>
+        <div className="mt-6">
+          <Button block size="lg" onClick={start}>
+            Start {ROUND} questions
+          </Button>
+        </div>
+        <p className="mt-3 text-center text-xs font-semibold text-ink-faint">+2 XP per correct answer (up to 40 XP a day). Counts toward the daily grammar challenge.</p>
+      </div>
+    )
+  }
+
+  if (!round.length) {
+    return (
+      <div>
+        <PageHeader title="Grammar" back="/learn" />
+        <EmptyState icon="🧠" title="No exercises for this filter" action={<Button onClick={() => setRound(null)}>Change filter</Button>} />
+      </div>
+    )
+  }
+
+  // ------------------------------------------------------------ summary
+  if (i >= round.length) {
+    const score = answers.filter((a) => a.correct).length
+    const mistakes = answers.filter((a) => !a.correct)
+    return (
+      <div>
+        <PageHeader title="Round complete" back="/learn" />
+        {score >= 8 && <Confetti />}
+        <Card className="text-center">
+          <div className="text-6xl">{score === round.length ? '🧠' : score >= 7 ? '🎉' : '💪'}</div>
+          <div className="mt-2 font-display text-4xl font-extrabold tabular">
+            {score}/{round.length}
+          </div>
+          <div className="font-bold text-ink-soft">{xpGained > 0 ? `+${xpGained} XP earned` : 'Daily grammar XP cap reached — still counts as practice!'}</div>
+        </Card>
+        {mistakes.length > 0 && (
+          <>
+            <h2 className="mb-2 mt-6 px-1 font-display text-lg font-extrabold">Review your mistakes</h2>
+            <div className="space-y-2">
+              {mistakes.map((m) => (
+                <Card key={m.ex.id} className="py-3">
+                  <div className="font-bold">{m.ex.prompt.replace('___', `[${m.ex.answer}]`)}</div>
+                  <div className="mt-1 text-sm font-semibold text-bad">You chose: {m.picked}</div>
+                  <div className="text-sm font-semibold text-ink-soft">{m.ex.explanation}</div>
+                </Card>
+              ))}
+            </div>
+          </>
+        )}
+        <div className="mt-6 space-y-3">
+          <Button block size="lg" onClick={start}>
+            Another round
+          </Button>
+          <Button block size="lg" variant="secondary" onClick={() => setRound(null)}>
+            Change level / topic
+          </Button>
+          <Button block variant="ghost" onClick={() => navigate('/learn')}>
+            Back to Learn
+          </Button>
+        </div>
+      </div>
+    )
+  }
+
+  // ------------------------------------------------------------ play
+  const ex = round[i]
+  const parts = ex.prompt.split('___')
+  const correct = picked ? picked === ex.answer : null
+
+  return (
+    <div className="flex min-h-[calc(100dvh-8rem)] flex-col">
+      <PageHeader title="Grammar" subtitle={`${ex.level} · ${ex.topic}`} back="/learn" right={<span className="font-bold tabular text-ink-soft">{i + 1}/{round.length}</span>} />
+      <ProgressBar value={i} max={round.length} />
+      <motion.div key={ex.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="mt-8 flex-1">
+        <p className="font-display text-3xl font-extrabold leading-snug">
+          {parts.map((p, k) => (
+            <span key={k}>
+              {p}
+              {k < parts.length - 1 && (
+                <span className={clsx('mx-1 inline-block min-w-14 border-b-4 px-1 text-center', picked ? (correct ? 'border-good text-good' : 'border-bad text-bad') : 'border-brand text-transparent')}>
+                  {picked ? ex.answer : '___'}
+                </span>
+              )}
+            </span>
+          ))}
+        </p>
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {ex.options.map((opt) => {
+            const isAnswer = picked && opt === ex.answer
+            const isWrong = picked === opt && opt !== ex.answer
+            return (
+              <motion.button
+                key={opt}
+                whileTap={{ scale: picked ? 1 : 0.97 }}
+                onClick={() => choose(opt)}
+                disabled={!!picked}
+                className={clsx(
+                  'min-h-14 rounded-2xl border-2 px-4 py-3 text-left text-lg font-extrabold',
+                  isAnswer && 'border-good bg-good-soft text-good',
+                  isWrong && 'border-bad bg-bad-soft text-bad',
+                  !isAnswer && !isWrong && 'border-line bg-elev shadow-[0_3px_0_0_var(--line)]',
+                )}
+              >
+                {opt}
+              </motion.button>
+            )
+          })}
+        </div>
+      </motion.div>
+
+      <AnimatePresence>
+        {picked && (
+          <motion.div initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} className={clsx('sticky bottom-0 -mx-4 mt-6 rounded-t-[2rem] px-5 pb-safe pt-5', correct ? 'bg-good-soft' : 'bg-bad-soft')}>
+            <div className="flex items-start gap-3">
+              <div className={clsx('grid size-10 shrink-0 place-items-center rounded-full text-white', correct ? 'bg-good' : 'bg-bad')}>
+                {correct ? <Check className="size-5" strokeWidth={3} /> : <X className="size-5" strokeWidth={3} />}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className={clsx('font-display text-xl font-extrabold', correct ? 'text-good' : 'text-bad')}>{correct ? 'Richtig!' : `Answer: ${ex.answer}`}</div>
+                <div className="text-sm font-semibold text-ink-soft">{ex.explanation}</div>
+              </div>
+              {lastXp > 0 && <div className="font-display font-extrabold text-gold">+{lastXp} XP</div>}
+            </div>
+            <Button block size="lg" className="mt-4" variant={correct ? 'good' : 'danger'} onClick={next} autoFocus>
+              {i + 1 >= round.length ? 'See results' : 'Continue'}
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens — "Wortduell"
+   Playful-premium: soft lavender canvas, ink text, electric violet brand,
+   two player colours (sky vs. rose), gold for XP, flame for streaks.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #f6f4fb;
+  --bg-elev: #ffffff;
+  --bg-sunken: #eeebf6;
+  --ink: #17142b;
+  --ink-soft: #5b5775;
+  --ink-faint: #9a96b0;
+  --line: #e4e0f0;
+  --brand: #7c5cff;
+  --brand-strong: #6340f5;
+  --brand-soft: #ece6ff;
+  --p1: #2f8cff;      /* player one (first profile) */
+  --p1-soft: #e3f0ff;
+  --p2: #ff4f8b;      /* player two */
+  --p2-soft: #ffe4ee;
+  --gold: #f5b400;
+  --gold-soft: #fff4d1;
+  --flame: #ff6b2c;
+  --good: #16b67a;
+  --good-soft: #dcf7ea;
+  --bad: #f0435a;
+  --bad-soft: #ffe3e7;
+  --shadow: 0 1px 2px rgb(23 20 43 / 0.04), 0 8px 24px -8px rgb(23 20 43 / 0.12);
+  --shadow-pop: 0 2px 0 rgb(23 20 43 / 0.08), 0 18px 40px -16px rgb(99 64 245 / 0.45);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e0c17;
+  --bg-elev: #1a1726;
+  --bg-sunken: #13111e;
+  --ink: #f3f1ff;
+  --ink-soft: #b3aecb;
+  --ink-faint: #6f6a88;
+  --line: #2a2640;
+  --brand: #9b85ff;
+  --brand-strong: #b4a3ff;
+  --brand-soft: #2a2350;
+  --p1: #4a9cf5;
+  --p1-soft: #172a45;
+  --p2: #f5679a;
+  --p2-soft: #3d1a2b;
+  --gold: #ffc83d;
+  --gold-soft: #3a2f10;
+  --flame: #ff8a4c;
+  --good: #34d399;
+  --good-soft: #0f3326;
+  --bad: #ff6b7f;
+  --bad-soft: #3d1820;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -10px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 2px 0 rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(155 133 255 / 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Nunito", system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-sunken: var(--bg-sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-p1: var(--p1);
+  --color-p1-soft: var(--p1-soft);
+  --color-p2: var(--p2);
+  --color-p2-soft: var(--p2-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-flame: var(--flame);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-pop);
+  --radius-card: 1.5rem;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  overflow-x: hidden;
+}
+
+/* iOS safe areas */
+.pt-safe { padding-top: max(env(safe-area-inset-top), 0.75rem); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+.bottom-safe { bottom: env(safe-area-inset-bottom); }
+.pb-nav { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+
+@media (min-width: 1024px) {
+  .pb-nav { padding-bottom: 2.5rem; }
+}
+
+/* No zoom-on-focus on iOS: inputs at least 16px */
+input, select, textarea { font-size: max(16px, 1em); }
+
+button { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Subtle animated mesh for hero surfaces */
+.mesh {
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in oklab, var(--p1) 28%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--p2) 28%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 80% at 50% 120%, color-mix(in oklab, var(--brand) 30%, transparent) 0%, transparent 60%),
+    var(--bg-elev);
+}
+
+.brand-gradient { background: linear-gradient(135deg, var(--brand) 0%, #b05cff 50%, var(--p2) 100%); }
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: var(--bg-sunken); }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--bg-elev) 70%, transparent), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,376 @@
+export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+
+export type WordType =
+  | 'noun' | 'verb' | 'adjective' | 'adverb' | 'phrase' | 'preposition' | 'pronoun' | 'conjunction' | 'other'
+export const WORD_TYPES: WordType[] = ['noun', 'verb', 'adjective', 'adverb', 'phrase', 'preposition', 'pronoun', 'conjunction', 'other']
+
+export type Article = 'der' | 'die' | 'das'
+
+export const CATEGORIES = [
+  'everyday', 'food', 'home', 'work', 'travel', 'city', 'shopping', 'health', 'people',
+  'nature', 'time', 'animals', 'verbs', 'adjectives', 'phrases', 'abstract', 'feelings', 'hobbies',
+] as const
+
+export type UserStatus = 'pending' | 'approved' | 'rejected' | 'blocked'
+
+export interface Profile {
+  id: string
+  username: string
+  status: UserStatus
+  is_admin: boolean
+  display_name: string
+  avatar_emoji: string
+  avatar_color: string
+  created_at: string
+}
+
+export interface PlayerStats {
+  user_id: string
+  xp: number
+  wins: number
+  losses: number
+  draws: number
+  current_streak: number
+  longest_streak: number
+  loss_counter: number
+  current_loss_run: number
+  duels_played: number
+  total_quiz_score: number
+  total_correct: number
+  total_answered: number
+  perfect_quizzes: number
+  words_contributed: number
+}
+
+export type ResultLetter = 'W' | 'L' | 'D' | 'V'
+
+export interface PlayerSummary {
+  id: string
+  username: string
+  display_name: string
+  avatar_emoji: string
+  avatar_color: string
+  stats: PlayerStats
+  learning_streak: number
+  words_learned: number
+  words_mastered: number
+  words_this_week: number
+  words_today: number
+  reviews_today: number
+  xp_today: number
+  recent_results: ResultLetter[]
+}
+
+export interface Dashboard {
+  today: string
+  settings: { loss_threshold: number; daily_word_goal: number; quiz_length: number; timezone: string }
+  me: PlayerSummary
+  /** accepted friends (approved users only), sorted by XP */
+  friends: PlayerSummary[]
+  duel: {
+    quiz_id: string
+    me_started: boolean
+    me_finished: boolean
+    friends_finished: number
+    result: { outcome: DuelOutcome; beaten_by_name: string | null } | null
+  } | null
+  total_words: number
+  min_duel_words: number
+  friend_requests: number
+  pending_approvals: number
+  open_punishments: number
+  unread_notifications: number
+}
+
+export interface WordState {
+  ease: number
+  interval_days: number
+  repetitions: number
+  due_date: string
+  lapses: number
+  reviews: number
+  correct: number
+  quiz_wrong: number
+  is_favourite: boolean
+  is_difficult: boolean
+  note: string | null
+}
+
+export interface Vocab {
+  id: string
+  german: string
+  english: string
+  word_type: WordType
+  article: Article | null
+  plural: string | null
+  example_de: string | null
+  example_en: string | null
+  category: string
+  level: Level
+  pronunciation: string | null
+  audio_url: string | null
+  contributed_by: string | null
+  source: 'daily' | 'import' | 'seed'
+  contribution_date: string | null
+  ai_assisted: boolean
+  created_at: string
+  contributor_name?: string | null
+  state?: WordState | null
+}
+
+export type QType = 'de_en' | 'en_de' | 'article' | 'fill_blank' | 'listening' | 'sentence_order' | 'typing'
+
+export interface QuestionPayload {
+  prompt?: string
+  tts?: string
+  hint?: string
+  instruction: string
+  options?: string[]
+  tokens?: string[]
+}
+
+export interface Question {
+  id: string
+  position: number
+  qtype: QType
+  payload: QuestionPayload
+}
+
+export type DuelOutcome = 'win' | 'loss' | 'draw' | 'none'
+
+export interface CircleMember {
+  id: string
+  display_name: string
+  username: string
+  avatar_emoji: string
+  is_me: boolean
+  started: boolean
+  finished: boolean
+  /** revealed once you finished (or your result is settled); always present for yourself */
+  score: number | null
+  correct: number | null
+  duration_ms: number | null
+  outcome: DuelOutcome | null
+}
+
+export interface DuelState {
+  quiz_id: string
+  quiz_date: string
+  /** 'open' = your result is pending; 'settled' = your result is decided; 'not_enough_words' = duel locked */
+  status: 'open' | 'settled' | 'not_enough_words'
+  word_count?: number
+  min_words?: number
+  friend_count: number
+  total_questions: number
+  deadline: string
+  me: null | {
+    started: boolean
+    finished: boolean
+    position: number
+    score: number
+    correct: number
+    duration_ms: number
+    speed_bonus: number
+    perfect_bonus: number
+  }
+  result: null | {
+    outcome: DuelOutcome
+    reason: 'score' | 'time' | 'draw' | 'forfeit' | 'alone' | 'nobody' | null
+    rank: number | null
+    participants: number
+    beaten_by: string | null
+    beaten_by_name: string | null
+  }
+  /** you + your friends, best first */
+  circle: CircleMember[]
+}
+
+export interface StartDuelResult {
+  finished: boolean
+  position?: number
+  total?: number
+  score?: number
+  question: Question | null
+}
+
+export interface AnswerResult {
+  correct: boolean
+  correct_answer: string
+  explanation: string | null
+  points: number
+  speed_bonus: number
+  time_ms: number
+  score: number
+  finished: boolean
+  perfect_bonus: number
+  next_question: Question | null
+  position: number
+  total: number
+}
+
+export interface DuelReviewItem {
+  position: number
+  qtype: QType
+  payload: QuestionPayload
+  correct_answer: string
+  explanation: string | null
+  answers: Record<string, { given: string; correct: boolean; points: number; time_ms: number }> | null
+}
+
+export interface MatchHistoryItem {
+  id: string
+  quiz_date: string
+  outcome: DuelOutcome
+  reason: string | null
+  rank: number | null
+  participants: number
+  beaten_by: string | null
+  beaten_by_name: string | null
+  score: number | null
+  correct_count: number | null
+  duration_ms: number | null
+  top_score: number | null
+}
+
+export interface Punishment {
+  id: string
+  title: string
+  description: string | null
+  emoji: string
+  created_by: string | null
+  is_active: boolean
+  created_at: string
+}
+
+export type PunishmentStatus = 'awaiting_choice' | 'assigned' | 'acknowledged' | 'done_claimed' | 'approved' | 'cancelled'
+
+export interface PunishmentCase {
+  id: string
+  loser_id: string
+  winner_id: string
+  status: PunishmentStatus
+  punishment_id: string | null
+  punishment_title: string | null
+  punishment_emoji: string | null
+  losses_at_trigger: number
+  triggered_at: string
+  chosen_at: string | null
+  acknowledged_at: string | null
+  done_at: string | null
+  approved_at: string | null
+  counter_reset: boolean
+  counter_reset_at: string | null
+}
+
+export interface Achievement {
+  key: string
+  title: string
+  description: string
+  icon: string
+  xp_reward: number
+  sort_order: number
+}
+
+export interface UserAchievement {
+  user_id: string
+  key: string
+  unlocked_at: string
+}
+
+export interface AppNotification {
+  id: number
+  user_id: string
+  kind: string
+  title: string
+  body: string | null
+  link: string | null
+  read_at: string | null
+  created_at: string
+}
+
+export interface DailyChallenge {
+  key: string
+  title: string
+  icon: string
+  target: number
+  progress: number
+  xp_reward: number
+  claimed: boolean
+}
+
+export interface Preferences {
+  user_id: string
+  theme: 'system' | 'light' | 'dark'
+  learning_level: Level
+  german_only: boolean
+  notifications_enabled: boolean
+  reminder_morning: string | null
+  reminder_afternoon: string | null
+  reminder_evening: string | null
+}
+
+export interface StatsOverview {
+  players: PlayerSummary[]
+  weekly_xp: { week: string; user_id: string; xp: number }[]
+  daily_scores: { quiz_date: string; user_id: string; score: number; correct_count: number }[]
+  monthly_wins: { month: string; user_id: string; wins: number }[]
+  head_to_head: { friend_id: string; wins: number; losses: number; draws: number }[]
+}
+
+export interface FriendUser {
+  id: string
+  username: string
+  display_name: string
+  avatar_emoji: string
+  xp?: number
+  current_streak?: number
+  since?: string
+  request_id?: string
+  created_at?: string
+}
+
+export interface FriendsData {
+  friends: FriendUser[]
+  incoming: FriendUser[]
+  outgoing: FriendUser[]
+}
+
+export interface UserSearchResult {
+  id: string
+  username: string
+  display_name: string
+  avatar_emoji: string
+  friendship_status: 'pending' | 'accepted' | 'declined' | null
+  requested_by_me: boolean | null
+}
+
+export interface AdminUser {
+  id: string
+  username: string
+  display_name: string
+  avatar_emoji: string
+  email: string
+  status: UserStatus
+  is_admin: boolean
+  created_at: string
+  approved_at: string | null
+  words: number
+}
+
+export interface WordSuggestion {
+  german: string
+  english: string
+  word_type: WordType
+  article: Article | null
+  plural: string | null
+  example_de: string
+  example_en: string
+  category: string
+  level: Level
+  pronunciation: string
+  confidence: Record<'word_type' | 'article' | 'plural' | 'english', 'high' | 'medium' | 'low'>
+  notes: string
+}
+
+export type ActivityKind = 'grammar' | 'sentence' | 'listening' | 'speaking'

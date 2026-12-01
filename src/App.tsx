@@ -1,0 +1,81 @@
+import { lazy, Suspense, useEffect } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { useAuth } from './stores/auth'
+import { supabaseConfigured } from './lib/supabase'
+import { AppShell } from './components/layout/AppShell'
+import { Toaster } from './components/ui/Toaster'
+import { PageSkeleton } from './components/ui/States'
+import Login from './pages/Login'
+import SetupNeeded from './pages/SetupNeeded'
+import AccountStatus from './pages/AccountStatus'
+
+const Home = lazy(() => import('./pages/Home'))
+const Learn = lazy(() => import('./pages/Learn'))
+const Flashcards = lazy(() => import('./pages/Flashcards'))
+const Grammar = lazy(() => import('./pages/Grammar'))
+const SentenceBuilder = lazy(() => import('./pages/SentenceBuilder'))
+const Speaking = lazy(() => import('./pages/Speaking'))
+const CommonWords = lazy(() => import('./pages/CommonWords'))
+const Friends = lazy(() => import('./pages/Friends'))
+const Admin = lazy(() => import('./pages/Admin'))
+const Duel = lazy(() => import('./pages/Duel'))
+const DuelPlay = lazy(() => import('./pages/DuelPlay'))
+const Practice = lazy(() => import('./pages/Practice'))
+const Vocabulary = lazy(() => import('./pages/Vocabulary'))
+const AddWord = lazy(() => import('./pages/AddWord'))
+const Profile = lazy(() => import('./pages/Profile'))
+const Leaderboard = lazy(() => import('./pages/Leaderboard'))
+const Punishments = lazy(() => import('./pages/Punishments'))
+const Settings = lazy(() => import('./pages/Settings'))
+const Notifications = lazy(() => import('./pages/Notifications'))
+
+export default function App() {
+  const { ready, session, me, error, init } = useAuth()
+
+  useEffect(() => {
+    void init()
+  }, [init])
+
+  if (!supabaseConfigured) return <SetupNeeded />
+  if (!ready) return <PageSkeleton />
+
+  return (
+    <>
+      <Toaster />
+      {!session ? (
+        <Login />
+      ) : !me ? (
+        error ? <AccountStatus /> : <PageSkeleton />
+      ) : me.status !== 'approved' ? (
+        <AccountStatus />
+      ) : (
+        <Suspense fallback={<PageSkeleton />}>
+          <Routes>
+            <Route element={<AppShell />}>
+              <Route index element={<Home />} />
+              <Route path="learn" element={<Learn />} />
+              <Route path="learn/flashcards" element={<Flashcards />} />
+              <Route path="learn/grammar" element={<Grammar />} />
+              <Route path="learn/sentences" element={<SentenceBuilder />} />
+              <Route path="learn/speaking" element={<Speaking />} />
+              <Route path="learn/words" element={<CommonWords />} />
+              <Route path="duel" element={<Duel />} />
+              <Route path="duel/play" element={<DuelPlay />} />
+              <Route path="duel/practice" element={<Practice />} />
+              <Route path="vocabulary" element={<Vocabulary />} />
+              <Route path="vocabulary/add" element={<AddWord />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="leaderboard" element={<Leaderboard />} />
+              <Route path="punishments" element={<Punishments />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="notifications" element={<Notifications />} />
+              <Route path="friends" element={<Friends />} />
+              <Route path="admin" element={me.is_admin ? <Admin /> : <Navigate to="/" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      )}
+    </>
+  )
+}

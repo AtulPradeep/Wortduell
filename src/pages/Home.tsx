@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, ShieldCheck, Trophy, UserPlus, Zap } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, ShieldCheck, UserPlus, Zap } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../lib/api'
 import { levelFor } from '../lib/levels'
@@ -84,9 +84,6 @@ function DashboardView({ d }: { d: Dashboard }) {
         <Alert icon={<Scale className="size-6 text-flame" />} cls="bg-flame/15 ring-flame/40" title="Punishment pending ⚖️" body="Someone owes someone something…" onClick={() => navigate('/punishments')} />
       )}
 
-      {/* Circle */}
-      <CircleCard me={me} friends={d.friends} />
-
       {/* Today */}
       <SectionTitle>Today</SectionTitle>
       <div className="grid grid-cols-2 gap-3">
@@ -106,17 +103,6 @@ function DashboardView({ d }: { d: Dashboard }) {
         </Card>
       </Link>
 
-      {/* Stat grid */}
-      <SectionTitle action={<Link to="/leaderboard" className="text-sm font-extrabold text-brand">Leaderboard</Link>}>Your progress</SectionTitle>
-      <div className="grid grid-cols-3 gap-3">
-        <Stat icon={<Flame className="size-5 text-flame" />} label="Win streak" value={me.stats.current_streak} sub={`best ${me.stats.longest_streak}`} />
-        <Stat icon={<Zap className="size-5 text-gold" />} label="Learning streak" value={me.learning_streak} sub="days" />
-        <Stat icon={<BookOpen className="size-5 text-brand" />} label="Words learned" value={me.words_learned} sub={`${me.words_mastered} mastered`} />
-        <Stat icon={<Trophy className="size-5 text-gold" />} label="Wins" value={me.stats.wins} sub={`${me.stats.losses} L · ${me.stats.draws} D`} />
-        <Stat icon={<span className="text-lg">✍️</span>} label="This week" value={me.words_this_week} sub="words added" />
-        <Stat icon={<span className="text-lg">⚖️</span>} label="Loss counter" value={me.stats.loss_counter} sub={`of ${d.settings.loss_threshold}`} />
-      </div>
-
       {/* Daily learning progress */}
       <Card className="mt-3 flex items-center gap-4">
         <Ring value={Math.min(me.reviews_today, 20)} max={20} size={60} tone="brand">
@@ -128,6 +114,17 @@ function DashboardView({ d }: { d: Dashboard }) {
         </div>
         <Button size="sm" onClick={() => navigate('/learn/flashcards?mode=de_en&scope=due')}>Learn</Button>
       </Card>
+
+      {/* Circle */}
+      <CircleCard me={me} friends={d.friends} />
+
+      {/* Streaks; the full stats live on Profile */}
+      <SectionTitle action={<Link to="/profile" className="text-sm font-extrabold text-brand">All stats</Link>}>Your progress</SectionTitle>
+      <div className="grid grid-cols-3 gap-3">
+        <Stat icon={<Flame className="size-5 text-flame" />} label="Win streak" value={me.stats.current_streak} />
+        <Stat icon={<Zap className="size-5 text-gold" />} label="Day streak" value={me.learning_streak} />
+        <Stat icon={<BookOpen className="size-5 text-brand" />} label="Learned" value={me.words_learned} />
+      </div>
     </div>
   )
 }
@@ -303,7 +300,7 @@ function TodayDuel({ d }: { d: Dashboard }) {
   )
 }
 
-function Stat({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: number; sub?: string }) {
+function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
     <Card className="!p-3">
       {icon}
@@ -311,7 +308,6 @@ function Stat({ icon, label, value, sub }: { icon: React.ReactNode; label: strin
         <AnimatedNumber value={value} />
       </div>
       <div className="text-xs font-extrabold leading-tight">{label}</div>
-      {sub && <div className="text-[11px] font-semibold text-ink-faint">{sub}</div>}
     </Card>
   )
 }

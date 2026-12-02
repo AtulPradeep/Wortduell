@@ -102,7 +102,7 @@ function BottomNav() {
               )}
             </NavLink>
           ) : (
-            <NavLink key={t.to} to={t.to} end={t.end} className="flex min-w-16 flex-col items-center gap-0.5 py-1.5" aria-label={t.label}>
+            <NavLink key={t.to} to={t.to} end={t.end} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 py-1.5" aria-label={t.label}>
               {({ isActive }) => (
                 <>
                   <motion.div whileTap={{ scale: 0.85 }} className={clsx('grid h-8 w-14 place-items-center rounded-full transition-colors', isActive ? 'bg-brand-soft text-brand' : 'text-ink-faint')}>

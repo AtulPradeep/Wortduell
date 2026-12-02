@@ -12,7 +12,7 @@ export default function SetupNeeded() {
           Copy <code>.env.example</code> to <code>.env.local</code> and set <code>VITE_SUPABASE_URL</code> and{' '}
           <code>VITE_SUPABASE_ANON_KEY</code>.
         </li>
-        <li>Create the two players with <code>node scripts/create-players.mjs</code>.</li>
+        <li>Create the admin with <code>node scripts/create-admin.mjs</code>, or sign up first in the app.</li>
         <li>Restart <code>npm run dev</code>.</li>
       </ol>
       <p className="mt-6 text-sm text-ink-faint">Full guide: README.md → “Setup”.</p>

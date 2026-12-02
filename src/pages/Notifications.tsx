@@ -86,7 +86,7 @@ export default function Notifications() {
           {groups.map((g) => (
             <section key={g.label}>
               <h3 className="mb-2 px-1 text-xs font-extrabold uppercase tracking-wider text-ink-faint">{g.label}</h3>
-              <Card className="divide-y divide-line p-0">
+              <Card className="divide-y divide-line overflow-hidden !p-0">
                 {g.items.map((n) => (
                   <button
                     key={n.id}

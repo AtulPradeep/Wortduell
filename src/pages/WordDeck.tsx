@@ -63,6 +63,7 @@ function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: s
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-250, 0, 250], [-10, 0, 10])
   const leaving = useRef(false)
+  const longest = Math.max(...word.german.split(/\s+/).map((part) => part.length))
 
   const go = useCallback(
     (dir: 1 | -1) => {
@@ -85,7 +86,7 @@ function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: s
   }, [go])
 
   return (
-    <div className="mt-4 flex flex-1 flex-col overflow-x-clip">
+    <div className="-mx-4 mt-4 flex flex-1 flex-col overflow-x-clip px-4">
       <div className="relative min-h-[52dvh] flex-1">
         <motion.div
           className="absolute inset-0 flex touch-pan-y flex-col overflow-y-auto rounded-[2rem] bg-elev p-6 text-center shadow-pop ring-1 ring-line"
@@ -103,9 +104,9 @@ function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: s
         >
           <div className="my-auto py-4">
             <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{word.word_type} · {word.level}</div>
-            <div className="mt-2 break-words font-display text-4xl font-extrabold leading-tight">
-              {word.article && <span className={clsx('mr-2', articleColor[word.article])}>{word.article}</span>}
-              {word.german}
+            <div lang="de" className="mt-2 font-display font-extrabold leading-tight">
+              {word.article && <div className={clsx('text-2xl', articleColor[word.article])}>{word.article}</div>}
+              <div className={clsx('hyphens-auto break-words', longest > 18 ? 'text-2xl' : longest > 12 ? 'text-3xl' : 'text-4xl')}>{word.german}</div>
             </div>
             {word.plural && <div className="mt-1 text-sm font-semibold text-ink-faint">Plural: {word.plural}</div>}
             <div className="mt-3 break-words text-xl font-bold text-ink-soft">{word.english}</div>
@@ -124,7 +125,7 @@ function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: s
               </div>
             )}
           </div>
-          <div className="truncate text-xs font-semibold text-ink-faint">Added by {addedBy}</div>
+          <div className="truncate text-sm font-semibold text-ink-faint">Added by {addedBy}</div>
         </motion.div>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-3 pb-4">

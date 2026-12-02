@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
-import { Bell, ChevronRight, LogOut, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus, Users } from 'lucide-react'
+import { Bell, ChevronRight, LogOut, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
@@ -45,14 +45,15 @@ export default function Profile() {
   }
 
   const stats: [string, number | string, string?][] = [
-    ['XP', s.xp, '⭐'],
     ['Win streak', s.current_streak, '🔥'],
     ['Longest streak', s.longest_streak, '🏔️'],
     ['Learning streak', `${mine.learning_streak}d`, '📅'],
     ['Words learned', mine.words_learned, '📚'],
     ['Mastered', mine.words_mastered, '🎯'],
     ['Contributed', s.words_contributed, '✍️'],
-    ['W / L / D', `${s.wins} / ${s.losses} / ${s.draws}`, '⚔️'],
+    ['This week', mine.words_this_week, '🗓️'],
+    ['Loss counter', `${s.loss_counter}/${dash.settings.loss_threshold}`, '⚖️'],
+    ['W / L / D', `${s.wins}/${s.losses}/${s.draws}`, '⚔️'],
   ]
 
   return (
@@ -73,14 +74,14 @@ export default function Profile() {
         </div>
       </Card>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-4 grid grid-cols-3 gap-2">
         {stats.map(([label, value, icon]) => (
-          <Card key={label} className="p-3">
+          <Card key={label} className="!p-3">
             <div className="text-xl">{icon}</div>
-            <div className="mt-1 font-display text-2xl font-extrabold tabular">
+            <div className="mt-1 font-display text-xl font-extrabold tabular">
               {typeof value === 'number' ? <AnimatedNumber value={value} /> : value}
             </div>
-            <div className="text-xs font-extrabold uppercase tracking-wide text-ink-faint">{label}</div>
+            <div className="text-xs font-bold leading-tight text-ink-faint">{label}</div>
           </Card>
         ))}
       </div>
@@ -122,8 +123,16 @@ export default function Profile() {
         </Link>
       )}
 
+      <Card className="mt-4 divide-y divide-line overflow-hidden !p-0">
+        {me.is_admin && <MenuLink to="/admin" icon={<ShieldCheck className="size-5 text-good" />} label="Admin panel" badge={dash.pending_approvals} />}
+        <MenuLink to="/leaderboard" icon={<Trophy className="size-5 text-gold" />} label="Leaderboard & stats" />
+        <MenuLink to="/punishments" icon={<Scale className="size-5 text-p2" />} label="Punishments" badge={dash.open_punishments} />
+        <MenuLink to="/notifications" icon={<Bell className="size-5 text-brand" />} label="Notifications" badge={dash.unread_notifications} />
+        <MenuLink to="/settings" icon={<SettingsIcon className="size-5 text-ink-soft" />} label="Settings" />
+      </Card>
+
       <SectionTitle>Levels</SectionTitle>
-      <Card className="p-2">
+      <Card className="!p-2">
         {PLAYER_LEVELS.map((l, i) => {
           const reached = i <= lvl.index
           return (
@@ -145,7 +154,7 @@ export default function Profile() {
           {achievements.map((a) => {
             const at = myUnlocked.get(a.key)
             return (
-              <Card key={a.key} className={clsx('relative p-3', !at && 'opacity-60')}>
+              <Card key={a.key} className={clsx('relative !p-3', !at && 'opacity-60')}>
                 {!!friendsByKey.get(a.key)?.length && (
                   <span className="absolute right-2 top-2 flex -space-x-2" title={`Unlocked by ${friendsByKey.get(a.key)!.map((f) => f.display_name).join(', ')}`}>
                     {friendsByKey.get(a.key)!.slice(0, 3).map((f) => (
@@ -165,18 +174,9 @@ export default function Profile() {
         </div>
       )}
 
-      <SectionTitle>More</SectionTitle>
-      <Card className="divide-y divide-line p-0">
-        <MenuLink to="/friends" icon={<Users className="size-5 text-p1" />} label="Friends" badge={dash.friend_requests} />
-        {me.is_admin && <MenuLink to="/admin" icon={<ShieldCheck className="size-5 text-good" />} label="Admin panel" badge={dash.pending_approvals} />}
-        <MenuLink to="/leaderboard" icon={<Trophy className="size-5 text-gold" />} label="Leaderboard & stats" />
-        <MenuLink to="/punishments" icon={<Scale className="size-5 text-p2" />} label="Punishments" badge={dash.open_punishments} />
-        <MenuLink to="/notifications" icon={<Bell className="size-5 text-brand" />} label="Notifications" badge={dash.unread_notifications} />
-        <MenuLink to="/settings" icon={<SettingsIcon className="size-5 text-ink-soft" />} label="Settings" />
-        <button onClick={() => setConfirmOut(true)} className="flex h-14 w-full items-center gap-3 px-4 font-extrabold text-bad active:bg-sunken">
-          <LogOut className="size-5" /> Sign out
-        </button>
-      </Card>
+      <Button className="mt-6" block variant="secondary" icon={<LogOut className="size-5" />} onClick={() => setConfirmOut(true)}>
+        Sign out
+      </Button>
 
       <Sheet open={confirmOut} onClose={() => setConfirmOut(false)} title="Sign out?">
         <p className="font-semibold text-ink-soft">Your progress is saved in the cloud. You can sign back in any time.</p>

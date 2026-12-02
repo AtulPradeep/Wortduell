@@ -115,7 +115,7 @@ export default function Punishments() {
       {history.length === 0 ? (
         <Card><EmptyState icon="📜" title="No history yet" body="Every punishment will be recorded here." /></Card>
       ) : (
-        <Card className="divide-y divide-line p-0">
+        <Card className="divide-y divide-line overflow-hidden !p-0">
           {history.map((c) => <HistoryRow key={c.id} c={c} loser={byId(c.loser_id)} winner={byId(c.winner_id)} />)}
         </Card>
       )}
@@ -159,7 +159,7 @@ function CaseCard({ c, meId, loser, winner, catalogue, tone, onDone }: {
   const winnerName = winner?.display_name ?? 'Winner'
 
   return (
-    <Card className="overflow-hidden p-0">
+    <Card className="overflow-hidden !p-0">
       {celebrate && <Confetti />}
       <div className="flex items-center gap-3 bg-sunken px-4 py-3">
         {loser && <Avatar emoji={loser.avatar_emoji} tone={tone(loser.id)} size="sm" />}
@@ -325,7 +325,7 @@ function Catalogue({ catalogue, meId, players, onChange }: { catalogue: Punishme
 
   return (
     <>
-      <Card className="p-0">
+      <Card className="!p-0">
         {visible.length === 0 ? (
           <EmptyState icon="🎯" title="No punishments yet" body="Add a few fun ones." />
         ) : (

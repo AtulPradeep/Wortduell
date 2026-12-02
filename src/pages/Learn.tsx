@@ -61,6 +61,7 @@ export default function Learn() {
   const due = useAsync(() => api.reviewQueue(100, 'due'), [])
   const [commonLevel, setCommonLevel] = useState<Level | 'all'>(prefs?.learning_level && ['A1', 'A2', 'B1', 'B2'].includes(prefs.learning_level) ? prefs.learning_level : 'A1')
   const [commonMode, setCommonMode] = useState<(typeof COMMON_MODES)[number]['mode']>('de_en')
+  const [allTopics, setAllTopics] = useState(false)
   const catStats = useMemo(() => {
     const pool = COMMON_WORDS.filter((w) => commonLevel === 'all' || w.level === commonLevel)
     return COMMON_CATEGORIES.map((cat) => {
@@ -75,7 +76,7 @@ export default function Learn() {
 
   return (
     <div>
-      <PageHeader title="Lernen" subtitle={`Your level: ${prefs?.learning_level ?? 'A1'} · change it in Settings`} />
+      <PageHeader title="Learn" subtitle={`Your level: ${prefs?.learning_level ?? 'A1'} · change it in Settings`} />
 
       {/* Word of the day */}
       {wotd.loading ? (
@@ -85,7 +86,7 @@ export default function Learn() {
       ) : wotd.data ? (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mesh relative overflow-hidden rounded-[var(--radius-card)] p-5 shadow-card ring-1 ring-line/60">
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand">
-            <Sparkles className="size-4" /> Wort des Tages
+            <Sparkles className="size-4" /> Word of the day
             <span className="ml-auto rounded-full bg-elev/70 px-2 py-0.5 text-ink-soft">{wotd.data.level}</span>
           </div>
           <div className="mt-3 flex items-start gap-3">
@@ -146,6 +147,26 @@ export default function Learn() {
         )}
       </Card>
 
+      {/* Daily challenges */}
+      <SectionTitle>Daily challenges</SectionTitle>
+      {challenges.loading ? (
+        <div className="space-y-2">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-16 w-full" />
+          ))}
+        </div>
+      ) : challenges.error ? (
+        <ErrorState message={challenges.error} onRetry={() => void challenges.reload()} />
+      ) : !challenges.data?.length ? (
+        <p className="px-1 text-sm font-semibold text-ink-soft">No challenges today.</p>
+      ) : (
+        <div className="space-y-2">
+          {challenges.data.map((c) => (
+            <ChallengeRow key={c.key} c={c} onClaimed={() => void challenges.reload({ silent: true })} />
+          ))}
+        </div>
+      )}
+
       {/* Flashcard modes */}
       <SectionTitle>Your words · flashcards</SectionTitle>
       <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
@@ -189,7 +210,7 @@ export default function Learn() {
         ))}
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {catStats.map((c) => (
+        {(allTopics ? catStats : catStats.slice(0, 6)).map((c) => (
           <Link key={c.cat} to={`/learn/flashcards?source=common&mode=${commonMode}&level=${commonLevel}&cat=${encodeURIComponent(c.cat)}`} className="block">
             <Card interactive className="h-full !p-3">
               <div className="flex items-center justify-between">
@@ -205,13 +226,18 @@ export default function Learn() {
           </Link>
         ))}
       </div>
+      {catStats.length > 6 && (
+        <Button className="mt-3" variant="secondary" block onClick={() => setAllTopics((v) => !v)}>
+          {allTopics ? 'Show fewer topics' : `Show all ${catStats.length} topics`}
+        </Button>
+      )}
       <Link to="/learn/words" className="mt-3 block">
         <Card interactive className="flex items-center gap-3">
           <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gold-soft text-flame">
             <BookMarked className="size-6" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-extrabold">Wörterbuch</div>
+            <div className="font-extrabold">Dictionary</div>
             <div className="truncate text-sm font-semibold text-ink-soft">Search & listen to all built-in words</div>
           </div>
           <ChevronRight className="size-5 text-ink-faint" />
@@ -227,26 +253,6 @@ export default function Learn() {
         <PracticeLink to="/learn/speaking" icon={<Mic className="size-6" />} tone="bg-p2-soft text-p2" title="Speaking practice" desc="Read aloud and check your pronunciation" />
         <PracticeLink to="/learn/flashcards?mode=listen&scope=all" icon={<Ear className="size-6" />} tone="bg-good-soft text-good" title="Listening drill" desc="Hear your words, recognise them" />
       </div>
-
-      {/* Daily challenges */}
-      <SectionTitle>Daily challenges</SectionTitle>
-      {challenges.loading ? (
-        <div className="space-y-2">
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-16 w-full" />
-          ))}
-        </div>
-      ) : challenges.error ? (
-        <ErrorState message={challenges.error} onRetry={() => void challenges.reload()} />
-      ) : !challenges.data?.length ? (
-        <EmptyState icon="🎯" title="No challenges today" />
-      ) : (
-        <div className="space-y-2">
-          {challenges.data.map((c) => (
-            <ChallengeRow key={c.key} c={c} onClaimed={() => void challenges.reload({ silent: true })} />
-          ))}
-        </div>
-      )}
     </div>
   )
 }

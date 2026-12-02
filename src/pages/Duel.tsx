@@ -123,7 +123,7 @@ export default function Duel() {
       )}
 
       <SectionTitle>Your circle today</SectionTitle>
-      <Card className="divide-y divide-line p-0">
+      <Card className="divide-y divide-line overflow-hidden !p-0">
         {s.circle.map((m, i) => (
           <CircleRow key={m.id} m={m} rank={m.finished && m.score !== null ? i + 1 : null} total={s.total_questions} />
         ))}
@@ -139,7 +139,7 @@ export default function Duel() {
           <EmptyState icon="🗓️" title="No results yet" body="Your results appear here once they are decided." />
         </Card>
       ) : (
-        <Card className="divide-y divide-line p-0">
+        <Card className="divide-y divide-line overflow-hidden !p-0">
           {history.data.map((m) => (
             <HistoryRow key={m.id} m={m} />
           ))}
@@ -176,7 +176,7 @@ function CircleRow({ m, rank, total }: { m: CircleMember; rank: number | null; t
       <div className="text-right">
         {hidden ? (
           <span className="inline-flex items-center gap-1 text-xs font-bold text-ink-faint">
-            <Lock className="size-3.5" /> hidden until you finish
+            <Lock className="size-3.5" /> hidden until<br />you finish
           </span>
         ) : m.score !== null ? (
           <>
@@ -215,11 +215,11 @@ function Countdown({ deadline }: { deadline: string }) {
   return (
     <div className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-sunken py-2 text-sm font-extrabold text-ink-soft">
       <Clock className="size-4" />
-      Ends in{' '}
+      Ends&nbsp;in{' '}
       <span className="tabular text-ink">
         {String(h).padStart(2, '0')}:{String(m).padStart(2, '0')}:{String(sec).padStart(2, '0')}
       </span>
-      <span className="text-ink-faint">· midnight Berlin</span>
+      <span className="text-ink-faint">· Berlin time</span>
     </div>
   )
 }
@@ -235,14 +235,20 @@ function Rules({ total }: { total: number }) {
     ['🚪', 'Friends skip and you played? You win by forfeit'],
   ]
   return (
-    <ul className="mt-5 grid gap-2 rounded-2xl bg-sunken p-4 text-sm font-semibold text-ink-soft">
+    <details className="group mt-4 rounded-2xl bg-sunken text-sm font-semibold text-ink-soft">
+      <summary className="flex h-12 cursor-pointer list-none items-center justify-between px-4 font-extrabold [&::-webkit-details-marker]:hidden">
+        How it works
+        <ChevronDown className="size-5 transition-transform group-open:rotate-180" />
+      </summary>
+      <ul className="grid gap-2 px-4 pb-4">
       {rows.map(([icon, text]) => (
         <li key={text} className="flex gap-2">
           <span>{icon}</span>
           {text}
         </li>
       ))}
-    </ul>
+      </ul>
+    </details>
   )
 }
 
@@ -272,7 +278,7 @@ function ResultCard({ s }: { s: DuelState }) {
   const heroEmoji = win ? (me?.avatar_emoji ?? '🏆') : beater?.avatar_emoji
 
   return (
-    <Card className="overflow-hidden p-0">
+    <Card className="overflow-hidden !p-0">
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}

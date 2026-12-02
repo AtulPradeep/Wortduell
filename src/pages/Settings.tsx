@@ -205,7 +205,7 @@ export default function Settings() {
       <Card className="space-y-4">
         <Toggle
           label="Reminders & alerts"
-          description="Opponent finished, punishments, and your daily reminders."
+          description="Friends finished, punishments, and your daily reminders."
           checked={prefs.notifications_enabled}
           onChange={(v) => void toggleNotifications(v)}
         />
@@ -222,7 +222,7 @@ export default function Settings() {
             <div className="grid grid-cols-3 gap-2">
               {([
                 ['reminder_morning', 'Morning', 'Add your words'],
-                ['reminder_afternoon', 'Afternoon', 'Opponent check'],
+                ['reminder_afternoon', 'Afternoon', 'Friends check'],
                 ['reminder_evening', 'Evening', 'Duel waiting'],
               ] as const).map(([key, label, hint]) => (
                 <label key={key} className="block">

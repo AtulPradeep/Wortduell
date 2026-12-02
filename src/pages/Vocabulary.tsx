@@ -102,7 +102,7 @@ export default function Vocabulary() {
   return (
     <div>
       <PageHeader
-        title="Wortschatz"
+        title="Words"
         subtitle={`${data.words.length} words in your shared collection`}
         right={
           <IconButton label="Import / export" onClick={() => setMenuOpen(true)}>
@@ -115,7 +115,7 @@ export default function Vocabulary() {
         <div className="grid grid-cols-2 gap-4">
           <ContribMeter name="You" emoji={me.avatar_emoji} tone={tone(me.id)} value={myToday} goal={goal} />
           {friends.length > 0 ? (
-            <ContribMeter name={`Friends done (${friends.length})`} emoji="👥" tone="p2" value={friendsDone} goal={friends.length} />
+            <ContribMeter name="Friends" emoji="👥" tone="p2" value={friendsDone} goal={friends.length} />
           ) : (
             <Link to="/friends" className="flex flex-col justify-center rounded-2xl bg-elev/60 p-3 text-sm font-bold text-ink-soft">
               👥 No friends yet
@@ -186,7 +186,7 @@ export default function Vocabulary() {
           {groups.map((g) => (
             <section key={g.label}>
               <h3 className="mb-2 px-1 text-xs font-extrabold uppercase tracking-wider text-ink-faint">{g.label} · {g.words.length}</h3>
-              <Card className="divide-y divide-line p-0">
+              <Card className="divide-y divide-line overflow-hidden !p-0">
                 {g.words.map((w) => (
                   <WordRow key={w.id} w={w} state={data.states.get(w.id)} tone={tone} player={player} onClick={() => setSelected(w)} />
                 ))}

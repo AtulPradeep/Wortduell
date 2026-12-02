@@ -181,7 +181,7 @@ export default function Flashcards() {
               ? 'Your revision queue is clear. Learn some new words instead?'
               : mode === 'article'
                 ? 'Article mode needs nouns. Add a few in the vocabulary tab.'
-                : 'Revision only uses words you two added. Add some in the Words tab!'
+                : 'Revision only uses words added by players. Add some in the Words tab!'
           }
           action={
             <div className="flex flex-col gap-2">

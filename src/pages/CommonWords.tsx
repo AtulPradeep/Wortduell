@@ -39,7 +39,7 @@ export default function CommonWords() {
 
   return (
     <div>
-      <PageHeader back="/learn" title="Wörterbuch" subtitle={`${COMMON_WORDS.length.toLocaleString()} common words · learning only`} />
+      <PageHeader back="/learn" title="Dictionary" subtitle={`${COMMON_WORDS.length.toLocaleString()} common words · learning only`} />
 
       <label className="relative block">
         <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-faint" />

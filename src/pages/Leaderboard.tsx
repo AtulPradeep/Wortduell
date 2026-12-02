@@ -107,7 +107,7 @@ export default function Leaderboard() {
           <EmptyState icon="⚔️" title="No duels yet" body="Play today's duel — your result appears once your circle has played or after midnight." />
         </Card>
       ) : (
-        <Card className="divide-y divide-line p-0">
+        <Card className="divide-y divide-line overflow-hidden !p-0">
           {history.data.map((m) => (
             <MatchRow key={m.id} m={m} />
           ))}
@@ -191,7 +191,7 @@ function StatTable({ players, meId }: { players: PlayerSummary[]; meId: string }
     return c.best === 'max' ? Math.max(...nums) : Math.min(...nums)
   })
   return (
-    <Card className="p-0">
+    <Card className="!p-0">
       {/* scrolls horizontally inside the card only */}
       <div className="overflow-x-auto rounded-[var(--radius-card)]">
         <table className="w-max min-w-full border-collapse text-sm">

@@ -109,10 +109,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Netlify's badge is fixed to the bottom right (64px tall): keep buttons well above it, and above the
-   iPhone home bar, while it exists */
+/* Netlify's badge is fixed to the bottom right (64px tall): keep buttons above it while it exists */
 :root { --badge: 0px; }
-:root:has(#nl-badge-frame) { --badge: calc(5rem + env(safe-area-inset-bottom)); }
+:root:has(#nl-badge-frame) { --badge: 64px; }
 
 /* iOS safe areas */
 .pt-safe { padding-top: max(env(safe-area-inset-top), 0.75rem); }

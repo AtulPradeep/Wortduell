@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 and vitest need Node 22.12+
+  NODE_VERSION = "24"
+
+# React Router handles routing in the browser; real files are still served first
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -105,7 +105,7 @@ export default function ChallengeCreate() {
   }
 
   return (
-    <div className="pb-8">
+    <div className="pb-safe">
       <PageHeader back="/challenges" title="New challenge" />
       {list.length === 0 ? (
         <EmptyState icon="👥" title="No friends yet" body="Add a friend first, then challenge them." action={<Button onClick={() => navigate('/friends')}>Find friends</Button>} />
@@ -147,7 +147,7 @@ export default function ChallengeCreate() {
             </>
           )}
 
-          <Button block size="lg" className="mt-6" disabled={!target} loading={busy} icon={kind === 'live' ? <Zap className="size-5" /> : <Send className="size-5" />} onClick={() => void send()}>
+          <Button block size="lg" className="mb-4 mt-6" disabled={!target} loading={busy} icon={kind === 'live' ? <Zap className="size-5" /> : <Send className="size-5" />} onClick={() => void send()}>
             {target ? `Challenge ${target.display_name}` : 'Pick a friend first'}
           </Button>
         </>

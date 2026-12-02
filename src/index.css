@@ -109,11 +109,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Netlify's badge is fixed to the bottom right (64px tall): keep buttons above it while it exists */
+:root { --badge: 0px; }
+:root:has(#nl-badge-frame) { --badge: 64px; }
+
 /* iOS safe areas */
 .pt-safe { padding-top: max(env(safe-area-inset-top), 0.75rem); }
-.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem, var(--badge)); }
 .bottom-safe { bottom: env(safe-area-inset-bottom); }
-.pb-nav { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+.pb-nav { padding-bottom: calc(6.5rem + max(env(safe-area-inset-bottom), var(--badge))); }
 
 @media (min-width: 1024px) {
   .pb-nav { padding-bottom: 2.5rem; }

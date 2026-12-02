@@ -68,7 +68,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
   const isTyped = ['typing', 'fill_typed', 'open'].includes(question.qtype)
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className={clsx('flex min-h-full flex-col', !feedback && 'pb-safe')}>
       <div className="flex-1">
         <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-brand">{TYPE_LABEL[question.qtype]}</div>
         <h2 className="font-display text-xl font-extrabold text-ink-soft">{p.instruction}</h2>

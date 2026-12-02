@@ -22,6 +22,7 @@ const Duel = lazy(() => import('./pages/Duel'))
 const DuelPlay = lazy(() => import('./pages/DuelPlay'))
 const Practice = lazy(() => import('./pages/Practice'))
 const Vocabulary = lazy(() => import('./pages/Vocabulary'))
+const WordDeck = lazy(() => import('./pages/WordDeck'))
 const AddWord = lazy(() => import('./pages/AddWord'))
 const Profile = lazy(() => import('./pages/Profile'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
@@ -64,6 +65,7 @@ export default function App() {
               <Route path="duel/practice" element={<Practice />} />
               <Route path="vocabulary" element={<Vocabulary />} />
               <Route path="vocabulary/add" element={<AddWord />} />
+              <Route path="words" element={<WordDeck />} />
               <Route path="profile" element={<Profile />} />
               <Route path="leaderboard" element={<Leaderboard />} />
               <Route path="punishments" element={<Punishments />} />

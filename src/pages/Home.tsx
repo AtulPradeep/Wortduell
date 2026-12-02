@@ -94,6 +94,18 @@ function DashboardView({ d }: { d: Dashboard }) {
         <TodayDuel d={d} />
       </div>
 
+      {/* All player-added words, as a swipeable deck */}
+      <Link to="/words" className="mt-3 block">
+        <Card interactive className="flex items-center gap-3">
+          <span className="text-2xl">🃏</span>
+          <div className="min-w-0 flex-1">
+            <div className="font-display text-lg font-extrabold leading-tight">All words</div>
+            <div className="text-sm font-semibold text-ink-soft">{d.total_words} {d.total_words === 1 ? 'card' : 'cards'} · swipe through</div>
+          </div>
+          <ChevronRight className="size-5 text-ink-faint" />
+        </Card>
+      </Link>
+
       {/* Stat grid */}
       <SectionTitle action={<Link to="/leaderboard" className="text-sm font-extrabold text-brand">Leaderboard</Link>}>Your progress</SectionTitle>
       <div className="grid grid-cols-3 gap-3">

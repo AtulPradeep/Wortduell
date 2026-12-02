@@ -118,7 +118,7 @@ body {
 /* App header: pages below it start under the bar and keep a small gap */
 :root { --header: 0px; }
 @media (max-width: 1023.98px) {
-  :root { --header: calc(3rem + env(safe-area-inset-top)); }
+  :root { --header: calc(3.75rem + env(safe-area-inset-top)); }
   .app-header { height: var(--header); }
   .in-shell .min-h-dvh { min-height: calc(100dvh - var(--header)); }
   .in-shell .sticky.top-0 { top: var(--header); }

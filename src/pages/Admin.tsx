@@ -9,22 +9,22 @@ import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
 import { useAuth } from '../stores/auth'
 import { toast } from '../stores/ui'
-import type { AdminUser, PasswordRequest, UserStatus } from '../lib/types'
+import type { AdminUser, ContentReport, PasswordRequest, UserStatus } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
 import { Button } from '../components/ui/Button'
+import { Input } from '../components/ui/Field'
 import { Chip } from '../components/ui/Segmented'
 import { Sheet } from '../components/ui/Sheet'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/States'
 
 type Filter = UserStatus | 'all'
 const FILTERS: { value: Filter; label: string }[] = [
-  { value: 'pending', label: tr('Pending') },
-  { value: 'approved', label: tr('Approved') },
+  { value: 'all', label: tr('All') },
+  { value: 'approved', label: tr('Active accounts') },
   { value: 'blocked', label: tr('Blocked') },
   { value: 'rejected', label: tr('Rejected') },
-  { value: 'all', label: tr('All') },
 ]
 
 const STATUS_CHIP: Record<UserStatus, string> = {
@@ -34,13 +34,14 @@ const STATUS_CHIP: Record<UserStatus, string> = {
   rejected: 'bg-sunken text-ink-soft',
 }
 
-/** Admin: approve, reject and block accounts. Server enforces is_admin on every call. */
+/** Admin: all accounts; block and unblock them. Server enforces is_admin on every call. */
 export default function Admin() {
   const me = useAuth((s) => s.me)!
   const loadPlayers = useAuth((s) => s.loadPlayers)
   const { data, error, loading, reload } = useAsync(() => api.adminListUsers(), [])
   useRealtime(['profiles'], () => void reload({ silent: true }))
-  const [filter, setFilter] = useState<Filter>('pending')
+  const [q, setQ] = useState('')
+  const [filter, setFilter] = useState<Filter>('all')
   const [busy, setBusy] = useState<string | null>(null)
   const [blocking, setBlocking] = useState<AdminUser | null>(null)
 
@@ -57,7 +58,8 @@ export default function Admin() {
   if (error && !data) return <ErrorState message={error} onRetry={() => void reload()} />
   if (!data) return null
 
-  const users = data.filter((u) => filter === 'all' || u.status === filter)
+  const nq = q.trim().toLowerCase()
+  const users = data.filter((u) => (filter === 'all' || u.status === filter) && (!nq || [u.display_name, u.username, u.email].some((x) => x.toLowerCase().includes(nq))))
 
   const setStatus = async (u: AdminUser, status: 'approved' | 'rejected' | 'blocked') => {
     setBusy(u.id + status)
@@ -78,7 +80,7 @@ export default function Admin() {
 
   return (
     <div>
-      <PageHeader back title={tr('Admin')} subtitle={tr('{0} accounts · {1} waiting for approval', counts.all, counts.pending)} />
+      <PageHeader back title={tr('Admin')} subtitle={tr('{0} accounts', counts.all)} />
 
       <PasswordRequests />
 
@@ -90,11 +92,12 @@ export default function Admin() {
         ))}
       </div>
 
+      <Input className="mb-3" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Search name, username or e-mail…')} aria-label={tr('Search users')} />
+
       {users.length === 0 ? (
         <EmptyState
-          icon={filter === 'pending' ? '✅' : '🗂️'}
-          title={filter === 'pending' ? tr('No pending sign-ups') : tr('Nobody here')}
-          body={filter === 'pending' ? tr('New sign-ups will appear here for approval.') : undefined}
+          icon="🗂️"
+          title={tr('Nobody here')}
         />
       ) : (
         <div className="space-y-3">
@@ -111,7 +114,7 @@ export default function Admin() {
                         <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-extrabold text-brand">
                           <ShieldCheck className="size-3" />{' '}{tr('ADMIN')}</span>
                       )}
-                      <span className={clsx('rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase', STATUS_CHIP[u.status])}>{tr(u.status)}</span>
+                      <span className={clsx('rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase', STATUS_CHIP[u.status])}>{u.status === 'approved' ? tr('active') : tr(u.status)}</span>
                     </div>
                     <div className="truncate text-sm font-semibold text-ink-soft">@{u.username}</div>
                     <div className="truncate text-sm font-semibold text-ink-faint">{u.email}</div>
@@ -142,6 +145,7 @@ export default function Admin() {
         </div>
       )}
 
+      <ContentReports />
       <WordReports />
 
       <Sheet open={!!blocking} onClose={() => setBlocking(null)} title={tr('Block user?')}>
@@ -261,6 +265,51 @@ function PasswordRequests() {
           </div>
         )}
       </Sheet>
+    </>
+  )
+}
+
+const KIND: Record<ContentReport['kind'], string> = {
+  player: 'Player',
+  hint: 'Memory hint',
+  duel_message: 'Message',
+  challenge: '5-question exam',
+  challenge_message: 'Message',
+}
+
+/** Reported players and content. Players are blocked in the list above. */
+function ContentReports() {
+  const { data, reload } = useAsync(() => api.adminContentReports(), [])
+  const [busy, setBusy] = useState<string | null>(null)
+  if (!data?.length) return null
+  const resolve = async (id: string, remove: boolean) => {
+    setBusy(id)
+    try {
+      await api.adminResolveReport(id, remove)
+      await reload({ silent: true })
+    } catch (e) {
+      toast({ title: tr('Something went wrong'), body: errorMessage(e), tone: 'error' })
+    } finally {
+      setBusy(null)
+    }
+  }
+  return (
+    <>
+      <SectionTitle>{tr('Reports')}</SectionTitle>
+      <div className="space-y-3">
+        {data.map((r) => (
+          <Card key={r.id}>
+            <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(KIND[r.kind])} · {timeAgo(r.created_at)}</div>
+            <p className="mt-1 whitespace-pre-line break-words font-bold">{r.snapshot}</p>
+            {r.reason && <p className="mt-1 break-words text-sm font-semibold text-ink-soft">„{r.reason}“</p>}
+            <p className="mt-1 text-xs font-semibold text-ink-faint">{tr('From {0} about {1}', r.reporter, r.reported)}</p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {r.kind !== 'player' && <Button size="sm" variant="danger" disabled={busy === r.id} onClick={() => void resolve(r.id, true)}>{tr('Remove content')}</Button>}
+              <Button size="sm" variant="secondary" disabled={busy === r.id} onClick={() => void resolve(r.id, false)}>{tr('Close report')}</Button>
+            </div>
+          </Card>
+        ))}
+      </div>
     </>
   )
 }

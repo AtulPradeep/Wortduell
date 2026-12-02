@@ -137,9 +137,6 @@ export default function Login() {
         {mode === 'login' && (
           <button onClick={() => setForgot(true)} className="mt-3 h-11 text-sm font-extrabold text-brand">{tr('Forgot password?')}</button>
         )}
-        {mode === 'signup' && (
-          <p className="mt-4 text-center text-xs font-semibold text-ink-faint">{tr('New accounts need approval from the admin before you can play.')}</p>
-        )}
         <LegalLinks className="mt-6" />
       </div>
       <ForgotPassword key={String(forgot)} open={forgot} onClose={() => setForgot(false)} initial={email} />

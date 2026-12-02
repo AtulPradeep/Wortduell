@@ -311,6 +311,8 @@ export interface Preferences {
   reminder_morning: string | null
   reminder_afternoon: string | null
   reminder_evening: string | null
+  /** whose words to show in lists, decks and practice */
+  word_scope?: 'all' | 'friends'
   /** set when the admin gave this user a temporary password */
   must_change_password?: boolean
 }
@@ -473,4 +475,31 @@ export interface PasswordRequest {
   username: string
   email: string
   created_at: string
+}
+
+export interface ReportTarget {
+  kind: 'player' | 'hint' | 'duel_message' | 'challenge' | 'challenge_message'
+  ref?: string
+  user?: string
+  position?: number
+}
+
+export interface ContentReport {
+  id: string
+  kind: ReportTarget['kind']
+  snapshot: string
+  reason: string | null
+  created_at: string
+  reporter: string
+  reported: string
+}
+
+export interface BlockedUser extends MiniProfile {
+  username: string
+}
+
+export interface Usage {
+  today: number
+  total: number
+  days: { day: string; seconds: number }[]
 }

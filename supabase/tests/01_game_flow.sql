@@ -35,7 +35,9 @@ insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000d', 'spam@example.com', '{"display_name":"Spam","username":"atul"}');
 
 select pg_temp.assert((select is_admin and status = 'approved' from profiles where id = '00000000-0000-0000-0000-00000000000a'), 'first sign-up becomes approved admin');
-select pg_temp.assert((select count(*) from profiles where status = 'pending') = 3, 'later sign-ups are pending');
+select pg_temp.assert((select count(*) from profiles where status = 'approved' and approved_at is not null) = 4 and (select count(*) from profiles where is_admin) = 1, 'later sign-ups are active right away, but not admin');
+-- locked accounts: the statuses still work when they are set
+update profiles set status = 'pending' where not is_admin;
 select pg_temp.assert((select username from profiles where id = '00000000-0000-0000-0000-00000000000c') = 'chris', 'username sanitised');
 select pg_temp.assert((select username from profiles where id = '00000000-0000-0000-0000-00000000000d') <> 'atul', 'duplicate username gets a unique fallback');
 select pg_temp.assert((select count(*) from notifications where user_id = '00000000-0000-0000-0000-00000000000a' and kind = 'signup') = 3, 'admin notified of sign-ups');

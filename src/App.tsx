@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { useAuth } from './stores/auth'
 import { supabaseConfigured } from './lib/supabase'
 import { AppShell } from './components/layout/AppShell'
@@ -9,6 +9,8 @@ import Login from './pages/Login'
 import SetupNeeded from './pages/SetupNeeded'
 import AccountStatus from './pages/AccountStatus'
 import NewPassword from './pages/NewPassword'
+import AcceptTerms from './pages/AcceptTerms'
+import { LEGAL_VERSION } from './lib/operator'
 import type { LegalPage } from './pages/Legal'
 
 const Legal = lazy(() => import('./pages/Legal'))
@@ -30,6 +32,7 @@ const Challenges = lazy(() => import('./pages/Challenges'))
 const ChallengeCreate = lazy(() => import('./pages/ChallengeCreate'))
 const ChallengePlay = lazy(() => import('./pages/ChallengePlay'))
 const Recap = lazy(() => import('./pages/Recap'))
+const Guide = lazy(() => import('./pages/Guide'))
 const AddWord = lazy(() => import('./pages/AddWord'))
 const Profile = lazy(() => import('./pages/Profile'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
@@ -40,6 +43,12 @@ const Notifications = lazy(() => import('./pages/Notifications'))
 export default function App() {
   const { ready, session, me, prefs, error, init, loadPlayers } = useAuth()
   const { pathname } = useLocation()
+  const navigation = useNavigationType()
+
+  // new pages start at the top; going back keeps the browser's own position
+  useLayoutEffect(() => {
+    if (navigation !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, navigation])
 
   useEffect(() => {
     void init()
@@ -64,6 +73,8 @@ export default function App() {
         error ? <AccountStatus /> : <PageSkeleton />
       ) : me.status !== 'approved' ? (
         <AccountStatus />
+      ) : session.user.user_metadata?.legal_version !== LEGAL_VERSION ? (
+        <AcceptTerms />
       ) : prefs?.must_change_password ? (
         <NewPassword onDone={() => void loadPlayers()} />
       ) : (
@@ -87,6 +98,7 @@ export default function App() {
               <Route path="challenges/new" element={<ChallengeCreate />} />
               <Route path="challenges/:id" element={<ChallengePlay />} />
               <Route path="recap" element={<Recap />} />
+              <Route path="guide" element={<Guide />} />
               <Route path="profile" element={<Profile />} />
               <Route path="leaderboard" element={<Leaderboard />} />
               <Route path="punishments" element={<Punishments />} />

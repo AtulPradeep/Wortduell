@@ -10,17 +10,16 @@ const ok = (cond, msg) => { if (!cond) { console.error('✗', msg); process.exit
 // anonymous: nothing readable, no sign-up
 const anon = await sb.from('vocabulary').select('id').limit(1)
 ok(!anon.error && anon.data.length === 0 || anon.error, 'anonymous sees no vocabulary')
-// sign-up works but the new account stays locked until the admin approves it
+// sign-up works and the account is active right away, but never an admin
 const stranger = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false } })
 const signup = await stranger.auth.signUp({ email: `smoke${Date.now()}@example.com`, password: 'smoke-test-123456', options: { data: { username: `smoke${Date.now() % 100000}`, display_name: 'Smoke' } } })
 ok(!signup.error, `public sign-up accepted (${signup.error?.message ?? 'ok'})`)
 if (signup.data.session) {
   const st = await stranger.rpc('my_status')
-  ok(st.data === 'pending', `new account is pending (${st.data})`)
-  const blocked = await stranger.rpc('get_dashboard')
-  ok(!!blocked.error, 'pending account cannot use the app')
-  const words = await stranger.from('vocabulary').select('id').limit(1)
-  ok(!words.error && words.data.length === 0, 'pending account sees no data')
+  ok(st.data === 'approved', `new account is active (${st.data})`)
+  const admin = await stranger.rpc('admin_list_users')
+  ok(!!admin.error, 'new account is not an admin')
+  await stranger.rpc('delete_my_account')
 }
 const { error: loginErr } = await sb.auth.signInWithPassword({ email: EMAIL, password: PASSWORD })
 ok(!loginErr, 'player login')

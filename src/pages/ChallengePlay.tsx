@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import clsx from 'clsx'
-import { X } from 'lucide-react'
+import { Flag, X } from 'lucide-react'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
 import { haptic } from '../lib/haptics'
@@ -11,8 +11,9 @@ import { formatDuration } from '../lib/text'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
 import { useAuth } from '../stores/auth'
 import { toast } from '../stores/ui'
-import type { ChallengeAnswer, ChallengeDetail, Question } from '../lib/types'
+import type { ChallengeAnswer, ChallengeDetail, Question, ReportTarget } from '../lib/types'
 import { QuestionView, type Feedback } from '../components/quiz/QuestionView'
+import { ReportSheet } from '../components/safety/ReportSheet'
 import { WrongMessages } from '../components/quiz/WrongMessages'
 import { Avatar } from '../components/ui/Avatar'
 import { Button } from '../components/ui/Button'
@@ -230,6 +231,7 @@ function Progress({ name, p, total, tone }: { name: string; p: ChallengeDetail['
 }
 
 function Result({ c, meId }: { c: ChallengeDetail; meId: string }) {
+  const [report, setReport] = useState<ReportTarget | null>(null)
   const navigate = useNavigate()
   const won = c.winner_id === meId
   const draw = !c.winner_id
@@ -280,7 +282,12 @@ function Result({ c, meId }: { c: ChallengeDetail; meId: string }) {
             {Object.entries(q.answers ?? {}).map(([uid, a]) => (
               <div key={uid} className={clsx('mt-1.5 break-words rounded-xl px-2 py-1 text-sm font-bold', a.correct ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
                 {uid === meId ? tr('You') : other.display_name}: {q.qtype === 'true_false' ? tr(a.given) : a.given || '∅'}
-                {uid !== meId && a.message && <div className="text-ink">💬 {a.message}</div>}
+                {uid !== meId && a.message && (
+                  <div className="flex items-center gap-1 text-ink">
+                    <span className="min-w-0 flex-1 break-words">💬 {a.message}</span>
+                    <button onClick={() => setReport({ kind: 'challenge_message', ref: c.id, user: uid, position: q.position })} aria-label={tr('Report')} className="grid size-9 shrink-0 place-items-center text-ink-faint"><Flag className="size-4" /></button>
+                  </div>
+                )}
               </div>
             ))}
           </li>
@@ -289,7 +296,9 @@ function Result({ c, meId }: { c: ChallengeDetail; meId: string }) {
       <div className="mt-6 grid gap-3 pb-4">
         <Button block size="lg" onClick={() => navigate(`/challenges/new?to=${other.id}`)}>{tr('Challenge {0} back', other.display_name)}</Button>
         <Button block variant="secondary" onClick={() => navigate('/challenges')}>{tr('Back to challenges')}</Button>
+        {c.kind === 'custom' && c.opponent.id === meId && <Button block variant="ghost" icon={<Flag className="size-4" />} onClick={() => setReport({ kind: 'challenge', ref: c.id })}>{tr('Report this exam')}</Button>}
       </div>
+      <ReportSheet target={report} onClose={() => setReport(null)} />
     </div>
   )
 }

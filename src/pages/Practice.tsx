@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import clsx from 'clsx'
-import { api } from '../lib/api'
+import { loadWords } from '../lib/words'
 import { errorMessage } from '../lib/supabase'
 import { haptic } from '../lib/haptics'
 import { buildPracticeQuiz, checkPracticeAnswer, type PracticeQuestion } from '../lib/practice'
@@ -35,7 +35,7 @@ export default function Practice() {
   const load = useCallback(async () => {
     setError(null)
     try {
-      setVocab(await api.vocabulary())
+      setVocab(await loadWords())
     } catch (e) {
       setError(errorMessage(e))
     }

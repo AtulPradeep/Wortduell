@@ -115,8 +115,18 @@ body {
 :root { --badge: 0px; }
 :root:has(#nl-badge-frame) { --badge: 64px; }
 
+/* App header: pages below it start under the bar and keep a small gap */
+:root { --header: 0px; }
+@media (max-width: 1023.98px) {
+  :root { --header: calc(3rem + env(safe-area-inset-top)); }
+  .app-header { height: var(--header); }
+  .in-shell .min-h-dvh { min-height: calc(100dvh - var(--header)); }
+  .in-shell .sticky.top-0 { top: var(--header); }
+}
+
 /* iOS safe areas */
 .pt-safe { padding-top: max(env(safe-area-inset-top), 0.75rem); }
+@media (max-width: 1023.98px) { .in-shell .pt-safe { padding-top: 0.75rem; } }
 .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem, var(--badge)); }
 .bottom-safe { bottom: env(safe-area-inset-bottom); }
 .pb-nav { padding-bottom: calc(6.5rem + max(env(safe-area-inset-bottom), var(--badge))); }

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
-import { api } from '../lib/api'
+import { loadWords } from '../lib/words'
 import { haptic } from '../lib/haptics'
 import { articleColor, withArticle } from '../lib/text'
 import { speak } from '../lib/tts'
@@ -22,7 +22,7 @@ const SWIPE_THRESHOLD = 90
 export default function WordDeck() {
   const navigate = useNavigate()
   const meId = useAuth((s) => s.me?.id)
-  const { data, error, loading, reload } = useAsync(async () => (await api.vocabulary()).filter((w) => w.contributed_by), [])
+  const { data, error, loading, reload } = useAsync(async () => (await loadWords()).filter((w) => w.contributed_by), [])
   const [index, setIndex] = useState(0)
   const words = data ?? []
   const word = words[index]

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // One-time setup for a fresh project: registers the admin e-mail and creates the admin account.
-// Everyone else signs up in the app and waits for the admin's approval.
+// Everyone else signs up in the app.
 //
 // Usage (run locally — NEVER ship the service role key to the browser):
 //   SUPABASE_URL=https://xxxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=eyJ... \
@@ -49,4 +49,4 @@ if (error) {
 }
 const { data: profile } = await admin.from('profiles').select('username,status,is_admin').eq('id', data.user.id).single()
 console.log(`✓ admin created: @${profile?.username} status=${profile?.status} admin=${profile?.is_admin}`)
-console.log('Others can now sign up in the app; approve them under Profile → Admin.')
+console.log('Others can now sign up in the app.')

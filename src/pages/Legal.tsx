@@ -83,7 +83,7 @@ function Datenschutz() {
       <H>2. Welche Daten wir verarbeiten</H>
       <Ul>
         <li><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Hash), Name, Benutzername, Avatar, Zeitpunkt und Version der Zustimmung zu den Nutzungsbedingungen.</li>
-        <li><b>Spiel und Lernen:</b> von dir hinzugefügte Wörter, Antworten, Punkte, Serien, Lernstand, Duelle, Herausforderungen, Nachrichten zu falschen Antworten, Reaktionen, Merkhilfen, Meldungen, Strafen.</li>
+        <li><b>Spiel und Lernen:</b> von dir hinzugefügte Wörter, Antworten, Punkte, Serien, Lernstand, Duelle, Herausforderungen, Nachrichten zu falschen Antworten, Reaktionen, Merkhilfen, Meldungen, Blockierungen, Strafen, Nutzungszeit pro Tag (nur für dich sichtbar).</li>
         <li><b>Kontakte in der App:</b> Freundschaften und Freundschaftsanfragen.</li>
         <li><b>Einstellungen:</b> Sprache, Design, Lernniveau, Erinnerungszeiten.</li>
         <li><b>Technische Daten:</b> IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browserangaben in Server-Protokollen.</li>
@@ -99,9 +99,9 @@ function Datenschutz() {
 
       <H>4. Wer deine Daten sieht</H>
       <Ul>
-        <li><b>Andere freigeschaltete Spieler:</b> Name, Benutzername, Avatar, deine Wörter, Merkhilfen und die Anzahl der Reaktionen. Wer deine vollständige E-Mail-Adresse kennt, kann dich darüber finden.</li>
+        <li><b>Alle angemeldeten Spieler:</b> Name, Benutzername, Avatar, deine Wörter, Merkhilfen und die Anzahl der Reaktionen. Wer deine vollständige E-Mail-Adresse kennt, kann dich darüber finden.</li>
         <li><b>Deine Freunde:</b> zusätzlich Punkte, Serien, Duellergebnisse sowie Antworten und Nachrichten, sobald sie selbst gespielt haben.</li>
-        <li><b>Der Administrator:</b> zusätzlich E-Mail-Adresse, Kontostatus und gemeldete Wörter. Auf deine Anfrage setzt er ein vorläufiges Passwort, das du sofort ändern musst.</li>
+        <li><b>Der Administrator:</b> zusätzlich E-Mail-Adresse, Kontostatus sowie Meldungen mit dem gemeldeten Inhalt und dem Namen der meldenden Person. Auf deine Anfrage setzt er ein vorläufiges Passwort, das du sofort ändern musst.</li>
       </Ul>
 
       <H>5. Dienstleister</H>
@@ -129,7 +129,7 @@ function Datenschutz() {
 
       <H>8. Speicherdauer</H>
       <p>
-        Deine Daten bleiben gespeichert, bis du dein Konto löschst. Danach werden sie aus der laufenden Datenbank entfernt. Von dir hinzugefügte Wörter bleiben ohne
+        Mitteilungen löschen wir nach 90 Tagen, erledigte Meldungen nach 180 Tagen, das Lernprotokoll und die Nutzungszeit nach 2 Jahren. Die übrigen Daten bleiben gespeichert, bis du dein Konto löschst. Danach werden sie aus der laufenden Datenbank entfernt. Von dir hinzugefügte Wörter bleiben ohne
         Namen erhalten. In Sicherungskopien und Protokollen der Dienstleister können Daten noch für deren übliche Aufbewahrungszeit vorhanden sein.
       </p>
 
@@ -158,7 +158,7 @@ function Nutzung() {
       <H>1. Das Angebot</H>
       <p>Wortduell ist ein kostenloses Spiel zum Deutschlernen. Ein Anspruch auf ständige Verfügbarkeit oder bestimmte Funktionen besteht nicht.</p>
       <H>2. Konto</H>
-      <p>Du musst mindestens 16 Jahre alt sein. Ein Konto wird vom Administrator freigeschaltet. Halte dein Passwort geheim und nutze nur ein Konto.</p>
+      <p>Du musst mindestens 16 Jahre alt sein. Jede Person kann sich registrieren; der Administrator kann Konten sperren. Halte dein Passwort geheim und nutze nur ein Konto.</p>
       <H>3. Deine Inhalte</H>
       <p>
         Für Wörter, Fragen, Nachrichten, Merkhilfen und Strafen bist du selbst verantwortlich. Nicht erlaubt sind rechtswidrige, beleidigende, diskriminierende, sexuelle oder
@@ -168,7 +168,7 @@ function Nutzung() {
       <p>Betrug, automatisierte Nutzung und Angriffe auf die App sind nicht erlaubt. Strafen sind ein Spaß unter Freunden: Niemand ist verpflichtet, sie auszuführen.</p>
       <H>5. Meldungen und Sperrung</H>
       <p>
-        Wörter kannst du in der App melden, andere Inhalte über die Kontaktadresse im Impressum. Bei Verstößen können Inhalte entfernt und Konten gesperrt werden. Gegen eine
+        Wörter, Merkhilfen, Nachrichten, Prüfungen und Spieler kannst du in der App melden, Spieler auch blockieren. Anderes meldest du über die Kontaktadresse im Impressum. Bei Verstößen können Inhalte entfernt und Konten gesperrt werden. Gegen eine
         Sperrung kannst du dich über dieselbe Adresse wenden.
       </p>
       <H>6. Haftung</H>

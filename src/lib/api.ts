@@ -6,7 +6,7 @@ import type {
   Achievement, ActivityKind, AnswerResult, AppNotification, DailyChallenge, Dashboard, DuelReviewItem,
   DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
   StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
-  Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, HomeExtras, PasswordRequest, WeeklyRecap, WordReport, WordSocial,
+  Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, BlockedUser, ContentReport, HomeExtras, PasswordRequest, ReportTarget, Usage, WeeklyRecap, WordReport, WordSocial,
 } from './types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -151,6 +151,18 @@ export const api = {
   reportWord: (vocabId: string) => rpc<WordSocial>('report_word', { p_vocab: vocabId }),
   adminWordReports: () => rpc<WordReport[]>('admin_word_reports'),
   adminClearReports: (vocabId: string) => rpc<void>('admin_clear_reports', { p_vocab: vocabId }),
+
+  logUsage: (seconds: number) => rpc<void>('log_usage', { p_seconds: seconds }),
+  usage: () => rpc<Usage>('get_usage'),
+
+  // ------------------------------------------------------------ safety
+  blockUser: (userId: string) => rpc<void>('block_user', { p_user: userId }),
+  unblockUser: (userId: string) => rpc<void>('unblock_user', { p_user: userId }),
+  blockedUsers: () => rpc<BlockedUser[]>('get_blocked'),
+  reportContent: (t: ReportTarget, reason: string) =>
+    rpc<void>('report_content', { p_kind: t.kind, p_ref: t.ref ?? null, p_user: t.user ?? null, p_position: t.position ?? null, p_reason: reason.trim() || null }),
+  adminContentReports: () => rpc<ContentReport[]>('admin_content_reports'),
+  adminResolveReport: (id: string, remove: boolean) => rpc<void>('admin_resolve_report', { p_id: id, p_remove: remove }),
 
   // ------------------------------------------------------------ account & privacy
   requestPasswordReset: (email: string) => rpc<void>('request_password_reset', { p_email: email }),

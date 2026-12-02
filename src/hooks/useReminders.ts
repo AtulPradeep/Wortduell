@@ -19,7 +19,7 @@ export function useReminders() {
     const check = async () => {
       const now = new Date()
       const hhmm = now.toTimeString().slice(0, 5)
-      const day = now.toISOString().slice(0, 10)
+      const day = now.toLocaleDateString('en-CA')
       const slots: { key: string; at: string | null }[] = [
         { key: 'morning', at: prefs.reminder_morning?.slice(0, 5) ?? null },
         { key: 'afternoon', at: prefs.reminder_afternoon?.slice(0, 5) ?? null },
@@ -30,12 +30,12 @@ export function useReminders() {
         const firedKey = `wd-reminder-${slot.key}-${day}`
         try {
           if (localStorage.getItem(firedKey)) continue
-          localStorage.setItem(firedKey, '1')
         } catch {
           continue
         }
         try {
           const d = await api.dashboard()
+          localStorage.setItem(firedKey, '1')
           const goal = d.settings.daily_word_goal
           const doneFriend = d.friends.find((f) => f.words_today >= goal)
           if (slot.key === 'morning' && d.me.words_today < goal) {

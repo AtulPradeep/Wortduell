@@ -6,10 +6,11 @@ import { api } from '../../lib/api'
 import { errorMessage } from '../../lib/supabase'
 import { haptic } from '../../lib/haptics'
 import { toast } from '../../stores/ui'
-import type { Vocab, WordSocial as Social } from '../../lib/types'
+import type { ReportTarget, Vocab, WordSocial as Social } from '../../lib/types'
 import { Button } from '../ui/Button'
 import { Textarea } from '../ui/Field'
 import { Sheet } from '../ui/Sheet'
+import { ReportSheet } from '../safety/ReportSheet'
 
 const REACTIONS = [
   { emoji: '😂', label: tr('Funny') },
@@ -22,6 +23,7 @@ const REACTIONS = [
 export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
   const [s, setS] = useState<Social | null>(null)
   const [open, setOpen] = useState(false)
+  const [report, setReport] = useState<ReportTarget | null>(null)
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -82,6 +84,7 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
       </div>
       {best && <p className="mt-2 line-clamp-2 px-2 text-center text-sm font-semibold text-ink-soft">💡 {best.body}</p>}
 
+      <ReportSheet target={report} onClose={() => setReport(null)} />
       <Sheet open={open} onClose={() => setOpen(false)} title={tr('Memory hints')}>
         <div className="space-y-3 pb-4">
           {s.hints.length === 0 && <p className="font-semibold text-ink-soft">{tr('No hints yet. How do you remember this word?')}</p>}
@@ -100,6 +103,11 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
               >
                 <ThumbsUp className="size-4" /> {h.votes}
               </button>
+              {!h.mine && (
+                <button aria-label={tr('Report')} onClick={() => { setOpen(false); setReport({ kind: 'hint', ref: h.id }) }} className="grid size-9 shrink-0 place-items-center text-ink-faint">
+                  <Flag className="size-4" />
+                </button>
+              )}
             </div>
           ))}
           <Textarea value={text} maxLength={140} onChange={(e) => setText(e.target.value)} placeholder={tr('Your trick to remember it…')} aria-label={tr('Your hint')} />

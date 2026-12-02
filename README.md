@@ -1,6 +1,6 @@
 # Wortduell 🇩🇪⚔️
 
-A mobile-first PWA to learn German as a daily competition with friends. Anyone can sign up; the admin approves
+A mobile-first PWA to learn German as a daily competition with friends. Anyone can sign up and play; the admin can block
 accounts. Players add friends (request → accept) and everyone duels the same daily quiz against their friends:
 5 new words each per day, spaced-repetition flashcards, and one identical 15-question **German Duel** per day
 with streaks, losses, and winner-approved punishments.
@@ -18,7 +18,7 @@ with streaks, losses, and winner-approved punishments.
 └───────────────┬───────────────────────────────────────┘
                 │ supabase-js (anon key + user JWT)
 ┌───────────────▼──────────── Supabase ─────────────────┐
-│ Auth (email+password sign-up; admin approval required) │
+│ Auth (email+password sign-up; open to everyone      ) │
 │ Postgres + RLS: reads for players only                 │
 │ SECURITY DEFINER RPCs = the only write path for        │
 │   words, reviews, quiz serving/grading, settlement,    │
@@ -42,7 +42,7 @@ with streaks, losses, and winner-approved punishments.
 | Winner / streak / loss counter | `_settle_quiz` runs when the 2nd player finishes, or lazily/cron after the Berlin deadline |
 | Streak reset after punishment | Only `reset_loss_streak()` — callable by the winner, only after they approved completion |
 | Daily 5-word limit | `daily_contributions` counter (never decremented, so delete+re-add can't farm XP) |
-| Access | Sign-ups start as `pending`; only `approved` users pass `is_player()`, which every policy and RPC requires. The admin approves, rejects or blocks |
+| Access | Sign-ups are active right away; only `approved` users pass `is_player()`, which every policy and RPC requires. The admin blocks |
 | Privacy | Stats, results, attempts and activity are visible only to yourself and accepted friends (`can_see()`); friend graph is not queryable |
 
 ## 2. Database schema
@@ -156,11 +156,11 @@ scripts/create-admin.mjs    one-time creation of the admin account on a fresh pr
 
 1. **Create a Supabase project** (region EU recommended).
 2. **Run the migrations** — SQL editor → paste & run, in order:
-   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261203000007_account_privacy.sql`.
+   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261204000010_scope_usage.sql`.
    (Or with the CLI: `supabase link --project-ref … && supabase db push`.)
 3. **Sign-ups:** keep *Allow new users to sign up* **on** (Authentication → Sign In / Providers). New accounts are
-   locked until the admin approves them. Turn *Confirm email* **off**: no e-mails
-   are sent, admin approval is the only gate (so e-mail addresses are not verified).
+   active right away; the admin can block them. Turn *Confirm email* **off**: no e-mails
+   are sent, so e-mail addresses are not verified.
 4. **Create the admin** (locally):
    ```bash
    SUPABASE_URL=https://xxxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=… \

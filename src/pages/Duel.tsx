@@ -3,15 +3,16 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import clsx from 'clsx'
-import { CheckCircle2, ChevronDown, ChevronRight, Clock, Hourglass, Lock, Play, RotateCcw, Swords, Trophy, UserPlus } from 'lucide-react'
+import { CheckCircle2, ChevronDown, ChevronRight, Clock, Flag, Hourglass, Lock, Play, RotateCcw, Swords, Trophy, UserPlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
 import { useAuth, usePlayer, useTone } from '../stores/auth'
 import { formatDate, formatDuration } from '../lib/text'
-import type { CircleMember, DuelOutcome, DuelReviewItem, DuelState, MatchHistoryItem } from '../lib/types'
+import type { CircleMember, DuelOutcome, DuelReviewItem, DuelState, MatchHistoryItem, ReportTarget } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, SectionTitle } from '../components/ui/Card'
+import { ReportSheet } from '../components/safety/ReportSheet'
 import { Avatar } from '../components/ui/Avatar'
 import { Button } from '../components/ui/Button'
 import { Confetti } from '../components/ui/Confetti'
@@ -332,6 +333,7 @@ function ReviewToggle({ quizId }: { quizId: string }) {
 function Review({ quizId }: { quizId: string }) {
   const meId = useAuth((s) => s.me?.id)
   const player = usePlayer()
+  const [report, setReport] = useState<ReportTarget | null>(null)
   const review = useAsync<DuelReviewItem[]>(() => api.duelReview(quizId), [quizId])
   return (
     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="mt-3 overflow-hidden">
@@ -352,7 +354,7 @@ function Review({ quizId }: { quizId: string }) {
                 <div className="mt-1 text-sm font-extrabold text-good">✓ {q.correct_answer}</div>
                 <div className="mt-1 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
                   {answers.map(([uid, a]) => (
-                    <AnswerPill key={uid} label={uid === meId ? tr('You') : (player(uid)?.display_name ?? tr('Friend'))} a={a} />
+                    <AnswerPill key={uid} label={uid === meId ? tr('You') : (player(uid)?.display_name ?? tr('Friend'))} a={a} onReport={uid === meId ? undefined : () => setReport({ kind: 'duel_message', ref: quizId, user: uid, position: q.position })} />
                   ))}
                 </div>
               </li>
@@ -360,18 +362,24 @@ function Review({ quizId }: { quizId: string }) {
           })}
         </ol>
       )}
+      <ReportSheet target={report} onClose={() => setReport(null)} />
     </motion.div>
   )
 }
 
-function AnswerPill({ label, a }: { label: string; a: { given: string; correct: boolean; points: number; time_ms: number; message?: string | null } }) {
+function AnswerPill({ label, a, onReport }: { label: string; onReport?: () => void; a: { given: string; correct: boolean; points: number; time_ms: number; message?: string | null } }) {
   return (
     <div className={clsx('rounded-xl px-2 py-1 font-bold', a.correct ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
       {label}: {a.given || '∅'}{' '}
       <span className="text-xs opacity-70">
         +{a.points} · {formatDuration(a.time_ms)}
       </span>
-      {a.message && <div className="break-words text-ink">💬 {a.message}</div>}
+      {a.message && (
+        <div className="flex items-center gap-1 text-ink">
+          <span className="min-w-0 flex-1 break-words">💬 {a.message}</span>
+          {onReport && <button onClick={onReport} aria-label={tr('Report')} className="grid size-9 shrink-0 place-items-center text-ink-faint"><Flag className="size-4" /></button>}
+        </div>
+      )}
     </div>
   )
 }

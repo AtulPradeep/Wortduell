@@ -6,6 +6,7 @@ import clsx from 'clsx'
 import { useAuth } from '../../stores/auth'
 import { useNotificationsFeed } from '../../hooks/useNotificationsFeed'
 import { useReminders } from '../../hooks/useReminders'
+import { useUsageTime } from '../../hooks/useUsageTime'
 
 const tabs: { to: string; label: string; icon: typeof Home; end?: boolean; center?: boolean }[] = [
   { to: '/', label: tr('Home'), icon: Home, end: true },
@@ -32,6 +33,7 @@ export function AppShell() {
   const me = useAuth((s) => s.me)
   useNotificationsFeed()
   useReminders()
+  useUsageTime()
   const hideNav = immersive.some((r) => r.test(location.pathname))
 
   return (
@@ -65,7 +67,14 @@ export function AppShell() {
         )}
       </aside>
 
-      <main className={clsx('mx-auto w-full max-w-2xl px-4', !hideNav && 'pb-nav')}>
+      <header className="app-header sticky top-0 z-40 flex items-end border-b border-line bg-elev/95 px-4 backdrop-blur-xl lg:hidden">
+        <NavLink to="/" aria-label={tr('Home')} className="flex h-12 items-center gap-2">
+          <img src="/favicon.svg" alt="" className="size-7" />
+          <span className="font-display text-lg font-extrabold tracking-tight">Wortduell</span>
+        </NavLink>
+      </header>
+
+      <main className={clsx('in-shell mx-auto w-full max-w-2xl px-4', !hideNav && 'pb-nav')}>
         {/* Enter-only transition. An exit animation (AnimatePresence) would keep the old
             route wrapper alive while its <Outlet/> already renders the NEW page; that
             duplicate instance is then replaced after the first interaction, wiping state. */}

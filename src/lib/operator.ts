@@ -14,4 +14,4 @@ export const operator = {
 export const operatorComplete = !!(operator.name && operator.address.length && operator.email && operator.dataRegion)
 
 /** Version of terms and privacy notice; stored with the consent at sign-up. */
-export const LEGAL_VERSION = '2026-12-03'
+export const LEGAL_VERSION = '2026-12-02'

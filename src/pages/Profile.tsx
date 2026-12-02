@@ -2,7 +2,7 @@ import { locale, tr, trServer } from '../lib/i18n'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
-import { Bell, ChevronRight, LogOut, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, LogOut, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
@@ -10,6 +10,7 @@ import { useAuth, useTone } from '../stores/auth'
 import { levelFor, PLAYER_LEVELS } from '../lib/levels'
 import { formatDate } from '../lib/text'
 import { PageHeader } from '../components/ui/PageHeader'
+import { UsageCard } from '../components/UsageCard'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
 import { ProgressBar } from '../components/ui/Progress'
@@ -87,6 +88,8 @@ export default function Profile() {
         ))}
       </div>
 
+      <UsageCard />
+
       <SectionTitle action={<Link to="/friends" className="text-sm font-extrabold text-brand">{tr('Manage')}</Link>}>{tr('Friends')}</SectionTitle>
       {friends.length === 0 ? (
         <Link to="/friends">
@@ -123,10 +126,11 @@ export default function Profile() {
       )}
 
       <Card className="mt-4 divide-y divide-line overflow-hidden !p-0">
-        {me.is_admin && <MenuLink to="/admin" icon={<ShieldCheck className="size-5 text-good" />} label={tr('Admin panel')} badge={dash.pending_approvals} />}
+        {me.is_admin && <MenuLink to="/admin" icon={<ShieldCheck className="size-5 text-good" />} label={tr('Admin panel')} />}
         <MenuLink to="/leaderboard" icon={<Trophy className="size-5 text-gold" />} label={tr('Leaderboard & stats')} />
         <MenuLink to="/punishments" icon={<Scale className="size-5 text-p2" />} label={tr('Punishments')} badge={dash.open_punishments} />
         <MenuLink to="/notifications" icon={<Bell className="size-5 text-brand" />} label={tr('Notifications')} badge={dash.unread_notifications} />
+        <MenuLink to="/guide" icon={<BookOpen className="size-5 text-brand" />} label={tr('How to use Wortduell')} />
         <MenuLink to="/settings" icon={<SettingsIcon className="size-5 text-ink-soft" />} label={tr('Settings')} />
       </Card>
 

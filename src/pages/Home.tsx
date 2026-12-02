@@ -1,13 +1,14 @@
 import { tr } from '../lib/i18n'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, ShieldCheck, UserPlus, Zap } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, UserPlus, X, Zap } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../lib/api'
 import { levelFor } from '../lib/levels'
 import { useAsync } from '../hooks/useAsync'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
-import { useTone } from '../stores/auth'
+import { useAuth, useTone } from '../stores/auth'
 import type { Dashboard, PlayerSummary, ResultLetter } from '../lib/types'
 import { HomeExtras } from '../components/HomeExtras'
 import { Card, SectionTitle } from '../components/ui/Card'
@@ -38,6 +39,7 @@ export default function Home() {
 function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }) {
   const tone = useTone()
   const navigate = useNavigate()
+  const friendsOnly = useAuth((s) => s.prefs?.word_scope === 'friends')
   const me = d.me
   const goal = d.settings.daily_word_goal
   const lvl = levelFor(me.stats.xp)
@@ -75,15 +77,14 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
       </Link>
 
       {/* Alerts */}
-      {d.pending_approvals > 0 && (
-        <Alert icon={<ShieldCheck className="size-6 text-brand" />} cls="bg-brand-soft ring-brand/40" title={tr('{0} sign-up{1} waiting', d.pending_approvals, d.pending_approvals === 1 ? '' : 's')} body={tr('Approve or reject new accounts.')} onClick={() => navigate('/admin')} />
-      )}
       {d.friend_requests > 0 && (
         <Alert icon={<UserPlus className="size-6 text-p2" />} cls="bg-p2-soft ring-p2/40" title={tr('{0} friend request{1}', d.friend_requests, d.friend_requests === 1 ? '' : 's')} body={tr('Accept to duel each other.')} onClick={() => navigate('/friends')} />
       )}
       {d.open_punishments > 0 && (
         <Alert icon={<Scale className="size-6 text-flame" />} cls="bg-flame/15 ring-flame/40" title={tr('Punishment pending ⚖️')} body={tr('Someone owes someone something…')} onClick={() => navigate('/punishments')} />
       )}
+
+      <GuideHint />
 
       {/* Today */}
       <SectionTitle>{tr('Today')}</SectionTitle>
@@ -98,7 +99,7 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
           <span className="text-2xl">🃏</span>
           <div className="min-w-0 flex-1">
             <div className="font-display text-lg font-extrabold leading-tight">{tr('All words')}</div>
-            <div className="text-sm font-semibold text-ink-soft">{tr('{0} {1} · swipe through', d.total_words, d.total_words === 1 ? 'card' : 'cards')}</div>
+            <div className="text-sm font-semibold text-ink-soft">{friendsOnly ? tr('Words from you and your friends') : tr('{0} {1} · swipe through', d.total_words, d.total_words === 1 ? 'card' : 'cards')}</div>
           </div>
           <ChevronRight className="size-5 text-ink-faint" />
         </Card>
@@ -128,6 +129,38 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
         <Stat icon={<Zap className="size-5 text-gold" />} label={tr('Day streak')} value={me.learning_streak} />
         <Stat icon={<BookOpen className="size-5 text-brand" />} label={tr('Learned')} value={me.words_learned} />
       </div>
+    </div>
+  )
+}
+
+/** Shown until the player opens or closes it, on this device. */
+function GuideHint() {
+  const [shown, setShown] = useState(() => {
+    try {
+      return !localStorage.getItem('wd-guide-seen')
+    } catch {
+      return false
+    }
+  })
+  const done = () => {
+    setShown(false)
+    try {
+      localStorage.setItem('wd-guide-seen', '1')
+    } catch {
+      /* storage unavailable */
+    }
+  }
+  if (!shown) return null
+  return (
+    <div className="mt-3 flex items-center gap-3 rounded-2xl bg-brand-soft px-4 py-3">
+      <span className="text-2xl">📖</span>
+      <Link to="/guide" onClick={done} className="min-w-0 flex-1">
+        <div className="font-extrabold">{tr('New here? See how it works')}</div>
+        <div className="text-sm font-semibold text-ink-soft">{tr('All features and tips to learn faster')}</div>
+      </Link>
+      <button onClick={done} aria-label={tr('Close')} className="grid size-10 shrink-0 place-items-center text-ink-faint">
+        <X className="size-5" />
+      </button>
     </div>
   )
 }

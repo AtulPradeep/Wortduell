@@ -100,7 +100,7 @@ export const useAuth = create<AuthState>((set, get) => ({
       },
     })
     if (error) throw error
-    // no session means Supabase still has "Confirm email" on; this app relies on admin approval only
+    // no session means Supabase still has "Confirm email" on; accounts are active right after sign-up
     if (!data.session) throw new Error('E-mail confirmation is still enabled on this server. Ask the admin to turn it off.')
   },
 

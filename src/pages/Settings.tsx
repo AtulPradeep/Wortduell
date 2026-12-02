@@ -219,6 +219,11 @@ export default function Settings() {
             ))}
           </div>
         </div>
+        <div>
+          <Label>{tr('Words from')}</Label>
+          <Segmented value={prefs.word_scope ?? 'all'} onChange={(v) => void update({ word_scope: v })} options={[{ value: 'all', label: tr('All players') }, { value: 'friends', label: tr('Friends only') }]} />
+          <p className="mt-1.5 px-1 text-xs font-semibold text-ink-faint">{tr('For the word list, All words, flashcards and practice. Duels stay the same for everyone.')}</p>
+        </div>
         <Toggle
           label={tr('German-only practice')}
           description={tr('Practice quizzes hide English prompts and hints.')}
@@ -322,6 +327,9 @@ export default function Settings() {
 
       <SectionTitle>{tr('About')}</SectionTitle>
       <Card className="space-y-3">
+        <Link to="/guide" className="flex h-11 items-center justify-between font-extrabold">
+          📖 {tr('How to use Wortduell')} <ChevronRight className="size-5 text-ink-faint" />
+        </Link>
         {!standalone && (
           <div className="rounded-2xl bg-brand-soft p-4">
             <div className="font-extrabold">{tr('📲 Install the app')}</div>

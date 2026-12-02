@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { Check, Download, Heart, MoreHorizontal, Pencil, Plus, Search, Trash2, Upload, Volume2, X } from 'lucide-react'
 import { api } from '../lib/api'
+import { loadWords } from '../lib/words'
 import { errorMessage } from '../lib/supabase'
 import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
@@ -31,7 +32,7 @@ export default function Vocabulary() {
   const player = usePlayer()
   const tone = useTone()
   const { data, error, loading, reload } = useAsync(async () => {
-    const [words, states, dash] = await Promise.all([api.vocabulary(), api.myWordStates(), api.dashboard()])
+    const [words, states, dash] = await Promise.all([loadWords(), api.myWordStates(), api.dashboard()])
     return { words, states: new Map(states.map((s) => [s.vocab_id, s])) as StateMap, dash }
   })
   useRealtime(['vocabulary', 'daily_contributions'], () => void reload({ silent: true }))
@@ -133,7 +134,7 @@ export default function Vocabulary() {
       </Card>
 
       {/* Search */}
-      <div className="sticky top-[calc(env(safe-area-inset-top)+4.25rem)] z-20 -mx-4 mt-4 bg-bg/85 px-4 pb-2 pt-1 backdrop-blur-xl">
+      <div className="sticky top-[calc(var(--header)+4.25rem)] lg:top-[calc(env(safe-area-inset-top)+4.25rem)] z-20 -mx-4 mt-4 bg-bg/85 px-4 pb-2 pt-1 backdrop-blur-xl">
         <label className="relative block">
           <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-faint" />
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Search German or English…')} className="pl-12 pr-11" type="search" aria-label={tr('Search words')} />

@@ -8,6 +8,7 @@ import { toast, useUi } from '../stores/ui'
 import { errorMessage } from '../lib/supabase'
 import { api } from '../lib/api'
 import { download } from '../lib/csv'
+import { feedbackOn, haptic, setFeedback } from '../lib/haptics'
 import { hasSpeechConsent, setSpeechConsent } from '../lib/speech'
 import { PasswordForm } from '../components/account/PasswordForm'
 import { DeleteAccount } from '../components/account/DeleteAccount'
@@ -40,6 +41,8 @@ export default function Settings() {
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>(notificationsSupported() ? Notification.permission : 'unsupported')
   const [installEvt, setInstallEvt] = useState<InstallEvent | null>(null)
 
+  const [sounds, setSounds] = useState(() => feedbackOn('sounds'))
+  const [vibration, setVibration] = useState(() => feedbackOn('vibration'))
   const [exporting, setExporting] = useState(false)
   const [speechOk, setSpeechOk] = useState(true)
 
@@ -221,6 +224,30 @@ export default function Settings() {
           description={tr('Practice quizzes hide English prompts and hints.')}
           checked={prefs.german_only}
           onChange={(v) => void update({ german_only: v })}
+        />
+      </Card>
+
+      <SectionTitle>{tr('Sound & vibration')}</SectionTitle>
+      <Card className="space-y-4">
+        <Toggle
+          label={tr('Sounds')}
+          description={tr('Short tones for swipes and answers.')}
+          checked={sounds}
+          onChange={(v) => {
+            setFeedback('sounds', v)
+            setSounds(v)
+            if (v) haptic('success')
+          }}
+        />
+        <Toggle
+          label={tr('Vibration')}
+          description={tr('On phones that support it. On iPhones it depends on the iOS version.')}
+          checked={vibration}
+          onChange={(v) => {
+            setFeedback('vibration', v)
+            setVibration(v)
+            if (v) haptic('tap')
+          }}
         />
       </Card>
 

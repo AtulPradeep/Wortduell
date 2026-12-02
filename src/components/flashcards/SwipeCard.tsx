@@ -38,7 +38,7 @@ export function SwipeCard({ front, back, flipped, onFlip, onGrade, disabled, acc
     (dir: 1 | -1, grade: Grade) => {
       if (done.current || disabled) return
       done.current = true
-      haptic(dir === 1 ? 'success' : 'tap')
+      haptic('swipe')
       void animate(x, dir * (window.innerWidth + 200), { duration: 0.28, ease: 'easeIn' }).then(() => onGrade(grade))
     },
     [disabled, onGrade, x],

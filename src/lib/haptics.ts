@@ -1,8 +1,98 @@
-export function haptic(kind: 'tap' | 'success' | 'error' = 'tap') {
+// Vibration and short tones for taps, swipes and answers. Both can be switched off in Settings (per device).
+type Kind = 'tap' | 'swipe' | 'success' | 'error'
+type Setting = 'vibration' | 'sounds'
+
+export function feedbackOn(s: Setting): boolean {
   try {
-    if (!('vibrate' in navigator)) return
-    navigator.vibrate(kind === 'tap' ? 8 : kind === 'success' ? [10, 40, 20] : [30, 40, 30])
+    return localStorage.getItem(`wd-${s}`) !== 'off'
+  } catch {
+    return true
+  }
+}
+
+export function setFeedback(s: Setting, on: boolean) {
+  try {
+    if (on) localStorage.removeItem(`wd-${s}`)
+    else localStorage.setItem(`wd-${s}`, 'off')
+  } catch {
+    /* storage unavailable: stays on */
+  }
+}
+
+export function haptic(kind: Kind = 'tap') {
+  if (feedbackOn('vibration')) vibrate(kind)
+  // plain taps stay silent
+  if (kind !== 'tap' && feedbackOn('sounds')) tone(kind)
+}
+
+// ------------------------------------------------------------ vibration
+const PATTERN: Record<Kind, number | number[]> = { tap: 8, swipe: 14, success: [10, 40, 20], error: [30, 40, 30] }
+let iosSwitch: HTMLLabelElement | undefined
+
+function vibrate(kind: Kind) {
+  try {
+    if ('vibrate' in navigator) navigator.vibrate(PATTERN[kind])
+    else if (/iphone|ipad|ipod/i.test((navigator as Navigator).userAgent)) iosTick()
   } catch {
     /* unsupported */
   }
+}
+
+/** iPhones have no vibration API. Toggling a native switch gives a light tick on some iOS versions, else nothing. */
+function iosTick() {
+  if (!iosSwitch) {
+    iosSwitch = document.createElement('label')
+    iosSwitch.ariaHidden = 'true'
+    iosSwitch.style.display = 'none'
+    const input = document.createElement('input')
+    input.type = 'checkbox'
+    input.setAttribute('switch', '')
+    iosSwitch.append(input)
+    document.head.append(iosSwitch)
+  }
+  iosSwitch.click()
+}
+
+// ------------------------------------------------------------ tones
+let ctx: AudioContext | undefined
+
+/** Browsers only allow sound after a touch, so the audio is prepared on the first one. */
+if (typeof window !== 'undefined') window.addEventListener('pointerdown', () => feedbackOn('sounds') && audio(), { passive: true })
+
+function audio(): AudioContext | undefined {
+  try {
+    ctx ??= new AudioContext()
+    if (ctx.state !== 'running') void ctx.resume().catch(() => {})
+    return ctx
+  } catch {
+    return undefined
+  }
+}
+
+function tone(kind: Exclude<Kind, 'tap'>) {
+  const a = audio()
+  if (!a || a.state !== 'running') return
+  if (kind === 'swipe') note(a, 520, 0, 0.09, 'sine', 260)
+  else if (kind === 'success') {
+    note(a, 660, 0, 0.1)
+    note(a, 880, 0.09, 0.16)
+  } else {
+    note(a, 220, 0, 0.12, 'triangle')
+    note(a, 175, 0.1, 0.18, 'triangle')
+  }
+}
+
+function note(a: AudioContext, freq: number, delay: number, length: number, type: OscillatorType = 'sine', glideTo?: number) {
+  const t = a.currentTime + delay
+  const osc = a.createOscillator()
+  const gain = a.createGain()
+  osc.type = type
+  osc.frequency.setValueAtTime(freq, t)
+  if (glideTo) osc.frequency.exponentialRampToValueAtTime(glideTo, t + length)
+  gain.gain.setValueAtTime(0.0001, t)
+  gain.gain.exponentialRampToValueAtTime(0.12, t + 0.015)
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + length)
+  osc.connect(gain).connect(a.destination)
+  osc.start(t)
+  osc.stop(t + length + 0.02)
 }

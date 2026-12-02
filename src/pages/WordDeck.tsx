@@ -73,7 +73,7 @@ function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; is
       const done = dir === -1 ? onNext : onPrev
       if (!done || leaving.current) return
       leaving.current = true
-      haptic('tap')
+      haptic('swipe')
       void animate(x, dir * (window.innerWidth + 200), { duration: 0.22, ease: 'easeIn' }).then(done)
     },
     [onNext, onPrev, x],

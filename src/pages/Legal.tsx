@@ -123,7 +123,7 @@ function Datenschutz() {
       <H>7. Speicherung auf deinem Gerät</H>
       <p>
         Wir setzen keine Cookies zu Werbe- oder Analysezwecken. Gespeichert werden nur Daten, die für die von dir gewünschten Funktionen erforderlich sind
-        (§ 25 Abs. 2 Nr. 2 TDDDG): Anmeldung, Sprache, Design, Lernstand der eingebauten Wörter, markierte Wörter und die App-Dateien für den schnellen Start.
+        (§ 25 Abs. 2 Nr. 2 TDDDG): Anmeldung, Sprache, Design, Ton und Vibration, Lernstand der eingebauten Wörter, markierte Wörter und die App-Dateien für den schnellen Start.
         Schriften werden von unserem eigenen Angebot geladen, nicht von Google.
       </p>
 

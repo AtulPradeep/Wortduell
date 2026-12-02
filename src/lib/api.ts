@@ -6,7 +6,7 @@ import type {
   Achievement, ActivityKind, AnswerResult, AppNotification, DailyChallenge, Dashboard, DuelReviewItem,
   DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
   StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
-  Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, HomeExtras, WeeklyRecap, WordReport, WordSocial,
+  Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, HomeExtras, PasswordRequest, WeeklyRecap, WordReport, WordSocial,
 } from './types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -151,6 +151,14 @@ export const api = {
   reportWord: (vocabId: string) => rpc<WordSocial>('report_word', { p_vocab: vocabId }),
   adminWordReports: () => rpc<WordReport[]>('admin_word_reports'),
   adminClearReports: (vocabId: string) => rpc<void>('admin_clear_reports', { p_vocab: vocabId }),
+
+  // ------------------------------------------------------------ account & privacy
+  requestPasswordReset: (email: string) => rpc<void>('request_password_reset', { p_email: email }),
+  adminPasswordRequests: () => rpc<PasswordRequest[]>('admin_password_requests'),
+  adminDismissPasswordRequest: (userId: string) => rpc<void>('admin_dismiss_password_request', { p_user: userId }),
+  adminResetPassword: (userId: string) => rpc<string>('admin_reset_password', { p_user: userId }),
+  exportMyData: () => rpc<Record<string, unknown>>('export_my_data'),
+  deleteMyAccount: () => rpc<void>('delete_my_account'),
 
   // ------------------------------------------------------------ notifications & prefs
   notifications: async () =>

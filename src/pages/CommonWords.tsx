@@ -1,4 +1,6 @@
+import { locale, tr } from '../lib/i18n'
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Flag, Search, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
 import { COMMON_CATEGORIES, COMMON_WORDS } from '../content/common'
@@ -17,6 +19,7 @@ const PAGE = 150
 
 /** Built-in dictionary of common words (learning only — not in the duel or scores). */
 export default function CommonWords() {
+  const navigate = useNavigate()
   const [q, setQ] = useState('')
   const [level, setLevel] = useState<Level | 'all'>('all')
   const [cat, setCat] = useState<string>('all')
@@ -47,7 +50,7 @@ export default function CommonWords() {
 
   return (
     <div>
-      <PageHeader back="/learn" title="Dictionary" subtitle={`${COMMON_WORDS.length.toLocaleString()} common words · learning only`} />
+      <PageHeader back="/learn" title={tr('Dictionary')} subtitle={tr('{0} common words · learning only', COMMON_WORDS.length.toLocaleString(locale))} />
 
       <label className="relative block">
         <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-faint" />
@@ -57,37 +60,41 @@ export default function CommonWords() {
             setQ(e.target.value)
             setLimit(PAGE)
           }}
-          placeholder="Search German or English…"
+          placeholder={tr('Search German or English…')}
           className="pl-12"
           autoCapitalize="off"
           autoCorrect="off"
-          aria-label="Search words"
+          aria-label={tr('Search words')}
         />
       </label>
 
       <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
-        <Chip active={onlyFlagged} onClick={() => setOnlyFlagged((v) => !v)}>🚩 Flagged</Chip>
+        <Chip active={onlyFlagged} onClick={() => setOnlyFlagged((v) => !v)}>{tr('🚩 Flagged')}</Chip>
         {(['all', 'A1', 'A2', 'B1', 'B2', 'C1'] as const).map((l) => (
           <Chip key={l} active={level === l} onClick={() => setLevel(l)}>
-            {l === 'all' ? 'All levels' : l}
+            {l === 'all' ? tr('All levels') : l}
           </Chip>
         ))}
       </div>
       <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
-        <Chip active={cat === 'all'} onClick={() => setCat('all')}>
-          All topics
-        </Chip>
+        <Chip active={cat === 'all'} onClick={() => setCat('all')}>{tr('All topics')}</Chip>
         {COMMON_CATEGORIES.map((c) => (
           <Chip key={c} active={cat === c} onClick={() => setCat(c)}>
-            <span className="capitalize">{c}</span>
+            <span className="capitalize">{tr(c)}</span>
           </Chip>
         ))}
       </div>
 
-      <p className="mb-2 mt-3 px-1 text-xs font-bold text-ink-faint">{results.length.toLocaleString()} words</p>
+      {!q.trim() && results.length > 0 && (
+        <Button block className="mt-3" onClick={() => navigate(`/learn/flashcards?source=common&mode=de_en&level=${level}${cat === 'all' ? '' : `&cat=${encodeURIComponent(cat)}`}${onlyFlagged ? '&flagged=1' : ''}`)}>
+          {tr('Practise as flashcards')}
+        </Button>
+      )}
+
+      <p className="mb-2 mt-3 px-1 text-xs font-bold text-ink-faint">{tr('{0} words', results.length.toLocaleString(locale))}</p>
 
       {results.length === 0 ? (
-        <EmptyState icon="🔍" title="No matches" body="Try another spelling — ä/ae, ö/oe, ü/ue and ß/ss all work." />
+        <EmptyState icon="🔍" title={tr('No matches')} body={tr('Try another spelling — ä/ae, ö/oe, ü/ue and ß/ss all work.')} />
       ) : (
         <ul className="overflow-hidden rounded-[var(--radius-card)] bg-elev shadow-card ring-1 ring-line/60">
           {results.slice(0, limit).map((w) => (
@@ -100,7 +107,7 @@ export default function CommonWords() {
                   </div>
                   <div className="truncate text-sm font-semibold text-ink-soft">{w.english}</div>
                 </div>
-                {flags.has(w.id) && <Flag className="size-4 shrink-0 fill-flame text-flame" aria-label="Flagged" />}
+                {flags.has(w.id) && <Flag className="size-4 shrink-0 fill-flame text-flame" aria-label={tr('Flagged')} />}
                 <span className="shrink-0 rounded-full bg-sunken px-2 py-0.5 text-[11px] font-extrabold text-ink-soft">{w.level}</span>
               </button>
             </li>
@@ -108,19 +115,12 @@ export default function CommonWords() {
         </ul>
       )}
       {results.length > limit && (
-        <Button block variant="secondary" className="mt-3" onClick={() => setLimit((l) => l + PAGE)}>
-          Show more ({(results.length - limit).toLocaleString()} left)
-        </Button>
+        <Button block variant="secondary" className="mt-3" onClick={() => setLimit((l) => l + PAGE)}>{tr('Show more ({0} left)', (results.length - limit).toLocaleString(locale))}</Button>
       )}
 
-      <p className="mt-6 px-1 text-xs font-semibold text-ink-faint">
-        Part of this list comes from{' '}
-        <a className="underline" href="https://en.wiktionary.org" target="_blank" rel="noreferrer">Wiktionary</a> (via kaikki.org, CC BY-SA 4.0),{' '}
-        <a className="underline" href="https://tatoeba.org" target="_blank" rel="noreferrer">Tatoeba</a> (CC BY 2.0 FR) and{' '}
-        <a className="underline" href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noreferrer">FrequencyWords</a> (CC BY-SA 4.0), selected and shortened. Levels are estimates.
-      </p>
+      <p className="mt-6 px-1 text-xs font-semibold text-ink-faint">{tr('Part of this list comes from')}{' '}<a className="underline" href="https://en.wiktionary.org" target="_blank" rel="noreferrer">{tr('Wiktionary')}</a>{' '}{tr('(via kaikki.org, CC BY-SA 4.0),')}{' '}<a className="underline" href="https://tatoeba.org" target="_blank" rel="noreferrer">{tr('Tatoeba')}</a>{' '}{tr('(CC BY 2.0 FR) and')}{' '}<a className="underline" href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noreferrer">{tr('FrequencyWords')}</a>{' '}{tr('(CC BY-SA 4.0), selected and shortened. Levels are estimates.')}</p>
 
-      <Sheet open={!!open} onClose={() => setOpen(null)} title={open?.category ? open.category[0].toUpperCase() + open.category.slice(1) : ''}>
+      <Sheet open={!!open} onClose={() => setOpen(null)} title={open?.category ? tr(open.category).replace(/^./, (c) => c.toUpperCase()) : ''}>
         {open && (
           <div className="pb-4">
             <div className="flex items-start gap-3">
@@ -133,7 +133,7 @@ export default function CommonWords() {
               </div>
               <button
                 onClick={() => flip(open.id)}
-                aria-label={flags.has(open.id) ? 'Unflag word' : 'Flag word'}
+                aria-label={flags.has(open.id) ? tr('Unflag word') : tr('Flag word')}
                 aria-pressed={flags.has(open.id)}
                 className={clsx('grid size-14 shrink-0 place-items-center rounded-2xl bg-sunken', flags.has(open.id) ? 'text-flame' : 'text-ink-soft')}
               >
@@ -142,15 +142,15 @@ export default function CommonWords() {
               <button
                 onClick={() => speak(open.article ? `${open.article} ${open.german}` : open.german)}
                 className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand"
-                aria-label="Pronounce"
+                aria-label={tr('Pronounce')}
               >
                 <Volume2 className="size-7" />
               </button>
             </div>
             <div className="mt-3 flex flex-wrap gap-2 text-xs font-extrabold">
-              <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{open.word_type}</span>
+              <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{tr(open.word_type)}</span>
               <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{open.level}</span>
-              {open.plural && <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">Pl. die {open.plural}</span>}
+              {open.plural && <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{tr('Pl. die {0}', open.plural)}</span>}
             </div>
             {open.example_de && (
               <button onClick={() => speak(open.example_de!)} className="mt-4 block w-full rounded-2xl bg-sunken p-3 text-left">
@@ -161,7 +161,7 @@ export default function CommonWords() {
                 {open.example_en && <div className="mt-1 pl-6 text-sm font-semibold text-ink-soft">{open.example_en}</div>}
               </button>
             )}
-            <p className="mt-4 text-xs font-semibold text-ink-faint">Built-in word · learning only. Add it in the Words tab if you want it in your duels.</p>
+            <p className="mt-4 text-xs font-semibold text-ink-faint">{tr('Built-in word · learning only. Add it in the Words tab if you want it in your duels.')}</p>
           </div>
         )}
       </Sheet>

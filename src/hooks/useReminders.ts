@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useEffect } from 'react'
 import { api } from '../lib/api'
 import { showSystemNotification } from '../lib/notify'
@@ -38,11 +39,11 @@ export function useReminders() {
           const goal = d.settings.daily_word_goal
           const doneFriend = d.friends.find((f) => f.words_today >= goal)
           if (slot.key === 'morning' && d.me.words_today < goal) {
-            await showSystemNotification('🇩🇪 Guten Morgen!', `You haven't added your ${goal} German words today.`, '/vocabulary/add')
+            await showSystemNotification(tr('🇩🇪 Guten Morgen!'), tr('You haven\'t added your {0} German words today.', goal), '/vocabulary/add')
           } else if (slot.key === 'afternoon' && doneFriend && d.me.words_today < goal) {
-            await showSystemNotification(`✍️ ${doneFriend.display_name} already added ${goal} words!`, 'Your turn — don\'t fall behind.', '/vocabulary/add')
+            await showSystemNotification(tr('✍️ {0} already added {1} words!', doneFriend.display_name, goal), tr('Your turn — don\'t fall behind.'), '/vocabulary/add')
           } else if (slot.key === 'evening' && !d.duel?.me_finished) {
-            await showSystemNotification('⚔️ Today\'s German Duel is waiting', d.duel && d.duel.friends_finished > 0 ? `${d.duel.friends_finished} friend${d.duel.friends_finished === 1 ? '' : 's'} already played. Beat them!` : 'Play before midnight.', '/duel')
+            await showSystemNotification(tr('⚔️ Today\'s German Duel is waiting'), d.duel && d.duel.friends_finished > 0 ? tr('{0} friend{1} already played. Beat them!', d.duel.friends_finished, d.duel.friends_finished === 1 ? '' : 's') : tr('Play before midnight.'), '/duel')
           }
         } catch {
           /* offline */

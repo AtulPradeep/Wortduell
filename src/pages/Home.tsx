@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, ShieldCheck, UserPlus, Zap } from 'lucide-react'
@@ -18,9 +19,9 @@ import { ErrorState, PageSkeleton } from '../components/ui/States'
 
 function greeting() {
   const h = new Date().getHours()
-  if (h < 11) return 'Guten Morgen'
-  if (h < 17) return 'Guten Tag'
-  return 'Guten Abend'
+  if (h < 11) return tr('Guten Morgen')
+  if (h < 17) return tr('Guten Tag')
+  return tr('Guten Abend')
 }
 
 export default function Home() {
@@ -50,7 +51,7 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
           <p className="text-sm font-bold text-ink-soft">{greeting()},</p>
           <h1 className="truncate font-display text-2xl font-extrabold leading-tight">{me.display_name}</h1>
         </div>
-        <Link to="/notifications" className="relative grid size-11 place-items-center rounded-2xl bg-elev shadow-card" aria-label="Notifications">
+        <Link to="/notifications" className="relative grid size-11 place-items-center rounded-2xl bg-elev shadow-card" aria-label={tr('Notifications')}>
           <Bell className="size-5 text-ink-soft" />
           {d.unread_notifications > 0 && (
             <span className="absolute -right-1 -top-1 grid min-w-5 place-items-center rounded-full bg-bad px-1 text-[11px] font-extrabold text-white">
@@ -65,10 +66,9 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
         <span className="text-2xl">{lvl.current.icon}</span>
         <div className="min-w-0 flex-1">
           <div className="flex justify-between text-sm font-extrabold">
-            <span>{lvl.current.name}</span>
+            <span>{tr(lvl.current.name)}</span>
             <span className="text-gold">
-              <AnimatedNumber value={me.stats.xp} /> XP
-            </span>
+              <AnimatedNumber value={me.stats.xp} />{' '}{tr('XP')}</span>
           </div>
           <ProgressBar value={lvl.progress} tone="gold" height="h-2" className="mt-1.5" />
         </div>
@@ -76,17 +76,17 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
 
       {/* Alerts */}
       {d.pending_approvals > 0 && (
-        <Alert icon={<ShieldCheck className="size-6 text-brand" />} cls="bg-brand-soft ring-brand/40" title={`${d.pending_approvals} sign-up${d.pending_approvals === 1 ? '' : 's'} waiting`} body="Approve or reject new accounts." onClick={() => navigate('/admin')} />
+        <Alert icon={<ShieldCheck className="size-6 text-brand" />} cls="bg-brand-soft ring-brand/40" title={tr('{0} sign-up{1} waiting', d.pending_approvals, d.pending_approvals === 1 ? '' : 's')} body={tr('Approve or reject new accounts.')} onClick={() => navigate('/admin')} />
       )}
       {d.friend_requests > 0 && (
-        <Alert icon={<UserPlus className="size-6 text-p2" />} cls="bg-p2-soft ring-p2/40" title={`${d.friend_requests} friend request${d.friend_requests === 1 ? '' : 's'}`} body="Accept to duel each other." onClick={() => navigate('/friends')} />
+        <Alert icon={<UserPlus className="size-6 text-p2" />} cls="bg-p2-soft ring-p2/40" title={tr('{0} friend request{1}', d.friend_requests, d.friend_requests === 1 ? '' : 's')} body={tr('Accept to duel each other.')} onClick={() => navigate('/friends')} />
       )}
       {d.open_punishments > 0 && (
-        <Alert icon={<Scale className="size-6 text-flame" />} cls="bg-flame/15 ring-flame/40" title="Punishment pending ⚖️" body="Someone owes someone something…" onClick={() => navigate('/punishments')} />
+        <Alert icon={<Scale className="size-6 text-flame" />} cls="bg-flame/15 ring-flame/40" title={tr('Punishment pending ⚖️')} body={tr('Someone owes someone something…')} onClick={() => navigate('/punishments')} />
       )}
 
       {/* Today */}
-      <SectionTitle>Today</SectionTitle>
+      <SectionTitle>{tr('Today')}</SectionTitle>
       <div className="grid grid-cols-2 gap-3">
         <TodayWords me={me} friends={d.friends} goal={goal} />
         <TodayDuel d={d} />
@@ -97,8 +97,8 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
         <Card interactive className="flex items-center gap-3">
           <span className="text-2xl">🃏</span>
           <div className="min-w-0 flex-1">
-            <div className="font-display text-lg font-extrabold leading-tight">All words</div>
-            <div className="text-sm font-semibold text-ink-soft">{d.total_words} {d.total_words === 1 ? 'card' : 'cards'} · swipe through</div>
+            <div className="font-display text-lg font-extrabold leading-tight">{tr('All words')}</div>
+            <div className="text-sm font-semibold text-ink-soft">{tr('{0} {1} · swipe through', d.total_words, d.total_words === 1 ? 'card' : 'cards')}</div>
           </div>
           <ChevronRight className="size-5 text-ink-faint" />
         </Card>
@@ -111,10 +111,10 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
           <span className="text-sm font-extrabold">{me.reviews_today}</span>
         </Ring>
         <div className="flex-1">
-          <div className="font-extrabold">Daily revision</div>
-          <div className="text-sm font-semibold text-ink-soft">{me.reviews_today >= 20 ? 'Goal reached — wunderbar!' : `${20 - me.reviews_today} cards to today's goal`} · +{me.xp_today} XP today</div>
+          <div className="font-extrabold">{tr('Daily revision')}</div>
+          <div className="text-sm font-semibold text-ink-soft">{tr('{0} · +{1} XP today', me.reviews_today >= 20 ? tr('Goal reached — wunderbar!') : tr('{0} cards to today\'s goal', 20 - me.reviews_today), me.xp_today)}</div>
         </div>
-        <Button size="sm" onClick={() => navigate('/learn/flashcards?mode=de_en&scope=due')}>Learn</Button>
+        <Button size="sm" onClick={() => navigate('/learn/flashcards?mode=de_en&scope=due')}>{tr('Learn')}</Button>
       </Card>
       </HomeExtras>
 
@@ -122,11 +122,11 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
       <CircleCard me={me} friends={d.friends} />
 
       {/* Streaks; the full stats live on Profile */}
-      <SectionTitle action={<Link to="/profile" className="text-sm font-extrabold text-brand">All stats</Link>}>Your progress</SectionTitle>
+      <SectionTitle action={<Link to="/profile" className="text-sm font-extrabold text-brand">{tr('All stats')}</Link>}>{tr('Your progress')}</SectionTitle>
       <div className="grid grid-cols-3 gap-3">
-        <Stat icon={<Flame className="size-5 text-flame" />} label="Win streak" value={me.stats.current_streak} />
-        <Stat icon={<Zap className="size-5 text-gold" />} label="Day streak" value={me.learning_streak} />
-        <Stat icon={<BookOpen className="size-5 text-brand" />} label="Learned" value={me.words_learned} />
+        <Stat icon={<Flame className="size-5 text-flame" />} label={tr('Win streak')} value={me.stats.current_streak} />
+        <Stat icon={<Zap className="size-5 text-gold" />} label={tr('Day streak')} value={me.learning_streak} />
+        <Stat icon={<BookOpen className="size-5 text-brand" />} label={tr('Learned')} value={me.words_learned} />
       </div>
     </div>
   )
@@ -159,19 +159,17 @@ function CircleCard({ me, friends }: { me: PlayerSummary; friends: PlayerSummary
   return (
     <div className="mesh relative mt-4 overflow-hidden rounded-[2rem] p-5 shadow-card ring-1 ring-line/60">
       <div className="flex items-center justify-between">
-        <div className="font-display text-xs font-extrabold uppercase tracking-[0.25em] text-ink-soft">Your circle</div>
+        <div className="font-display text-xs font-extrabold uppercase tracking-[0.25em] text-ink-soft">{tr('Your circle')}</div>
         <Link to="/friends" className="text-sm font-extrabold text-brand">
-          {friends.length ? 'Friends' : 'Add'}
+          {friends.length ? tr('Friends') : tr('Add')}
         </Link>
       </div>
       {friends.length === 0 ? (
         <div className="py-5 text-center">
           <div className="text-5xl">👋</div>
-          <div className="mt-2 font-display text-xl font-extrabold">Add friends to start dueling</div>
-          <p className="mx-auto mt-1 max-w-xs text-sm font-semibold text-ink-soft">Everyone plays the same daily quiz — you win by beating every friend who played.</p>
-          <Button className="mt-4" icon={<UserPlus className="size-5" />} onClick={() => navigate('/friends')}>
-            Find friends
-          </Button>
+          <div className="mt-2 font-display text-xl font-extrabold">{tr('Add friends to start dueling')}</div>
+          <p className="mx-auto mt-1 max-w-xs text-sm font-semibold text-ink-soft">{tr('Everyone plays the same daily quiz — you win by beating every friend who played.')}</p>
+          <Button className="mt-4" icon={<UserPlus className="size-5" />} onClick={() => navigate('/friends')}>{tr('Find friends')}</Button>
         </div>
       ) : (
         <ol className="mt-3 space-y-2">
@@ -188,7 +186,7 @@ function CircleCard({ me, friends }: { me: PlayerSummary; friends: PlayerSummary
                 {leaderId === p.id && <Crown className="absolute -top-3 left-1/2 size-4 -translate-x-1/2 fill-gold text-gold" />}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-extrabold">{p.id === me.id ? 'You' : p.display_name}</div>
+                <div className="truncate font-extrabold">{p.id === me.id ? tr('You') : p.display_name}</div>
                 <ResultDots results={p.recent_results} />
               </div>
               <div className="text-right">
@@ -206,9 +204,9 @@ function CircleCard({ me, friends }: { me: PlayerSummary; friends: PlayerSummary
 }
 
 function ResultDots({ results }: { results: ResultLetter[] }) {
-  if (!results.length) return <div className="text-[11px] font-semibold text-ink-faint">No results yet</div>
+  if (!results.length) return <div className="text-[11px] font-semibold text-ink-faint">{tr('No results yet')}</div>
   return (
-    <div className="mt-0.5 flex gap-1" aria-label="Recent results">
+    <div className="mt-0.5 flex gap-1" aria-label={tr('Recent results')}>
       {results.slice(0, 5).map((r, i) => (
         <span
           key={i}
@@ -239,12 +237,10 @@ function TodayWords({ me, friends, goal }: { me: PlayerSummary; friends: PlayerS
             {me.words_today}/{goal}
           </span>
         </div>
-        <div className="mt-2 font-extrabold">{done ? 'Words done!' : 'Add words'}</div>
+        <div className="mt-2 font-extrabold">{done ? tr('Words done!') : tr('Add words')}</div>
         <ProgressBar value={me.words_today} max={goal} tone={done ? 'good' : 'brand'} height="h-2" className="mt-2" />
         {friends.length > 0 && (
-          <div className="mt-2 text-xs font-bold text-ink-soft">
-            {friendsDone}/{friends.length} friends done
-          </div>
+          <div className="mt-2 text-xs font-bold text-ink-soft">{tr('{0}/{1} friends done', friendsDone, friends.length)}</div>
         )}
       </Card>
     </Link>
@@ -254,37 +250,37 @@ function TodayWords({ me, friends, goal }: { me: PlayerSummary; friends: PlayerS
 function TodayDuel({ d }: { d: Dashboard }) {
   const duel = d.duel
   const friendCount = d.friends.length
-  let title = 'Duel waiting'
-  let sub = 'Play before midnight'
+  let title = tr('Duel waiting')
+  let sub = tr('Play before midnight')
   let accent = 'bg-elev'
   if (!duel && d.total_words < d.min_duel_words) {
-    title = 'Add words to unlock'
-    sub = `${d.total_words}/${d.min_duel_words} words so far`
+    title = tr('Add words to unlock')
+    sub = tr('{0}/{1} words so far', d.total_words, d.min_duel_words)
   } else if (duel?.result) {
     const o = duel.result.outcome
     if (o === 'win') {
-      title = 'You won! 🏆'
-      sub = 'Streak +1'
+      title = tr('You won! 🏆')
+      sub = tr('Streak +1')
       accent = 'bg-gold-soft'
     } else if (o === 'loss') {
-      title = `${duel.result.beaten_by_name ?? 'A friend'} won`
-      sub = 'Revenge tomorrow'
+      title = tr('{0} won', duel.result.beaten_by_name ?? tr('A friend'))
+      sub = tr('Revenge tomorrow')
       accent = 'bg-bad-soft'
     } else if (o === 'draw') {
-      title = 'Shared 1st 🤝'
-      sub = 'Streak unchanged'
+      title = tr('Shared 1st 🤝')
+      sub = tr('Streak unchanged')
     } else {
-      title = 'No result'
-      sub = 'Nobody to compete with'
+      title = tr('No result')
+      sub = tr('Nobody to compete with')
     }
   } else if (duel?.me_finished) {
-    title = 'Result pending'
-    sub = friendCount ? `${duel.friends_finished}/${friendCount} friends played` : 'Add friends to compete'
+    title = tr('Result pending')
+    sub = friendCount ? tr('{0}/{1} friends played', duel.friends_finished, friendCount) : tr('Add friends to compete')
   } else if (duel?.me_started) {
-    title = 'Resume duel'
-    sub = 'Your progress is saved'
+    title = tr('Resume duel')
+    sub = tr('Your progress is saved')
   } else if (duel && duel.friends_finished > 0) {
-    sub = `${duel.friends_finished} friend${duel.friends_finished === 1 ? '' : 's'} already played!`
+    sub = tr('{0} friend{1} already played!', duel.friends_finished, duel.friends_finished === 1 ? '' : 's')
   }
 
   return (
@@ -293,7 +289,7 @@ function TodayDuel({ d }: { d: Dashboard }) {
         <div className="flex items-center justify-between">
           <span className="text-2xl">⚔️</span>
           {duel && !duel.result && duel.friends_finished > 0 && (
-            <span className="rounded-full bg-p2-soft px-2 py-0.5 text-[10px] font-extrabold text-p2">{duel.friends_finished} DONE</span>
+            <span className="rounded-full bg-p2-soft px-2 py-0.5 text-[10px] font-extrabold text-p2">{tr('{0} DONE', duel.friends_finished)}</span>
           )}
         </div>
         <div className="mt-2 font-extrabold">{title}</div>

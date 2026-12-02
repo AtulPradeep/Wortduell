@@ -3,14 +3,19 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { lang } from './lib/i18n'
 import { keepAppUpdated } from './lib/appUpdate'
 
+document.documentElement.lang = lang
 keepAppUpdated()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
     </BrowserRouter>
   </StrictMode>,
 )

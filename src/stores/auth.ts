@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import type { RealtimeChannel, Session } from '@supabase/supabase-js'
 import { supabase, supabaseConfigured, errorMessage } from '../lib/supabase'
 import { api } from '../lib/api'
+import { LEGAL_VERSION } from '../lib/operator'
 import type { Preferences, Profile } from '../lib/types'
 import { useUi } from './ui'
 
@@ -89,7 +90,14 @@ export const useAuth = create<AuthState>((set, get) => ({
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { username: username.trim().toLowerCase(), display_name: displayName.trim() } },
+      options: {
+        data: {
+          username: username.trim().toLowerCase(),
+          display_name: displayName.trim(),
+          legal_version: LEGAL_VERSION,
+          legal_accepted_at: new Date().toISOString(),
+        },
+      },
     })
     if (error) throw error
     // no session means Supabase still has "Confirm email" on; this app relies on admin approval only

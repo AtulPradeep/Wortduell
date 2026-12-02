@@ -1,3 +1,4 @@
+import { tr } from '../../lib/i18n'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { useEffect, type ReactNode } from 'react'
@@ -38,7 +39,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line lg:hidden" />
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-display text-xl font-extrabold">{title}</h2>
-              <button onClick={onClose} aria-label="Close" className="grid size-10 place-items-center rounded-full bg-sunken text-ink-soft">
+              <button onClick={onClose} aria-label={tr('Close')} className="grid size-10 place-items-center rounded-full bg-sunken text-ink-soft">
                 <X className="size-5" />
               </button>
             </div>

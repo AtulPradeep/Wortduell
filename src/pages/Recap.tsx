@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useState } from 'react'
 import { Share2 } from 'lucide-react'
 import { api } from '../lib/api'
@@ -37,15 +38,15 @@ async function drawCard(r: WeeklyRecap): Promise<Blob | null> {
   line('Wortduell', 150, 84)
   line(range(r), 220, 42, 600)
   const t = top(r)
-  line('Player of the week', 380, 46, 600)
-  line(t ? `${t.emoji} ${t.name}` : 'Nobody yet', 475, 88)
-  if (t) line(`${t.xp} XP`, 545, 50, 600)
-  line('Hardest word', 710, 46, 600)
+  line(tr('Player of the week'), 380, 46, 600)
+  line(t ? `${t.emoji} ${t.name}` : tr('Nobody yet'), 475, 88)
+  if (t) line(tr('{0} XP', t.xp), 545, 50, 600)
+  line(tr('Hardest word'), 710, 46, 600)
   line(r.hardest ? r.hardest.german : '—', 805, 84)
-  if (r.hardest) line(`missed ${r.hardest.wrong}×`, 875, 50, 600)
+  if (r.hardest) line(tr('missed {0}×', r.hardest.wrong), 875, 50, 600)
   const s = streak(r)
-  line('Longest streak right now', 1040, 46, 600)
-  line(s && s.streak > 0 ? `${s.emoji} ${s.name} · ${s.streak} days` : '—', 1130, 72)
+  line(tr('Longest streak right now'), 1040, 46, 600)
+  line(s && s.streak > 0 ? tr('{0} {1} · {2} days', s.emoji, s.name, s.streak) : '—', 1130, 72)
   return new Promise((res) => cv.toBlob(res, 'image/png'))
 }
 
@@ -62,7 +63,7 @@ export default function Recap() {
       const blob = await drawCard(r)
       const file = blob && new File([blob], 'wortduell-recap.png', { type: 'image/png' })
       if (file && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: 'Wortduell recap' })
+        await navigator.share({ files: [file], title: tr('Wortduell recap') })
       } else if (blob) {
         const a = document.createElement('a')
         a.href = URL.createObjectURL(blob)
@@ -71,7 +72,7 @@ export default function Recap() {
         setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
       }
     } catch (e) {
-      if ((e as Error).name !== 'AbortError') toast({ title: 'Could not share the recap', tone: 'error' })
+      if ((e as Error).name !== 'AbortError') toast({ title: tr('Could not share the recap'), tone: 'error' })
     } finally {
       setBusy(false)
     }
@@ -79,8 +80,8 @@ export default function Recap() {
 
   return (
     <div>
-      <PageHeader back title="Weekly recap" subtitle={r ? range(r) : undefined} />
-      <Segmented value={week} onChange={setWeek} options={[{ value: '1', label: 'Last week' }, { value: '0', label: 'This week' }]} />
+      <PageHeader back title={tr('Weekly recap')} subtitle={r ? range(r) : undefined} />
+      <Segmented value={week} onChange={setWeek} options={[{ value: '1', label: tr('Last week') }, { value: '0', label: tr('This week') }]} />
       {loading ? (
         <PageSkeleton />
       ) : error || !r ? (
@@ -88,22 +89,20 @@ export default function Recap() {
       ) : (
         <>
           <div className="brand-gradient mt-4 space-y-5 rounded-[2rem] p-6 text-center text-white shadow-pop">
-            <Fact label="Player of the week" value={top(r) ? `${top(r)!.emoji} ${top(r)!.name}` : 'Nobody yet'} sub={top(r) ? `${top(r)!.xp} XP` : undefined} />
-            <Fact label="Hardest word" value={r.hardest?.german ?? '—'} sub={r.hardest ? `${r.hardest.english} · missed ${r.hardest.wrong}×${r.hardest.author ? ` · by ${r.hardest.author}` : ''}` : undefined} />
-            <Fact label="Longest streak right now" value={streak(r)?.streak > 0 ? `${streak(r).emoji} ${streak(r).name}` : '—'} sub={streak(r)?.streak > 0 ? `${streak(r).streak} days` : undefined} />
+            <Fact label={tr('Player of the week')} value={top(r) ? `${top(r)!.emoji} ${top(r)!.name}` : 'Nobody yet'} sub={top(r) ? tr('{0} XP', top(r)!.xp) : undefined} />
+            <Fact label={tr('Hardest word')} value={r.hardest?.german ?? '—'} sub={r.hardest ? tr('{0} · missed {1}×{2}', r.hardest.english, r.hardest.wrong, r.hardest.author ? tr(' · by {0}', r.hardest.author) : '') : undefined} />
+            <Fact label={tr('Longest streak right now')} value={streak(r)?.streak > 0 ? `${streak(r).emoji} ${streak(r).name}` : '—'} sub={streak(r)?.streak > 0 ? tr('{0} days', streak(r).streak) : undefined} />
           </div>
-          <Button block size="lg" className="mt-4" loading={busy} icon={<Share2 className="size-5" />} onClick={() => void share()}>
-            Share
-          </Button>
+          <Button block size="lg" className="mt-4" loading={busy} icon={<Share2 className="size-5" />} onClick={() => void share()}>{tr('Share')}</Button>
           <Card className="mt-4 divide-y divide-line overflow-hidden !p-0">
             {r.players.map((p) => (
               <div key={p.id} className="flex items-center gap-3 px-4 py-3">
                 <span className="text-2xl">{p.emoji}</span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate font-extrabold">{p.id === meId ? 'You' : p.name}</div>
-                  <div className="text-xs font-semibold text-ink-soft">{p.wins} duel wins · {p.words} words added</div>
+                  <div className="truncate font-extrabold">{p.id === meId ? tr('You') : p.name}</div>
+                  <div className="text-xs font-semibold text-ink-soft">{tr('{0} duel wins · {1} words added', p.wins, p.words)}</div>
                 </div>
-                <span className="font-display font-extrabold text-gold tabular">{p.xp} XP</span>
+                <span className="font-display font-extrabold text-gold tabular">{tr('{0} XP', p.xp)}</span>
               </div>
             ))}
           </Card>

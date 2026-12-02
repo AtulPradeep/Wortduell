@@ -1,3 +1,4 @@
+import { tr, trServer } from '../../lib/i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Delete, Volume2, X } from 'lucide-react'
@@ -16,24 +17,24 @@ export interface Feedback {
 }
 
 const TYPE_LABEL: Record<Question['qtype'], string> = {
-  de_en: 'German → English',
-  en_de: 'English → German',
-  article: 'Der, die oder das?',
-  fill_blank: 'Fill the gap',
-  listening: 'Listening',
-  sentence_order: 'Sentence builder',
-  typing: 'Type it',
-  choice: 'Multiple choice',
-  true_false: 'True or false',
-  fill_typed: 'Fill the gap',
-  open: 'Open question',
+  de_en: tr('German → English'),
+  en_de: tr('English → German'),
+  article: tr('Der, die oder das?'),
+  fill_blank: tr('Fill the gap'),
+  listening: tr('Listening'),
+  sentence_order: tr('Sentence builder'),
+  typing: tr('Type it'),
+  choice: tr('Multiple choice'),
+  true_false: tr('True or false'),
+  fill_typed: tr('Fill the gap'),
+  open: tr('Open question'),
 }
 
 /**
  * Renders one quiz question of any type. The parent decides correctness
  * (server for the official duel, locally for practice) and passes `feedback`.
  */
-export function QuestionView({ question, feedback, submitting, onAnswer, onContinue, continueLabel = 'Continue' }: {
+export function QuestionView({ question, feedback, submitting, onAnswer, onContinue, continueLabel = tr('Continue') }: {
   question: Question
   feedback: Feedback | null
   submitting?: boolean
@@ -71,7 +72,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
     <div className={clsx('flex min-h-full flex-col', !feedback && 'pb-safe')}>
       <div className="flex-1">
         <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-brand">{TYPE_LABEL[question.qtype]}</div>
-        <h2 className="font-display text-xl font-extrabold text-ink-soft">{p.instruction}</h2>
+        <h2 className="font-display text-xl font-extrabold text-ink-soft">{trServer(p.instruction)}</h2>
 
         {/* Prompt */}
         <motion.div key={question.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="my-6">
@@ -81,7 +82,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
                 whileTap={{ scale: 0.92 }}
                 onClick={() => p.tts && speak(p.tts)}
                 className="grid size-28 place-items-center rounded-[2rem] text-white shadow-pop brand-gradient"
-                aria-label="Play audio"
+                aria-label={tr('Play audio')}
               >
                 <Volume2 className="size-12" />
               </motion.button>
@@ -92,14 +93,14 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
                 {question.qtype === 'fill_blank' || question.qtype === 'fill_typed' ? <FillBlank text={p.prompt ?? ''} answer={feedback?.correct_answer} /> : p.prompt}
               </p>
               {p.tts && (
-                <button onClick={() => speak(p.tts!)} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand" aria-label="Listen">
+                <button onClick={() => speak(p.tts!)} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand" aria-label={tr('Listen')}>
                   <Volume2 className="size-6" />
                 </button>
               )}
             </div>
           )}
           {p.hint && question.qtype !== 'typing' && <p className="mt-2 font-semibold text-ink-soft">{p.hint}</p>}
-          {question.qtype === 'typing' && p.hint && <p className="mt-2 text-sm font-bold uppercase tracking-wide text-ink-faint">{p.hint}</p>}
+          {question.qtype === 'typing' && p.hint && <p className="mt-2 text-sm font-bold uppercase tracking-wide text-ink-faint">{trServer(p.hint)}</p>}
         </motion.div>
 
         {/* Answer area */}
@@ -125,7 +126,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
                     !isCorrect && !isWrongPick && selected !== opt && 'border-line bg-elev shadow-[0_3px_0_0_var(--line)]',
                   )}
                 >
-                  {opt}
+                  {question.qtype === 'true_false' ? tr(opt) : opt}
                 </motion.button>
               )
             })}
@@ -145,7 +146,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
               autoCorrect="off"
               spellCheck={false}
               lang={question.qtype === 'typing' ? 'de' : undefined}
-              placeholder={question.qtype === 'typing' ? 'Auf Deutsch…' : 'Your answer…'}
+              placeholder={question.qtype === 'typing' ? tr('Auf Deutsch…') : tr('Your answer…')}
               value={typed}
               disabled={locked}
               onChange={(e) => setTyped(e.target.value)}
@@ -159,9 +160,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
               ))}
             </div>
             {!feedback && (
-              <Button type="submit" block size="lg" className="mt-5" disabled={!typed.trim()} loading={submitting}>
-                Check
-              </Button>
+              <Button type="submit" block size="lg" className="mt-5" disabled={!typed.trim()} loading={submitting}>{tr('Check')}</Button>
             )}
           </form>
         )}
@@ -169,7 +168,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
         {question.qtype === 'sentence_order' && (
           <div>
             <div className={clsx('flex min-h-24 flex-wrap content-start gap-2 rounded-2xl border-2 border-dashed p-3', feedback ? (feedback.correct ? 'border-good bg-good-soft' : 'border-bad bg-bad-soft') : 'border-line')}>
-              {picked.length === 0 && <span className="self-center font-semibold text-ink-faint">Tap the words in order…</span>}
+              {picked.length === 0 && <span className="self-center font-semibold text-ink-faint">{tr('Tap the words in order…')}</span>}
               {picked.map((idx) => (
                 <motion.button layoutId={`tok-${question.id}-${idx}`} key={idx} disabled={locked} onClick={() => setPicked((p) => p.filter((x) => x !== idx))} className="h-11 rounded-xl bg-elev px-3 text-lg font-bold shadow-[0_3px_0_0_var(--line)] ring-1 ring-line">
                   {tokens[idx]}
@@ -189,12 +188,10 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
             </div>
             {!feedback && (
               <div className="mt-5 flex gap-2">
-                <Button variant="secondary" size="lg" disabled={!picked.length || locked} onClick={() => setPicked((p) => p.slice(0, -1))} aria-label="Undo">
+                <Button variant="secondary" size="lg" disabled={!picked.length || locked} onClick={() => setPicked((p) => p.slice(0, -1))} aria-label={tr('Undo')}>
                   <Delete className="size-5" />
                 </Button>
-                <Button block size="lg" disabled={picked.length !== tokens.length} loading={submitting} onClick={() => onAnswer(picked.map((i) => tokens[i]).join(' '))}>
-                  Check
-                </Button>
+                <Button block size="lg" disabled={picked.length !== tokens.length} loading={submitting} onClick={() => onAnswer(picked.map((i) => tokens[i]).join(' '))}>{tr('Check')}</Button>
               </div>
             )}
           </div>
@@ -216,15 +213,15 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
               </div>
               <div className="min-w-0 flex-1">
                 <div className={clsx('font-display text-xl font-extrabold', feedback.correct ? 'text-good' : 'text-bad')}>
-                  {feedback.correct ? pickPraise(question.id) : 'Nicht ganz…'}
+                  {feedback.correct ? pickPraise(question.id) : tr('Nicht ganz…')}
                 </div>
-                {!feedback.correct && <div className="font-bold">Answer: {feedback.correct_answer}</div>}
+                {!feedback.correct && <div className="font-bold">{tr('Answer: {0}', question.qtype === 'true_false' ? tr(feedback.correct_answer) : feedback.correct_answer)}</div>}
                 {feedback.explanation && <div className="truncate text-sm font-semibold text-ink-soft">{feedback.explanation}</div>}
               </div>
               {feedback.points !== undefined && feedback.correct && (
                 <div className="text-right font-display font-extrabold text-gold">
                   +{(feedback.points ?? 0) + (feedback.speed_bonus ?? 0)}
-                  {!!feedback.speed_bonus && <div className="text-xs font-bold text-flame">⚡ speed</div>}
+                  {!!feedback.speed_bonus && <div className="text-xs font-bold text-flame">{tr('⚡ speed')}</div>}
                 </div>
               )}
             </div>
@@ -256,7 +253,7 @@ function FillBlank({ text, answer }: { text: string; answer?: string }) {
   )
 }
 
-const PRAISE = ['Richtig!', 'Super!', 'Genau!', 'Toll!', 'Sehr gut!', 'Perfekt!', 'Klasse!']
+const PRAISE = [tr('Richtig!'), tr('Super!'), tr('Genau!'), tr('Toll!'), tr('Sehr gut!'), tr('Perfekt!'), tr('Klasse!')]
 function pickPraise(seed: string) {
   let h = 0
   for (const c of seed) h = (h * 31 + c.charCodeAt(0)) | 0

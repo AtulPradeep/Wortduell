@@ -1,3 +1,4 @@
+import { locale, tr } from '../lib/i18n'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
@@ -49,48 +50,48 @@ export default function Leaderboard() {
 
   return (
     <div>
-      <PageHeader title="Leaderboard" back subtitle="You and your friends" />
+      <PageHeader title={tr('Leaderboard')} back subtitle={tr('You and your friends')} />
 
       {!hasFriends && (
         <Card className="mb-2">
           <EmptyState
             icon="👥"
-            title="No friends yet"
-            body="Your circle is just you. Add friends to compare scores and duel every day."
+            title={tr('No friends yet')}
+            body={tr('Your circle is just you. Add friends to compare scores and duel every day.')}
             action={
               <Link to="/friends">
-                <Button icon={<UserPlus className="size-5" />}>Find friends</Button>
+                <Button icon={<UserPlus className="size-5" />}>{tr('Find friends')}</Button>
               </Link>
             }
           />
         </Card>
       )}
 
-      <SectionTitle>Your circle</SectionTitle>
+      <SectionTitle>{tr('Your circle')}</SectionTitle>
       <Podium players={players} meId={me.id} />
       <StatTable players={players} meId={me.id} />
 
       {hasFriends && (
         <>
-          <SectionTitle>Head-to-head</SectionTitle>
+          <SectionTitle>{tr('Head-to-head')}</SectionTitle>
           <HeadToHeadList data={data} />
         </>
       )}
 
-      <SectionTitle>Trends</SectionTitle>
+      <SectionTitle>{tr('Trends')}</SectionTitle>
       <Card>
         <Segmented<View>
           value={view}
           onChange={setView}
           options={[
-            { value: 'week', label: 'Weekly XP' },
-            { value: 'duels', label: 'Duel scores' },
-            { value: 'month', label: 'Monthly wins' },
+            { value: 'week', label: tr('Weekly XP') },
+            { value: 'duels', label: tr('Duel scores') },
+            { value: 'month', label: tr('Monthly wins') },
           ]}
         />
         <Legend players={chartPlayers} colorOf={colorOf} meId={me.id} />
         {players.length > MAX_SERIES && (
-          <p className="mt-1 px-1 text-xs font-semibold text-ink-faint">Showing you and {MAX_SERIES - 1} friends.</p>
+          <p className="mt-1 px-1 text-xs font-semibold text-ink-faint">{tr('Showing you and {0} friends.', MAX_SERIES - 1)}</p>
         )}
         <div className="mt-2">
           {view === 'week' && <WeeklyXp data={data} players={chartPlayers} colorOf={colorOf} />}
@@ -99,12 +100,12 @@ export default function Leaderboard() {
         </div>
       </Card>
 
-      <SectionTitle>Your match history</SectionTitle>
+      <SectionTitle>{tr('Your match history')}</SectionTitle>
       {history.error ? (
         <ErrorState message={history.error} onRetry={() => void history.reload()} />
       ) : !history.data?.length ? (
         <Card>
-          <EmptyState icon="⚔️" title="No duels yet" body="Play today's duel — your result appears once your circle has played or after midnight." />
+          <EmptyState icon="⚔️" title={tr('No duels yet')} body={tr('Play today\'s duel — your result appears once your circle has played or after midnight.')} />
         </Card>
       ) : (
         <Card className="divide-y divide-line overflow-hidden !p-0">
@@ -152,14 +153,14 @@ function Podium({ players, meId }: { players: PlayerSummary[]; meId: string }) {
             <div className="min-w-0 flex-1">
               <div className="truncate font-extrabold">
                 {p.display_name}
-                {p.id === meId && <span className="ml-1 text-xs text-ink-faint">(you)</span>}
+                {p.id === meId && <span className="ml-1 text-xs text-ink-faint">{tr('(you)')}</span>}
               </div>
               <div className="truncate text-xs font-semibold text-ink-faint">
                 @{p.username} · {levelFor(p.stats.xp).current.icon} {levelFor(p.stats.xp).current.name}
               </div>
             </div>
             <div className="text-right">
-              <div className="font-display font-extrabold tabular">{p.stats.xp.toLocaleString()} XP</div>
+              <div className="font-display font-extrabold tabular">{tr('{0} XP', p.stats.xp.toLocaleString(locale))}</div>
               <div className="text-xs font-bold text-flame">🔥 {p.stats.current_streak}</div>
             </div>
           </li>
@@ -171,18 +172,18 @@ function Podium({ players, meId }: { players: PlayerSummary[]; meId: string }) {
 
 function StatTable({ players, meId }: { players: PlayerSummary[]; meId: string }) {
   const cols: { label: string; get: (p: PlayerSummary) => number | string; best?: 'max' | 'min' }[] = [
-    { label: 'XP', get: (p) => p.stats.xp, best: 'max' },
-    { label: 'Wins', get: (p) => p.stats.wins, best: 'max' },
-    { label: 'Losses', get: (p) => p.stats.losses, best: 'min' },
-    { label: 'Draws', get: (p) => p.stats.draws },
-    { label: 'Streak 🔥', get: (p) => p.stats.current_streak, best: 'max' },
-    { label: 'Longest', get: (p) => p.stats.longest_streak, best: 'max' },
-    { label: 'Words added', get: (p) => p.stats.words_contributed, best: 'max' },
-    { label: 'Mastered', get: (p) => p.words_mastered, best: 'max' },
-    { label: 'Accuracy', get: (p) => (p.stats.total_answered ? `${Math.round((p.stats.total_correct / p.stats.total_answered) * 100)}%` : '—') },
-    { label: 'Avg score', get: (p) => (p.stats.duels_played ? Math.round(p.stats.total_quiz_score / p.stats.duels_played) : '—') },
-    { label: 'Perfect', get: (p) => p.stats.perfect_quizzes, best: 'max' },
-    { label: 'Loss count', get: (p) => p.stats.loss_counter },
+    { label: tr('XP'), get: (p) => p.stats.xp, best: 'max' },
+    { label: tr('Wins'), get: (p) => p.stats.wins, best: 'max' },
+    { label: tr('Losses'), get: (p) => p.stats.losses, best: 'min' },
+    { label: tr('Draws'), get: (p) => p.stats.draws },
+    { label: tr('Streak 🔥'), get: (p) => p.stats.current_streak, best: 'max' },
+    { label: tr('Longest'), get: (p) => p.stats.longest_streak, best: 'max' },
+    { label: tr('Words added'), get: (p) => p.stats.words_contributed, best: 'max' },
+    { label: tr('Mastered'), get: (p) => p.words_mastered, best: 'max' },
+    { label: tr('Accuracy'), get: (p) => (p.stats.total_answered ? `${Math.round((p.stats.total_correct / p.stats.total_answered) * 100)}%` : '—') },
+    { label: tr('Avg score'), get: (p) => (p.stats.duels_played ? Math.round(p.stats.total_quiz_score / p.stats.duels_played) : '—') },
+    { label: tr('Perfect'), get: (p) => p.stats.perfect_quizzes, best: 'max' },
+    { label: tr('Loss count'), get: (p) => p.stats.loss_counter },
   ]
   const bests = cols.map((c) => {
     if (!c.best || players.length < 2) return null
@@ -197,7 +198,7 @@ function StatTable({ players, meId }: { players: PlayerSummary[]; meId: string }
         <table className="w-max min-w-full border-collapse text-sm">
           <thead>
             <tr className="bg-sunken text-left text-xs font-extrabold uppercase tracking-wide text-ink-faint">
-              <th className="sticky left-0 z-10 bg-sunken px-4 py-3">Player</th>
+              <th className="sticky left-0 z-10 bg-sunken px-4 py-3">{tr('Player')}</th>
               {cols.map((c) => (
                 <th key={c.label} className="whitespace-nowrap px-3 py-3 text-right">
                   {c.label}
@@ -219,7 +220,7 @@ function StatTable({ players, meId }: { players: PlayerSummary[]; meId: string }
                     return (
                       <td key={c.label} className={clsx('whitespace-nowrap px-3 py-2.5 text-right font-extrabold tabular', best ? 'text-ink' : 'text-ink-soft')}>
                         {best ? '▲ ' : ''}
-                        {typeof v === 'number' ? v.toLocaleString() : v}
+                        {typeof v === 'number' ? v.toLocaleString(locale) : v}
                       </td>
                     )
                   })}
@@ -247,7 +248,7 @@ function HeadToHeadList({ data }: { data: StatsOverview }) {
           <Card key={h.friend_id} className="!p-4">
             <div className="flex items-center gap-3">
               <Avatar emoji={p?.avatar_emoji ?? '🙂'} tone={tone(h.friend_id)} size="sm" />
-              <div className="min-w-0 flex-1 truncate font-extrabold">vs {p?.display_name ?? 'Friend'}</div>
+              <div className="min-w-0 flex-1 truncate font-extrabold">{tr('vs {0}', p?.display_name ?? tr('Friend'))}</div>
               <div className="font-display font-extrabold tabular">
                 <span className="text-good">{h.wins}</span>
                 <span className="text-ink-faint"> – </span>
@@ -256,13 +257,13 @@ function HeadToHeadList({ data }: { data: StatsOverview }) {
               </div>
             </div>
             {total > 0 ? (
-              <div className="mt-3 flex h-3 gap-[2px] overflow-hidden rounded-full bg-sunken" aria-label={`${h.wins} wins, ${h.draws} draws, ${h.losses} losses`}>
+              <div className="mt-3 flex h-3 gap-[2px] overflow-hidden rounded-full bg-sunken" aria-label={tr('{0} wins, {1} draws, {2} losses', h.wins, h.draws, h.losses)}>
                 <div style={{ flex: h.wins }} className="bg-good" />
                 <div style={{ flex: h.draws }} className="bg-ink-faint/50" />
                 <div style={{ flex: h.losses }} className="bg-bad" />
               </div>
             ) : (
-              <p className="mt-2 text-xs font-semibold text-ink-faint">No duels played on the same day yet.</p>
+              <p className="mt-2 text-xs font-semibold text-ink-faint">{tr('No duels played on the same day yet.')}</p>
             )}
           </Card>
         )
@@ -279,7 +280,7 @@ function Legend({ players, colorOf, meId }: { players: PlayerSummary[]; colorOf:
       {players.map((p) => (
         <span key={p.id} className="inline-flex items-center gap-1.5">
           <span className="size-3 rounded-[4px]" style={{ background: colorOf(p.id) }} />
-          {p.id === meId ? 'You' : p.display_name}
+          {p.id === meId ? tr('You') : p.display_name}
         </span>
       ))}
     </div>
@@ -327,7 +328,7 @@ function useRows<T extends { user_id: string }>(items: T[], key: (i: T) => strin
 }
 
 function ChartEmpty({ text }: { text: string }) {
-  return <EmptyState icon="📈" title="Nothing to chart yet" body={text} />
+  return <EmptyState icon="📈" title={tr('Nothing to chart yet')} body={text} />
 }
 
 function WeeklyXp({ data, players, colorOf }: { data: StatsOverview; players: PlayerSummary[]; colorOf: ColorFn }) {
@@ -340,7 +341,7 @@ function WeeklyXp({ data, players, colorOf }: { data: StatsOverview; players: Pl
           <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="3 3" />
           <XAxis dataKey="x" {...axis} tickFormatter={(w: string) => formatDate(w)} />
           <YAxis {...axis} axisLine={false} allowDecimals={false} />
-          <Tooltip cursor={{ fill: 'var(--bg-sunken)' }} content={<ChartTooltip players={players} labelFmt={(l) => `Week of ${formatDate(l)}`} />} />
+          <Tooltip cursor={{ fill: 'var(--bg-sunken)' }} content={<ChartTooltip players={players} labelFmt={(l) => tr('Week of {0}', formatDate(l))} />} />
           {players.map((p) => (
             <Bar key={p.id} dataKey={p.id} name={p.display_name} fill={colorOf(p.id)} radius={[4, 4, 0, 0]} maxBarSize={18} />
           ))}
@@ -383,7 +384,7 @@ function DuelScores({ data, players, colorOf }: { data: StatsOverview; players: 
 function MonthlyWins({ data, players, colorOf }: { data: StatsOverview; players: PlayerSummary[]; colorOf: ColorFn }) {
   const rows = useRows(data.monthly_wins ?? [], (i) => i.month, (i) => i.wins).slice(-12)
   if (!rows.length) return <ChartEmpty text="Monthly win counts appear after the first decided duel." />
-  const fmt = (m: string) => new Date(`${m}-15T12:00:00`).toLocaleDateString(undefined, { month: 'short', year: '2-digit' })
+  const fmt = (m: string) => new Date(`${m}-15T12:00:00`).toLocaleDateString(locale, { month: 'short', year: '2-digit' })
   return (
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
@@ -404,28 +405,28 @@ function MonthlyWins({ data, players, colorOf }: { data: StatsOverview; players:
 // ------------------------------------------------------------ history
 
 const OUTCOME_PILL: Record<DuelOutcome, { letter: string; cls: string; label: string }> = {
-  win: { letter: 'W', cls: 'bg-good text-white', label: 'Won' },
-  loss: { letter: 'L', cls: 'bg-bad text-white', label: 'Lost' },
-  draw: { letter: 'D', cls: 'bg-ink-faint text-white', label: 'Shared first place' },
-  none: { letter: '–', cls: 'bg-sunken text-ink-faint', label: 'No contest' },
+  win: { letter: 'W', cls: 'bg-good text-white', label: tr('Won') },
+  loss: { letter: 'L', cls: 'bg-bad text-white', label: tr('Lost') },
+  draw: { letter: 'D', cls: 'bg-ink-faint text-white', label: tr('Shared first place') },
+  none: { letter: '–', cls: 'bg-sunken text-ink-faint', label: tr('No contest') },
 }
 
 const REASON_TEXT: Record<string, string> = {
-  score: 'by score',
-  time: 'on time',
-  forfeit: 'by forfeit',
-  alone: 'no friends played',
-  nobody: 'nobody played',
-  draw: 'same score & time',
+  score: tr('by score'),
+  time: tr('on time'),
+  forfeit: tr('by forfeit'),
+  alone: tr('no friends played'),
+  nobody: tr('nobody played'),
+  draw: tr('same score & time'),
 }
 
 function MatchRow({ m }: { m: MatchHistoryItem }) {
   const pill = OUTCOME_PILL[m.outcome] ?? OUTCOME_PILL.none
   const detail =
     m.outcome === 'loss'
-      ? `${m.beaten_by_name ?? 'A friend'} won${m.reason ? ` ${REASON_TEXT[m.reason] ?? ''}` : ''}`
+      ? tr('{0} won{1}', m.beaten_by_name ?? tr('A friend'), m.reason ? ` ${REASON_TEXT[m.reason] ?? ''}` : '')
       : m.outcome === 'none'
-        ? REASON_TEXT[m.reason ?? ''] ?? 'No contest'
+        ? REASON_TEXT[m.reason ?? ''] ?? tr('No contest')
         : `${pill.label}${m.reason && m.reason !== 'draw' ? ` ${REASON_TEXT[m.reason] ?? ''}` : ''}`
   return (
     <div className="flex items-center gap-3 px-4 py-3">
@@ -436,12 +437,12 @@ function MatchRow({ m }: { m: MatchHistoryItem }) {
         <div className="font-bold">{formatDate(m.quiz_date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</div>
         <div className="truncate text-xs font-semibold text-ink-faint">
           {detail}
-          {m.rank && m.participants > 1 ? ` · #${m.rank} of ${m.participants}` : ''}
+          {m.rank && m.participants > 1 ? tr(' · #{0} of {1}', m.rank, m.participants) : ''}
         </div>
       </div>
       <div className="text-right font-display font-extrabold tabular">
         <div>{m.score ?? '–'}</div>
-        {m.top_score != null && m.top_score !== m.score && <div className="text-xs font-bold text-ink-faint">top {m.top_score}</div>}
+        {m.top_score != null && m.top_score !== m.score && <div className="text-xs font-bold text-ink-faint">{tr('top {0}', m.top_score)}</div>}
       </div>
     </div>
   )

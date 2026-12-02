@@ -311,6 +311,8 @@ export interface Preferences {
   reminder_morning: string | null
   reminder_afternoon: string | null
   reminder_evening: string | null
+  /** set when the admin gave this user a temporary password */
+  must_change_password?: boolean
 }
 
 export interface StatsOverview {
@@ -463,4 +465,12 @@ export interface WordReport {
   english: string
   added_by: string | null
   reports: number
+}
+
+export interface PasswordRequest {
+  user_id: string
+  display_name: string
+  username: string
+  email: string
+  created_at: string
 }

@@ -32,13 +32,6 @@ export default defineConfig({
         navigateFallback: '/index.html',
         importScripts: ['sw-notifications.js'],
         // never cache Supabase API responses — data must always be live
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com',
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'fonts' },
-          },
-        ],
       },
     }),
   ],

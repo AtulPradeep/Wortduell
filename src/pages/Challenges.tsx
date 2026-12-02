@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { Link, useNavigate } from 'react-router-dom'
 import clsx from 'clsx'
 import { ChevronRight, Plus } from 'lucide-react'
@@ -29,19 +30,17 @@ export default function Challenges() {
 
   return (
     <div>
-      <PageHeader back title="Challenges" subtitle="Test your friends" />
-      <Button block size="lg" icon={<Plus className="size-5" strokeWidth={3} />} onClick={() => navigate('/challenges/new')}>
-        New challenge
-      </Button>
+      <PageHeader back title={tr('Challenges')} subtitle={tr('Test your friends')} />
+      <Button block size="lg" icon={<Plus className="size-5" strokeWidth={3} />} onClick={() => navigate('/challenges/new')}>{tr('New challenge')}</Button>
       {error && !data ? (
         <ErrorState message={error} onRetry={() => void reload()} />
       ) : all.length === 0 ? (
-        <EmptyState icon="🎯" title="No challenges yet" body="Write five questions for a friend, or race them live." />
+        <EmptyState icon="🎯" title={tr('No challenges yet')} body={tr('Write five questions for a friend, or race them live.')} />
       ) : (
         <>
-          <Group title="Your turn" items={forYou} meId={meId} />
-          <Group title="Waiting for friends" items={waiting} meId={meId} />
-          <Group title="Finished" items={done} meId={meId} />
+          <Group title={tr('Your turn')} items={forYou} meId={meId} />
+          <Group title={tr('Waiting for friends')} items={waiting} meId={meId} />
+          <Group title={tr('Finished')} items={done} meId={meId} />
         </>
       )}
     </div>
@@ -71,14 +70,14 @@ function Group({ title, items, meId }: { title: string; items: Challenge[]; meId
 function Row({ c, meId }: { c: Challenge; meId: string }) {
   const other = c.creator.id === meId ? c.opponent : c.creator
   const finished = c.status === 'finished'
-  const result = !finished ? null : !c.winner_id ? 'Draw' : c.winner_id === meId ? 'Won' : 'Lost'
+  const result = !finished ? null : !c.winner_id ? tr('Draw') : c.winner_id === meId ? tr('Won') : tr('Lost')
   return (
     <Link to={`/challenges/${c.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-sunken">
       <Avatar emoji={other.avatar_emoji} tone="p2" />
       <div className="min-w-0 flex-1">
-        <div className="truncate font-extrabold">{c.title ?? (c.kind === 'live' ? 'Live duel' : '5-question exam')}</div>
+        <div className="truncate font-extrabold">{c.title ?? (c.kind === 'live' ? tr('Live duel') : tr('5-question exam'))}</div>
         <div className="truncate text-sm font-semibold text-ink-soft">
-          {c.kind === 'live' ? '⚡' : '🎯'} {c.creator.id === meId ? `You → ${other.display_name}` : `${other.display_name} → you`} · {timeAgo(c.created_at)}
+          {c.kind === 'live' ? '⚡' : '🎯'} {c.creator.id === meId ? tr('You → {0}', other.display_name) : tr('{0} → you', other.display_name)} · {timeAgo(c.created_at)}
         </div>
       </div>
       {result && (

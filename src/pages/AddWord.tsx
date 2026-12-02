@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
@@ -45,11 +46,11 @@ const LIMITS: Partial<Record<Field, number>> = { german: 80, english: 160, plura
 
 function validate(f: Form): Errors {
   const e: Errors = {}
-  if (!f.german.trim()) e.german = 'Enter the German word.'
-  if (!f.english.trim()) e.english = 'Enter the English meaning.'
+  if (!f.german.trim()) e.german = tr('Enter the German word.')
+  if (!f.english.trim()) e.english = tr('Enter the English meaning.')
   for (const [k, max] of Object.entries(LIMITS) as [Field, number][]) {
     const v = String(f[k] ?? '')
-    if (v.length > max) e[k] = `Max ${max} characters.`
+    if (v.length > max) e[k] = tr('Max {0} characters.', max)
   }
   return e
 }
@@ -93,7 +94,7 @@ export default function AddWord() {
   const suggest = async () => {
     const word = form.german.trim()
     if (!word) {
-      setErrors((e) => ({ ...e, german: 'Type a word first.' }))
+      setErrors((e) => ({ ...e, german: tr('Type a word first.') }))
       germanRef.current?.focus()
       return
     }
@@ -156,9 +157,9 @@ export default function AddWord() {
       if (count >= goal) {
         setCelebrate(true)
         setTimeout(() => setCelebrate(false), 3200)
-        toast({ title: `🎉 ${goal}/${goal} — daily words complete!`, body: '+5 XP and +15 XP bonus', tone: 'xp' })
+        toast({ title: tr('🎉 {0}/{1} — daily words complete!', goal, goal), body: tr('+5 XP and +15 XP bonus'), tone: 'xp' })
       } else {
-        toast({ title: `Added “${form.german.trim()}”`, body: `+5 XP · ${count}/${goal} today`, tone: 'xp' })
+        toast({ title: tr('Added “{0}”', form.german.trim()), body: tr('+5 XP · {0}/{1} today', count, goal), tone: 'xp' })
       }
       setForm((f) => ({ ...EMPTY, word_type: 'other', category: f.category, level: f.level }))
       setTypeTouched(false)
@@ -182,8 +183,8 @@ export default function AddWord() {
     const uncertain = conf && conf !== 'high'
     return (
       <span className="flex items-center gap-1">
-        {uncertain && <span className="text-flame">Please double-check</span>}
-        <span className="rounded-md bg-brand-soft px-1.5 py-0.5 text-[10px] font-extrabold text-brand">AI</span>
+        {uncertain && <span className="text-flame">{tr('Please double-check')}</span>}
+        <span className="rounded-md bg-brand-soft px-1.5 py-0.5 text-[10px] font-extrabold text-brand">{tr('AI')}</span>
       </span>
     )
   }
@@ -193,36 +194,34 @@ export default function AddWord() {
   return (
     <div>
       {celebrate && <Confetti />}
-      <PageHeader title="Add a word" back="/vocabulary" subtitle={done ? 'All done for today' : `${goal - today} more to go today`} />
+      <PageHeader title={tr('Add a word')} back="/vocabulary" subtitle={done ? tr('All done for today') : tr('{0} more to go today', goal - today)} />
 
       <Card className="mesh flex items-center gap-4">
         <Ring value={today} max={goal} size={72} tone={done ? 'good' : 'brand'}>
           <span className="font-display text-lg font-extrabold tabular">{Math.min(today, goal)}/{goal}</span>
         </Ring>
         <div className="min-w-0">
-          <div className="font-display text-lg font-extrabold">{done ? 'Wunderbar! 🎉' : 'Today\'s words'}</div>
+          <div className="font-display text-lg font-extrabold">{done ? tr('Wunderbar! 🎉') : tr('Today\'s words')}</div>
           <div className="text-sm font-semibold text-ink-soft">
-            {done ? 'Come back tomorrow for five more.' : `+5 XP per word, +15 XP bonus at ${goal}/${goal}.`}
+            {done ? tr('Come back tomorrow for five more.') : tr('+5 XP per word, +15 XP bonus at {0}/{1}.', goal, goal)}
           </div>
           {dash.friends.length > 0 && (
-            <div className="mt-1 text-sm font-bold text-ink-faint">
-              👥 {dash.friends.filter((f) => f.words_today >= goal).length} of {dash.friends.length} friend{dash.friends.length === 1 ? '' : 's'} done today
-            </div>
+            <div className="mt-1 text-sm font-bold text-ink-faint">{tr('👥 {0} of {1} friend{2} done today', dash.friends.filter((f) => f.words_today >= goal).length, dash.friends.length, dash.friends.length === 1 ? '' : 's')}</div>
           )}
         </div>
       </Card>
 
       {done ? (
         <div className="mt-6 grid gap-3">
-          <Link to="/learn/flashcards"><Button block size="lg">🃏 Practise flashcards</Button></Link>
-          <Link to="/duel"><Button block size="lg" variant="secondary">⚔️ Go to today's duel</Button></Link>
-          <Link to="/vocabulary"><Button block variant="ghost">See all words</Button></Link>
+          <Link to="/learn/flashcards"><Button block size="lg">{tr('🃏 Practise flashcards')}</Button></Link>
+          <Link to="/duel"><Button block size="lg" variant="secondary">{tr('⚔️ Go to today\'s duel')}</Button></Link>
+          <Link to="/vocabulary"><Button block variant="ghost">{tr('See all words')}</Button></Link>
         </div>
       ) : (
         <form onSubmit={submit} noValidate className="mt-5 space-y-4">
           {/* German + AI */}
           <div>
-            <Label hint={aiHint('german')}>German word</Label>
+            <Label hint={aiHint('german')}>{tr('German word')}</Label>
             <div className="flex gap-2">
               <Input
                 ref={germanRef}
@@ -233,14 +232,14 @@ export default function AddWord() {
                 spellCheck={false}
                 enterKeyHint="next"
                 maxLength={80}
-                placeholder="z. B. Schmetterling"
+                placeholder={tr('z. B. Schmetterling')}
                 value={form.german}
                 invalid={!!errors.german}
                 onChange={(e) => set('german', e.target.value)}
                 className="h-14 text-xl"
               />
               {form.german.trim() && (
-                <button type="button" onClick={() => speak(form.article && isNoun ? `${form.article} ${form.german}` : form.german)} className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand" aria-label="Listen">
+                <button type="button" onClick={() => speak(form.article && isNoun ? `${form.article} ${form.german}` : form.german)} className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand" aria-label={tr('Listen')}>
                   <Volume2 className="size-6" />
                 </button>
               )}
@@ -253,13 +252,9 @@ export default function AddWord() {
               ))}
             </div>
             {errors.german && <p className="mt-1 px-1 text-sm font-bold text-bad">{errors.german}</p>}
-            <Button type="button" variant="secondary" block className="mt-3" loading={aiLoading} icon={<Sparkles className="size-5 text-brand" />} onClick={() => void suggest()}>
-              Suggest with AI
-            </Button>
+            <Button type="button" variant="secondary" block className="mt-3" loading={aiLoading} icon={<Sparkles className="size-5 text-brand" />} onClick={() => void suggest()}>{tr('Suggest with AI')}</Button>
             {aiError && (
-              <p className="mt-2 rounded-xl bg-gold-soft px-3 py-2 text-sm font-bold">
-                {aiError} You can still fill in the details yourself.
-              </p>
+              <p className="mt-2 rounded-xl bg-gold-soft px-3 py-2 text-sm font-bold">{tr('{0} You can still fill in the details yourself.', aiError)}</p>
             )}
           </div>
 
@@ -272,27 +267,27 @@ export default function AddWord() {
             )}
           </AnimatePresence>
           {suggestion && (
-            <p className="px-1 text-xs font-bold text-ink-faint">AI suggestions can be wrong. Everything below is editable — check the grammar before saving.</p>
+            <p className="px-1 text-xs font-bold text-ink-faint">{tr('AI suggestions can be wrong. Everything below is editable — check the grammar before saving.')}</p>
           )}
 
           <div>
-            <Label hint={aiHint('english', conf?.english)} warn={aiFields.has('english') && conf?.english !== 'high'}>English meaning</Label>
+            <Label hint={aiHint('english', conf?.english)} warn={aiFields.has('english') && conf?.english !== 'high'}>{tr('English meaning')}</Label>
             <Input value={form.english} maxLength={160} invalid={!!errors.english} placeholder="butterfly" enterKeyHint="next" onChange={(e) => set('english', e.target.value)} />
             {errors.english && <p className="mt-1 px-1 text-sm font-bold text-bad">{errors.english}</p>}
           </div>
 
           <div>
-            <Label hint={aiHint('word_type', conf?.word_type)} warn={aiFields.has('word_type') && conf?.word_type !== 'high'}>Word type</Label>
+            <Label hint={aiHint('word_type', conf?.word_type)} warn={aiFields.has('word_type') && conf?.word_type !== 'high'}>{tr('Word type')}</Label>
             <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
               {WORD_TYPES.map((t) => (
-                <Chip key={t} active={form.word_type === t} onClick={() => set('word_type', t)}>{t}</Chip>
+                <Chip key={t} active={form.word_type === t} onClick={() => set('word_type', t)}>{tr(t)}</Chip>
               ))}
             </div>
           </div>
 
           {isNoun && (
             <div>
-              <Label hint={aiHint('article', conf?.article) ?? 'optional · tap again to clear'} warn={aiFields.has('article') && conf?.article !== 'high'}>Article</Label>
+              <Label hint={aiHint('article', conf?.article) ?? tr('optional · tap again to clear')} warn={aiFields.has('article') && conf?.article !== 'high'}>{tr('Article')}</Label>
               <div className="grid grid-cols-3 gap-2">
                 {(['der', 'die', 'das'] as Article[]).map((a) => (
                   <motion.button
@@ -316,7 +311,7 @@ export default function AddWord() {
           )}
 
           <button type="button" onClick={() => setQuick((q) => !q)} className="flex w-full items-center justify-between rounded-2xl bg-sunken px-4 py-3 font-extrabold text-ink-soft">
-            <span>{quick ? 'More details (plural, example, level…)' : 'Hide details'}</span>
+            <span>{quick ? tr('More details (plural, example, level…)') : tr('Hide details')}</span>
             <ChevronDown className={clsx('size-5 transition-transform', !quick && 'rotate-180')} />
           </button>
 
@@ -325,23 +320,23 @@ export default function AddWord() {
               <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="space-y-4 overflow-hidden">
                 {isNoun && (
                   <div>
-                    <Label hint={aiHint('plural', conf?.plural)} warn={aiFields.has('plural') && conf?.plural !== 'high'}>Plural</Label>
-                    <Input lang="de" autoCapitalize="off" value={form.plural} maxLength={80} placeholder="Schmetterlinge" onChange={(e) => set('plural', e.target.value)} invalid={!!errors.plural} />
+                    <Label hint={aiHint('plural', conf?.plural)} warn={aiFields.has('plural') && conf?.plural !== 'high'}>{tr('Plural')}</Label>
+                    <Input lang="de" autoCapitalize="off" value={form.plural} maxLength={80} placeholder={tr('Schmetterlinge')} onChange={(e) => set('plural', e.target.value)} invalid={!!errors.plural} />
                   </div>
                 )}
                 <div>
-                  <Label hint={aiHint('example_de')}>Example sentence (German)</Label>
-                  <Textarea lang="de" value={form.example_de} maxLength={300} placeholder="Der Schmetterling ist bunt." onChange={(e) => set('example_de', e.target.value)} />
+                  <Label hint={aiHint('example_de')}>{tr('Example sentence (German)')}</Label>
+                  <Textarea lang="de" value={form.example_de} maxLength={300} placeholder={tr('Der Schmetterling ist bunt.')} onChange={(e) => set('example_de', e.target.value)} />
                   {form.example_de && form.german && !form.example_de.toLowerCase().includes(form.german.trim().toLowerCase()) && (
-                    <p className="mt-1 px-1 text-xs font-bold text-ink-faint">Tip: include “{form.german.trim()}” exactly so it can appear in fill-the-gap questions.</p>
+                    <p className="mt-1 px-1 text-xs font-bold text-ink-faint">{tr('Tip: include “{0}” exactly so it can appear in fill-the-gap questions.', form.german.trim())}</p>
                   )}
                 </div>
                 <div>
-                  <Label hint={aiHint('example_en')}>Translation of the example</Label>
-                  <Textarea value={form.example_en} maxLength={300} placeholder="The butterfly is colourful." onChange={(e) => set('example_en', e.target.value)} />
+                  <Label hint={aiHint('example_en')}>{tr('Translation of the example')}</Label>
+                  <Textarea value={form.example_en} maxLength={300} placeholder={tr('The butterfly is colourful.')} onChange={(e) => set('example_en', e.target.value)} />
                 </div>
                 <div>
-                  <Label hint={aiHint('level')}>Level</Label>
+                  <Label hint={aiHint('level')}>{tr('Level')}</Label>
                   <div className="grid grid-cols-6 gap-1.5">
                     {LEVELS.map((l) => (
                       <button type="button" key={l} onClick={() => set('level', l)} className={clsx('h-11 rounded-xl text-sm font-extrabold', form.level === l ? 'bg-ink text-bg' : 'bg-elev ring-1 ring-line text-ink-soft')}>
@@ -352,21 +347,21 @@ export default function AddWord() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label hint={aiHint('category')}>Topic</Label>
+                    <Label hint={aiHint('category')}>{tr('Topic')}</Label>
                     <Select value={CATEGORIES.includes(form.category as never) ? form.category : '__custom'} onChange={(e) => set('category', e.target.value === '__custom' ? '' : e.target.value)}>
-                      {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                      <option value="__custom">custom…</option>
+                      {CATEGORIES.map((c) => <option key={c} value={c}>{tr(c)}</option>)}
+                      <option value="__custom">{tr('custom…')}</option>
                     </Select>
                   </div>
                   <div>
-                    <Label hint={aiHint('pronunciation')}>IPA (optional)</Label>
+                    <Label hint={aiHint('pronunciation')}>{tr('IPA (optional)')}</Label>
                     <Input value={form.pronunciation} maxLength={80} placeholder="ˈʃmɛtɐlɪŋ" onChange={(e) => set('pronunciation', e.target.value)} />
                   </div>
                 </div>
                 {!CATEGORIES.includes(form.category as never) && (
                   <div>
-                    <Label>Custom topic</Label>
-                    <Input value={form.category} maxLength={40} placeholder="e.g. garden" onChange={(e) => set('category', e.target.value)} />
+                    <Label>{tr('Custom topic')}</Label>
+                    <Input value={form.category} maxLength={40} placeholder={tr('e.g. garden')} onChange={(e) => set('category', e.target.value)} />
                   </div>
                 )}
               </motion.div>
@@ -376,9 +371,7 @@ export default function AddWord() {
           {serverError && <p className="rounded-xl bg-bad-soft px-3 py-2 text-sm font-bold text-bad">{serverError}</p>}
 
           <div className="sticky bottom-0 z-10 -mx-4 bg-bg/90 px-4 pb-safe pt-3 backdrop-blur-xl lg:bottom-4 lg:mx-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
-            <Button type="submit" size="lg" block loading={submitting}>
-              Add word · {today + 1}/{goal}
-            </Button>
+            <Button type="submit" size="lg" block loading={submitting}>{tr('Add word · {0}/{1}', today + 1, goal)}</Button>
           </div>
         </form>
       )}

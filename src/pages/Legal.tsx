@@ -1,0 +1,185 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { ChevronLeft } from 'lucide-react'
+import { LEGAL_VERSION, operator, operatorComplete } from '../lib/operator'
+
+// The legal texts are German on purpose, in both app languages.
+export type LegalPage = 'impressum' | 'datenschutz' | 'nutzung'
+
+const TITLE: Record<LegalPage, string> = {
+  impressum: 'Impressum',
+  datenschutz: 'Datenschutzerklärung',
+  nutzung: 'Nutzungsbedingungen',
+}
+
+export default function Legal({ page }: { page: LegalPage }) {
+  return (
+    <div lang="de" className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-safe pt-safe">
+      <header className="flex items-center gap-2 pb-3 pt-2">
+        <Link to="/" aria-label="Zurück" className="-ml-2 grid size-11 shrink-0 place-items-center rounded-2xl text-ink-soft active:bg-sunken">
+          <ChevronLeft className="size-7" />
+        </Link>
+        <h1 className="min-w-0 hyphens-auto break-words font-display text-2xl font-extrabold">{TITLE[page]}</h1>
+      </header>
+      {!operatorComplete && (
+        <p className="mb-4 rounded-2xl bg-bad-soft p-4 font-bold text-bad">Die Angaben zum Betreiber fehlen noch. Diese Seite ist so nicht vollständig.</p>
+      )}
+      <article className="space-y-3 pb-10 leading-relaxed">
+        {page === 'impressum' ? <Impressum /> : page === 'datenschutz' ? <Datenschutz /> : <Nutzung />}
+      </article>
+      <nav className="flex flex-wrap gap-x-4 gap-y-1 border-t border-line py-4 text-sm font-bold text-brand">
+        {(Object.keys(TITLE) as LegalPage[]).filter((p) => p !== page).map((p) => (
+          <Link key={p} to={`/${p}`} className="py-2">{TITLE[p]}</Link>
+        ))}
+      </nav>
+    </div>
+  )
+}
+
+function H({ children }: { children: ReactNode }) {
+  return <h2 className="pt-4 font-display text-lg font-extrabold">{children}</h2>
+}
+
+function Ul({ children }: { children: ReactNode }) {
+  return <ul className="list-disc space-y-1 pl-5">{children}</ul>
+}
+
+function Contact() {
+  return (
+    <p>
+      {operator.name || '[Name fehlt]'}
+      {(operator.address.length ? operator.address : ['[Anschrift fehlt]']).map((l) => (
+        <span key={l} className="block">{l}</span>
+      ))}
+      <span className="block">E-Mail: {operator.email ? <a className="text-brand underline" href={`mailto:${operator.email}`}>{operator.email}</a> : '[E-Mail fehlt]'}</span>
+    </p>
+  )
+}
+
+function Impressum() {
+  return (
+    <>
+      <H>Angaben gemäß § 5 DDG</H>
+      <Contact />
+      <H>Verantwortlich für den Inhalt</H>
+      <p>{operator.name || '[Name fehlt]'}, Anschrift wie oben</p>
+      <p>Wortduell ist ein privates, kostenloses Lernspiel ohne Werbung.</p>
+      <H>Quellen</H>
+      <p>
+        Ein Teil der eingebauten Wörter stammt aus Wiktionary (über kaikki.org, CC BY-SA 4.0), Tatoeba (CC BY 2.0 FR) und FrequencyWords (CC BY-SA 4.0),
+        ausgewählt und gekürzt. Schriften: Nunito und Bricolage Grotesque (SIL Open Font License).
+      </p>
+    </>
+  )
+}
+
+function Datenschutz() {
+  return (
+    <>
+      <p className="text-sm font-semibold text-ink-soft">Stand: {LEGAL_VERSION.split('-').reverse().join('.')}</p>
+      <H>1. Verantwortlicher</H>
+      <Contact />
+
+      <H>2. Welche Daten wir verarbeiten</H>
+      <Ul>
+        <li><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Hash), Name, Benutzername, Avatar, Zeitpunkt und Version der Zustimmung zu den Nutzungsbedingungen.</li>
+        <li><b>Spiel und Lernen:</b> von dir hinzugefügte Wörter, Antworten, Punkte, Serien, Lernstand, Duelle, Herausforderungen, Nachrichten zu falschen Antworten, Reaktionen, Merkhilfen, Meldungen, Strafen.</li>
+        <li><b>Kontakte in der App:</b> Freundschaften und Freundschaftsanfragen.</li>
+        <li><b>Einstellungen:</b> Sprache, Design, Lernniveau, Erinnerungszeiten.</li>
+        <li><b>Technische Daten:</b> IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browserangaben in Server-Protokollen.</li>
+      </Ul>
+
+      <H>3. Zwecke und Rechtsgrundlagen</H>
+      <Ul>
+        <li>Bereitstellung des Kontos und des Spiels: Vertrag (Art. 6 Abs. 1 lit. b DSGVO).</li>
+        <li>Sicherheit, Fehlersuche, Schutz vor Missbrauch (einschließlich Server-Protokolle): berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</li>
+        <li>Spracherkennung und Mitteilungen: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit für die Zukunft widerrufen, in den Einstellungen der App oder deines Browsers.</li>
+      </Ul>
+      <p>E-Mail-Adresse, Name, Benutzername und Passwort sind für das Konto erforderlich. Ohne sie kannst du die App nicht nutzen.</p>
+
+      <H>4. Wer deine Daten sieht</H>
+      <Ul>
+        <li><b>Andere freigeschaltete Spieler:</b> Name, Benutzername, Avatar, deine Wörter, Merkhilfen und die Anzahl der Reaktionen. Wer deine vollständige E-Mail-Adresse kennt, kann dich darüber finden.</li>
+        <li><b>Deine Freunde:</b> zusätzlich Punkte, Serien, Duellergebnisse sowie Antworten und Nachrichten, sobald sie selbst gespielt haben.</li>
+        <li><b>Der Administrator:</b> zusätzlich E-Mail-Adresse, Kontostatus und gemeldete Wörter. Auf deine Anfrage setzt er ein vorläufiges Passwort, das du sofort ändern musst.</li>
+      </Ul>
+
+      <H>5. Dienstleister</H>
+      <Ul>
+        <li><b>Supabase</b> (Supabase, Inc.): Anmeldung, Datenbank und Live-Aktualisierung. Speicherort: {operator.dataRegion || '[Region fehlt]'}.</li>
+        <li><b>Netlify</b> (Netlify, Inc., USA): Auslieferung der App. Dabei fallen technische Daten an. Netlify kann ein Skript für das Hinweisfeld „Powered by Netlify“ einbinden.</li>
+      </Ul>
+      <p>
+        Die Anbieter haben ihren Sitz in den USA, eine Verarbeitung dort ist daher möglich. Sie erfolgt nur, soweit die Voraussetzungen der Art. 44 ff. DSGVO
+        erfüllt sind, etwa durch einen Angemessenheitsbeschluss oder Standardvertragsklauseln.
+      </p>
+
+      <H>6. Spracherkennung</H>
+      <p>
+        Die Sprechübung nutzt die Spracherkennung deines Browsers. Je nach Browser wird die Aufnahme dafür an dessen Anbieter (zum Beispiel Google oder Apple)
+        übertragen. Das geschieht nur, wenn du vorher zustimmst. Wir selbst speichern keine Aufnahmen. Ohne Zustimmung kannst du dich selbst bewerten.
+      </p>
+
+      <H>7. Speicherung auf deinem Gerät</H>
+      <p>
+        Wir setzen keine Cookies zu Werbe- oder Analysezwecken. Gespeichert werden nur Daten, die für die von dir gewünschten Funktionen erforderlich sind
+        (§ 25 Abs. 2 Nr. 2 TDDDG): Anmeldung, Sprache, Design, Lernstand der eingebauten Wörter, markierte Wörter und die App-Dateien für den schnellen Start.
+        Schriften werden von unserem eigenen Angebot geladen, nicht von Google.
+      </p>
+
+      <H>8. Speicherdauer</H>
+      <p>
+        Deine Daten bleiben gespeichert, bis du dein Konto löschst. Danach werden sie aus der laufenden Datenbank entfernt. Von dir hinzugefügte Wörter bleiben ohne
+        Namen erhalten. In Sicherungskopien und Protokollen der Dienstleister können Daten noch für deren übliche Aufbewahrungszeit vorhanden sein.
+      </p>
+
+      <H>9. Deine Rechte</H>
+      <p>
+        Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 18 und 20 DSGVO). Unter
+        Einstellungen → Datenschutz kannst du deine Daten herunterladen und dein Konto löschen.
+      </p>
+      <p>
+        <b>Widerspruch:</b> Soweit wir Daten auf Grundlage berechtigter Interessen verarbeiten, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben,
+        jederzeit widersprechen (Art. 21 DSGVO).
+      </p>
+      <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel an deinem Wohnort.</p>
+      <p>Eine automatisierte Entscheidungsfindung oder ein Profiling im Sinne von Art. 22 DSGVO findet nicht statt.</p>
+
+      <H>10. Mindestalter</H>
+      <p>Wortduell richtet sich an Personen ab 16 Jahren.</p>
+    </>
+  )
+}
+
+function Nutzung() {
+  return (
+    <>
+      <p className="text-sm font-semibold text-ink-soft">Stand: {LEGAL_VERSION.split('-').reverse().join('.')}</p>
+      <H>1. Das Angebot</H>
+      <p>Wortduell ist ein kostenloses Spiel zum Deutschlernen. Ein Anspruch auf ständige Verfügbarkeit oder bestimmte Funktionen besteht nicht.</p>
+      <H>2. Konto</H>
+      <p>Du musst mindestens 16 Jahre alt sein. Ein Konto wird vom Administrator freigeschaltet. Halte dein Passwort geheim und nutze nur ein Konto.</p>
+      <H>3. Deine Inhalte</H>
+      <p>
+        Für Wörter, Fragen, Nachrichten, Merkhilfen und Strafen bist du selbst verantwortlich. Nicht erlaubt sind rechtswidrige, beleidigende, diskriminierende, sexuelle oder
+        bedrohende Inhalte, fremde personenbezogene Daten und Inhalte, an denen du keine Rechte hast. Du erlaubst uns, deine Inhalte in der App anzuzeigen.
+      </p>
+      <H>4. Fairness</H>
+      <p>Betrug, automatisierte Nutzung und Angriffe auf die App sind nicht erlaubt. Strafen sind ein Spaß unter Freunden: Niemand ist verpflichtet, sie auszuführen.</p>
+      <H>5. Meldungen und Sperrung</H>
+      <p>
+        Wörter kannst du in der App melden, andere Inhalte über die Kontaktadresse im Impressum. Bei Verstößen können Inhalte entfernt und Konten gesperrt werden. Gegen eine
+        Sperrung kannst du dich über dieselbe Adresse wenden.
+      </p>
+      <H>6. Haftung</H>
+      <p>
+        Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Bei einfacher Fahrlässigkeit
+        haften wir nur für die Verletzung wesentlicher Vertragspflichten und begrenzt auf den vorhersehbaren, typischen Schaden. Lerninhalte können Fehler enthalten.
+      </p>
+      <H>7. Ende der Nutzung</H>
+      <p>Du kannst dein Konto jederzeit in den Einstellungen löschen.</p>
+      <H>8. Recht</H>
+      <p>Es gilt deutsches Recht. Zwingende Verbraucherschutzvorschriften deines Wohnsitzlandes bleiben unberührt.</p>
+    </>
+  )
+}

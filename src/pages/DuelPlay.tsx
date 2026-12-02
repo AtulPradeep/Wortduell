@@ -1,3 +1,4 @@
+import { tr, trServer } from '../lib/i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -76,11 +77,11 @@ export default function DuelPlay() {
       setPending(res)
     } catch (e) {
       const msg = errorMessage(e)
-      if (/already answered|already completed/i.test(msg)) {
-        toast({ title: 'Synced with server', body: 'That question was already answered.' })
+      if (/already (answered|completed)|bereits (beantwortet|abgeschlossen)/i.test(msg)) {
+        toast({ title: tr('Synced with server'), body: tr('That question was already answered.') })
         await sync()
       } else {
-        toast({ title: 'Could not submit answer', body: msg, tone: 'error' })
+        toast({ title: tr('Could not submit answer'), body: msg, tone: 'error' })
       }
     } finally {
       inFlight.current = false
@@ -116,12 +117,12 @@ export default function DuelPlay() {
   return (
     <div className="flex min-h-dvh flex-col pt-safe">
       <div className="sticky top-0 z-20 -mx-4 flex items-center gap-3 bg-bg/90 px-4 py-3 backdrop-blur-xl">
-        <button onClick={() => setConfirmExit(true)} aria-label="Leave duel" className="grid size-11 place-items-center rounded-2xl text-ink-soft active:bg-sunken">
+        <button onClick={() => setConfirmExit(true)} aria-label={tr('Leave duel')} className="grid size-11 place-items-center rounded-2xl text-ink-soft active:bg-sunken">
           <X className="size-6" />
         </button>
         <div className="flex-1">
           <ProgressBar value={position} max={total} />
-          <div className="mt-1 text-xs font-extrabold text-ink-faint">Question {Math.min(question.position + 1, total)} / {total}</div>
+          <div className="mt-1 text-xs font-extrabold text-ink-faint">{tr('Question {0} / {1}', Math.min(question.position + 1, total), total)}</div>
         </div>
         <SpeedRing key={question.id} seconds={limit} stopped={!!feedback} />
         <div className="min-w-14 text-right font-display text-2xl font-extrabold text-gold">
@@ -130,17 +131,14 @@ export default function DuelPlay() {
       </div>
 
       <div className="flex flex-1 flex-col pt-2">
-        <QuestionView question={question} feedback={feedback} submitting={submitting} onAnswer={(a) => void onAnswer(a)} onContinue={() => void onContinue()} continueLabel={pending?.finished ? 'Finish' : 'Continue'} />
+        <QuestionView question={question} feedback={feedback} submitting={submitting} onAnswer={(a) => void onAnswer(a)} onContinue={() => void onContinue()} continueLabel={pending?.finished ? tr('Finish') : tr('Continue')} />
       </div>
 
-      <Sheet open={confirmExit} onClose={() => setConfirmExit(false)} title="Leave the duel?">
-        <p className="font-semibold text-ink-soft">
-          Your answers are saved and you can resume any time before midnight. But the clock for the current question keeps running — leaving now
-          will cost you the speed bonus and adds to your total time.
-        </p>
+      <Sheet open={confirmExit} onClose={() => setConfirmExit(false)} title={tr('Leave the duel?')}>
+        <p className="font-semibold text-ink-soft">{tr('Your answers are saved and you can resume any time before midnight. But the clock for the current question keeps running — leaving now will cost you the speed bonus and adds to your total time.')}</p>
         <div className="mt-5 grid gap-3 pb-2">
-          <Button block onClick={() => setConfirmExit(false)}>Keep playing</Button>
-          <Button block variant="secondary" onClick={() => navigate('/duel')}>Leave for now</Button>
+          <Button block onClick={() => setConfirmExit(false)}>{tr('Keep playing')}</Button>
+          <Button block variant="secondary" onClick={() => navigate('/duel')}>{tr('Leave for now')}</Button>
         </div>
       </Sheet>
     </div>
@@ -160,7 +158,7 @@ function SpeedRing({ seconds, stopped }: { seconds: number; stopped: boolean }) 
     return () => clearInterval(t)
   }, [seconds, stopped])
   return (
-    <div title="Speed bonus timer" aria-label={`${Math.ceil(left)} seconds left for speed bonus`}>
+    <div title={tr('Speed bonus timer')} aria-label={tr('{0} seconds left for speed bonus', Math.ceil(left))}>
       <Ring value={left} max={seconds} size={40} stroke={5} tone={left > 0 ? 'gold' : 'brand'}>
         <span className="text-[11px] font-extrabold tabular">{left > 0 ? `⚡${Math.ceil(left)}` : '—'}</span>
       </Ring>
@@ -181,7 +179,7 @@ function FinishScreen({ finish, total }: { finish: Finish; total: number }) {
   const wrong = (review.data ?? []).flatMap((q) => {
     const a = q.answers?.[meId]
     return a && !a.correct
-      ? [{ position: q.position, prompt: q.payload.prompt ?? q.payload.tts ?? q.payload.instruction, given: a.given, correct: q.correct_answer, message: a.message ?? null }]
+      ? [{ position: q.position, prompt: q.payload.prompt ?? q.payload.tts ?? trServer(q.payload.instruction), given: a.given, correct: q.correct_answer, message: a.message ?? null }]
       : []
   })
   return (
@@ -190,17 +188,17 @@ function FinishScreen({ finish, total }: { finish: Finish; total: number }) {
       <motion.div initial={{ scale: 0.3, rotate: -15 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 12 }} className="text-7xl">
         {perfect ? '💯' : '🏁'}
       </motion.div>
-      <h1 className="mt-3 font-display text-3xl font-extrabold">{perfect ? 'Perfect duel!' : 'Duel complete!'}</h1>
+      <h1 className="mt-3 font-display text-3xl font-extrabold">{perfect ? tr('Perfect duel!') : tr('Duel complete!')}</h1>
       <div className="mt-6 font-display text-7xl font-extrabold text-gold">
         <AnimatedNumber value={finish.score} />
       </div>
-      <div className="font-bold text-ink-soft">points</div>
+      <div className="font-bold text-ink-soft">{tr('points')}</div>
 
       <div className="mt-6 grid w-full max-w-sm grid-cols-2 gap-3">
-        <Stat label="Correct" value={me ? `${me.correct}/${total}` : '—'} />
-        <Stat label="Time" value={formatDuration(me?.duration_ms)} />
-        <Stat label="Speed bonus" value={me ? `+${me.speed_bonus}` : '—'} />
-        <Stat label="Perfect bonus" value={`+${finish.perfect_bonus}`} />
+        <Stat label={tr('Correct')} value={me ? `${me.correct}/${total}` : '—'} />
+        <Stat label={tr('Time')} value={formatDuration(me?.duration_ms)} />
+        <Stat label={tr('Speed bonus')} value={me ? `+${me.speed_bonus}` : '—'} />
+        <Stat label={tr('Perfect bonus')} value={`+${finish.perfect_bonus}`} />
       </div>
 
       {quizId && wrong.length > 0 && (
@@ -211,20 +209,14 @@ function FinishScreen({ finish, total }: { finish: Finish; total: number }) {
 
       <div className="mt-8 w-full max-w-sm">
         {friends.length > 0 && (
-          <p className="mb-3 font-bold text-ink-soft">
-            {friendsDone}/{friends.length} friends finished
-          </p>
+          <p className="mb-3 font-bold text-ink-soft">{tr('{0}/{1} friends finished', friendsDone, friends.length)}</p>
         )}
         {settled ? (
-          <Button block size="lg" onClick={() => navigate('/duel', { replace: true })}>
-            See result
-          </Button>
+          <Button block size="lg" onClick={() => navigate('/duel', { replace: true })}>{tr('See result')}</Button>
         ) : (
           <>
-            <p className="mb-3 font-bold text-ink-soft">⏳ Waiting for friends. You'll be notified when your result is in.</p>
-            <Button block size="lg" variant="secondary" onClick={() => navigate('/duel', { replace: true })}>
-              Back to duel
-            </Button>
+            <p className="mb-3 font-bold text-ink-soft">{tr('⏳ Waiting for friends. You\'ll be notified when your result is in.')}</p>
+            <Button block size="lg" variant="secondary" onClick={() => navigate('/duel', { replace: true })}>{tr('Back to duel')}</Button>
           </>
         )}
       </div>

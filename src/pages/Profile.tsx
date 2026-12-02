@@ -1,3 +1,4 @@
+import { locale, tr, trServer } from '../lib/i18n'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
@@ -45,31 +46,31 @@ export default function Profile() {
   }
 
   const stats: [string, number | string, string?][] = [
-    ['Win streak', s.current_streak, '🔥'],
-    ['Longest streak', s.longest_streak, '🏔️'],
-    ['Learning streak', `${mine.learning_streak}d`, '📅'],
-    ['Words learned', mine.words_learned, '📚'],
-    ['Mastered', mine.words_mastered, '🎯'],
-    ['Contributed', s.words_contributed, '✍️'],
-    ['This week', mine.words_this_week, '🗓️'],
-    ['Loss counter', `${s.loss_counter}/${dash.settings.loss_threshold}`, '⚖️'],
-    ['W / L / D', `${s.wins}/${s.losses}/${s.draws}`, '⚔️'],
+    [tr('Win streak'), s.current_streak, '🔥'],
+    [tr('Longest streak'), s.longest_streak, '🏔️'],
+    [tr('Learning streak'), mine.learning_streak, '📅'],
+    [tr('Words learned'), mine.words_learned, '📚'],
+    [tr('Mastered'), mine.words_mastered, '🎯'],
+    [tr('Contributed'), s.words_contributed, '✍️'],
+    [tr('This week'), mine.words_this_week, '🗓️'],
+    [tr('Loss counter'), `${s.loss_counter}/${dash.settings.loss_threshold}`, '⚖️'],
+    [tr('W / L / D'), `${s.wins}/${s.losses}/${s.draws}`, '⚔️'],
   ]
 
   return (
     <div>
-      <PageHeader title="Profile" right={<Link to="/settings" aria-label="Settings" className="grid size-11 place-items-center rounded-2xl text-ink-soft active:bg-sunken"><SettingsIcon className="size-6" /></Link>} />
+      <PageHeader title={tr('Profile')} right={<Link to="/settings" aria-label={tr('Settings')} className="grid size-11 place-items-center rounded-2xl text-ink-soft active:bg-sunken"><SettingsIcon className="size-6" /></Link>} />
 
       <Card className="mesh text-center">
         <Avatar emoji={me.avatar_emoji} tone={tone(me.id)} size="xl" ring className="mx-auto" />
         <h2 className="mt-3 font-display text-3xl font-extrabold">{me.display_name}</h2>
-        <div className="text-sm font-bold text-ink-faint">@{me.username}{me.is_admin && ' · admin'}</div>
-        <div className="mt-1 font-extrabold text-brand">{lvl.current.icon} {lvl.current.name}</div>
+        <div className="text-sm font-bold text-ink-faint">@{me.username}{me.is_admin && tr(' · admin')}</div>
+        <div className="mt-1 font-extrabold text-brand">{lvl.current.icon} {tr(lvl.current.name)}</div>
         <div className="mx-auto mt-4 max-w-xs">
           <ProgressBar value={lvl.progress} max={1} tone="gold" height="h-4" />
           <div className="mt-1.5 flex justify-between text-xs font-extrabold text-ink-soft">
-            <span><AnimatedNumber value={s.xp} /> XP</span>
-            <span>{lvl.next ? `${lvl.toNext} XP to ${lvl.next.name}` : 'Max level!'}</span>
+            <span><AnimatedNumber value={s.xp} />{' '}{tr('XP')}</span>
+            <span>{lvl.next ? tr('{0} XP to {1}', lvl.toNext, tr(lvl.next.name)) : tr('Max level!')}</span>
           </div>
         </div>
       </Card>
@@ -86,7 +87,7 @@ export default function Profile() {
         ))}
       </div>
 
-      <SectionTitle action={<Link to="/friends" className="text-sm font-extrabold text-brand">Manage</Link>}>Friends</SectionTitle>
+      <SectionTitle action={<Link to="/friends" className="text-sm font-extrabold text-brand">{tr('Manage')}</Link>}>{tr('Friends')}</SectionTitle>
       {friends.length === 0 ? (
         <Link to="/friends">
           <Card interactive className="flex items-center gap-3">
@@ -94,8 +95,8 @@ export default function Profile() {
               <UserPlus className="size-6" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-extrabold">Add friends to duel</div>
-              <div className="text-sm font-semibold text-ink-soft">Search by username or e-mail</div>
+              <div className="font-extrabold">{tr('Add friends to duel')}</div>
+              <div className="text-sm font-semibold text-ink-soft">{tr('Search by username or e-mail')}</div>
             </div>
             <ChevronRight className="size-5 text-ink-faint" />
           </Card>
@@ -109,9 +110,7 @@ export default function Profile() {
               ))}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-extrabold">
-                {friends.length} friend{friends.length === 1 ? '' : 's'}
-              </div>
+              <div className="font-extrabold">{tr('{0} friend{1}', friends.length, friends.length === 1 ? '' : 's')}</div>
               <div className="truncate text-sm font-semibold text-ink-soft">
                 {friends.slice(0, 3).map((f) => f.display_name).join(', ')}
                 {friends.length > 3 ? ` +${friends.length - 3}` : ''}
@@ -124,31 +123,31 @@ export default function Profile() {
       )}
 
       <Card className="mt-4 divide-y divide-line overflow-hidden !p-0">
-        {me.is_admin && <MenuLink to="/admin" icon={<ShieldCheck className="size-5 text-good" />} label="Admin panel" badge={dash.pending_approvals} />}
-        <MenuLink to="/leaderboard" icon={<Trophy className="size-5 text-gold" />} label="Leaderboard & stats" />
-        <MenuLink to="/punishments" icon={<Scale className="size-5 text-p2" />} label="Punishments" badge={dash.open_punishments} />
-        <MenuLink to="/notifications" icon={<Bell className="size-5 text-brand" />} label="Notifications" badge={dash.unread_notifications} />
-        <MenuLink to="/settings" icon={<SettingsIcon className="size-5 text-ink-soft" />} label="Settings" />
+        {me.is_admin && <MenuLink to="/admin" icon={<ShieldCheck className="size-5 text-good" />} label={tr('Admin panel')} badge={dash.pending_approvals} />}
+        <MenuLink to="/leaderboard" icon={<Trophy className="size-5 text-gold" />} label={tr('Leaderboard & stats')} />
+        <MenuLink to="/punishments" icon={<Scale className="size-5 text-p2" />} label={tr('Punishments')} badge={dash.open_punishments} />
+        <MenuLink to="/notifications" icon={<Bell className="size-5 text-brand" />} label={tr('Notifications')} badge={dash.unread_notifications} />
+        <MenuLink to="/settings" icon={<SettingsIcon className="size-5 text-ink-soft" />} label={tr('Settings')} />
       </Card>
 
-      <SectionTitle>Levels</SectionTitle>
+      <SectionTitle>{tr('Levels')}</SectionTitle>
       <Card className="!p-2">
         {PLAYER_LEVELS.map((l, i) => {
           const reached = i <= lvl.index
           return (
             <div key={l.name} className={clsx('flex items-center gap-3 rounded-2xl px-3 py-2.5', i === lvl.index && 'bg-brand-soft')}>
               <span className={clsx('text-2xl', !reached && 'opacity-30 grayscale')}>{l.icon}</span>
-              <span className={clsx('flex-1 font-extrabold', !reached && 'text-ink-faint')}>{l.name}</span>
-              <span className="text-sm font-bold text-ink-faint tabular">{l.min.toLocaleString()} XP</span>
+              <span className={clsx('flex-1 font-extrabold', !reached && 'text-ink-faint')}>{tr(l.name)}</span>
+              <span className="text-sm font-bold text-ink-faint tabular">{tr('{0} XP', l.min.toLocaleString(locale))}</span>
               {reached && <span className="text-good">✓</span>}
             </div>
           )
         })}
       </Card>
 
-      <SectionTitle action={<span className="text-sm font-bold text-ink-faint">{myUnlocked.size}/{achievements.length}</span>}>Achievements</SectionTitle>
+      <SectionTitle action={<span className="text-sm font-bold text-ink-faint">{myUnlocked.size}/{achievements.length}</span>}>{tr('Achievements')}</SectionTitle>
       {achievements.length === 0 ? (
-        <Card className="text-center text-ink-soft">No achievements configured.</Card>
+        <Card className="text-center text-ink-soft">{tr('No achievements configured.')}</Card>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {achievements.map((a) => {
@@ -156,17 +155,17 @@ export default function Profile() {
             return (
               <Card key={a.key} className={clsx('relative !p-3', !at && 'opacity-60')}>
                 {!!friendsByKey.get(a.key)?.length && (
-                  <span className="absolute right-2 top-2 flex -space-x-2" title={`Unlocked by ${friendsByKey.get(a.key)!.map((f) => f.display_name).join(', ')}`}>
+                  <span className="absolute right-2 top-2 flex -space-x-2" title={tr('Unlocked by {0}', friendsByKey.get(a.key)!.map((f) => f.display_name).join(', '))}>
                     {friendsByKey.get(a.key)!.slice(0, 3).map((f) => (
                       <Avatar key={f.id} emoji={f.avatar_emoji} tone={tone(f.id)} size="sm" className="size-6 text-xs ring-2 ring-elev" />
                     ))}
                   </span>
                 )}
                 <div className={clsx('text-3xl', !at && 'grayscale')}>{a.icon}</div>
-                <div className="mt-1 font-extrabold leading-tight">{a.title}</div>
-                <div className="text-xs font-semibold text-ink-soft">{a.description}</div>
+                <div className="mt-1 font-extrabold leading-tight">{trServer(a.title)}</div>
+                <div className="text-xs font-semibold text-ink-soft">{trServer(a.description)}</div>
                 <div className={clsx('mt-2 text-xs font-extrabold', at ? 'text-good' : 'text-gold')}>
-                  {at ? `Unlocked ${formatDate(at.slice(0, 10))}` : `+${a.xp_reward} XP`}
+                  {at ? tr('Unlocked {0}', formatDate(at.slice(0, 10))) : tr('+{0} XP', a.xp_reward)}
                 </div>
               </Card>
             )
@@ -174,15 +173,13 @@ export default function Profile() {
         </div>
       )}
 
-      <Button className="mt-6" block variant="secondary" icon={<LogOut className="size-5" />} onClick={() => setConfirmOut(true)}>
-        Sign out
-      </Button>
+      <Button className="mt-6" block variant="secondary" icon={<LogOut className="size-5" />} onClick={() => setConfirmOut(true)}>{tr('Sign out')}</Button>
 
-      <Sheet open={confirmOut} onClose={() => setConfirmOut(false)} title="Sign out?">
-        <p className="font-semibold text-ink-soft">Your progress is saved in the cloud. You can sign back in any time.</p>
+      <Sheet open={confirmOut} onClose={() => setConfirmOut(false)} title={tr('Sign out?')}>
+        <p className="font-semibold text-ink-soft">{tr('Your progress is saved in the cloud. You can sign back in any time.')}</p>
         <div className="mt-4 grid grid-cols-2 gap-2 pb-2">
-          <Button variant="secondary" onClick={() => setConfirmOut(false)}>Cancel</Button>
-          <Button variant="danger" onClick={() => void signOut()}>Sign out</Button>
+          <Button variant="secondary" onClick={() => setConfirmOut(false)}>{tr('Cancel')}</Button>
+          <Button variant="danger" onClick={() => void signOut()}>{tr('Sign out')}</Button>
         </div>
       </Sheet>
     </div>

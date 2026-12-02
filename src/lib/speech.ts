@@ -1,3 +1,4 @@
+import { tr } from './i18n'
 // Browser speech recognition (Chrome/Android/Safari 14.5+). Gracefully absent elsewhere.
 type Recognition = {
   lang: string
@@ -18,6 +19,25 @@ function getCtor(): (new () => Recognition) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
 }
 
+const CONSENT_KEY = 'wd-speech-consent'
+
+/** The browser vendor may process the recording, so recognition only runs after consent. */
+export function hasSpeechConsent() {
+  try {
+    return localStorage.getItem(CONSENT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+export function setSpeechConsent(on: boolean) {
+  try {
+    if (on) localStorage.setItem(CONSENT_KEY, '1')
+    else localStorage.removeItem(CONSENT_KEY)
+  } catch {
+    /* storage unavailable: asked again next time */
+  }
+}
+
 export const recognitionSupported = () => getCtor() !== null
 
 export function listenOnce(opts: {
@@ -28,7 +48,7 @@ export function listenOnce(opts: {
 }): () => void {
   const Ctor = getCtor()
   if (!Ctor) {
-    opts.onError('Speech recognition is not supported in this browser.')
+    opts.onError(tr('Speech recognition is not supported in this browser.'))
     return () => {}
   }
   const rec = new Ctor()
@@ -48,12 +68,12 @@ export function listenOnce(opts: {
   }
   rec.onerror = (e) => {
     const map: Record<string, string> = {
-      'not-allowed': 'Microphone permission was denied.',
-      'no-speech': 'No speech detected — try again.',
-      'audio-capture': 'No microphone found.',
-      network: 'Speech recognition needs a network connection.',
+      'not-allowed': tr('Microphone permission was denied.'),
+      'no-speech': tr('No speech detected — try again.'),
+      'audio-capture': tr('No microphone found.'),
+      network: tr('Speech recognition needs a network connection.'),
     }
-    opts.onError(map[e.error] ?? `Speech recognition error: ${e.error}`)
+    opts.onError(map[e.error] ?? tr('Speech recognition error: {0}', e.error))
   }
   rec.onend = () => opts.onEnd?.()
   rec.start()

@@ -1,18 +1,21 @@
+import { tr } from '../lib/i18n'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { RefreshCw } from 'lucide-react'
 import { useAuth } from '../stores/auth'
+import { DeleteAccount } from '../components/account/DeleteAccount'
+import { LegalLinks } from '../components/account/LegalLinks'
 import { Button } from '../components/ui/Button'
 
 const COPY = {
   pending: {
     icon: '⏳',
-    title: 'Waiting for approval',
-    body: 'Thanks for signing up! The admin has to approve new accounts before you can play. This page unlocks automatically once you are approved.',
+    title: tr('Waiting for approval'),
+    body: tr('Thanks for signing up! The admin has to approve new accounts before you can play. This page unlocks automatically once you are approved.'),
   },
-  rejected: { icon: '🚫', title: 'Sign-up not approved', body: 'The admin did not approve this account. Contact them if you think this is a mistake.' },
-  blocked: { icon: '🔒', title: 'Account blocked', body: 'This account has been blocked by the admin.' },
-  missing: { icon: '🤔', title: 'Profile not found', body: 'Your account exists but has no profile yet. Try again in a moment.' },
+  rejected: { icon: '🚫', title: tr('Sign-up not approved'), body: tr('The admin did not approve this account. Contact them if you think this is a mistake.') },
+  blocked: { icon: '🔒', title: tr('Account blocked'), body: tr('This account has been blocked by the admin.') },
+  missing: { icon: '🤔', title: tr('Profile not found'), body: tr('Your account exists but has no profile yet. Try again in a moment.') },
 } as const
 
 /** Shown to signed-in users who are not (yet) approved players. */
@@ -43,14 +46,12 @@ export default function AccountStatus() {
               await loadPlayers()
               setChecking(false)
             }}
-          >
-            Check again
-          </Button>
+          >{tr('Check again')}</Button>
         )}
-        <Button variant="ghost" onClick={() => void signOut()}>
-          Sign out
-        </Button>
+        <Button variant="ghost" onClick={() => void signOut()}>{tr('Sign out')}</Button>
+        <DeleteAccount />
       </div>
+      <LegalLinks className="mt-6" />
     </div>
   )
 }

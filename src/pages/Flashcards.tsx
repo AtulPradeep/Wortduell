@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -25,14 +26,14 @@ type Scope = 'due' | 'difficult' | 'favourites' | 'new' | 'all'
 const MODES: Mode[] = ['de_en', 'en_de', 'article', 'fill_blank', 'listen', 'sentence']
 const SCOPES: Scope[] = ['due', 'difficult', 'favourites', 'new', 'all']
 const MODE_TITLE: Record<Mode, string> = {
-  de_en: 'German → English',
-  en_de: 'English → German',
-  article: 'Der, die, das?',
-  fill_blank: 'Missing word',
-  listen: 'Listen & identify',
-  sentence: 'Sentence completion',
+  de_en: tr('German → English'),
+  en_de: tr('English → German'),
+  article: tr('Der, die, das?'),
+  fill_blank: tr('Missing word'),
+  listen: tr('Listen & identify'),
+  sentence: tr('Sentence completion'),
 }
-const SCOPE_TITLE: Record<Scope, string> = { due: 'Due today', difficult: 'Difficult words', favourites: 'Favourites', new: 'New words', all: 'All words' }
+const SCOPE_TITLE: Record<Scope, string> = { due: tr('Due today'), difficult: tr('Difficult words'), favourites: tr('Favourites'), new: tr('New words'), all: tr('All words') }
 
 const SESSION_SIZE = 20
 
@@ -122,7 +123,7 @@ export default function Flashcards() {
       if (!card) return
       if (common) gradeLocal(card.id, grade)
       else {
-        api.recordReview(card.id, grade).catch((e) => toast({ title: 'Review not saved', body: errorMessage(e), tone: 'error' }))
+        api.recordReview(card.id, grade).catch((e) => toast({ title: tr('Review not saved'), body: errorMessage(e), tone: 'error' }))
         if (mode === 'listen') api.logActivity('listening', grade > 0).catch(() => {})
       }
       setResults((r) => ({ known: r.known + (grade > 0 ? 1 : 0), practise: r.practise + (grade === 0 ? 1 : 0), reviews: r.reviews + 1 }))
@@ -153,12 +154,12 @@ export default function Flashcards() {
       await api.setWordFlags(card.id, me.id, kind === 'fav' ? { is_favourite: next.fav } : { is_difficult: next.diff })
     } catch (e) {
       setFlags((f) => ({ ...f, [card.id]: prev }))
-      toast({ title: 'Could not save', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Could not save'), body: errorMessage(e), tone: 'error' })
     }
   }
 
   const close = () => navigate('/learn')
-  const subtitleBase = flaggedOnly ? 'Flagged words' : common ? `Common words${cat ? ` · ${cat}` : ''}${level && level !== 'all' ? ` · ${level}` : ''}` : SCOPE_TITLE[scope]
+  const subtitleBase = flaggedOnly ? tr('Flagged words') : common ? tr('Common words{0}{1}', cat ? ` · ${cat}` : '', level && level !== 'all' ? ` · ${level}` : '') : SCOPE_TITLE[scope]
 
   // ------------------------------------------------------------ states
   if (deck.loading) {
@@ -181,26 +182,24 @@ export default function Flashcards() {
       <Shell onClose={close} title={MODE_TITLE[mode]} subtitle={subtitleBase}>
         <EmptyState
           icon={!common && scope === 'due' ? '🎉' : '📭'}
-          title={flaggedOnly ? 'No flagged words here' : common ? 'Nothing to practise here' : scope === 'due' ? 'Nothing due right now' : 'No words yet'}
+          title={flaggedOnly ? tr('No flagged words here') : common ? tr('Nothing to practise here') : scope === 'due' ? tr('Nothing due right now') : tr('No words yet')}
           body={
             flaggedOnly
-              ? 'Tap the flag on a common word to keep it here.'
+              ? tr('Tap the flag on a common word to keep it here.')
               : common
-              ? 'Try another level or topic.'
+              ? tr('Try another level or topic.')
               : scope === 'due'
-              ? 'Your revision queue is clear. Learn some new words instead?'
+              ? tr('Your revision queue is clear. Learn some new words instead?')
               : mode === 'article'
-                ? 'Article mode needs nouns. Add a few in the vocabulary tab.'
-                : 'Revision only uses words added by players. Add some in the Words tab!'
+                ? tr('Article mode needs nouns. Add a few in the vocabulary tab.')
+                : tr('Revision only uses words added by players. Add some in the Words tab!')
           }
           action={
             <div className="flex flex-col gap-2">
               {!common && scope !== 'new' && (
-                <Button onClick={() => navigate(`/learn/flashcards?mode=${mode}&scope=new`, { replace: true })}>Learn new words</Button>
+                <Button onClick={() => navigate(`/learn/flashcards?mode=${mode}&scope=new`, { replace: true })}>{tr('Learn new words')}</Button>
               )}
-              <Button variant="secondary" onClick={close}>
-                Back to Learn
-              </Button>
+              <Button variant="secondary" onClick={close}>{tr('Back to Learn')}</Button>
             </div>
           }
         />
@@ -210,31 +209,27 @@ export default function Flashcards() {
   if (finished) {
     const great = results.known >= results.practise
     return (
-      <Shell onClose={close} title="Session complete">
+      <Shell onClose={close} title={tr('Session complete')}>
         {great && <Confetti count={60} />}
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mt-6 text-center">
           <div className="text-7xl">{great ? '🏆' : '💪'}</div>
-          <h2 className="mt-3 font-display text-3xl font-extrabold">{great ? 'Ausgezeichnet!' : 'Weiter so!'}</h2>
-          <p className="mt-1 font-semibold text-ink-soft">{results.reviews} reviews in this session</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold">{great ? tr('Ausgezeichnet!') : tr('Weiter so!')}</h2>
+          <p className="mt-1 font-semibold text-ink-soft">{tr('{0} reviews in this session', results.reviews)}</p>
           <div className="mt-6 grid grid-cols-3 gap-3">
-            <Stat label="Known" value={results.known} cls="bg-good-soft text-good" />
-            <Stat label="Practise" value={results.practise} cls="bg-bad-soft text-bad" />
+            <Stat label={tr('Known')} value={results.known} cls="bg-good-soft text-good" />
+            <Stat label={tr('Practise')} value={results.practise} cls="bg-bad-soft text-bad" />
             {common ? (
-              <Stat label="Seen" value={results.reviews} cls="bg-brand-soft text-brand" />
+              <Stat label={tr('Seen')} value={results.reviews} cls="bg-brand-soft text-brand" />
             ) : (
-              <Stat label="XP" value={`+${Math.min(results.reviews, 50)}`} cls="bg-gold-soft text-gold" />
+              <Stat label={tr('XP')} value={`+${Math.min(results.reviews, 50)}`} cls="bg-gold-soft text-gold" />
             )}
           </div>
           <p className="mt-3 text-xs font-semibold text-ink-faint">
-            {common ? 'Learning only — common words never count towards scores or the duel.' : 'Review XP is capped at 50 per day.'}
+            {common ? tr('Learning only — common words never count towards scores or the duel.') : tr('Review XP is capped at 50 per day.')}
           </p>
           <div className="mt-8 space-y-3">
-            <Button block size="lg" onClick={() => setRound((r) => r + 1)}>
-              Another round
-            </Button>
-            <Button block size="lg" variant="secondary" onClick={close}>
-              Back to Learn
-            </Button>
+            <Button block size="lg" onClick={() => setRound((r) => r + 1)}>{tr('Another round')}</Button>
+            <Button block size="lg" variant="secondary" onClick={close}>{tr('Back to Learn')}</Button>
           </div>
         </motion.div>
       </Shell>
@@ -251,14 +246,14 @@ export default function Flashcards() {
       progress={index / queue.length}
       right={
         common ? (
-          <IconButton label={f.diff ? 'Unflag word' : 'Flag word'} onClick={() => void toggleCardFlag('diff')} className={f.diff ? 'text-flame' : ''}>
+          <IconButton label={f.diff ? tr('Unflag word') : tr('Flag word')} onClick={() => void toggleCardFlag('diff')} className={f.diff ? 'text-flame' : ''}>
             <Flag className="size-6" fill={f.diff ? 'currentColor' : 'none'} />
           </IconButton>
         ) : <div className="flex">
-          <IconButton label={f.fav ? 'Remove favourite' : 'Add to favourites'} onClick={() => void toggleCardFlag('fav')} className={f.fav ? 'text-p2' : ''}>
+          <IconButton label={f.fav ? tr('Remove favourite') : tr('Add to favourites')} onClick={() => void toggleCardFlag('fav')} className={f.fav ? 'text-p2' : ''}>
             <Heart className="size-6" fill={f.fav ? 'currentColor' : 'none'} />
           </IconButton>
-          <IconButton label={f.diff ? 'Unmark difficult' : 'Mark as difficult'} onClick={() => void toggleCardFlag('diff')} className={f.diff ? 'text-flame' : ''}>
+          <IconButton label={f.diff ? tr('Unmark difficult') : tr('Mark as difficult')} onClick={() => void toggleCardFlag('diff')} className={f.diff ? 'text-flame' : ''}>
             <Flag className="size-6" fill={f.diff ? 'currentColor' : 'none'} />
           </IconButton>
         </div>
@@ -288,7 +283,7 @@ function Shell({ children, onClose, title, subtitle, progress, right }: {
   return (
     <div className="flex min-h-dvh flex-col pb-safe pt-safe">
       <div className="flex items-center gap-2">
-        <IconButton label="Close" onClick={onClose} className="-ml-2">
+        <IconButton label={tr('Close')} onClick={onClose} className="-ml-2">
           <X className="size-7" />
         </IconButton>
         <div className="min-w-0 flex-1">
@@ -318,7 +313,7 @@ function SpeakButton({ text, size = 'md' }: { text: string; size?: 'md' | 'lg' }
       data-noflip
       whileTap={{ scale: 0.9 }}
       onClick={() => speak(text)}
-      aria-label="Play pronunciation"
+      aria-label={tr('Play pronunciation')}
       className={clsx('grid shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand', size === 'lg' ? 'size-28 rounded-[2rem] brand-gradient text-white shadow-pop' : 'size-12')}
     >
       <Volume2 className={size === 'lg' ? 'size-12' : 'size-6'} />
@@ -337,9 +332,9 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
     case 'en_de':
       return (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{v.word_type}</div>
+          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(v.word_type)}</div>
           <div className="mt-2 font-display text-4xl font-extrabold leading-tight break-words">{v.english}</div>
-          <Hint>How do you say this in German?</Hint>
+          <Hint>{tr('How do you say this in German?')}</Hint>
         </div>
       )
     case 'article':
@@ -360,41 +355,40 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
               </button>
             ))}
           </div>
-          <Hint>Pick the article</Hint>
+          <Hint>{tr('Pick the article')}</Hint>
         </div>
       )
     case 'fill_blank':
       return (
         <div className="flex flex-1 flex-col justify-center">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">Fill the gap</div>
+          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr('Fill the gap')}</div>
           <div className="mt-3 font-display text-3xl font-extrabold leading-snug">{blank(v)}</div>
           {v.example_en && <div className="mt-3 font-semibold text-ink-soft">{v.example_en}</div>}
-          <Hint>Which word is missing?</Hint>
+          <Hint>{tr('Which word is missing?')}</Hint>
         </div>
       )
     case 'listen':
       return (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <SpeakButton text={full} size="lg" />
-          <div className="mt-6 font-bold text-ink-soft">Listen — what's the word?</div>
-          <Hint>Tap the card to reveal</Hint>
+          <div className="mt-6 font-bold text-ink-soft">{tr('Listen — what\'s the word?')}</div>
+          <Hint>{tr('Tap the card to reveal')}</Hint>
         </div>
       )
     case 'sentence':
       return (
         <div className="flex flex-1 flex-col justify-center">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">Say it in German</div>
+          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr('Say it in German')}</div>
           <div className="mt-3 font-display text-3xl font-extrabold leading-snug">{v.example_en ?? blank(v)}</div>
-          <div className="mt-4 rounded-2xl bg-sunken p-3 font-bold text-ink-soft">
-            Use: <span className="text-ink">{v.english}</span>
+          <div className="mt-4 rounded-2xl bg-sunken p-3 font-bold text-ink-soft">{tr('Use:')}{' '}<span className="text-ink">{v.english}</span>
           </div>
-          <Hint>Think of the full sentence, then flip</Hint>
+          <Hint>{tr('Think of the full sentence, then flip')}</Hint>
         </div>
       )
     default:
       return (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{v.word_type}</div>
+          <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(v.word_type)}</div>
           <div className="mt-2 font-display text-5xl font-extrabold leading-tight break-words">
             {v.article && <span className={clsx('mr-2', articleColor[v.article])}>{v.article}</span>}
             {v.german}
@@ -403,7 +397,7 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
           <div className="mt-6">
             <SpeakButton text={full} />
           </div>
-          <Hint>What does it mean?</Hint>
+          <Hint>{tr('What does it mean?')}</Hint>
         </div>
       )
   }
@@ -428,7 +422,7 @@ function Back({ v, mode, guess }: { v: Vocab; mode: Mode; guess: string | null }
     <div className="flex flex-1 flex-col">
       {mode === 'article' && guess && (
         <div className={clsx('mb-3 rounded-2xl px-3 py-2 text-center font-extrabold', guess === v.article ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
-          {guess === v.article ? `Richtig! ${v.article} ${v.german}` : `Not "${guess}" — it's ${v.article}`}
+          {guess === v.article ? tr('Richtig! {0} {1}', v.article, v.german) : tr('Not "{0}" — it\'s {1}', guess, v.article)}
         </div>
       )}
       <div className="flex items-start gap-3">
@@ -443,10 +437,10 @@ function Back({ v, mode, guess }: { v: Vocab; mode: Mode; guess: string | null }
       </div>
       <div className="mt-3 text-2xl font-extrabold text-brand">{v.english}</div>
       <div className="mt-3 flex flex-wrap gap-2 text-xs font-extrabold">
-        <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{v.word_type}</span>
+        <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{tr(v.word_type)}</span>
         <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{v.level}</span>
-        <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{v.category}</span>
-        {v.plural && <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">Pl. die {v.plural}</span>}
+        <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{tr(v.category)}</span>
+        {v.plural && <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{tr('Pl. die {0}', v.plural)}</span>}
       </div>
       {v.example_de && (
         <button data-noflip onClick={() => speak(v.example_de!)} className="mt-4 rounded-2xl bg-sunken p-3 text-left">
@@ -458,7 +452,7 @@ function Back({ v, mode, guess }: { v: Vocab; mode: Mode; guess: string | null }
         </button>
       )}
       {v.state?.note && <div className="mt-3 rounded-2xl bg-gold-soft p-3 text-sm font-semibold">📝 {v.state.note}</div>}
-      {v.contributor_name && <div className="mt-auto pt-3 text-xs font-bold text-ink-faint">Added by {v.contributor_name}</div>}
+      {v.contributor_name && <div className="mt-auto pt-3 text-xs font-bold text-ink-faint">{tr('Added by {0}', v.contributor_name)}</div>}
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { tr } from '../../lib/i18n'
 import { useEffect, useState } from 'react'
 import { Flag, Lightbulb, ThumbsUp } from 'lucide-react'
 import clsx from 'clsx'
@@ -11,10 +12,10 @@ import { Textarea } from '../ui/Field'
 import { Sheet } from '../ui/Sheet'
 
 const REACTIONS = [
-  { emoji: '😂', label: 'Funny' },
-  { emoji: '🔥', label: 'Great word' },
-  { emoji: '🤯', label: 'Mind blown' },
-  { emoji: '🙋', label: 'I knew this!' },
+  { emoji: '😂', label: tr('Funny') },
+  { emoji: '🔥', label: tr('Great word') },
+  { emoji: '🤯', label: tr('Mind blown') },
+  { emoji: '🙋', label: tr('I knew this!') },
 ]
 
 /** Reactions, memory hints and reporting for one card. Hidden when the server has no social features. */
@@ -43,7 +44,7 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
       setS(await fn())
       return true
     } catch (e) {
-      toast({ title: 'Something went wrong', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Something went wrong'), body: errorMessage(e), tone: 'error' })
       return false
     } finally {
       setBusy(false)
@@ -74,25 +75,25 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
             </button>
           )
         })}
-        <button aria-label="Memory hints" onClick={() => setOpen(true)} className="flex h-12 min-w-12 items-center justify-center gap-1 rounded-2xl bg-elev px-2 text-gold ring-1 ring-line">
+        <button aria-label={tr('Memory hints')} onClick={() => setOpen(true)} className="flex h-12 min-w-12 items-center justify-center gap-1 rounded-2xl bg-elev px-2 text-gold ring-1 ring-line">
           <Lightbulb className="size-5" />
           {s.hints.length > 0 && <span className="text-sm font-extrabold tabular text-ink">{s.hints.length}</span>}
         </button>
       </div>
       {best && <p className="mt-2 line-clamp-2 px-2 text-center text-sm font-semibold text-ink-soft">💡 {best.body}</p>}
 
-      <Sheet open={open} onClose={() => setOpen(false)} title="Memory hints">
+      <Sheet open={open} onClose={() => setOpen(false)} title={tr('Memory hints')}>
         <div className="space-y-3 pb-4">
-          {s.hints.length === 0 && <p className="font-semibold text-ink-soft">No hints yet. How do you remember this word?</p>}
+          {s.hints.length === 0 && <p className="font-semibold text-ink-soft">{tr('No hints yet. How do you remember this word?')}</p>}
           {s.hints.map((h) => (
             <div key={h.id} className="flex items-center gap-3 rounded-2xl bg-sunken p-3">
               <div className="min-w-0 flex-1">
                 <div className="break-words font-bold">{h.body}</div>
-                <div className="text-xs font-semibold text-ink-faint">by {h.mine ? 'you' : h.author}</div>
+                <div className="text-xs font-semibold text-ink-faint">{tr('by {0}', h.mine ? 'you' : h.author)}</div>
               </div>
               <button
                 disabled={h.mine || busy}
-                aria-label="Vote for this hint"
+                aria-label={tr('Vote for this hint')}
                 aria-pressed={h.voted}
                 onClick={() => void run(() => api.toggleHintVote(h.id))}
                 className={clsx('flex h-11 min-w-11 items-center justify-center gap-1 rounded-xl px-2 font-extrabold', h.voted ? 'bg-brand text-white' : 'bg-elev text-ink-soft')}
@@ -101,20 +102,20 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
               </button>
             </div>
           ))}
-          <Textarea value={text} maxLength={140} onChange={(e) => setText(e.target.value)} placeholder="Your trick to remember it…" aria-label="Your hint" />
+          <Textarea value={text} maxLength={140} onChange={(e) => setText(e.target.value)} placeholder={tr('Your trick to remember it…')} aria-label={tr('Your hint')} />
           <Button
             block
             loading={busy}
             disabled={text.trim().length === 1 || text.trim() === (s.hints.find((h) => h.mine)?.body ?? '')}
             onClick={async () => {
-              if (await run(() => api.saveHint(word.id, text))) toast({ title: text.trim() ? 'Hint saved' : 'Hint removed', tone: 'success' })
+              if (await run(() => api.saveHint(word.id, text))) toast({ title: text.trim() ? tr('Hint saved') : tr('Hint removed'), tone: 'success' })
             }}
           >
-            {text.trim() || !s.hints.some((h) => h.mine) ? 'Save my hint' : 'Remove my hint'}
+            {text.trim() || !s.hints.some((h) => h.mine) ? tr('Save my hint') : tr('Remove my hint')}
           </Button>
           {!isMine && (
             <Button block variant="ghost" disabled={s.reported || busy} icon={<Flag className="size-4" />} onClick={() => void run(() => api.reportWord(word.id))}>
-              {s.reported ? 'Reported. Thanks!' : 'Report word (misspelled or unfair)'}
+              {s.reported ? tr('Reported. Thanks!') : tr('Report word (misspelled or unfair)')}
             </Button>
           )}
         </div>

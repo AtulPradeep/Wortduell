@@ -1,3 +1,5 @@
+import { locale, tr } from './i18n'
+
 /** Normalises German answers for lenient comparison (case, punctuation, umlaut spelling). */
 export function normalize(s: string): string {
   return s
@@ -54,13 +56,13 @@ export function formatDuration(ms: number | null | undefined) {
 }
 
 export function formatDate(d: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) {
-  return new Date(d + (d.length === 10 ? 'T12:00:00' : '')).toLocaleDateString(undefined, opts)
+  return new Date(d + (d.length === 10 ? 'T12:00:00' : '')).toLocaleDateString(locale, opts)
 }
 
 export function timeAgo(iso: string) {
   const diff = (Date.now() - new Date(iso).getTime()) / 1000
-  if (diff < 60) return 'just now'
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-  return `${Math.floor(diff / 86400)}d ago`
+  if (diff < 60) return tr('just now')
+  if (diff < 3600) return tr('{0}m ago', Math.floor(diff / 60))
+  if (diff < 86400) return tr('{0}h ago', Math.floor(diff / 3600))
+  return tr('{0}d ago', Math.floor(diff / 86400))
 }

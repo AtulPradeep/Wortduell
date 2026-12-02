@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -85,7 +86,7 @@ export default function ChallengePlay() {
       await fn()
       await load()
     } catch (e) {
-      toast({ title: 'Something went wrong', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Something went wrong'), body: errorMessage(e), tone: 'error' })
       await load()
     } finally {
       setBusy(false)
@@ -102,7 +103,7 @@ export default function ChallengePlay() {
       setFeedback({ correct: res.correct, correct_answer: res.correct_answer.split(';')[0].trim(), explanation: res.explanation, points: res.points, speed_bonus: res.speed_bonus })
       setPending(res)
     } catch (e) {
-      toast({ title: 'Could not submit answer', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Could not submit answer'), body: errorMessage(e), tone: 'error' })
       setQuestion(null)
       await load()
     } finally {
@@ -126,24 +127,24 @@ export default function ChallengePlay() {
   const isCreator = c.creator.id === meId
   const mine = c.players.find((p) => p.user_id === meId)
   const theirs = c.players.find((p) => p.user_id === other.id)
-  const title = c.title ?? (c.kind === 'live' ? 'Live duel' : '5-question exam')
+  const title = c.title ?? (c.kind === 'live' ? tr('Live duel') : tr('5-question exam'))
   const playing = c.status === 'active' || (!!feedback && !!question)
 
   return (
     <div className="flex min-h-dvh flex-col pb-safe pt-safe">
       <div className="flex items-center gap-2">
-        <button onClick={() => navigate('/challenges')} aria-label="Close" className="-ml-2 grid size-11 shrink-0 place-items-center rounded-2xl text-ink-soft active:bg-sunken">
+        <button onClick={() => navigate('/challenges')} aria-label={tr('Close')} className="-ml-2 grid size-11 shrink-0 place-items-center rounded-2xl text-ink-soft active:bg-sunken">
           <X className="size-7" />
         </button>
         <div className="min-w-0 flex-1">
           <div className="truncate font-display text-lg font-extrabold">{title}</div>
-          <div className="truncate text-xs font-bold text-ink-soft">{isCreator ? `You challenged ${other.display_name}` : `From ${other.display_name}`}</div>
+          <div className="truncate text-xs font-bold text-ink-soft">{isCreator ? tr('You challenged {0}', other.display_name) : tr('From {0}', other.display_name)}</div>
         </div>
       </div>
 
       {playing && c.kind === 'live' && mine && theirs && (
         <div className="mt-3 grid grid-cols-2 gap-3">
-          <Progress name="You" p={mine} total={c.total} tone="p1" />
+          <Progress name={tr('You')} p={mine} total={c.total} tone="p1" />
           <Progress name={other.display_name} p={theirs} total={c.total} tone="p2" />
         </div>
       )}
@@ -152,61 +153,55 @@ export default function ChallengePlay() {
         <>
           {c.kind === 'custom' && <ProgressBar value={pending ? pending.position : question.position} max={c.total} className="mt-3" />}
           <div className="flex flex-1 flex-col pt-4">
-            <QuestionView question={question} feedback={feedback} submitting={busy} onAnswer={(a) => void onAnswer(a)} onContinue={onContinue} continueLabel={pending?.finished ? 'Finish' : 'Continue'} />
+            <QuestionView question={question} feedback={feedback} submitting={busy} onAnswer={(a) => void onAnswer(a)} onContinue={onContinue} continueLabel={pending?.finished ? tr('Finish') : tr('Continue')} />
           </div>
         </>
       ) : c.status === 'finished' ? (
         <Result c={c} meId={meId} />
       ) : c.status === 'active' ? (
         c.kind === 'live' && !c.started_at ? (
-          <Center emoji={other.avatar_emoji} title={`Waiting for ${other.display_name}`}>
-            <p className="font-semibold text-ink-soft">The duel starts when you both have this screen open.</p>
+          <Center emoji={other.avatar_emoji} title={tr('Waiting for {0}', other.display_name)}>
+            <p className="font-semibold text-ink-soft">{tr('The duel starts when you both have this screen open.')}</p>
             {isCreator && (
-              <Button variant="secondary" loading={busy} onClick={() => void act(() => api.cancelChallenge(id))}>
-                Cancel challenge
-              </Button>
+              <Button variant="secondary" loading={busy} onClick={() => void act(() => api.cancelChallenge(id))}>{tr('Cancel challenge')}</Button>
             )}
           </Center>
         ) : countdown > 0 ? (
-          <Center emoji={other.avatar_emoji} title="Get ready!">
+          <Center emoji={other.avatar_emoji} title={tr('Get ready!')}>
             <motion.div key={countdown} initial={{ scale: 1.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-display text-8xl font-extrabold text-brand" aria-live="polite">
               {countdown}
             </motion.div>
           </Center>
         ) : mine?.finished ? (
-          <Center emoji="⏳" title={`Waiting for ${other.display_name}`}>
-            <p className="font-semibold text-ink-soft">
-              You got {mine.correct} of {c.total}. The result appears here.
-            </p>
+          <Center emoji="⏳" title={tr('Waiting for {0}', other.display_name)}>
+            <p className="font-semibold text-ink-soft">{tr('You got {0} of {1}. The result appears here.', mine.correct, c.total)}</p>
           </Center>
         ) : isCreator && c.kind === 'custom' ? (
-          <Center emoji="👀" title={`${other.display_name} is playing`}>
-            <p className="font-semibold text-ink-soft">You'll be notified when they finish.</p>
+          <Center emoji="👀" title={tr('{0} is playing', other.display_name)}>
+            <p className="font-semibold text-ink-soft">{tr('You\'ll be notified when they finish.')}</p>
           </Center>
         ) : (
           <PageSkeleton />
         )
       ) : c.status === 'pending' ? (
         isCreator ? (
-          <Center emoji={other.avatar_emoji} title={`Waiting for ${other.display_name}`}>
-            <p className="font-semibold text-ink-soft">{c.kind === 'live' ? 'They have 48 hours to accept. The duel starts when you both have it open.' : 'They have 7 days to accept.'}</p>
-            <Button variant="secondary" loading={busy} onClick={() => void act(() => api.cancelChallenge(id))}>
-              Cancel challenge
-            </Button>
+          <Center emoji={other.avatar_emoji} title={tr('Waiting for {0}', other.display_name)}>
+            <p className="font-semibold text-ink-soft">{c.kind === 'live' ? tr('They have 48 hours to accept. The duel starts when you both have it open.') : tr('They have 7 days to accept.')}</p>
+            <Button variant="secondary" loading={busy} onClick={() => void act(() => api.cancelChallenge(id))}>{tr('Cancel challenge')}</Button>
           </Center>
         ) : (
-          <Center emoji={other.avatar_emoji} title={`${other.display_name} challenged you!`}>
+          <Center emoji={other.avatar_emoji} title={tr('{0} challenged you!', other.display_name)}>
             <p className="font-semibold text-ink-soft">
-              {c.kind === 'live' ? 'Same 5 questions, same moment. It starts when you both have it open.' : `${c.total} questions written for you. Get 3 right to win. One attempt.`}
+              {c.kind === 'live' ? tr('Same 5 questions, same moment. It starts when you both have it open.') : tr('{0} questions written for you. Get 3 right to win. One attempt.', c.total)}
             </p>
             <div className="grid w-full max-w-xs gap-3">
-              <Button block size="lg" loading={busy} onClick={() => void act(() => api.respondChallenge(id, true))}>Accept</Button>
-              <Button block variant="secondary" disabled={busy} onClick={() => void act(() => api.respondChallenge(id, false))}>Decline</Button>
+              <Button block size="lg" loading={busy} onClick={() => void act(() => api.respondChallenge(id, true))}>{tr('Accept')}</Button>
+              <Button block variant="secondary" disabled={busy} onClick={() => void act(() => api.respondChallenge(id, false))}>{tr('Decline')}</Button>
             </div>
           </Center>
         )
       ) : (
-        <EmptyState icon="💤" title={c.status === 'expired' ? 'This challenge expired' : c.status === 'declined' ? 'Challenge declined' : 'Challenge cancelled'} action={<Button onClick={() => navigate('/challenges')}>Back to challenges</Button>} />
+        <EmptyState icon="💤" title={c.status === 'expired' ? tr('This challenge expired') : c.status === 'declined' ? tr('Challenge declined') : tr('Challenge cancelled')} action={<Button onClick={() => navigate('/challenges')}>{tr('Back to challenges')}</Button>} />
       )}
     </div>
   )
@@ -244,7 +239,7 @@ function Result({ c, meId }: { c: ChallengeDetail; meId: string }) {
   const wrong = mine?.finished
     ? review.flatMap((q) => {
         const a = q.answers?.[meId]
-        return a && !a.correct ? [{ position: q.position, prompt: q.payload.prompt ?? q.payload.instruction, given: a.given, correct: q.correct_answer, message: a.message }] : []
+        return a && !a.correct ? [{ position: q.position, prompt: q.payload.prompt ?? q.payload.instruction, given: q.qtype === 'true_false' ? tr(a.given) : a.given, correct: q.qtype === 'true_false' ? tr(q.correct_answer) : q.correct_answer, message: a.message }] : []
       })
     : []
   return (
@@ -252,17 +247,17 @@ function Result({ c, meId }: { c: ChallengeDetail; meId: string }) {
       {won && <Confetti />}
       <div className="text-center">
         <div className="text-7xl">{draw ? '🤝' : won ? '🏆' : '😤'}</div>
-        <h1 className="mt-2 font-display text-3xl font-extrabold">{draw ? 'No winner' : won ? 'You won!' : `${other.display_name} wins`}</h1>
+        <h1 className="mt-2 font-display text-3xl font-extrabold">{draw ? tr('No winner') : won ? tr('You won!') : tr('{0} wins', other.display_name)}</h1>
         <div className="mt-4 flex justify-center gap-3">
           {c.players.map((p) => {
             const who = p.user_id === c.creator.id ? c.creator : c.opponent
             return (
               <Card key={p.user_id} className="flex min-w-32 flex-col items-center !p-3">
                 <Avatar emoji={who.avatar_emoji} tone={p.user_id === meId ? 'p1' : 'p2'} />
-                <div className="mt-1 font-extrabold">{p.user_id === meId ? 'You' : who.display_name}</div>
+                <div className="mt-1 font-extrabold">{p.user_id === meId ? tr('You') : who.display_name}</div>
                 <div className="font-display text-2xl font-extrabold tabular">{p.correct}/{c.total}</div>
                 <div className="text-xs font-bold text-ink-faint">
-                  {c.kind === 'live' ? `${p.score} pts · ` : ''}{formatDuration(p.duration_ms)}
+                  {c.kind === 'live' ? tr('{0} pts · ', p.score) : ''}{formatDuration(p.duration_ms)}
                 </div>
               </Card>
             )
@@ -276,15 +271,15 @@ function Result({ c, meId }: { c: ChallengeDetail; meId: string }) {
         </div>
       )}
 
-      <h2 className="mb-2 mt-8 px-1 font-display text-lg font-extrabold">All answers</h2>
+      <h2 className="mb-2 mt-8 px-1 font-display text-lg font-extrabold">{tr('All answers')}</h2>
       <ol className="space-y-2">
         {review.map((q) => (
           <li key={q.position} className="rounded-2xl bg-sunken p-3">
             <div className="break-words font-bold">{q.position + 1}. {q.payload.prompt}</div>
-            <div className="mt-1 break-words text-sm font-extrabold text-good">✓ {q.correct_answer}</div>
+            <div className="mt-1 break-words text-sm font-extrabold text-good">✓ {q.qtype === 'true_false' ? tr(q.correct_answer) : q.correct_answer}</div>
             {Object.entries(q.answers ?? {}).map(([uid, a]) => (
               <div key={uid} className={clsx('mt-1.5 break-words rounded-xl px-2 py-1 text-sm font-bold', a.correct ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
-                {uid === meId ? 'You' : other.display_name}: {a.given || '∅'}
+                {uid === meId ? tr('You') : other.display_name}: {q.qtype === 'true_false' ? tr(a.given) : a.given || '∅'}
                 {uid !== meId && a.message && <div className="text-ink">💬 {a.message}</div>}
               </div>
             ))}
@@ -292,8 +287,8 @@ function Result({ c, meId }: { c: ChallengeDetail; meId: string }) {
         ))}
       </ol>
       <div className="mt-6 grid gap-3 pb-4">
-        <Button block size="lg" onClick={() => navigate(`/challenges/new?to=${other.id}`)}>Challenge {other.display_name} back</Button>
-        <Button block variant="secondary" onClick={() => navigate('/challenges')}>Back to challenges</Button>
+        <Button block size="lg" onClick={() => navigate(`/challenges/new?to=${other.id}`)}>{tr('Challenge {0} back', other.display_name)}</Button>
+        <Button block variant="secondary" onClick={() => navigate('/challenges')}>{tr('Back to challenges')}</Button>
       </div>
     </div>
   )

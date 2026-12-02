@@ -1,14 +1,15 @@
+import { tr } from '../lib/i18n'
 import { useMemo, useState } from 'react'
 import clsx from 'clsx'
 import { ShieldCheck } from 'lucide-react'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
-import { formatDate } from '../lib/text'
+import { formatDate, timeAgo } from '../lib/text'
 import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
 import { useAuth } from '../stores/auth'
 import { toast } from '../stores/ui'
-import type { AdminUser, UserStatus } from '../lib/types'
+import type { AdminUser, PasswordRequest, UserStatus } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
@@ -19,11 +20,11 @@ import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/States'
 
 type Filter = UserStatus | 'all'
 const FILTERS: { value: Filter; label: string }[] = [
-  { value: 'pending', label: 'Pending' },
-  { value: 'approved', label: 'Approved' },
-  { value: 'blocked', label: 'Blocked' },
-  { value: 'rejected', label: 'Rejected' },
-  { value: 'all', label: 'All' },
+  { value: 'pending', label: tr('Pending') },
+  { value: 'approved', label: tr('Approved') },
+  { value: 'blocked', label: tr('Blocked') },
+  { value: 'rejected', label: tr('Rejected') },
+  { value: 'all', label: tr('All') },
 ]
 
 const STATUS_CHIP: Record<UserStatus, string> = {
@@ -63,13 +64,13 @@ export default function Admin() {
     try {
       await api.adminSetStatus(u.id, status)
       toast({
-        title: status === 'approved' ? `${u.display_name} approved` : status === 'blocked' ? `${u.display_name} blocked` : `${u.display_name} rejected`,
+        title: status === 'approved' ? tr('{0} approved', u.display_name) : status === 'blocked' ? tr('{0} blocked', u.display_name) : tr('{0} rejected', u.display_name),
         tone: status === 'approved' ? 'success' : 'default',
       })
       await reload({ silent: true })
       void loadPlayers()
     } catch (e) {
-      toast({ title: 'Could not update user', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Could not update user'), body: errorMessage(e), tone: 'error' })
     } finally {
       setBusy(null)
     }
@@ -77,7 +78,9 @@ export default function Admin() {
 
   return (
     <div>
-      <PageHeader back title="Admin" subtitle={`${counts.all} accounts · ${counts.pending} waiting for approval`} />
+      <PageHeader back title={tr('Admin')} subtitle={tr('{0} accounts · {1} waiting for approval', counts.all, counts.pending)} />
+
+      <PasswordRequests />
 
       <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
         {FILTERS.map((f) => (
@@ -90,8 +93,8 @@ export default function Admin() {
       {users.length === 0 ? (
         <EmptyState
           icon={filter === 'pending' ? '✅' : '🗂️'}
-          title={filter === 'pending' ? 'No pending sign-ups' : 'Nobody here'}
-          body={filter === 'pending' ? 'New sign-ups will appear here for approval.' : undefined}
+          title={filter === 'pending' ? tr('No pending sign-ups') : tr('Nobody here')}
+          body={filter === 'pending' ? tr('New sign-ups will appear here for approval.') : undefined}
         />
       ) : (
         <div className="space-y-3">
@@ -106,38 +109,29 @@ export default function Admin() {
                       <span className="truncate font-extrabold">{u.display_name}</span>
                       {u.is_admin && (
                         <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-extrabold text-brand">
-                          <ShieldCheck className="size-3" /> ADMIN
-                        </span>
+                          <ShieldCheck className="size-3" />{' '}{tr('ADMIN')}</span>
                       )}
-                      <span className={clsx('rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase', STATUS_CHIP[u.status])}>{u.status}</span>
+                      <span className={clsx('rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase', STATUS_CHIP[u.status])}>{tr(u.status)}</span>
                     </div>
                     <div className="truncate text-sm font-semibold text-ink-soft">@{u.username}</div>
                     <div className="truncate text-sm font-semibold text-ink-faint">{u.email}</div>
-                    <div className="mt-1 text-xs font-bold text-ink-faint">
-                      Signed up {formatDate(u.created_at.slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' })} · {u.words} words
-                    </div>
+                    <div className="mt-1 text-xs font-bold text-ink-faint">{tr('Signed up {0} · {1} words', formatDate(u.created_at.slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' }), u.words)}</div>
                   </div>
                 </div>
                 {!isMe && !u.is_admin && (
                   <div className="mt-3 flex gap-2">
                     {u.status === 'pending' && (
                       <>
-                        <Button size="sm" variant="good" className="flex-1" loading={busy === u.id + 'approved'} onClick={() => void setStatus(u, 'approved')}>
-                          Approve
-                        </Button>
-                        <Button size="sm" variant="secondary" className="flex-1" loading={busy === u.id + 'rejected'} onClick={() => void setStatus(u, 'rejected')}>
-                          Reject
-                        </Button>
+                        <Button size="sm" variant="good" className="flex-1" loading={busy === u.id + 'approved'} onClick={() => void setStatus(u, 'approved')}>{tr('Approve')}</Button>
+                        <Button size="sm" variant="secondary" className="flex-1" loading={busy === u.id + 'rejected'} onClick={() => void setStatus(u, 'rejected')}>{tr('Reject')}</Button>
                       </>
                     )}
                     {u.status === 'approved' && (
-                      <Button size="sm" variant="secondary" className="flex-1 !text-bad" onClick={() => setBlocking(u)}>
-                        Block
-                      </Button>
+                      <Button size="sm" variant="secondary" className="flex-1 !text-bad" onClick={() => setBlocking(u)}>{tr('Block')}</Button>
                     )}
                     {(u.status === 'blocked' || u.status === 'rejected') && (
                       <Button size="sm" variant="good" className="flex-1" loading={busy === u.id + 'approved'} onClick={() => void setStatus(u, 'approved')}>
-                        {u.status === 'blocked' ? 'Unblock' : 'Approve'}
+                        {u.status === 'blocked' ? tr('Unblock') : tr('Approve')}
                       </Button>
                     )}
                   </div>
@@ -150,23 +144,17 @@ export default function Admin() {
 
       <WordReports />
 
-      <Sheet open={!!blocking} onClose={() => setBlocking(null)} title="Block user?">
+      <Sheet open={!!blocking} onClose={() => setBlocking(null)} title={tr('Block user?')}>
         {blocking && (
           <div className="pb-4">
-            <p className="font-semibold text-ink-soft">
-              {blocking.display_name} (@{blocking.username}) will be locked out immediately and disappears from friends' circles. Their words stay in the shared list. You can unblock them later.
-            </p>
+            <p className="font-semibold text-ink-soft">{tr('{0} (@{1}) will be locked out immediately and disappears from friends\' circles. Their words stay in the shared list. You can unblock them later.', blocking.display_name, blocking.username)}</p>
             <div className="mt-5 grid gap-3">
               <Button variant="danger" block loading={busy === blocking.id + 'blocked'}
                 onClick={async () => {
                   await setStatus(blocking, 'blocked')
                   setBlocking(null)
-                }}>
-                Block {blocking.display_name}
-              </Button>
-              <Button variant="secondary" block onClick={() => setBlocking(null)}>
-                Cancel
-              </Button>
+                }}>{tr('Block {0}', blocking.display_name)}</Button>
+              <Button variant="secondary" block onClick={() => setBlocking(null)}>{tr('Cancel')}</Button>
             </div>
           </div>
         )}
@@ -182,14 +170,14 @@ function WordReports() {
   if (!data?.length) return null
   return (
     <>
-      <SectionTitle>Reported words</SectionTitle>
+      <SectionTitle>{tr('Reported words')}</SectionTitle>
       <Card className="divide-y divide-line overflow-hidden !p-0">
         {data.map((r) => (
           <div key={r.vocab_id} className="flex items-center gap-3 px-4 py-3">
             <div className="min-w-0 flex-1">
               <div className="break-words font-extrabold">{r.german}</div>
               <div className="text-sm font-semibold text-ink-soft">{r.english}</div>
-              <div className="text-xs font-semibold text-ink-faint">Added by {r.added_by ?? 'a former player'} · 🚩 {r.reports}</div>
+              <div className="text-xs font-semibold text-ink-faint">{tr('Added by {0} · 🚩 {1}', r.added_by ?? tr('a former player'), r.reports)}</div>
             </div>
             <Button
               size="sm"
@@ -201,17 +189,78 @@ function WordReports() {
                   await api.adminClearReports(r.vocab_id)
                   await reload({ silent: true })
                 } catch (e) {
-                  toast({ title: 'Could not clear reports', body: errorMessage(e), tone: 'error' })
+                  toast({ title: tr('Could not clear reports'), body: errorMessage(e), tone: 'error' })
                 } finally {
                   setBusy(null)
                 }
               }}
-            >
-              Word is fine
-            </Button>
+            >{tr('Word is fine')}</Button>
           </div>
         ))}
       </Card>
+    </>
+  )
+}
+
+/** Players who forgot their password. The admin hands over a temporary one. */
+function PasswordRequests() {
+  const { data, reload } = useAsync(() => api.adminPasswordRequests(), [])
+  useRealtime(['notifications'], () => void reload({ silent: true }))
+  const [busy, setBusy] = useState(false)
+  const [confirm, setConfirm] = useState<PasswordRequest | null>(null)
+  const [temp, setTemp] = useState<string | null>(null)
+  if (!data?.length && !confirm) return null
+
+  const run = async (fn: () => Promise<void>) => {
+    setBusy(true)
+    try {
+      await fn()
+      await reload({ silent: true })
+    } catch (e) {
+      toast({ title: tr('Something went wrong'), body: errorMessage(e), tone: 'error' })
+    } finally {
+      setBusy(false)
+    }
+  }
+  const close = () => {
+    setConfirm(null)
+    setTemp(null)
+  }
+
+  return (
+    <>
+      <SectionTitle>{tr('Password requests')}</SectionTitle>
+      <div className="space-y-3">
+        {(data ?? []).map((r) => (
+          <Card key={r.user_id}>
+            <div className="font-extrabold">{r.display_name} · @{r.username}</div>
+            <div className="truncate text-sm font-semibold text-ink-faint">{r.email} · {timeAgo(r.created_at)}</div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <Button size="sm" onClick={() => setConfirm(r)}>{tr('Reset password')}</Button>
+              <Button size="sm" variant="secondary" disabled={busy} onClick={() => void run(() => api.adminDismissPasswordRequest(r.user_id))}>{tr('Dismiss')}</Button>
+            </div>
+          </Card>
+        ))}
+      </div>
+      <Sheet open={!!confirm} onClose={close} title={temp ? tr('Temporary password') : tr('Reset password?')}>
+        {confirm && (
+          <div className="space-y-4 pb-4">
+            {temp ? (
+              <>
+                <p className="select-all break-all rounded-2xl bg-sunken p-4 text-center font-mono text-2xl font-bold">{temp}</p>
+                <p className="font-semibold text-ink-soft">{tr('Give it to {0} personally. It is shown only now, and they must choose a new one after logging in.', confirm.display_name)}</p>
+                <Button block onClick={close}>{tr('Done')}</Button>
+              </>
+            ) : (
+              <>
+                <p className="font-semibold text-ink-soft">{tr('Anyone can send a request with an e-mail address. First make sure, for example by phone, that it really comes from {0}. They are signed out on all devices.', confirm.display_name)}</p>
+                <Button block loading={busy} onClick={() => void run(async () => setTemp(await api.adminResetPassword(confirm.user_id)))}>{tr('Create temporary password')}</Button>
+                <Button block variant="secondary" onClick={close}>{tr('Cancel')}</Button>
+              </>
+            )}
+          </div>
+        )}
+      </Sheet>
     </>
   )
 }

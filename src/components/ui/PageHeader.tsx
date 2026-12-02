@@ -1,3 +1,4 @@
+import { tr } from '../../lib/i18n'
 import { ChevronLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
@@ -9,7 +10,7 @@ export function PageHeader({ title, subtitle, back, right }: { title: ReactNode;
       {back && (
         <button
           onClick={() => (typeof back === 'string' ? navigate(back) : navigate(-1))}
-          aria-label="Back"
+          aria-label={tr('Back')}
           className="-ml-2 grid size-11 place-items-center rounded-2xl text-ink-soft active:bg-sunken"
         >
           <ChevronLeft className="size-7" />

@@ -100,6 +100,11 @@ carry a message such as "I knew it!". A word that stumps a friend in the daily d
 only after the author has played or the day is over; two open reports stop a word from earning. Cards have reactions and
 memory hints. A streak freeze costs 50 XP and covers yesterday (once per 7 days). Team goal: 100 words a week per circle.
 
+**Accounts & privacy (migration 7):** users change their password in Settings. If they forget it, *Forgot password?* notifies the
+admin, who creates a temporary password under Admin; the user must replace it at the next login. Settings also has data export
+(Art. 15/20 GDPR) and account deletion (Art. 17). Speech recognition asks for consent first; fonts are self-hosted.
+**Languages:** English texts are the keys of `tr()`; German is in `src/i18n/de.ts`.
+
 ## 3. Folder structure
 
 ```
@@ -151,7 +156,7 @@ scripts/create-admin.mjs    one-time creation of the admin account on a fresh pr
 
 1. **Create a Supabase project** (region EU recommended).
 2. **Run the migrations** — SQL editor → paste & run, in order:
-   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261202000006_social.sql`.
+   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261203000007_account_privacy.sql`.
    (Or with the CLI: `supabase link --project-ref … && supabase db push`.)
 3. **Sign-ups:** keep *Allow new users to sign up* **on** (Authentication → Sign In / Providers). New accounts are
    locked until the admin approves them. Turn *Confirm email* **off**: no e-mails
@@ -163,7 +168,7 @@ scripts/create-admin.mjs    one-time creation of the admin account on a fresh pr
    node scripts/create-admin.mjs
    ```
    (Without this, the very first account that signs up becomes the admin.)
-5. **Frontend env:** `cp .env.example .env.local` and fill in URL + anon key.
+5. **Frontend env:** `cp .env.example .env.local` and fill in URL + anon key, plus the operator details (`VITE_OPERATOR_*`, `VITE_DATA_REGION`) shown on `/impressum` and `/datenschutz`.
 6. **Run:** `npm install && npm run dev` (open on your phone via the LAN URL `npm run dev -- --host`).
 7. **AI suggestions (optional):** `supabase functions deploy suggest-word` and
    `supabase secrets set ANTHROPIC_API_KEY=sk-ant-…`. Without it, adding words works fully manually and the UI says AI is unavailable.

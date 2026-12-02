@@ -56,7 +56,7 @@ export function parseCsv(text: string): Record<string, string>[] {
 }
 
 export function download(filename: string, content: string, type = 'text/csv;charset=utf-8') {
-  const blob = new Blob(['﻿' + content], { type })
+  const blob = new Blob([(type.startsWith('text/csv') ? '\ufeff' : '') + content], { type })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url

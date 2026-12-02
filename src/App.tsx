@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './stores/auth'
 import { supabaseConfigured } from './lib/supabase'
 import { AppShell } from './components/layout/AppShell'
@@ -8,7 +8,10 @@ import { PageSkeleton } from './components/ui/States'
 import Login from './pages/Login'
 import SetupNeeded from './pages/SetupNeeded'
 import AccountStatus from './pages/AccountStatus'
+import NewPassword from './pages/NewPassword'
+import type { LegalPage } from './pages/Legal'
 
+const Legal = lazy(() => import('./pages/Legal'))
 const Home = lazy(() => import('./pages/Home'))
 const Learn = lazy(() => import('./pages/Learn'))
 const Flashcards = lazy(() => import('./pages/Flashcards'))
@@ -35,12 +38,20 @@ const Settings = lazy(() => import('./pages/Settings'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 
 export default function App() {
-  const { ready, session, me, error, init } = useAuth()
+  const { ready, session, me, prefs, error, init, loadPlayers } = useAuth()
+  const { pathname } = useLocation()
 
   useEffect(() => {
     void init()
   }, [init])
 
+  const legal = pathname.match(/^\/(impressum|datenschutz|nutzung)\/?$/)?.[1] as LegalPage | undefined
+  if (legal)
+    return (
+      <Suspense fallback={<PageSkeleton />}>
+        <Legal page={legal} />
+      </Suspense>
+    )
   if (!supabaseConfigured) return <SetupNeeded />
   if (!ready) return <PageSkeleton />
 
@@ -53,6 +64,8 @@ export default function App() {
         error ? <AccountStatus /> : <PageSkeleton />
       ) : me.status !== 'approved' ? (
         <AccountStatus />
+      ) : prefs?.must_change_password ? (
+        <NewPassword onDone={() => void loadPlayers()} />
       ) : (
         <Suspense fallback={<PageSkeleton />}>
           <Routes>

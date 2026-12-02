@@ -1,3 +1,4 @@
+import { tr, trServer } from '../lib/i18n'
 import { useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import clsx from 'clsx'
@@ -29,6 +30,7 @@ const ICON: Record<string, string> = {
   challenge: '🎯',
   stump: '🧩',
   report: '🚩',
+  password: '🔑',
 }
 
 export default function Notifications() {
@@ -65,25 +67,23 @@ export default function Notifications() {
 
   const todayStr = new Date().toDateString()
   const groups: { label: string; items: AppNotification[] }[] = [
-    { label: 'Today', items: data.filter((n) => new Date(n.created_at).toDateString() === todayStr) },
-    { label: 'Earlier', items: data.filter((n) => new Date(n.created_at).toDateString() !== todayStr) },
+    { label: tr('Today'), items: data.filter((n) => new Date(n.created_at).toDateString() === todayStr) },
+    { label: tr('Earlier'), items: data.filter((n) => new Date(n.created_at).toDateString() !== todayStr) },
   ].filter((g) => g.items.length)
 
   return (
     <div>
       <PageHeader
-        title="Notifications"
+        title={tr('Notifications')}
         back
         right={
           unreadIds.length > 0 && (
-            <Button size="sm" variant="ghost" icon={<CheckCheck className="size-4" />} onClick={() => void markRead(unreadIds)}>
-              Mark all read
-            </Button>
+            <Button size="sm" variant="ghost" icon={<CheckCheck className="size-4" />} onClick={() => void markRead(unreadIds)}>{tr('Mark all read')}</Button>
           )
         }
       />
       {data.length === 0 ? (
-        <EmptyState icon="🔔" title="All quiet" body="You'll hear here when friends play or add you, punishments happen or you unlock achievements." />
+        <EmptyState icon="🔔" title={tr('All quiet')} body={tr('You\'ll hear here when friends play or add you, punishments happen or you unlock achievements.')} />
       ) : (
         <div className="space-y-5">
           {groups.map((g) => (
@@ -101,11 +101,11 @@ export default function Notifications() {
                   >
                     <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-sunken text-xl">{ICON[n.kind] ?? '🔔'}</span>
                     <div className="min-w-0 flex-1">
-                      <div className="font-extrabold leading-snug">{n.title}</div>
-                      {n.body && <div className="text-sm font-semibold text-ink-soft">{n.body}</div>}
+                      <div className="font-extrabold leading-snug">{trServer(n.title)}</div>
+                      {n.body && <div className="text-sm font-semibold text-ink-soft">{trServer(n.body)}</div>}
                       <div className="mt-0.5 text-xs font-bold text-ink-faint">{timeAgo(n.created_at)}</div>
                     </div>
-                    {!n.read_at && <span className="mt-2 size-2.5 shrink-0 rounded-full bg-brand" aria-label="Unread" />}
+                    {!n.read_at && <span className="mt-2 size-2.5 shrink-0 rounded-full bg-brand" aria-label={tr('Unread')} />}
                   </button>
                 ))}
               </Card>

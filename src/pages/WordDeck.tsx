@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
@@ -29,11 +30,11 @@ export default function WordDeck() {
   return (
     <div className="flex min-h-dvh flex-col pb-safe pt-safe">
       <div className="flex items-center gap-2">
-        <IconButton label="Close" onClick={() => navigate('/')} className="-ml-2">
+        <IconButton label={tr('Close')} onClick={() => navigate('/')} className="-ml-2">
           <X className="size-7" />
         </IconButton>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-display text-lg font-extrabold">All words</div>
+          <div className="truncate font-display text-lg font-extrabold">{tr('All words')}</div>
           {word && <div className="text-xs font-bold text-ink-soft tabular">{index + 1} / {words.length}</div>}
         </div>
       </div>
@@ -43,7 +44,7 @@ export default function WordDeck() {
       ) : error && !data ? (
         <ErrorState message={error} onRetry={() => void reload()} />
       ) : !word ? (
-        <EmptyState icon="📭" title="No words yet" body="Words added by players show up here." action={<Button onClick={() => navigate('/vocabulary/add')}>Add words</Button>} />
+        <EmptyState icon="📭" title={tr('No words yet')} body={tr('Words added by players show up here.')} action={<Button onClick={() => navigate('/vocabulary/add')}>{tr('Add words')}</Button>} />
       ) : (
         <>
           <ProgressBar value={index + 1} max={words.length} className="mt-2" />
@@ -107,17 +108,17 @@ function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; is
           transition={{ type: 'spring', stiffness: 300, damping: 26 }}
         >
           <div className="my-auto py-4">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{word.word_type} · {word.level}</div>
+            <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(word.word_type)} · {word.level}</div>
             <div lang="de" className="mt-2 font-display font-extrabold leading-tight">
               {word.article && <div className={clsx('text-2xl', articleColor[word.article])}>{word.article}</div>}
               <div className={clsx('hyphens-auto break-words', longest > 18 ? 'text-2xl' : longest > 12 ? 'text-3xl' : 'text-4xl')}>{word.german}</div>
             </div>
-            {word.plural && <div className="mt-1 text-sm font-semibold text-ink-faint">Plural: {word.plural}</div>}
+            {word.plural && <div className="mt-1 text-sm font-semibold text-ink-faint">{tr('Plural: {0}', word.plural)}</div>}
             <div className="mt-3 break-words text-xl font-bold text-ink-soft">{word.english}</div>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => speak(withArticle(word))}
-              aria-label="Play pronunciation"
+              aria-label={tr('Play pronunciation')}
               className="mx-auto mt-5 grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand"
             >
               <Volume2 className="size-6" />
@@ -129,15 +130,15 @@ function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; is
               </div>
             )}
           </div>
-          <div className="truncate text-sm font-semibold text-ink-faint">Added by {addedBy}</div>
+          <div className="truncate text-sm font-semibold text-ink-faint">{tr('Added by {0}', addedBy)}</div>
         </motion.div>
       </div>
       <div className="mt-4">
         <WordSocial word={word} isMine={isMine} />
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 pb-4">
-        <Button variant="secondary" icon={<ChevronLeft className="size-5" />} disabled={!onPrev} onClick={() => go(1)}>Previous</Button>
-        <Button variant="secondary" icon={<ChevronRight className="size-5" />} disabled={!onNext} onClick={() => go(-1)}>Next</Button>
+        <Button variant="secondary" icon={<ChevronLeft className="size-5" />} disabled={!onPrev} onClick={() => go(1)}>{tr('Previous')}</Button>
+        <Button variant="secondary" icon={<ChevronRight className="size-5" />} disabled={!onNext} onClick={() => go(-1)}>{tr('Next')}</Button>
       </div>
     </div>
   )

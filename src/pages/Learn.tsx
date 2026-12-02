@@ -1,3 +1,4 @@
+import { locale, tr, trServer } from '../lib/i18n'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -26,27 +27,27 @@ const CAT_ICON: Record<string, string> = {
   leisure: '🎨', 'more nouns': '📦', verbs: '🏃', adjectives: '🎨', adverbs: '⏩', 'function words': '🔗', phrases: '💬', numbers: '🔢',
 }
 const COMMON_MODES = [
-  { mode: 'de_en', label: 'DE → EN' },
-  { mode: 'en_de', label: 'EN → DE' },
+  { mode: 'de_en', label: tr('DE → EN') },
+  { mode: 'en_de', label: tr('EN → DE') },
   { mode: 'article', label: 'der/die/das' },
-  { mode: 'listen', label: 'Listen' },
+  { mode: 'listen', label: tr('Listen') },
 ] as const
 
 export const FLASHCARD_MODES = [
-  { mode: 'de_en', title: 'German → English', icon: '🇩🇪', desc: 'Classic recall' },
-  { mode: 'en_de', title: 'English → German', icon: '🇬🇧', desc: 'Active recall' },
-  { mode: 'article', title: 'Der, die, das?', icon: '🎯', desc: 'Article guessing' },
-  { mode: 'fill_blank', title: 'Missing word', icon: '🧩', desc: 'Fill the gap' },
-  { mode: 'listen', title: 'Listen & identify', icon: '🎧', desc: 'Train your ear' },
-  { mode: 'sentence', title: 'Sentence completion', icon: '✍️', desc: 'Words in context' },
+  { mode: 'de_en', title: tr('German → English'), icon: '🇩🇪', desc: tr('Classic recall') },
+  { mode: 'en_de', title: tr('English → German'), icon: '🇬🇧', desc: tr('Active recall') },
+  { mode: 'article', title: tr('Der, die, das?'), icon: '🎯', desc: tr('Article guessing') },
+  { mode: 'fill_blank', title: tr('Missing word'), icon: '🧩', desc: tr('Fill the gap') },
+  { mode: 'listen', title: tr('Listen & identify'), icon: '🎧', desc: tr('Train your ear') },
+  { mode: 'sentence', title: tr('Sentence completion'), icon: '✍️', desc: tr('Words in context') },
 ] as const
 
 const SCOPES = [
-  { value: 'due', label: 'Due' },
-  { value: 'new', label: 'New' },
-  { value: 'difficult', label: 'Difficult' },
-  { value: 'favourites', label: 'Favourites' },
-  { value: 'all', label: 'All' },
+  { value: 'due', label: tr('Due') },
+  { value: 'new', label: tr('New') },
+  { value: 'difficult', label: tr('Difficult') },
+  { value: 'favourites', label: tr('Favourites') },
+  { value: 'all', label: tr('All') },
 ] as const
 
 type Scope = (typeof SCOPES)[number]['value']
@@ -80,7 +81,7 @@ export default function Learn() {
 
   return (
     <div>
-      <PageHeader title="Learn" subtitle={`Your level: ${prefs?.learning_level ?? 'A1'} · change it in Settings`} />
+      <PageHeader title={tr('Learn')} subtitle={tr('Your level: {0} · change it in Settings', prefs?.learning_level ?? 'A1')} />
 
       {/* Word of the day */}
       {wotd.loading ? (
@@ -90,8 +91,7 @@ export default function Learn() {
       ) : wotd.data ? (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mesh relative overflow-hidden rounded-[var(--radius-card)] p-5 shadow-card ring-1 ring-line/60">
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-brand">
-            <Sparkles className="size-4" /> Word of the day
-            <span className="ml-auto rounded-full bg-elev/70 px-2 py-0.5 text-ink-soft">{wotd.data.level}</span>
+            <Sparkles className="size-4" />{' '}{tr('Word of the day')}<span className="ml-auto rounded-full bg-elev/70 px-2 py-0.5 text-ink-soft">{wotd.data.level}</span>
           </div>
           <div className="mt-3 flex items-start gap-3">
             <div className="min-w-0 flex-1">
@@ -106,12 +106,12 @@ export default function Learn() {
               whileTap={{ scale: 0.9 }}
               onClick={() => speak(wotd.data!.article ? `${wotd.data!.article} ${wotd.data!.german}` : wotd.data!.german)}
               className="grid size-14 shrink-0 place-items-center rounded-2xl bg-elev text-brand shadow-card"
-              aria-label="Pronounce word of the day"
+              aria-label={tr('Pronounce word of the day')}
             >
               <Volume2 className="size-7" />
             </motion.button>
           </div>
-          {wotd.data.plural && <div className="mt-2 text-sm font-bold text-ink-soft">Plural: die {wotd.data.plural}</div>}
+          {wotd.data.plural && <div className="mt-2 text-sm font-bold text-ink-soft">{tr('Plural: die {0}', wotd.data.plural)}</div>}
           {wotd.data.example_de && (
             <button onClick={() => speak(wotd.data!.example_de!)} className="mt-3 block w-full rounded-2xl bg-elev/70 p-3 text-left">
               <div className="font-bold">„{wotd.data.example_de}“</div>
@@ -120,7 +120,7 @@ export default function Learn() {
           )}
         </motion.div>
       ) : (
-        <EmptyState icon="📭" title="No word of the day yet" body="Add some vocabulary first." />
+        <EmptyState icon="📭" title={tr('No word of the day yet')} body={tr('Add some vocabulary first.')} />
       )}
 
       {/* Revision CTA */}
@@ -133,26 +133,26 @@ export default function Learn() {
           </Ring>
         )}
         <div className="min-w-0 flex-1">
-          <div className="font-display text-lg font-extrabold">Daily revision</div>
+          <div className="font-display text-lg font-extrabold">{tr('Daily revision')}</div>
           <div className="text-sm font-semibold text-ink-soft">
             {due.error
-              ? 'Could not load your queue'
+              ? tr('Could not load your queue')
               : dueCount + newCount === 0
-                ? 'Only your own words — add some first'
-                : `${dueCount} due · ${newCount} not yet studied`}
+                ? tr('Only your own words — add some first')
+                : tr('{0} due · {1} not yet studied', dueCount, newCount)}
           </div>
         </div>
         {dueCount + newCount === 0 && !due.loading ? (
-          <Button size="md" variant="secondary" onClick={() => navigate('/vocabulary/add')}>Add</Button>
+          <Button size="md" variant="secondary" onClick={() => navigate('/vocabulary/add')}>{tr('Add')}</Button>
         ) : (
           <Button size="md" icon={<ArrowRight className="size-5" />} onClick={() => navigate(`/learn/flashcards?mode=de_en&scope=${dueCount ? 'due' : 'new'}`)} disabled={due.loading}>
-            {dueCount ? 'Start' : 'Learn'}
+            {dueCount ? tr('Start') : tr('Learn')}
           </Button>
         )}
       </Card>
 
       {/* Daily challenges */}
-      <SectionTitle>Daily challenges</SectionTitle>
+      <SectionTitle>{tr('Daily challenges')}</SectionTitle>
       {challenges.loading ? (
         <div className="space-y-2">
           {[0, 1, 2].map((i) => (
@@ -162,7 +162,7 @@ export default function Learn() {
       ) : challenges.error ? (
         <ErrorState message={challenges.error} onRetry={() => void challenges.reload()} />
       ) : !challenges.data?.length ? (
-        <p className="px-1 text-sm font-semibold text-ink-soft">No challenges today.</p>
+        <p className="px-1 text-sm font-semibold text-ink-soft">{tr('No challenges today.')}</p>
       ) : (
         <div className="space-y-2">
           {challenges.data.map((c) => (
@@ -172,7 +172,7 @@ export default function Learn() {
       )}
 
       {/* Flashcard modes */}
-      <SectionTitle>Your words · flashcards</SectionTitle>
+      <SectionTitle>{tr('Your words · flashcards')}</SectionTitle>
       <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
         {SCOPES.map((s) => (
           <Chip key={s.value} active={scope === s.value} onClick={() => setScope(s.value)}>
@@ -195,26 +195,24 @@ export default function Learn() {
       </div>
 
       {/* Flagged words */}
-      <SectionTitle>🚩 Flagged words</SectionTitle>
+      <SectionTitle>{tr('🚩 Flagged words')}</SectionTitle>
       <Card className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <div className="font-extrabold">{flaggedCount} common {flaggedCount === 1 ? 'word' : 'words'}</div>
-          <div className="text-sm font-semibold text-ink-soft">{flaggedCount ? 'They also come back more often in your decks' : 'Tap the flag on a common word to keep it here'}</div>
+          <div className="font-extrabold">{tr('{0} common {1}', flaggedCount, flaggedCount === 1 ? 'word' : 'words')}</div>
+          <div className="text-sm font-semibold text-ink-soft">{flaggedCount ? tr('They also come back more often in your decks') : tr('Tap the flag on a common word to keep it here')}</div>
         </div>
         {flaggedCount > 0 && (
-          <Button size="sm" onClick={() => navigate('/learn/flashcards?source=common&flagged=1&mode=de_en')}>Practise</Button>
+          <Button size="sm" onClick={() => navigate('/learn/flashcards?source=common&flagged=1&mode=de_en')}>{tr('Practise')}</Button>
         )}
       </Card>
 
       {/* Built-in common words: learning only */}
-      <SectionTitle action={<Link to="/learn/words" className="text-sm font-extrabold text-brand">Browse all</Link>}>Common German words</SectionTitle>
-      <p className="-mt-1 mb-3 px-1 text-xs font-bold text-ink-faint">
-        {COMMON_WORDS.length.toLocaleString()} built-in words · learning only, never in the duel or scores · progress saved on this device
-      </p>
+      <SectionTitle action={<Link to="/learn/words" className="text-sm font-extrabold text-brand">{tr('Browse all')}</Link>}>{tr('Common German words')}</SectionTitle>
+      <p className="-mt-1 mb-3 px-1 text-xs font-bold text-ink-faint">{tr('{0} built-in words · learning only, never in the duel or scores · progress saved on this device', COMMON_WORDS.length.toLocaleString(locale))}</p>
       <div className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
         {(['A1', 'A2', 'B1', 'B2', 'C1', 'all'] as const).map((l) => (
           <Chip key={l} active={commonLevel === l} onClick={() => setCommonLevel(l)}>
-            {l === 'all' ? 'All levels' : l}
+            {l === 'all' ? tr('All levels') : l}
           </Chip>
         ))}
       </div>
@@ -225,18 +223,26 @@ export default function Learn() {
           </Chip>
         ))}
       </div>
+      <Link to={`/learn/flashcards?source=common&mode=${commonMode}&level=${commonLevel}`} className="mb-3 block">
+        <Card interactive className="flex items-center gap-3 bg-brand-soft">
+          <span className="text-2xl">🃏</span>
+          <div className="min-w-0 flex-1">
+            <div className="font-extrabold">{tr('All topics')} · {commonLevel === 'all' ? tr('All levels') : commonLevel}</div>
+            <div className="text-sm font-semibold text-ink-soft">{tr('{0} flashcards, 20 per round', catStats.reduce((n, c) => n + c.total, 0).toLocaleString(locale))}</div>
+          </div>
+          <ChevronRight className="size-5 text-ink-faint" />
+        </Card>
+      </Link>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {(allTopics ? catStats : catStats.slice(0, 6)).map((c) => (
           <Link key={c.cat} to={`/learn/flashcards?source=common&mode=${commonMode}&level=${commonLevel}&cat=${encodeURIComponent(c.cat)}`} className="block">
             <Card interactive className="h-full !p-3">
               <div className="flex items-center justify-between">
                 <span className="text-2xl">{CAT_ICON[c.cat] ?? '📘'}</span>
-                {c.due > 0 && <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-extrabold text-brand">{c.due} due</span>}
+                {c.due > 0 && <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-extrabold text-brand">{tr('{0} due', c.due)}</span>}
               </div>
-              <div className="mt-1 font-extrabold capitalize leading-tight">{c.cat}</div>
-              <div className="text-xs font-semibold text-ink-soft tabular">
-                {c.seen}/{c.total} seen
-              </div>
+              <div className="mt-1 font-extrabold capitalize leading-tight">{tr(c.cat)}</div>
+              <div className="text-xs font-semibold text-ink-soft tabular">{tr('{0}/{1} seen', c.seen, c.total)}</div>
               <ProgressBar value={c.seen} max={c.total} tone="good" height="h-1.5" className="mt-1.5" />
             </Card>
           </Link>
@@ -244,7 +250,7 @@ export default function Learn() {
       </div>
       {catStats.length > 6 && (
         <Button className="mt-3" variant="secondary" block onClick={() => setAllTopics((v) => !v)}>
-          {allTopics ? 'Show fewer topics' : `Show all ${catStats.length} topics`}
+          {allTopics ? tr('Show fewer topics') : tr('Show all {0} topics', catStats.length)}
         </Button>
       )}
       <Link to="/learn/words" className="mt-3 block">
@@ -253,21 +259,21 @@ export default function Learn() {
             <BookMarked className="size-6" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-extrabold">Dictionary</div>
-            <div className="truncate text-sm font-semibold text-ink-soft">Search & listen to all built-in words</div>
+            <div className="font-extrabold">{tr('Dictionary')}</div>
+            <div className="truncate text-sm font-semibold text-ink-soft">{tr('Search & listen to all built-in words')}</div>
           </div>
           <ChevronRight className="size-5 text-ink-faint" />
         </Card>
       </Link>
 
       {/* Practice */}
-      <SectionTitle>Practice</SectionTitle>
+      <SectionTitle>{tr('Practice')}</SectionTitle>
       <div className="space-y-3">
-        <PracticeLink to="/learn/flashcards?mode=de_en&scope=difficult" icon={<Flag className="size-6" />} tone="bg-bad-soft text-bad" title="Difficult words" desc="Your words you often get wrong" />
-        <PracticeLink to="/learn/grammar" icon={<Brain className="size-6" />} tone="bg-brand-soft text-brand" title="Grammar challenges" desc="Articles, cases, word order, Konjunktiv…" />
-        <PracticeLink to="/learn/sentences" icon={<Puzzle className="size-6" />} tone="bg-p1-soft text-p1" title="Sentence builder" desc="Build German sentences from English" />
-        <PracticeLink to="/learn/speaking" icon={<Mic className="size-6" />} tone="bg-p2-soft text-p2" title="Speaking practice" desc="Read aloud and check your pronunciation" />
-        <PracticeLink to="/learn/flashcards?mode=listen&scope=all" icon={<Ear className="size-6" />} tone="bg-good-soft text-good" title="Listening drill" desc="Hear your words, recognise them" />
+        <PracticeLink to="/learn/flashcards?mode=de_en&scope=difficult" icon={<Flag className="size-6" />} tone="bg-bad-soft text-bad" title={tr('Difficult words')} desc={tr('Your words you often get wrong')} />
+        <PracticeLink to="/learn/grammar" icon={<Brain className="size-6" />} tone="bg-brand-soft text-brand" title={tr('Grammar challenges')} desc={tr('Articles, cases, word order, Konjunktiv…')} />
+        <PracticeLink to="/learn/sentences" icon={<Puzzle className="size-6" />} tone="bg-p1-soft text-p1" title={tr('Sentence builder')} desc={tr('Build German sentences from English')} />
+        <PracticeLink to="/learn/speaking" icon={<Mic className="size-6" />} tone="bg-p2-soft text-p2" title={tr('Speaking practice')} desc={tr('Read aloud and check your pronunciation')} />
+        <PracticeLink to="/learn/flashcards?mode=listen&scope=all" icon={<Ear className="size-6" />} tone="bg-good-soft text-good" title={tr('Listening drill')} desc={tr('Hear your words, recognise them')} />
       </div>
     </div>
   )
@@ -295,10 +301,10 @@ function ChallengeRow({ c, onClaimed }: { c: DailyChallenge; onClaimed: () => vo
     setClaiming(true)
     try {
       const xp = await api.claimChallenge(c.key)
-      toast({ title: `+${xp} XP`, body: `${c.icon} ${c.title}`, tone: 'xp' })
+      toast({ title: tr('+{0} XP', xp), body: `${c.icon} ${trServer(c.title)}`, tone: 'xp' })
       onClaimed()
     } catch (e) {
-      toast({ title: 'Could not claim', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Could not claim'), body: errorMessage(e), tone: 'error' })
     } finally {
       setClaiming(false)
     }
@@ -308,8 +314,8 @@ function ChallengeRow({ c, onClaimed }: { c: DailyChallenge; onClaimed: () => vo
       <div className="text-2xl">{c.icon}</div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate font-extrabold">{c.title}</span>
-          <span className="shrink-0 text-xs font-extrabold text-gold">+{c.xp_reward} XP</span>
+          <span className="truncate font-extrabold">{trServer(c.title)}</span>
+          <span className="shrink-0 text-xs font-extrabold text-gold">{tr('+{0} XP', c.xp_reward)}</span>
         </div>
         <div className="mt-1.5 flex items-center gap-2">
           <ProgressBar value={c.progress} max={c.target} tone={complete ? 'good' : 'brand'} height="h-2" />
@@ -319,13 +325,11 @@ function ChallengeRow({ c, onClaimed }: { c: DailyChallenge; onClaimed: () => vo
         </div>
       </div>
       {c.claimed ? (
-        <div className="grid size-10 place-items-center rounded-full bg-good-soft text-good" aria-label="Claimed">
+        <div className="grid size-10 place-items-center rounded-full bg-good-soft text-good" aria-label={tr('Claimed')}>
           <Check className="size-5" strokeWidth={3} />
         </div>
       ) : complete ? (
-        <Button size="sm" variant="gold" loading={claiming} onClick={() => void claim()}>
-          Claim
-        </Button>
+        <Button size="sm" variant="gold" loading={claiming} onClick={() => void claim()}>{tr('Claim')}</Button>
       ) : null}
     </Card>
   )

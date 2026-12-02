@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -90,17 +91,13 @@ export default function SentenceBuilder() {
   if (!round) {
     return (
       <div>
-        <PageHeader title="Sentence builder" subtitle="Word order, cases, conjugation" back="/learn" />
+        <PageHeader title={tr('Sentence builder')} subtitle={tr('Word order, cases, conjugation')} back="/learn" />
         <Card>
-          <div className="mb-2 text-sm font-extrabold text-ink-soft">Level</div>
+          <div className="mb-2 text-sm font-extrabold text-ink-soft">{tr('Level')}</div>
           <Segmented value={level} onChange={setLevel} options={LEVELS.map((l) => ({ value: l, label: l === 'B2' ? 'B2+' : l }))} />
-          <p className="mt-4 text-sm font-semibold text-ink-soft">
-            You'll see an English sentence. Tap the German words in the right order — watch out for decoy words!
-          </p>
+          <p className="mt-4 text-sm font-semibold text-ink-soft">{tr('You\'ll see an English sentence. Tap the German words in the right order — watch out for decoy words!')}</p>
         </Card>
-        <Button block size="lg" className="mt-6" onClick={start}>
-          Start {ROUND} sentences
-        </Button>
+        <Button block size="lg" className="mt-6" onClick={start}>{tr('Start {0} sentences', ROUND)}</Button>
       </div>
     )
   }
@@ -108,8 +105,8 @@ export default function SentenceBuilder() {
   if (!round.length) {
     return (
       <div>
-        <PageHeader title="Sentence builder" back="/learn" />
-        <EmptyState icon="🧩" title="No sentences for this level" action={<Button onClick={() => setRound(null)}>Pick another level</Button>} />
+        <PageHeader title={tr('Sentence builder')} back="/learn" />
+        <EmptyState icon="🧩" title={tr('No sentences for this level')} action={<Button onClick={() => setRound(null)}>{tr('Pick another level')}</Button>} />
       </div>
     )
   }
@@ -117,22 +114,18 @@ export default function SentenceBuilder() {
   if (!item) {
     return (
       <div>
-        <PageHeader title="Round complete" back="/learn" />
+        <PageHeader title={tr('Round complete')} back="/learn" />
         {score >= round.length - 1 && <Confetti />}
         <Card className="text-center">
           <div className="text-6xl">{score === round.length ? '🏆' : score >= round.length / 2 ? '🎉' : '💪'}</div>
           <div className="mt-2 font-display text-4xl font-extrabold tabular">
             {score}/{round.length}
           </div>
-          <div className="font-bold text-ink-soft">{xp > 0 ? `+${xp} XP earned` : 'Practice logged'}</div>
+          <div className="font-bold text-ink-soft">{xp > 0 ? tr('+{0} XP earned', xp) : tr('Practice logged')}</div>
         </Card>
         <div className="mt-6 space-y-3">
-          <Button block size="lg" onClick={start}>
-            Another round
-          </Button>
-          <Button block size="lg" variant="secondary" onClick={() => navigate('/learn')}>
-            Back to Learn
-          </Button>
+          <Button block size="lg" onClick={start}>{tr('Another round')}</Button>
+          <Button block size="lg" variant="secondary" onClick={() => navigate('/learn')}>{tr('Back to Learn')}</Button>
         </div>
       </div>
     )
@@ -140,11 +133,11 @@ export default function SentenceBuilder() {
 
   return (
     <div className="flex min-h-[calc(100dvh-8rem)] flex-col">
-      <PageHeader title="Sentence builder" subtitle={`${item.level} · ${item.focus}`} back="/learn" right={<span className="font-bold tabular text-ink-soft">{i + 1}/{round.length}</span>} />
+      <PageHeader title={tr('Sentence builder')} subtitle={`${item.level} · ${item.focus}`} back="/learn" right={<span className="font-bold tabular text-ink-soft">{i + 1}/{round.length}</span>} />
       <ProgressBar value={i} max={round.length} />
 
       <motion.div key={item.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="mt-6 flex-1">
-        <div className="text-xs font-extrabold uppercase tracking-wider text-brand">Translate</div>
+        <div className="text-xs font-extrabold uppercase tracking-wider text-brand">{tr('Translate')}</div>
         <p className="mt-1 font-display text-2xl font-extrabold leading-snug">{item.english}</p>
 
         <div
@@ -153,7 +146,7 @@ export default function SentenceBuilder() {
             result === null ? 'border-line' : result ? 'border-good bg-good-soft' : 'border-bad bg-bad-soft',
           )}
         >
-          {picked.length === 0 && <span className="self-center font-semibold text-ink-faint">Tap words to build the sentence…</span>}
+          {picked.length === 0 && <span className="self-center font-semibold text-ink-faint">{tr('Tap words to build the sentence…')}</span>}
           {picked.map((id) => {
             const t = tokens.find((x) => x.id === id)!
             return (
@@ -195,12 +188,10 @@ export default function SentenceBuilder() {
 
         {result === null && (
           <div className="mt-6 flex gap-2">
-            <Button variant="secondary" size="lg" aria-label="Undo" disabled={!picked.length} onClick={() => setPicked((p) => p.slice(0, -1))}>
+            <Button variant="secondary" size="lg" aria-label={tr('Undo')} disabled={!picked.length} onClick={() => setPicked((p) => p.slice(0, -1))}>
               <Delete className="size-5" />
             </Button>
-            <Button block size="lg" disabled={picked.length < 2} onClick={check}>
-              Check
-            </Button>
+            <Button block size="lg" disabled={picked.length < 2} onClick={check}>{tr('Check')}</Button>
           </div>
         )}
       </motion.div>
@@ -213,16 +204,16 @@ export default function SentenceBuilder() {
                 {result ? <Check className="size-5" strokeWidth={3} /> : <X className="size-5" strokeWidth={3} />}
               </div>
               <div className="min-w-0 flex-1">
-                <div className={clsx('font-display text-xl font-extrabold', result ? 'text-good' : 'text-bad')}>{result ? 'Perfekt!' : 'Correct sentence:'}</div>
+                <div className={clsx('font-display text-xl font-extrabold', result ? 'text-good' : 'text-bad')}>{result ? tr('Perfekt!') : tr('Correct sentence:')}</div>
                 <button onClick={() => speak(item.german)} className="mt-0.5 flex items-start gap-1.5 text-left font-bold">
                   <Volume2 className="mt-1 size-4 shrink-0 text-brand" />
                   {item.german}
                 </button>
-                {!!item.alternatives?.length && <div className="mt-1 text-sm font-semibold text-ink-soft">Also correct: {item.alternatives.join(' · ')}</div>}
+                {!!item.alternatives?.length && <div className="mt-1 text-sm font-semibold text-ink-soft">{tr('Also correct: {0}', item.alternatives.join(' · '))}</div>}
               </div>
             </div>
             <Button block size="lg" className="mt-4" variant={result ? 'good' : 'danger'} onClick={next} autoFocus>
-              {i + 1 >= round.length ? 'See results' : 'Continue'}
+              {i + 1 >= round.length ? tr('See results') : tr('Continue')}
             </Button>
           </motion.div>
         )}

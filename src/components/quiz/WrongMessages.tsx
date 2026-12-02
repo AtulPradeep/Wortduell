@@ -1,3 +1,4 @@
+import { tr } from '../../lib/i18n'
 import { useState } from 'react'
 import { Check } from 'lucide-react'
 import clsx from 'clsx'
@@ -7,7 +8,7 @@ import { toast } from '../../stores/ui'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Field'
 
-const QUICK = ['I knew it! 😤', 'Typo! 🙈', 'Too fast ⚡', 'Never heard of it 🤷', 'Good one 👏']
+const QUICK = [tr('I knew it! 😤'), tr('Typo! 🙈'), tr('Too fast ⚡'), tr('Never heard of it 🤷'), tr('Good one 👏')]
 
 export interface WrongAnswer {
   position: number
@@ -22,8 +23,8 @@ export function WrongMessages({ kind, refId, items }: { kind: 'duel' | 'challeng
   if (!items.length) return null
   return (
     <section className="w-full text-left">
-      <h2 className="px-1 font-display text-lg font-extrabold">What happened here?</h2>
-      <p className="mb-3 px-1 text-sm font-semibold text-ink-soft">Leave a message on the ones you missed. Your friends will see it.</p>
+      <h2 className="px-1 font-display text-lg font-extrabold">{tr('What happened here?')}</h2>
+      <p className="mb-3 px-1 text-sm font-semibold text-ink-soft">{tr('Leave a message on the ones you missed. Your friends will see it.')}</p>
       <div className="space-y-3">
         {items.map((it) => (
           <WrongRow key={it.position} kind={kind} refId={refId} item={it} />
@@ -45,7 +46,7 @@ function WrongRow({ kind, refId, item }: { kind: 'duel' | 'challenge'; refId: st
       await api.setAnswerMessage(kind, refId, item.position, message)
       setSaved(message)
     } catch (e) {
-      toast({ title: 'Could not save message', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Could not save message'), body: errorMessage(e), tone: 'error' })
     } finally {
       setBusy(false)
     }
@@ -54,7 +55,7 @@ function WrongRow({ kind, refId, item }: { kind: 'duel' | 'challenge'; refId: st
   return (
     <div className="rounded-2xl bg-elev p-4 shadow-card ring-1 ring-line/60">
       <div className="break-words font-bold">{item.prompt}</div>
-      <div className="mt-1 break-words text-sm font-bold text-bad">✗ {item.given || 'No answer'}</div>
+      <div className="mt-1 break-words text-sm font-bold text-bad">✗ {item.given || tr('No answer')}</div>
       <div className="break-words text-sm font-bold text-good">✓ {item.correct}</div>
       <div className="mt-3 flex flex-wrap gap-2">
         {QUICK.map((m) => (
@@ -76,12 +77,12 @@ function WrongRow({ kind, refId, item }: { kind: 'duel' | 'challenge'; refId: st
           if (text.trim()) void save(text.trim())
         }}
       >
-        <Input value={text} onChange={(e) => setText(e.target.value)} maxLength={80} placeholder="Or write your own…" aria-label="Your message" />
-        <Button type="submit" variant="secondary" loading={busy} disabled={!text.trim() || saved === text.trim()} aria-label="Save message">
+        <Input value={text} onChange={(e) => setText(e.target.value)} maxLength={80} placeholder={tr('Or write your own…')} aria-label={tr('Your message')} />
+        <Button type="submit" variant="secondary" loading={busy} disabled={!text.trim() || saved === text.trim()} aria-label={tr('Save message')}>
           <Check className="size-5" />
         </Button>
       </form>
-      {saved && <p className="mt-2 text-xs font-bold text-good">Saved: “{saved}”</p>}
+      {saved && <p className="mt-2 text-xs font-bold text-good">{tr('Saved: “{0}”', saved)}</p>}
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -97,15 +98,13 @@ export default function Grammar() {
   if (!round) {
     return (
       <div>
-        <PageHeader title="Grammar" subtitle="Short challenges, A1 → C1" back="/learn" />
+        <PageHeader title={tr('Grammar')} subtitle={tr('Short challenges, A1 → C1')} back="/learn" />
         <Card>
-          <div className="mb-2 text-sm font-extrabold text-ink-soft">Level</div>
+          <div className="mb-2 text-sm font-extrabold text-ink-soft">{tr('Level')}</div>
           <Segmented value={level} onChange={(v) => { setLevel(v); setTopic(null) }} options={LEVELS.map((l) => ({ value: l, label: l }))} />
-          <div className="mb-2 mt-5 text-sm font-extrabold text-ink-soft">Topic</div>
+          <div className="mb-2 mt-5 text-sm font-extrabold text-ink-soft">{tr('Topic')}</div>
           <div className="flex flex-wrap gap-2">
-            <Chip active={!topic} onClick={() => setTopic(null)}>
-              Mixed
-            </Chip>
+            <Chip active={!topic} onClick={() => setTopic(null)}>{tr('Mixed')}</Chip>
             {topics.map((t) => (
               <Chip key={t} active={topic === t} onClick={() => setTopic(t)}>
                 {t}
@@ -114,11 +113,9 @@ export default function Grammar() {
           </div>
         </Card>
         <div className="mt-6">
-          <Button block size="lg" onClick={start}>
-            Start {ROUND} questions
-          </Button>
+          <Button block size="lg" onClick={start}>{tr('Start {0} questions', ROUND)}</Button>
         </div>
-        <p className="mt-3 text-center text-xs font-semibold text-ink-faint">+2 XP per correct answer (up to 40 XP a day). Counts toward the daily grammar challenge.</p>
+        <p className="mt-3 text-center text-xs font-semibold text-ink-faint">{tr('+2 XP per correct answer (up to 40 XP a day). Counts toward the daily grammar challenge.')}</p>
       </div>
     )
   }
@@ -126,8 +123,8 @@ export default function Grammar() {
   if (!round.length) {
     return (
       <div>
-        <PageHeader title="Grammar" back="/learn" />
-        <EmptyState icon="🧠" title="No exercises for this filter" action={<Button onClick={() => setRound(null)}>Change filter</Button>} />
+        <PageHeader title={tr('Grammar')} back="/learn" />
+        <EmptyState icon="🧠" title={tr('No exercises for this filter')} action={<Button onClick={() => setRound(null)}>{tr('Change filter')}</Button>} />
       </div>
     )
   }
@@ -138,23 +135,23 @@ export default function Grammar() {
     const mistakes = answers.filter((a) => !a.correct)
     return (
       <div>
-        <PageHeader title="Round complete" back="/learn" />
+        <PageHeader title={tr('Round complete')} back="/learn" />
         {score >= 8 && <Confetti />}
         <Card className="text-center">
           <div className="text-6xl">{score === round.length ? '🧠' : score >= 7 ? '🎉' : '💪'}</div>
           <div className="mt-2 font-display text-4xl font-extrabold tabular">
             {score}/{round.length}
           </div>
-          <div className="font-bold text-ink-soft">{xpGained > 0 ? `+${xpGained} XP earned` : 'Daily grammar XP cap reached — still counts as practice!'}</div>
+          <div className="font-bold text-ink-soft">{xpGained > 0 ? tr('+{0} XP earned', xpGained) : tr('Daily grammar XP cap reached — still counts as practice!')}</div>
         </Card>
         {mistakes.length > 0 && (
           <>
-            <h2 className="mb-2 mt-6 px-1 font-display text-lg font-extrabold">Review your mistakes</h2>
+            <h2 className="mb-2 mt-6 px-1 font-display text-lg font-extrabold">{tr('Review your mistakes')}</h2>
             <div className="space-y-2">
               {mistakes.map((m) => (
                 <Card key={m.ex.id} className="py-3">
                   <div className="font-bold">{m.ex.prompt.replace('___', `[${m.ex.answer}]`)}</div>
-                  <div className="mt-1 text-sm font-semibold text-bad">You chose: {m.picked}</div>
+                  <div className="mt-1 text-sm font-semibold text-bad">{tr('You chose: {0}', m.picked)}</div>
                   <div className="text-sm font-semibold text-ink-soft">{m.ex.explanation}</div>
                 </Card>
               ))}
@@ -162,15 +159,9 @@ export default function Grammar() {
           </>
         )}
         <div className="mt-6 space-y-3">
-          <Button block size="lg" onClick={start}>
-            Another round
-          </Button>
-          <Button block size="lg" variant="secondary" onClick={() => setRound(null)}>
-            Change level / topic
-          </Button>
-          <Button block variant="ghost" onClick={() => navigate('/learn')}>
-            Back to Learn
-          </Button>
+          <Button block size="lg" onClick={start}>{tr('Another round')}</Button>
+          <Button block size="lg" variant="secondary" onClick={() => setRound(null)}>{tr('Change level / topic')}</Button>
+          <Button block variant="ghost" onClick={() => navigate('/learn')}>{tr('Back to Learn')}</Button>
         </div>
       </div>
     )
@@ -183,7 +174,7 @@ export default function Grammar() {
 
   return (
     <div className="flex min-h-[calc(100dvh-8rem)] flex-col">
-      <PageHeader title="Grammar" subtitle={`${ex.level} · ${ex.topic}`} back="/learn" right={<span className="font-bold tabular text-ink-soft">{i + 1}/{round.length}</span>} />
+      <PageHeader title={tr('Grammar')} subtitle={`${ex.level} · ${ex.topic}`} back="/learn" right={<span className="font-bold tabular text-ink-soft">{i + 1}/{round.length}</span>} />
       <ProgressBar value={i} max={round.length} />
       <motion.div key={ex.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="mt-8 flex-1">
         <p className="font-display text-3xl font-extrabold leading-snug">
@@ -230,13 +221,13 @@ export default function Grammar() {
                 {correct ? <Check className="size-5" strokeWidth={3} /> : <X className="size-5" strokeWidth={3} />}
               </div>
               <div className="min-w-0 flex-1">
-                <div className={clsx('font-display text-xl font-extrabold', correct ? 'text-good' : 'text-bad')}>{correct ? 'Richtig!' : `Answer: ${ex.answer}`}</div>
+                <div className={clsx('font-display text-xl font-extrabold', correct ? 'text-good' : 'text-bad')}>{correct ? tr('Richtig!') : tr('Answer: {0}', ex.answer)}</div>
                 <div className="text-sm font-semibold text-ink-soft">{ex.explanation}</div>
               </div>
-              {lastXp > 0 && <div className="font-display font-extrabold text-gold">+{lastXp} XP</div>}
+              {lastXp > 0 && <div className="font-display font-extrabold text-gold">{tr('+{0} XP', lastXp)}</div>}
             </div>
             <Button block size="lg" className="mt-4" variant={correct ? 'good' : 'danger'} onClick={next} autoFocus>
-              {i + 1 >= round.length ? 'See results' : 'Continue'}
+              {i + 1 >= round.length ? tr('See results') : tr('Continue')}
             </Button>
           </motion.div>
         )}

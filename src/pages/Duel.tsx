@@ -1,3 +1,4 @@
+import { tr, trServer } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -17,12 +18,12 @@ import { Confetti } from '../components/ui/Confetti'
 import { EmptyState, ErrorState, PageSkeleton, Skeleton } from '../components/ui/States'
 
 const REASON: Record<string, string> = {
-  score: 'Decided by score',
-  time: 'Same score — decided by time',
-  draw: 'Shared first place — same score and time',
-  forfeit: 'Decided by forfeit (not played before midnight)',
-  alone: 'Nobody else in your circle played',
-  nobody: 'Nobody in your circle played',
+  score: tr('Decided by score'),
+  time: tr('Same score — decided by time'),
+  draw: tr('Shared first place — same score and time'),
+  forfeit: tr('Decided by forfeit (not played before midnight)'),
+  alone: tr('Nobody else in your circle played'),
+  nobody: tr('Nobody in your circle played'),
 }
 
 export default function Duel() {
@@ -39,23 +40,23 @@ export default function Duel() {
 
   const notEnoughView = (count: number | null, min: number) => (
     <div>
-      <PageHeader title="Daily Duel" />
+      <PageHeader title={tr('Daily Duel')} />
       <EmptyState
         icon="📚"
-        title="Add words to unlock the duel"
-        body={`The duel only tests words added by players. ${count !== null ? `There are ${count} so far — ` : ''}at least ${min} are needed to start dueling.`}
-        action={<Button onClick={() => navigate('/vocabulary/add')}>Add words</Button>}
+        title={tr('Add words to unlock the duel')}
+        body={tr('The duel only tests words added by players. {0}at least {1} are needed to start dueling.', count !== null ? tr('There are {0} so far — ', count) : '', min)}
+        action={<Button onClick={() => navigate('/vocabulary/add')}>{tr('Add words')}</Button>}
       />
     </div>
   )
 
   if (state.loading && !state.data) return <PageSkeleton />
   if (state.error && !state.data) {
-    const m = state.error.match(/at least (\d+) words/i)
+    const m = state.error.match(/(?:at least|mindestens) (\d+) (?:words|Wörter)/i)
     if (m) return notEnoughView(null, Number(m[1]))
     return (
       <div>
-        <PageHeader title="Daily Duel" />
+        <PageHeader title={tr('Daily Duel')} />
         <ErrorState message={state.error} onRetry={() => void state.reload()} />
       </div>
     )
@@ -70,13 +71,13 @@ export default function Duel() {
   return (
     <div>
       {won && <Confetti />}
-      <PageHeader title="Daily Duel" subtitle={formatDate(s.quiz_date, { weekday: 'long', day: 'numeric', month: 'long' })} />
+      <PageHeader title={tr('Daily Duel')} subtitle={formatDate(s.quiz_date, { weekday: 'long', day: 'numeric', month: 'long' })} />
 
       {s.friend_count === 0 && (
         <Link to="/friends" className="mb-3 flex items-center gap-3 rounded-2xl bg-brand-soft px-4 py-3 ring-1 ring-brand/30">
           <UserPlus className="size-6 shrink-0 text-brand" />
-          <div className="min-w-0 flex-1 text-sm font-bold">No friends yet — you can still play, but results only count against friends.</div>
-          <span className="text-sm font-extrabold text-brand">Add</span>
+          <div className="min-w-0 flex-1 text-sm font-bold">{tr('No friends yet — you can still play, but results only count against friends.')}</div>
+          <span className="text-sm font-extrabold text-brand">{tr('Add')}</span>
         </Link>
       )}
 
@@ -86,20 +87,16 @@ export default function Duel() {
         <Card className="p-5 text-center">
           <Hourglass className="mx-auto size-10 text-brand" />
           <h2 className="mt-2 font-display text-2xl font-extrabold">
-            {friends.length ? `Waiting for ${waitingFor} of ${friends.length} friend${friends.length === 1 ? '' : 's'}` : 'Result pending'}
+            {friends.length ? tr('Waiting for {0} of {1} friend{2}', waitingFor, friends.length, friends.length === 1 ? '' : 's') : tr('Result pending')}
           </h2>
-          <p className="mt-1 font-semibold text-ink-soft">Your result is decided once all friends played — or at midnight.</p>
+          <p className="mt-1 font-semibold text-ink-soft">{tr('Your result is decided once all friends played — or at midnight.')}</p>
           <div className="mt-4 inline-flex items-baseline gap-2 rounded-2xl bg-sunken px-5 py-3">
             <span className="font-display text-4xl font-extrabold tabular">{s.me.score}</span>
-            <span className="font-bold text-ink-soft">
-              pts · {s.me.correct}/{s.total_questions} · {formatDuration(s.me.duration_ms)}
-            </span>
+            <span className="font-bold text-ink-soft">{tr('pts · {0}/{1} · {2}', s.me.correct, s.total_questions, formatDuration(s.me.duration_ms))}</span>
           </div>
           <Countdown deadline={s.deadline} />
           <ReviewToggle quizId={s.quiz_id} />
-          <Button className="mt-3" variant="secondary" icon={<RotateCcw className="size-4" />} onClick={() => navigate('/duel/practice')}>
-            Practice while you wait
-          </Button>
+          <Button className="mt-3" variant="secondary" icon={<RotateCcw className="size-4" />} onClick={() => navigate('/duel/practice')}>{tr('Practice while you wait')}</Button>
         </Card>
       ) : (
         <Card className="p-5">
@@ -108,21 +105,21 @@ export default function Duel() {
               <Swords className="size-6" />
             </div>
             <div className="min-w-0">
-              <h2 className="font-display text-xl font-extrabold">{s.me?.started ? 'Duel in progress' : "Today's duel is ready"}</h2>
+              <h2 className="font-display text-xl font-extrabold">{s.me?.started ? tr('Duel in progress') : tr('Today\'s duel is ready')}</h2>
               <p className="text-sm font-semibold text-ink-soft">
-                {friends.length === 0 ? 'Same quiz for everyone today.' : `${friends.filter((f) => f.finished).length} of ${friends.length} friends already played.`}
+                {friends.length === 0 ? tr('Same quiz for everyone today.') : tr('{0} of {1} friends already played.', friends.filter((f) => f.finished).length, friends.length)}
               </p>
             </div>
           </div>
           <Button block size="lg" className="mt-5" icon={<Play className="size-5" />} onClick={() => navigate('/duel/play')}>
-            {s.me?.started ? `Resume (question ${Math.min(s.me.position + 1, s.total_questions)}/${s.total_questions})` : 'Start duel'}
+            {s.me?.started ? tr('Resume (question {0}/{1})', Math.min(s.me.position + 1, s.total_questions), s.total_questions) : tr('Start duel')}
           </Button>
           <Countdown deadline={s.deadline} />
           <Rules total={s.total_questions} />
         </Card>
       )}
 
-      <SectionTitle>Your circle today</SectionTitle>
+      <SectionTitle>{tr('Your circle today')}</SectionTitle>
       <Card className="divide-y divide-line overflow-hidden !p-0">
         {s.circle.map((m, i) => (
           <CircleRow key={m.id} m={m} rank={m.finished && m.score !== null ? i + 1 : null} total={s.total_questions} />
@@ -133,21 +130,21 @@ export default function Duel() {
         <Card interactive className="flex items-center gap-3">
           <span className="text-2xl">🎯</span>
           <div className="min-w-0 flex-1">
-            <div className="font-extrabold">Challenge a friend</div>
-            <div className="text-sm font-semibold text-ink-soft">Your own 5-question exam, or a live duel</div>
+            <div className="font-extrabold">{tr('Challenge a friend')}</div>
+            <div className="text-sm font-semibold text-ink-soft">{tr('Your own 5-question exam, or a live duel')}</div>
           </div>
           <ChevronRight className="size-5 text-ink-faint" />
         </Card>
       </Link>
 
-      <SectionTitle action={<Link to="/leaderboard" className="text-sm font-extrabold text-brand">Leaderboard →</Link>}>Recent duels</SectionTitle>
+      <SectionTitle action={<Link to="/leaderboard" className="text-sm font-extrabold text-brand">{tr('Leaderboard →')}</Link>}>{tr('Recent duels')}</SectionTitle>
       {history.loading && !history.data ? (
         <Skeleton className="h-24" />
       ) : history.error ? (
         <ErrorState message={history.error} onRetry={() => void history.reload()} />
       ) : !history.data?.length ? (
         <Card>
-          <EmptyState icon="🗓️" title="No results yet" body="Your results appear here once they are decided." />
+          <EmptyState icon="🗓️" title={tr('No results yet')} body={tr('Your results appear here once they are decided.')} />
         </Card>
       ) : (
         <Card className="divide-y divide-line overflow-hidden !p-0">
@@ -169,26 +166,24 @@ function CircleRow({ m, rank, total }: { m: CircleMember; rank: number | null; t
       <Avatar emoji={m.avatar_emoji} tone={tone(m.id)} size="sm" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate font-extrabold">{m.is_me ? 'You' : m.display_name}</span>
+          <span className="truncate font-extrabold">{m.is_me ? tr('You') : m.display_name}</span>
           {m.outcome && <OutcomeBadge outcome={m.outcome} />}
         </div>
         <div className="mt-0.5">
           {m.finished ? (
             <span className="inline-flex items-center gap-1 text-xs font-extrabold text-good">
-              <CheckCircle2 className="size-3.5" /> Finished
-            </span>
+              <CheckCircle2 className="size-3.5" />{' '}{tr('Finished')}</span>
           ) : m.started ? (
-            <span className="text-xs font-extrabold text-gold">Playing…</span>
+            <span className="text-xs font-extrabold text-gold">{tr('Playing…')}</span>
           ) : (
-            <span className="text-xs font-extrabold text-ink-faint">Not started</span>
+            <span className="text-xs font-extrabold text-ink-faint">{tr('Not started')}</span>
           )}
         </div>
       </div>
       <div className="text-right">
         {hidden ? (
           <span className="inline-flex items-center gap-1 text-xs font-bold text-ink-faint">
-            <Lock className="size-3.5" /> hidden until<br />you finish
-          </span>
+            <Lock className="size-3.5" />{' '}{tr('hidden until')}<br />{tr('you finish')}</span>
         ) : m.score !== null ? (
           <>
             <div className="font-display text-xl font-extrabold tabular">{m.score}</div>
@@ -204,10 +199,10 @@ function CircleRow({ m, rank, total }: { m: CircleMember; rank: number | null; t
 
 function OutcomeBadge({ outcome }: { outcome: DuelOutcome }) {
   const map: Record<DuelOutcome, [string, string]> = {
-    win: ['🏆 Win', 'bg-good-soft text-good'],
-    loss: ['Loss', 'bg-bad-soft text-bad'],
-    draw: ['Draw', 'bg-gold-soft text-gold'],
-    none: ['No result', 'bg-sunken text-ink-faint'],
+    win: [tr('🏆 Win'), 'bg-good-soft text-good'],
+    loss: [tr('Loss'), 'bg-bad-soft text-bad'],
+    draw: [tr('Draw'), 'bg-gold-soft text-gold'],
+    none: [tr('No result'), 'bg-sunken text-ink-faint'],
   }
   const [label, cls] = map[outcome]
   return <span className={clsx('shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold', cls)}>{label}</span>
@@ -225,31 +220,27 @@ function Countdown({ deadline }: { deadline: string }) {
   const sec = Math.floor((ms % 60_000) / 1000)
   return (
     <div className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-sunken py-2 text-sm font-extrabold text-ink-soft">
-      <Clock className="size-4" />
-      Ends&nbsp;in{' '}
-      <span className="tabular text-ink">
+      <Clock className="size-4" />{tr('Ends in')}{' '}<span className="tabular text-ink">
         {String(h).padStart(2, '0')}:{String(m).padStart(2, '0')}:{String(sec).padStart(2, '0')}
       </span>
-      <span className="text-ink-faint">· Berlin time</span>
+      <span className="text-ink-faint">{tr('· Berlin time')}</span>
     </div>
   )
 }
 
 function Rules({ total }: { total: number }) {
   const rows = [
-    ['🎯', `${total} questions — the same quiz for everyone today`],
-    ['☝️', 'One attempt only — progress saves if you leave'],
-    ['✅', '+10 per correct answer · ⚡ +5 speed bonus · 💯 +25 perfect'],
-    ['🏆', 'You win if you beat every friend who played'],
-    ['⏱️', 'Tie on points? Faster total time wins'],
-    ['⏳', 'Result pending until all friends played or midnight'],
-    ['🚪', 'Friends skip and you played? You win by forfeit'],
+    ['🎯', tr('{0} questions — the same quiz for everyone today', total)],
+    ['☝️', tr('One attempt only — progress saves if you leave')],
+    ['✅', tr('+10 per correct answer · ⚡ +5 speed bonus · 💯 +25 perfect')],
+    ['🏆', tr('You win if you beat every friend who played')],
+    ['⏱️', tr('Tie on points? Faster total time wins')],
+    ['⏳', tr('Result pending until all friends played or midnight')],
+    ['🚪', tr('Friends skip and you played? You win by forfeit')],
   ]
   return (
     <details className="group mt-4 rounded-2xl bg-sunken text-sm font-semibold text-ink-soft">
-      <summary className="flex h-12 cursor-pointer list-none items-center justify-between px-4 font-extrabold [&::-webkit-details-marker]:hidden">
-        How it works
-        <ChevronDown className="size-5 transition-transform group-open:rotate-180" />
+      <summary className="flex h-12 cursor-pointer list-none items-center justify-between px-4 font-extrabold [&::-webkit-details-marker]:hidden">{tr('How it works')}<ChevronDown className="size-5 transition-transform group-open:rotate-180" />
       </summary>
       <ul className="grid gap-2 px-4 pb-4">
       {rows.map(([icon, text]) => (
@@ -274,18 +265,18 @@ function ResultCard({ s }: { s: DuelState }) {
   const loss = r.outcome === 'loss'
   const draw = r.outcome === 'draw'
 
-  const headline = win ? 'You won! 🏆' : loss ? `${r.beaten_by_name ?? 'A friend'} wins` : draw ? 'Shared first place!' : 'No result today'
+  const headline = win ? tr('You won! 🏆') : loss ? tr('{0} wins', r.beaten_by_name ?? tr('A friend')) : draw ? tr('Shared first place!') : tr('No result today')
   const sub = win
     ? r.reason === 'forfeit'
-      ? 'Your friends did not play in time.'
-      : 'Best in your circle — streak +1.'
+      ? tr('Your friends did not play in time.')
+      : tr('Best in your circle — streak +1.')
     : loss
       ? r.reason === 'forfeit'
-        ? 'You did not play before midnight. Streak reset.'
-        : 'Your winning streak was reset. Revenge tomorrow!'
+        ? tr('You did not play before midnight. Streak reset.')
+        : tr('Your winning streak was reset. Revenge tomorrow!')
       : draw
-        ? 'Streaks stay as they are.'
-        : 'Nobody to compete with — streaks unchanged.'
+        ? tr('Streaks stay as they are.')
+        : tr('Nobody to compete with — streaks unchanged.')
   const heroEmoji = win ? (me?.avatar_emoji ?? '🏆') : beater?.avatar_emoji
 
   return (
@@ -305,9 +296,7 @@ function ResultCard({ s }: { s: DuelState }) {
         <h2 className="font-display text-3xl font-extrabold">{headline}</h2>
         <p className="mt-1 font-bold text-white/85">{sub}</p>
         {r.rank && r.participants > 1 ? (
-          <p className="mt-2 font-display text-lg font-extrabold">
-            Rank {r.rank} of {r.participants}
-          </p>
+          <p className="mt-2 font-display text-lg font-extrabold">{tr('Rank {0} of {1}', r.rank, r.participants)}</p>
         ) : null}
         {r.reason && <p className="mt-2 text-xs font-extrabold uppercase tracking-wider text-white/70">{REASON[r.reason] ?? r.reason}</p>}
       </motion.div>
@@ -315,18 +304,14 @@ function ResultCard({ s }: { s: DuelState }) {
       {s.me?.finished && (
         <div className="flex items-baseline justify-center gap-2 border-b border-line py-3">
           <span className="font-display text-3xl font-extrabold tabular">{s.me.score}</span>
-          <span className="font-bold text-ink-soft">
-            pts · {s.me.correct}/{s.total_questions} · {formatDuration(s.me.duration_ms)}
-          </span>
+          <span className="font-bold text-ink-soft">{tr('pts · {0}/{1} · {2}', s.me.correct, s.total_questions, formatDuration(s.me.duration_ms))}</span>
         </div>
       )}
 
       <div className="space-y-3 p-4">
         {s.me?.finished && <ReviewToggle quizId={s.quiz_id} />}
-        <Button block icon={<RotateCcw className="size-5" />} onClick={() => navigate('/duel/practice')}>
-          Rematch for fun
-        </Button>
-        <p className="text-center text-xs font-semibold text-ink-faint">Rematches don't affect official scores or streaks.</p>
+        <Button block icon={<RotateCcw className="size-5" />} onClick={() => navigate('/duel/practice')}>{tr('Rematch for fun')}</Button>
+        <p className="text-center text-xs font-semibold text-ink-faint">{tr('Rematches don\'t affect official scores or streaks.')}</p>
       </div>
     </Card>
   )
@@ -337,7 +322,7 @@ function ReviewToggle({ quizId }: { quizId: string }) {
   return (
     <div className="mt-3 text-left">
       <Button block variant="secondary" icon={<ChevronDown className={clsx('size-5 transition-transform', open && 'rotate-180')} />} onClick={() => setOpen((v) => !v)}>
-        {open ? 'Hide answers' : 'Review answers'}
+        {open ? tr('Hide answers') : tr('Review answers')}
       </Button>
       <AnimatePresence>{open && <Review quizId={quizId} />}</AnimatePresence>
     </div>
@@ -361,13 +346,13 @@ function Review({ quizId }: { quizId: string }) {
             return (
               <li key={q.position} className="rounded-2xl bg-sunken p-3">
                 <div className="text-xs font-extrabold uppercase tracking-wide text-ink-faint">
-                  Q{q.position + 1} · {q.payload.instruction}
+                  Q{q.position + 1} · {trServer(q.payload.instruction)}
                 </div>
                 <div className="font-bold">{q.payload.prompt ?? (q.payload.tts ? `🔊 ${q.payload.tts}` : '')}</div>
                 <div className="mt-1 text-sm font-extrabold text-good">✓ {q.correct_answer}</div>
                 <div className="mt-1 grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2">
                   {answers.map(([uid, a]) => (
-                    <AnswerPill key={uid} label={uid === meId ? 'You' : (player(uid)?.display_name ?? 'Friend')} a={a} />
+                    <AnswerPill key={uid} label={uid === meId ? tr('You') : (player(uid)?.display_name ?? tr('Friend'))} a={a} />
                   ))}
                 </div>
               </li>
@@ -395,9 +380,9 @@ function HistoryRow({ m }: { m: MatchHistoryItem }) {
   const letter = m.outcome === 'win' ? 'W' : m.outcome === 'loss' ? 'L' : m.outcome === 'draw' ? 'D' : 'V'
   const detail =
     m.outcome === 'loss' && m.beaten_by_name
-      ? `Beaten by ${m.beaten_by_name}`
+      ? tr('Beaten by {0}', m.beaten_by_name)
       : m.rank && m.participants > 1
-        ? `Rank ${m.rank} of ${m.participants}`
+        ? tr('Rank {0} of {1}', m.rank, m.participants)
         : m.reason
           ? (REASON[m.reason] ?? m.reason)
           : ''
@@ -410,7 +395,7 @@ function HistoryRow({ m }: { m: MatchHistoryItem }) {
       </div>
       <div className="text-right">
         <div className="font-display font-extrabold tabular">{m.score ?? '–'}</div>
-        {m.top_score !== null && <div className="text-[11px] font-bold text-ink-faint">top {m.top_score}</div>}
+        {m.top_score !== null && <div className="text-[11px] font-bold text-ink-faint">{tr('top {0}', m.top_score)}</div>}
       </div>
     </div>
   )

@@ -1,3 +1,4 @@
+import { tr } from '../../lib/i18n'
 import clsx from 'clsx'
 import { AlertTriangle, RefreshCw } from 'lucide-react'
 import { Button } from './Button'
@@ -8,7 +9,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function PageSkeleton() {
   return (
-    <div className="space-y-4 p-4" aria-busy="true" aria-label="Loading">
+    <div className="space-y-4 p-4" aria-busy="true" aria-label={tr('Loading')}>
       <Skeleton className="h-8 w-40" />
       <Skeleton className="h-44 w-full rounded-[1.5rem]" />
       <div className="grid grid-cols-2 gap-3">
@@ -38,9 +39,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
       <AlertTriangle className="mb-2 size-8 text-bad" />
       <p className="font-bold text-ink">{message}</p>
       {onRetry && (
-        <Button variant="secondary" size="sm" className="mt-4" icon={<RefreshCw className="size-4" />} onClick={onRetry}>
-          Try again
-        </Button>
+        <Button variant="secondary" size="sm" className="mt-4" icon={<RefreshCw className="size-4" />} onClick={onRetry}>{tr('Try again')}</Button>
       )}
     </div>
   )

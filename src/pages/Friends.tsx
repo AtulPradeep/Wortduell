@@ -1,3 +1,4 @@
+import { locale, tr } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, Search, Target, UserPlus, X } from 'lucide-react'
@@ -70,7 +71,7 @@ export default function Friends() {
       toast({ title: success, tone: 'success' })
       await refreshAll()
     } catch (e) {
-      toast({ title: 'Something went wrong', body: errorMessage(e), tone: 'error' })
+      toast({ title: tr('Something went wrong'), body: errorMessage(e), tone: 'error' })
     } finally {
       setBusy(null)
     }
@@ -78,7 +79,7 @@ export default function Friends() {
 
   return (
     <div>
-      <PageHeader back title="Friends" subtitle="Duel your friends every day" />
+      <PageHeader back title={tr('Friends')} subtitle={tr('Duel your friends every day')} />
 
       {/* Search */}
       <label className="relative block">
@@ -86,15 +87,15 @@ export default function Friends() {
         <Input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Find people…"
+          placeholder={tr('Find people…')}
           className="pl-12"
           autoCapitalize="off"
           autoCorrect="off"
           inputMode="search"
-          aria-label="Search users"
+          aria-label={tr('Search users')}
         />
       </label>
-      <p className="mt-1.5 px-1 text-xs font-bold text-ink-faint">Search by username or full e-mail address</p>
+      <p className="mt-1.5 px-1 text-xs font-bold text-ink-faint">{tr('Search by username or full e-mail address')}</p>
 
       {q.trim().length >= 2 && (
         <div className="mt-3">
@@ -103,7 +104,7 @@ export default function Friends() {
           ) : searchError ? (
             <ErrorState message={searchError} />
           ) : results && results.length === 0 ? (
-            <Card className="text-center text-sm font-bold text-ink-soft">No users found for “{q.trim()}”.</Card>
+            <Card className="text-center text-sm font-bold text-ink-soft">{tr('No users found for “{0}”.', q.trim())}</Card>
           ) : (
             <Card className="!p-0 overflow-hidden">
               {results?.map((u) => (
@@ -113,8 +114,8 @@ export default function Friends() {
                     <div className="truncate font-extrabold">{u.display_name}</div>
                     <div className="truncate text-sm font-semibold text-ink-soft">@{u.username}</div>
                   </div>
-                  <SearchAction u={u} busy={busy === u.id} onAdd={() => void run(u.id, () => api.sendFriendRequest(u.id), `Request sent to ${u.display_name}`)}
-                    onAccept={() => void run(u.id, () => api.sendFriendRequest(u.id), `You and ${u.display_name} are now friends`)} />
+                  <SearchAction u={u} busy={busy === u.id} onAdd={() => void run(u.id, () => api.sendFriendRequest(u.id), tr('Request sent to {0}', u.display_name))}
+                    onAccept={() => void run(u.id, () => api.sendFriendRequest(u.id), tr('You and {0} are now friends', u.display_name))} />
                 </div>
               ))}
             </Card>
@@ -133,7 +134,7 @@ export default function Friends() {
         <>
           {data.incoming.length > 0 && (
             <>
-              <SectionTitle>Requests ({data.incoming.length})</SectionTitle>
+              <SectionTitle>{tr('Requests ({0})', data.incoming.length)}</SectionTitle>
               <Card className="!p-0 overflow-hidden">
                 {data.incoming.map((u) => (
                   <div key={u.request_id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
@@ -142,12 +143,12 @@ export default function Friends() {
                       <div className="truncate font-extrabold">{u.display_name}</div>
                       <div className="truncate text-sm font-semibold text-ink-soft">@{u.username}</div>
                     </div>
-                    <Button size="sm" variant="good" loading={busy === u.request_id + 'a'} aria-label={`Accept ${u.display_name}`}
-                      onClick={() => void run(u.request_id! + 'a', () => api.respondFriendRequest(u.request_id!, true), `You and ${u.display_name} are now friends`)}>
+                    <Button size="sm" variant="good" loading={busy === u.request_id + 'a'} aria-label={tr('Accept {0}', u.display_name)}
+                      onClick={() => void run(u.request_id! + 'a', () => api.respondFriendRequest(u.request_id!, true), tr('You and {0} are now friends', u.display_name))}>
                       <Check className="size-4" strokeWidth={3} />
                     </Button>
-                    <Button size="sm" variant="secondary" loading={busy === u.request_id + 'd'} aria-label={`Decline ${u.display_name}`}
-                      onClick={() => void run(u.request_id! + 'd', () => api.respondFriendRequest(u.request_id!, false), 'Request declined')}>
+                    <Button size="sm" variant="secondary" loading={busy === u.request_id + 'd'} aria-label={tr('Decline {0}', u.display_name)}
+                      onClick={() => void run(u.request_id! + 'd', () => api.respondFriendRequest(u.request_id!, false), tr('Request declined'))}>
                       <X className="size-4" strokeWidth={3} />
                     </Button>
                   </div>
@@ -156,9 +157,9 @@ export default function Friends() {
             </>
           )}
 
-          <SectionTitle>Your friends ({data.friends.length})</SectionTitle>
+          <SectionTitle>{tr('Your friends ({0})', data.friends.length)}</SectionTitle>
           {data.friends.length === 0 ? (
-            <EmptyState icon="👥" title="No friends yet" body="Search for someone above and send a friend request. Friends play the daily duel against each other." />
+            <EmptyState icon="👥" title={tr('No friends yet')} body={tr('Search for someone above and send a friend request. Friends play the daily duel against each other.')} />
           ) : (
             <Card className="!p-0 overflow-hidden">
               {data.friends.map((u) => (
@@ -167,15 +168,13 @@ export default function Friends() {
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-extrabold">{u.display_name}</div>
                     <div className="truncate text-sm font-semibold text-ink-soft">
-                      @{u.username} · <span className="text-gold">{(u.xp ?? 0).toLocaleString()} XP</span> · 🔥 {u.current_streak ?? 0}
+                      @{u.username} · <span className="text-gold">{tr('{0} XP', (u.xp ?? 0).toLocaleString(locale))}</span> · 🔥 {u.current_streak ?? 0}
                     </div>
                   </div>
-                  <Link to={`/challenges/new?to=${u.id}`} aria-label={`Challenge ${u.display_name}`} className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
+                  <Link to={`/challenges/new?to=${u.id}`} aria-label={tr('Challenge {0}', u.display_name)} className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
                     <Target className="size-5" />
                   </Link>
-                  <button onClick={() => setRemoving(u)} className="h-10 rounded-xl px-3 text-sm font-bold text-ink-faint active:bg-sunken" aria-label={`Remove ${u.display_name}`}>
-                    Remove
-                  </button>
+                  <button onClick={() => setRemoving(u)} className="h-10 rounded-xl px-3 text-sm font-bold text-ink-faint active:bg-sunken" aria-label={tr('Remove {0}', u.display_name)}>{tr('Remove')}</button>
                 </div>
               ))}
             </Card>
@@ -183,7 +182,7 @@ export default function Friends() {
 
           {data.outgoing.length > 0 && (
             <>
-              <SectionTitle>Sent requests ({data.outgoing.length})</SectionTitle>
+              <SectionTitle>{tr('Sent requests ({0})', data.outgoing.length)}</SectionTitle>
               <Card className="!p-0 overflow-hidden">
                 {data.outgoing.map((u) => (
                   <div key={u.request_id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
@@ -192,14 +191,12 @@ export default function Friends() {
                       <div className="truncate font-extrabold">{u.display_name}</div>
                       <div className="truncate text-sm font-semibold text-ink-soft">@{u.username}</div>
                     </div>
-                    <span className="rounded-full bg-sunken px-2.5 py-1 text-xs font-extrabold text-ink-soft">Pending</span>
+                    <span className="rounded-full bg-sunken px-2.5 py-1 text-xs font-extrabold text-ink-soft">{tr('Pending')}</span>
                     <button
-                      onClick={() => void run(u.request_id! + 'c', () => api.removeFriend(u.id), 'Request cancelled')}
+                      onClick={() => void run(u.request_id! + 'c', () => api.removeFriend(u.id), tr('Request cancelled'))}
                       className="h-10 rounded-xl px-2 text-sm font-bold text-ink-faint active:bg-sunken"
-                      aria-label={`Cancel request to ${u.display_name}`}
-                    >
-                      Cancel
-                    </button>
+                      aria-label={tr('Cancel request to {0}', u.display_name)}
+                    >{tr('Cancel')}</button>
                   </div>
                 ))}
               </Card>
@@ -208,24 +205,18 @@ export default function Friends() {
         </>
       ) : null}
 
-      <Sheet open={!!removing} onClose={() => setRemoving(null)} title="Remove friend?">
+      <Sheet open={!!removing} onClose={() => setRemoving(null)} title={tr('Remove friend?')}>
         {removing && (
           <div className="pb-4">
-            <p className="font-semibold text-ink-soft">
-              {removing.display_name} will no longer be in your duel circle and you won't see each other's progress. Your past results stay.
-            </p>
+            <p className="font-semibold text-ink-soft">{tr('{0} will no longer be in your duel circle and you won\'t see each other\'s progress. Your past results stay.', removing.display_name)}</p>
             <div className="mt-5 grid gap-3">
               <Button variant="danger" block loading={busy === 'rm'}
                 onClick={async () => {
                   const u = removing
-                  await run('rm', () => api.removeFriend(u.id), `${u.display_name} removed`)
+                  await run('rm', () => api.removeFriend(u.id), tr('{0} removed', u.display_name))
                   setRemoving(null)
-                }}>
-                Remove {removing.display_name}
-              </Button>
-              <Button variant="secondary" block onClick={() => setRemoving(null)}>
-                Cancel
-              </Button>
+                }}>{tr('Remove {0}', removing.display_name)}</Button>
+              <Button variant="secondary" block onClick={() => setRemoving(null)}>{tr('Cancel')}</Button>
             </div>
           </div>
         )}
@@ -236,18 +227,14 @@ export default function Friends() {
 
 function SearchAction({ u, busy, onAdd, onAccept }: { u: UserSearchResult; busy: boolean; onAdd: () => void; onAccept: () => void }) {
   if (u.friendship_status === 'accepted')
-    return <span className="rounded-full bg-good-soft px-3 py-1.5 text-xs font-extrabold text-good">Friends ✓</span>
+    return <span className="rounded-full bg-good-soft px-3 py-1.5 text-xs font-extrabold text-good">{tr('Friends ✓')}</span>
   if (u.friendship_status === 'pending' && u.requested_by_me)
-    return <span className="rounded-full bg-sunken px-3 py-1.5 text-xs font-extrabold text-ink-soft">Requested</span>
+    return <span className="rounded-full bg-sunken px-3 py-1.5 text-xs font-extrabold text-ink-soft">{tr('Requested')}</span>
   if (u.friendship_status === 'pending')
     return (
-      <Button size="sm" variant="good" loading={busy} onClick={onAccept}>
-        Accept
-      </Button>
+      <Button size="sm" variant="good" loading={busy} onClick={onAccept}>{tr('Accept')}</Button>
     )
   return (
-    <Button size="sm" loading={busy} onClick={onAdd} icon={<UserPlus className="size-4" />}>
-      Add
-    </Button>
+    <Button size="sm" loading={busy} onClick={onAdd} icon={<UserPlus className="size-4" />}>{tr('Add')}</Button>
   )
 }

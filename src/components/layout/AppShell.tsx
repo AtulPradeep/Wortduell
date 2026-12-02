@@ -1,3 +1,4 @@
+import { tr } from '../../lib/i18n'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { BookOpen, GraduationCap, Home, Swords, User, Trophy, Scale, Settings, Target, Users, ShieldCheck } from 'lucide-react'
@@ -7,20 +8,20 @@ import { useNotificationsFeed } from '../../hooks/useNotificationsFeed'
 import { useReminders } from '../../hooks/useReminders'
 
 const tabs: { to: string; label: string; icon: typeof Home; end?: boolean; center?: boolean }[] = [
-  { to: '/', label: 'Home', icon: Home, end: true },
-  { to: '/learn', label: 'Learn', icon: GraduationCap },
-  { to: '/duel', label: 'Duel', icon: Swords, center: true },
-  { to: '/vocabulary', label: 'Words', icon: BookOpen },
-  { to: '/profile', label: 'Profile', icon: User },
+  { to: '/', label: tr('Home'), icon: Home, end: true },
+  { to: '/learn', label: tr('Learn'), icon: GraduationCap },
+  { to: '/duel', label: tr('Duel'), icon: Swords, center: true },
+  { to: '/vocabulary', label: tr('Words'), icon: BookOpen },
+  { to: '/profile', label: tr('Profile'), icon: User },
 ]
 
 const extra: { to: string; label: string; icon: typeof Home; end?: boolean; admin?: boolean }[] = [
-  { to: '/friends', label: 'Friends', icon: Users },
-  { to: '/challenges', label: 'Challenges', icon: Target },
-  { to: '/leaderboard', label: 'Leaderboard', icon: Trophy },
-  { to: '/punishments', label: 'Punishments', icon: Scale },
-  { to: '/settings', label: 'Settings', icon: Settings },
-  { to: '/admin', label: 'Admin', icon: ShieldCheck, admin: true },
+  { to: '/friends', label: tr('Friends'), icon: Users },
+  { to: '/challenges', label: tr('Challenges'), icon: Target },
+  { to: '/leaderboard', label: tr('Leaderboard'), icon: Trophy },
+  { to: '/punishments', label: tr('Punishments'), icon: Scale },
+  { to: '/settings', label: tr('Settings'), icon: Settings },
+  { to: '/admin', label: tr('Admin'), icon: ShieldCheck, admin: true },
 ]
 
 /** Routes that take over the whole screen (no bottom nav). */
@@ -39,7 +40,7 @@ export function AppShell() {
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-elev/60 px-4 py-6 lg:flex">
         <div className="mb-8 flex items-center gap-2 px-2">
           <img src="/favicon.svg" alt="" className="size-9" />
-          <span className="font-display text-xl font-extrabold tracking-tight">Wortduell</span>
+          <span className="font-display text-xl font-extrabold tracking-tight">{tr('Wortduell')}</span>
         </div>
         <nav className="flex flex-col gap-1">
           {[...tabs, ...extra.filter((x) => !x.admin || me?.is_admin)].map((t) => (
@@ -85,7 +86,7 @@ export function AppShell() {
 
 function BottomNav() {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-elev/90 pb-safe backdrop-blur-xl lg:hidden" aria-label="Main">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-elev/90 pb-safe backdrop-blur-xl lg:hidden" aria-label={tr('Main')}>
       <div className="mx-auto flex max-w-lg items-end justify-around px-2 pt-1.5">
         {tabs.map((t) =>
           t.center ? (

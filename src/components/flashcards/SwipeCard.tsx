@@ -1,3 +1,4 @@
+import { tr } from '../../lib/i18n'
 import { animate, motion, useMotionValue, useTransform } from 'framer-motion'
 import { useCallback, useEffect, useRef, type ReactNode } from 'react'
 import clsx from 'clsx'
@@ -105,15 +106,11 @@ export function SwipeCard({ front, back, flipped, onFlip, onGrade, disabled, acc
           <motion.div
             style={{ opacity: knowOpacity }}
             className="pointer-events-none absolute left-6 top-8 -rotate-12 rounded-xl border-4 border-good px-3 py-1 font-display text-2xl font-extrabold text-good"
-          >
-            WEISS ICH
-          </motion.div>
+          >{tr('WEISS ICH')}</motion.div>
           <motion.div
             style={{ opacity: practiseOpacity }}
             className="pointer-events-none absolute right-6 top-8 rotate-12 rounded-xl border-4 border-bad px-3 py-1 font-display text-2xl font-extrabold text-bad"
-          >
-            ÜBEN
-          </motion.div>
+          >{tr('ÜBEN')}</motion.div>
         </motion.div>
       </div>
 
@@ -122,10 +119,10 @@ export function SwipeCard({ front, back, flipped, onFlip, onGrade, disabled, acc
           <div className="grid grid-cols-4 gap-2">
             {(
               [
-                { g: 0, label: 'Again', cls: 'bg-bad-soft text-bad' },
-                { g: 1, label: 'Hard', cls: 'bg-gold-soft text-flame' },
-                { g: 2, label: 'Good', cls: 'bg-good-soft text-good' },
-                { g: 3, label: 'Easy', cls: 'bg-brand-soft text-brand' },
+                { g: 0, label: tr('Again'), cls: 'bg-bad-soft text-bad' },
+                { g: 1, label: tr('Hard'), cls: 'bg-gold-soft text-flame' },
+                { g: 2, label: tr('Good'), cls: 'bg-good-soft text-good' },
+                { g: 3, label: tr('Easy'), cls: 'bg-brand-soft text-brand' },
               ] as const
             ).map((b) => (
               <motion.button
@@ -138,14 +135,12 @@ export function SwipeCard({ front, back, flipped, onFlip, onGrade, disabled, acc
                 {b.label}
               </motion.button>
             ))}
-            <p className="col-span-4 mt-1 text-center text-xs font-bold text-ink-faint">Swipe → I know it · ← need practice</p>
+            <p className="col-span-4 mt-1 text-center text-xs font-bold text-ink-faint">{tr('Swipe → I know it · ← need practice')}</p>
           </div>
         ) : (
           <div>
-            <Button block size="lg" variant="secondary" onClick={onFlip} disabled={disabled}>
-              Show answer
-            </Button>
-            <p className="mt-2 text-center text-xs font-bold text-ink-faint">Tap the card to flip · swipe to grade</p>
+            <Button block size="lg" variant="secondary" onClick={onFlip} disabled={disabled}>{tr('Show answer')}</Button>
+            <p className="mt-2 text-center text-xs font-bold text-ink-faint">{tr('Tap the card to flip · swipe to grade')}</p>
           </div>
         )}
       </div>

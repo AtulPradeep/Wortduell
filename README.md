@@ -148,7 +148,8 @@ scripts/create-admin.mjs    one-time creation of the admin account on a fresh pr
    `supabase/migrations/20261201000001_schema.sql`, then `…02_seed_content.sql`.
    (Or with the CLI: `supabase link --project-ref … && supabase db push`.)
 3. **Sign-ups:** keep *Allow new users to sign up* **on** (Authentication → Sign In / Providers). New accounts are
-   locked until the admin approves them. Keep *Confirm email* on so sign-ups must own their address.
+   locked until the admin approves them. Turn *Confirm email* **off**: no e-mails
+   are sent, admin approval is the only gate (so e-mail addresses are not verified).
 4. **Create the admin** (locally):
    ```bash
    SUPABASE_URL=https://xxxx.supabase.co SUPABASE_SERVICE_ROLE_KEY=… \

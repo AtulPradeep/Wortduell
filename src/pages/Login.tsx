@@ -18,12 +18,10 @@ export default function Login() {
   const [displayName, setDisplayName] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [info, setInfo] = useState<string | null>(null)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
-    setInfo(null)
     const at = email.trim().indexOf('@')
     if (at < 1 || !email.trim().slice(at + 1).includes('.') || /\s/.test(email.trim())) return setError('Enter a valid e-mail address.')
     if (mode === 'signup') {
@@ -37,11 +35,7 @@ export default function Login() {
       if (mode === 'login') {
         await signIn(email, password)
       } else {
-        const { needsConfirmation } = await signUp({ email, password, username, displayName })
-        if (needsConfirmation) {
-          setInfo('Almost there! Confirm your e-mail via the link we sent, then log in. The admin still has to approve your account.')
-          setMode('login')
-        }
+        await signUp({ email, password, username, displayName })
       }
     } catch (err) {
       const msg = errorMessage(err)
@@ -121,7 +115,6 @@ export default function Login() {
             />
           </label>
           {error && <p className="rounded-xl bg-bad-soft px-3 py-2 text-sm font-bold text-bad">{error}</p>}
-          {info && <p className="rounded-xl bg-good-soft px-3 py-2 text-sm font-bold text-good">{info}</p>}
           <Button type="submit" size="lg" block loading={loading}>
             {mode === 'login' ? "Los geht's!" : 'Create account'}
           </Button>

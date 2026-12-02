@@ -17,7 +17,7 @@ interface AuthState {
   init: () => Promise<void>
   loadPlayers: () => Promise<void>
   signIn: (email: string, password: string) => Promise<void>
-  signUp: (input: { email: string; password: string; username: string; displayName: string }) => Promise<{ needsConfirmation: boolean }>
+  signUp: (input: { email: string; password: string; username: string; displayName: string }) => Promise<void>
   signOut: () => Promise<void>
   setPrefs: (patch: Partial<Omit<Preferences, 'user_id'>>) => Promise<void>
   setProfile: (patch: Partial<Pick<Profile, 'display_name' | 'avatar_emoji' | 'avatar_color' | 'username'>>) => Promise<void>
@@ -92,7 +92,8 @@ export const useAuth = create<AuthState>((set, get) => ({
       options: { data: { username: username.trim().toLowerCase(), display_name: displayName.trim() } },
     })
     if (error) throw error
-    return { needsConfirmation: !data.session }
+    // no session means Supabase still has "Confirm email" on; this app relies on admin approval only
+    if (!data.session) throw new Error('E-mail confirmation is still enabled on this server. Ask the admin to turn it off.')
   },
 
   signOut: async () => {

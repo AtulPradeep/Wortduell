@@ -42,4 +42,16 @@ select pg_temp.as_user('00000000-0000-0000-0000-0000000000e3');
 set role authenticated;
 select pg_temp.assert((get_usage()->>'total')::int = 0, 'others'' time is private');
 reset role;
+-- ================================================================ daily limit also for imports
+delete from daily_contributions where user_id = '00000000-0000-0000-0000-0000000000e3';
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000e3');
+set role authenticated;
+select add_word('Einzelwort','single word','other',null,null,null,null,'everyday','A1');
+select pg_temp.assert((import_words('[{"german":"Importeins","english":"one"},{"german":"Einzelwort","english":"duplicate"},{"german":"Importzwei","english":"two"},{"german":"Importdrei","english":"three"},{"german":"Importvier","english":"four"},{"german":"Importfuenf","english":"five"},{"german":"Importsechs","english":"six"}]')->>'inserted')::int = 4, 'import stops at 5 words a day, duplicates do not use a slot');
+select pg_temp.fails($q$ select import_words('[{"german":"Importsieben","english":"seven"}]') $q$, 'no import after 5 words');
+select pg_temp.fails($q$ select add_word('Nochmehr','more','other',null,null,null,null,'everyday','A1') $q$, 'no single word after 5 words');
+delete from vocabulary where german = 'Importeins';
+select pg_temp.fails($q$ select import_words('[{"german":"Importacht","english":"eight"}]') $q$, 'deleting a word gives no slot back');
+reset role;
+select pg_temp.assert((select words_added from daily_contributions where user_id = '00000000-0000-0000-0000-0000000000e3' and contribution_date = app_today()) = 5, 'exactly 5 counted');
 do $$ begin raise notice 'ALL SCOPE AND USAGE TESTS PASSED'; end $$;

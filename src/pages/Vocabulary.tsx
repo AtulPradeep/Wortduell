@@ -510,7 +510,7 @@ function ImportExportSheet({ open, onClose, words, onImported }: { open: boolean
     setBusy(true)
     try {
       const res = await api.importWords(rows)
-      toast({ title: tr('Imported {0} words', res.inserted), body: res.skipped ? tr('{0} skipped (duplicates or invalid)', res.skipped) : undefined, tone: 'success' })
+      toast({ title: tr('Imported {0} words', res.inserted), body: res.skipped ? tr('{0} skipped (duplicates, invalid or over the daily limit)', res.skipped) : undefined, tone: 'success' })
       setRows(null)
       onImported()
       onClose()
@@ -527,7 +527,7 @@ function ImportExportSheet({ open, onClose, words, onImported }: { open: boolean
         <Button block variant="secondary" icon={<Download className="size-5" />} disabled={!words.length} onClick={() => { download(`wortduell-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(words)); toast({ title: tr('Exported {0} words', words.length), tone: 'success' }) }}>{tr('Export CSV ({0})', words.length)}</Button>
         <input ref={fileRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void pick(f); e.target.value = '' }} />
         <Button block variant="secondary" icon={<Upload className="size-5" />} onClick={() => fileRef.current?.click()}>{tr('Import CSV…')}</Button>
-        <p className="text-sm font-semibold text-ink-soft">{tr('Columns:')}{' '}<code>{tr('german, english, word_type, article, plural, example_de, example_en, category, level, pronunciation')}</code>{tr('. Imported words join the shared collection but don\'t count toward your daily 5 and give no XP. Duplicates are skipped.')}</p>
+        <p className="text-sm font-semibold text-ink-soft">{tr('Columns:')}{' '}<code>{tr('german, english, word_type, article, plural, example_de, example_en, category, level, pronunciation')}</code>{tr('. Imported words count toward your daily 5 and give no XP. Duplicates and words over the limit are skipped.')}</p>
         {rows && (
           <div className="rounded-2xl bg-brand-soft p-4">
             <p className="font-extrabold">{tr('{0} rows ready', rows.length)}</p>

@@ -17,7 +17,7 @@ import { Button, IconButton } from '../components/ui/Button'
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
 import { Confetti } from '../components/ui/Confetti'
 import type { Level, Vocab } from '../lib/types'
-import { gradeLocal, pickLocalDeck } from '../lib/localProgress'
+import { flaggedIds, gradeLocal, pickFlaggedDeck, pickLocalDeck, toggleFlag } from '../lib/localProgress'
 
 type Mode = 'de_en' | 'en_de' | 'article' | 'fill_blank' | 'listen' | 'sentence'
 type Scope = 'due' | 'difficult' | 'favourites' | 'new' | 'all'
@@ -73,17 +73,18 @@ export default function Flashcards() {
   const common = params.get('source') === 'common'
   const level = params.get('level') as Level | 'all' | null
   const cat = params.get('cat')
+  const flaggedOnly = common && params.get('flagged') === '1'
 
   const deck = useAsync(async () => {
     if (common) {
       const { COMMON_WORDS } = await import('../content/common')
       const pool = COMMON_WORDS.filter((v) => (!level || level === 'all' || v.level === level) && (!cat || v.category === cat) && eligible(mode, v))
-      return pickLocalDeck(pool, SESSION_SIZE)
+      return flaggedOnly ? pickFlaggedDeck(pool, SESSION_SIZE) : pickLocalDeck(pool, SESSION_SIZE)
     }
     const needsFilter = mode === 'article' || mode === 'fill_blank' || mode === 'sentence'
     const words = await api.reviewQueue(needsFilter ? 200 : SESSION_SIZE, scope)
     return words.filter((v) => eligible(mode, v)).slice(0, SESSION_SIZE)
-  }, [mode, scope, round, common, level, cat])
+  }, [mode, scope, round, common, level, cat, flaggedOnly])
 
   const [queue, setQueue] = useState<Vocab[]>([])
   const [index, setIndex] = useState(0)
@@ -101,8 +102,9 @@ export default function Flashcards() {
     setRequeued(new Set())
     setResults({ known: 0, practise: 0, reviews: 0 })
     setGuess(null)
-    setFlags(Object.fromEntries(deck.data.map((v) => [v.id, { fav: !!v.state?.is_favourite, diff: !!v.state?.is_difficult }])))
-  }, [deck.data])
+    const local = flaggedIds()
+    setFlags(Object.fromEntries(deck.data.map((v) => [v.id, { fav: !!v.state?.is_favourite, diff: common ? local.has(v.id) : !!v.state?.is_difficult }])))
+  }, [deck.data, common])
 
   const card = queue[index]
   const finished = !!deck.data && queue.length > 0 && index >= queue.length
@@ -135,8 +137,14 @@ export default function Flashcards() {
     [card, mode, requeued, common],
   )
 
-  const toggleFlag = async (kind: 'fav' | 'diff') => {
+  const toggleCardFlag = async (kind: 'fav' | 'diff') => {
     if (!card || !me) return
+    if (common) {
+      const on = toggleFlag(card.id)
+      haptic('tap')
+      setFlags((f) => ({ ...f, [card.id]: { fav: false, diff: on } }))
+      return
+    }
     const prev = flags[card.id] ?? { fav: false, diff: false }
     const next = { ...prev, [kind]: !prev[kind] }
     setFlags((f) => ({ ...f, [card.id]: next }))
@@ -150,7 +158,7 @@ export default function Flashcards() {
   }
 
   const close = () => navigate('/learn')
-  const subtitleBase = common ? `Common words${cat ? ` · ${cat}` : ''}${level && level !== 'all' ? ` · ${level}` : ''}` : SCOPE_TITLE[scope]
+  const subtitleBase = flaggedOnly ? 'Flagged words' : common ? `Common words${cat ? ` · ${cat}` : ''}${level && level !== 'all' ? ` · ${level}` : ''}` : SCOPE_TITLE[scope]
 
   // ------------------------------------------------------------ states
   if (deck.loading) {
@@ -173,9 +181,11 @@ export default function Flashcards() {
       <Shell onClose={close} title={MODE_TITLE[mode]} subtitle={subtitleBase}>
         <EmptyState
           icon={!common && scope === 'due' ? '🎉' : '📭'}
-          title={common ? 'Nothing to practise here' : scope === 'due' ? 'Nothing due right now' : 'No words yet'}
+          title={flaggedOnly ? 'No flagged words here' : common ? 'Nothing to practise here' : scope === 'due' ? 'Nothing due right now' : 'No words yet'}
           body={
-            common
+            flaggedOnly
+              ? 'Tap the flag on a common word to keep it here.'
+              : common
               ? 'Try another level or topic.'
               : scope === 'due'
               ? 'Your revision queue is clear. Learn some new words instead?'
@@ -240,11 +250,15 @@ export default function Flashcards() {
       subtitle={`${Math.min(index + 1, queue.length)} / ${queue.length}`}
       progress={index / queue.length}
       right={
-        common ? undefined : <div className="flex">
-          <IconButton label={f.fav ? 'Remove favourite' : 'Add to favourites'} onClick={() => void toggleFlag('fav')} className={f.fav ? 'text-p2' : ''}>
+        common ? (
+          <IconButton label={f.diff ? 'Unflag word' : 'Flag word'} onClick={() => void toggleCardFlag('diff')} className={f.diff ? 'text-flame' : ''}>
+            <Flag className="size-6" fill={f.diff ? 'currentColor' : 'none'} />
+          </IconButton>
+        ) : <div className="flex">
+          <IconButton label={f.fav ? 'Remove favourite' : 'Add to favourites'} onClick={() => void toggleCardFlag('fav')} className={f.fav ? 'text-p2' : ''}>
             <Heart className="size-6" fill={f.fav ? 'currentColor' : 'none'} />
           </IconButton>
-          <IconButton label={f.diff ? 'Unmark difficult' : 'Mark as difficult'} onClick={() => void toggleFlag('diff')} className={f.diff ? 'text-flame' : ''}>
+          <IconButton label={f.diff ? 'Unmark difficult' : 'Mark as difficult'} onClick={() => void toggleCardFlag('diff')} className={f.diff ? 'text-flame' : ''}>
             <Flag className="size-6" fill={f.diff ? 'currentColor' : 'none'} />
           </IconButton>
         </div>

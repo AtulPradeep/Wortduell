@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { Search, Volume2 } from 'lucide-react'
+import { Flag, Search, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
 import { COMMON_CATEGORIES, COMMON_WORDS } from '../content/common'
 import { articleColor, normalize } from '../lib/text'
 import { speak } from '../lib/tts'
+import { flaggedIds, toggleFlag } from '../lib/localProgress'
 import type { Level, Vocab } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Chip } from '../components/ui/Segmented'
@@ -21,11 +22,18 @@ export default function CommonWords() {
   const [cat, setCat] = useState<string>('all')
   const [limit, setLimit] = useState(PAGE)
   const [open, setOpen] = useState<Vocab | null>(null)
+  const [flags, setFlags] = useState(flaggedIds)
+  const [onlyFlagged, setOnlyFlagged] = useState(false)
+  const flip = (id: string) => {
+    toggleFlag(id)
+    setFlags(flaggedIds())
+  }
 
   const results = useMemo(() => {
     const nq = normalize(q)
     return COMMON_WORDS.filter(
       (w) =>
+        (!onlyFlagged || flags.has(w.id)) &&
         (level === 'all' || w.level === level) &&
         (cat === 'all' || w.category === cat) &&
         (!nq || normalize(w.german).includes(nq) || normalize(w.english).includes(nq)),
@@ -35,7 +43,7 @@ export default function CommonWords() {
       const score = (w: Vocab) => (normalize(w.german) === nq ? 0 : normalize(w.german).startsWith(nq) ? 1 : 2)
       return score(a) - score(b)
     })
-  }, [q, level, cat])
+  }, [q, level, cat, onlyFlagged, flags])
 
   return (
     <div>
@@ -58,7 +66,8 @@ export default function CommonWords() {
       </label>
 
       <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
-        {(['all', 'A1', 'A2', 'B1', 'B2'] as const).map((l) => (
+        <Chip active={onlyFlagged} onClick={() => setOnlyFlagged((v) => !v)}>🚩 Flagged</Chip>
+        {(['all', 'A1', 'A2', 'B1', 'B2', 'C1'] as const).map((l) => (
           <Chip key={l} active={level === l} onClick={() => setLevel(l)}>
             {l === 'all' ? 'All levels' : l}
           </Chip>
@@ -91,6 +100,7 @@ export default function CommonWords() {
                   </div>
                   <div className="truncate text-sm font-semibold text-ink-soft">{w.english}</div>
                 </div>
+                {flags.has(w.id) && <Flag className="size-4 shrink-0 fill-flame text-flame" aria-label="Flagged" />}
                 <span className="shrink-0 rounded-full bg-sunken px-2 py-0.5 text-[11px] font-extrabold text-ink-soft">{w.level}</span>
               </button>
             </li>
@@ -103,17 +113,32 @@ export default function CommonWords() {
         </Button>
       )}
 
+      <p className="mt-6 px-1 text-xs font-semibold text-ink-faint">
+        Part of this list comes from{' '}
+        <a className="underline" href="https://en.wiktionary.org" target="_blank" rel="noreferrer">Wiktionary</a> (via kaikki.org, CC BY-SA 4.0),{' '}
+        <a className="underline" href="https://tatoeba.org" target="_blank" rel="noreferrer">Tatoeba</a> (CC BY 2.0 FR) and{' '}
+        <a className="underline" href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noreferrer">FrequencyWords</a> (CC BY-SA 4.0), selected and shortened. Levels are estimates.
+      </p>
+
       <Sheet open={!!open} onClose={() => setOpen(null)} title={open?.category ? open.category[0].toUpperCase() + open.category.slice(1) : ''}>
         {open && (
           <div className="pb-4">
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
-                <div className="font-display text-4xl font-extrabold leading-tight break-words">
-                  {open.article && <span className={clsx('mr-2', articleColor[open.article])}>{open.article}</span>}
-                  {open.german}
+                <div lang="de" className="font-display font-extrabold leading-tight">
+                  {open.article && <div className={clsx('text-xl', articleColor[open.article])}>{open.article}</div>}
+                  <div className={clsx('hyphens-auto break-words', open.german.length > 14 ? 'text-xl' : open.german.length > 9 ? 'text-2xl' : 'text-3xl')}>{open.german}</div>
                 </div>
                 <div className="mt-1 text-xl font-extrabold text-brand">{open.english}</div>
               </div>
+              <button
+                onClick={() => flip(open.id)}
+                aria-label={flags.has(open.id) ? 'Unflag word' : 'Flag word'}
+                aria-pressed={flags.has(open.id)}
+                className={clsx('grid size-14 shrink-0 place-items-center rounded-2xl bg-sunken', flags.has(open.id) ? 'text-flame' : 'text-ink-soft')}
+              >
+                <Flag className="size-7" fill={flags.has(open.id) ? 'currentColor' : 'none'} />
+              </button>
               <button
                 onClick={() => speak(open.article ? `${open.article} ${open.german}` : open.german)}
                 className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand"

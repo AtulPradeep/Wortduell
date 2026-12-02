@@ -16,6 +16,6 @@ export interface CommonWord {
 export const COMMON_CATEGORIES = [
   'people', 'body', 'home', 'clothing', 'food', 'shopping', 'city', 'travel', 'nature', 'animals',
   'work', 'school', 'tech', 'time', 'abstract', 'feelings', 'leisure', 'verbs', 'adjectives', 'adverbs',
-  'function words', 'phrases', 'numbers',
+  'function words', 'phrases', 'numbers', 'more nouns',
 ] as const
 export type CommonCategory = (typeof COMMON_CATEGORIES)[number]

@@ -18,12 +18,12 @@ import { Button } from '../components/ui/Button'
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
 import type { DailyChallenge, Level } from '../lib/types'
 import { COMMON_CATEGORIES, COMMON_WORDS, commonWordOfTheDay } from '../content/common'
-import { localStats } from '../lib/localProgress'
+import { flaggedIds, localStats } from '../lib/localProgress'
 
 const CAT_ICON: Record<string, string> = {
   people: '👪', body: '🫀', home: '🏠', clothing: '👕', food: '🍎', shopping: '🛒', city: '🏙️', travel: '✈️',
   nature: '🌳', animals: '🐾', work: '💼', school: '🎓', tech: '📱', time: '⏰', abstract: '💡', feelings: '💛',
-  leisure: '🎨', verbs: '🏃', adjectives: '🎨', adverbs: '⏩', 'function words': '🔗', phrases: '💬', numbers: '🔢',
+  leisure: '🎨', 'more nouns': '📦', verbs: '🏃', adjectives: '🎨', adverbs: '⏩', 'function words': '🔗', phrases: '💬', numbers: '🔢',
 }
 const COMMON_MODES = [
   { mode: 'de_en', label: 'DE → EN' },
@@ -59,8 +59,12 @@ export default function Learn() {
   // word of the day comes from the built-in bank (same for both players each day)
   const wotd = { data: commonWordOfTheDay(), loading: false, error: null as string | null, reload: async () => {} }
   const due = useAsync(() => api.reviewQueue(100, 'due'), [])
-  const [commonLevel, setCommonLevel] = useState<Level | 'all'>(prefs?.learning_level && ['A1', 'A2', 'B1', 'B2'].includes(prefs.learning_level) ? prefs.learning_level : 'A1')
+  const [commonLevel, setCommonLevel] = useState<Level | 'all'>(prefs?.learning_level && ['A1', 'A2', 'B1', 'B2', 'C1'].includes(prefs.learning_level) ? prefs.learning_level : 'A1')
   const [commonMode, setCommonMode] = useState<(typeof COMMON_MODES)[number]['mode']>('de_en')
+  const flaggedCount = useMemo(() => {
+    const ids = flaggedIds()
+    return COMMON_WORDS.filter((w) => ids.has(w.id)).length
+  }, [])
   const [allTopics, setAllTopics] = useState(false)
   const catStats = useMemo(() => {
     const pool = COMMON_WORDS.filter((w) => commonLevel === 'all' || w.level === commonLevel)
@@ -190,13 +194,25 @@ export default function Learn() {
         ))}
       </div>
 
+      {/* Flagged words */}
+      <SectionTitle>🚩 Flagged words</SectionTitle>
+      <Card className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="font-extrabold">{flaggedCount} common {flaggedCount === 1 ? 'word' : 'words'}</div>
+          <div className="text-sm font-semibold text-ink-soft">{flaggedCount ? 'They also come back more often in your decks' : 'Tap the flag on a common word to keep it here'}</div>
+        </div>
+        {flaggedCount > 0 && (
+          <Button size="sm" onClick={() => navigate('/learn/flashcards?source=common&flagged=1&mode=de_en')}>Practise</Button>
+        )}
+      </Card>
+
       {/* Built-in common words: learning only */}
       <SectionTitle action={<Link to="/learn/words" className="text-sm font-extrabold text-brand">Browse all</Link>}>Common German words</SectionTitle>
       <p className="-mt-1 mb-3 px-1 text-xs font-bold text-ink-faint">
         {COMMON_WORDS.length.toLocaleString()} built-in words · learning only, never in the duel or scores · progress saved on this device
       </p>
       <div className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
-        {(['A1', 'A2', 'B1', 'B2', 'all'] as const).map((l) => (
+        {(['A1', 'A2', 'B1', 'B2', 'C1', 'all'] as const).map((l) => (
           <Chip key={l} active={commonLevel === l} onClick={() => setCommonLevel(l)}>
             {l === 'all' ? 'All levels' : l}
           </Chip>

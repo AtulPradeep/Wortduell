@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { BookOpen, GraduationCap, Home, Swords, User, Trophy, Scale, Settings, Users, ShieldCheck } from 'lucide-react'
+import { BookOpen, GraduationCap, Home, Swords, User, Trophy, Scale, Settings, Target, Users, ShieldCheck } from 'lucide-react'
 import clsx from 'clsx'
 import { useAuth } from '../../stores/auth'
 import { useNotificationsFeed } from '../../hooks/useNotificationsFeed'
@@ -16,6 +16,7 @@ const tabs: { to: string; label: string; icon: typeof Home; end?: boolean; cente
 
 const extra: { to: string; label: string; icon: typeof Home; end?: boolean; admin?: boolean }[] = [
   { to: '/friends', label: 'Friends', icon: Users },
+  { to: '/challenges', label: 'Challenges', icon: Target },
   { to: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { to: '/punishments', label: 'Punishments', icon: Scale },
   { to: '/settings', label: 'Settings', icon: Settings },
@@ -23,7 +24,7 @@ const extra: { to: string; label: string; icon: typeof Home; end?: boolean; admi
 ]
 
 /** Routes that take over the whole screen (no bottom nav). */
-const immersive = [/^\/duel\/play/, /^\/duel\/practice/, /^\/learn\/flashcards/, /^\/vocabulary\/add/, /^\/words/]
+const immersive = [/^\/duel\/play/, /^\/duel\/practice/, /^\/learn\/flashcards/, /^\/vocabulary\/add/, /^\/words/, /^\/challenges\/./]
 
 export function AppShell() {
   const location = useLocation()

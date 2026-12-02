@@ -9,6 +9,9 @@ import { formatDuration } from '../lib/text'
 import { toast } from '../stores/ui'
 import type { AnswerResult, DuelState, Question } from '../lib/types'
 import { QuestionView, type Feedback } from '../components/quiz/QuestionView'
+import { WrongMessages } from '../components/quiz/WrongMessages'
+import { useAsync } from '../hooks/useAsync'
+import { useAuth } from '../stores/auth'
 import { ProgressBar, Ring } from '../components/ui/Progress'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
 import { Button } from '../components/ui/Button'
@@ -172,6 +175,15 @@ function FinishScreen({ finish, total }: { finish: Finish; total: number }) {
   const friendsDone = friends.filter((m) => m.finished).length
   const settled = finish.state?.status === 'settled'
   const perfect = finish.perfect_bonus > 0
+  const meId = useAuth((s) => s.me?.id) ?? ''
+  const quizId = finish.state?.quiz_id
+  const review = useAsync(async () => (quizId && !perfect ? api.duelReview(quizId) : []), [quizId])
+  const wrong = (review.data ?? []).flatMap((q) => {
+    const a = q.answers?.[meId]
+    return a && !a.correct
+      ? [{ position: q.position, prompt: q.payload.prompt ?? q.payload.tts ?? q.payload.instruction, given: a.given, correct: q.correct_answer, message: a.message ?? null }]
+      : []
+  })
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center pb-safe pt-safe text-center">
       {perfect && <Confetti count={120} />}
@@ -190,6 +202,12 @@ function FinishScreen({ finish, total }: { finish: Finish; total: number }) {
         <Stat label="Speed bonus" value={me ? `+${me.speed_bonus}` : '—'} />
         <Stat label="Perfect bonus" value={`+${finish.perfect_bonus}`} />
       </div>
+
+      {quizId && wrong.length > 0 && (
+        <div className="mt-8 w-full max-w-sm">
+          <WrongMessages kind="duel" refId={quizId} items={wrong} />
+        </div>
+      )}
 
       <div className="mt-8 w-full max-w-sm">
         {friends.length > 0 && (

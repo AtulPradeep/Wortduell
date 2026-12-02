@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Check, Search, UserPlus, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Check, Search, Target, UserPlus, X } from 'lucide-react'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
 import { useAsync } from '../hooks/useAsync'
@@ -169,6 +170,9 @@ export default function Friends() {
                       @{u.username} · <span className="text-gold">{(u.xp ?? 0).toLocaleString()} XP</span> · 🔥 {u.current_streak ?? 0}
                     </div>
                   </div>
+                  <Link to={`/challenges/new?to=${u.id}`} aria-label={`Challenge ${u.display_name}`} className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
+                    <Target className="size-5" />
+                  </Link>
                   <button onClick={() => setRemoving(u)} className="h-10 rounded-xl px-3 text-sm font-bold text-ink-faint active:bg-sunken" aria-label={`Remove ${u.display_name}`}>
                     Remove
                   </button>

@@ -10,6 +10,7 @@ import { speak } from '../lib/tts'
 import { useAsync } from '../hooks/useAsync'
 import { useAuth } from '../stores/auth'
 import type { Vocab } from '../lib/types'
+import { WordSocial } from '../components/flashcards/WordSocial'
 import { Button, IconButton } from '../components/ui/Button'
 import { ProgressBar } from '../components/ui/Progress'
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
@@ -49,6 +50,7 @@ export default function WordDeck() {
           <BrowseCard
             key={word.id}
             word={word}
+            isMine={word.contributed_by === meId}
             addedBy={word.contributed_by === meId ? 'you' : (word.contributor_name ?? 'a former player')}
             onPrev={index > 0 ? () => setIndex(index - 1) : undefined}
             onNext={index < words.length - 1 ? () => setIndex(index + 1) : undefined}
@@ -59,7 +61,7 @@ export default function WordDeck() {
   )
 }
 
-function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: string; onPrev?: () => void; onNext?: () => void }) {
+function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; isMine: boolean; addedBy: string; onPrev?: () => void; onNext?: () => void }) {
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-250, 0, 250], [-10, 0, 10])
   const leaving = useRef(false)
@@ -78,6 +80,8 @@ function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: s
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return
       if (e.key === 'ArrowRight') go(-1)
       else if (e.key === 'ArrowLeft') go(1)
     }
@@ -87,7 +91,7 @@ function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: s
 
   return (
     <div className="-mx-4 mt-4 flex flex-1 flex-col overflow-x-clip px-4">
-      <div className="relative min-h-[52dvh] flex-1">
+      <div className="relative min-h-[46dvh] flex-1">
         <motion.div
           className="absolute inset-0 flex touch-pan-y flex-col overflow-y-auto rounded-[2rem] bg-elev p-6 text-center shadow-pop ring-1 ring-line"
           style={{ x, rotate }}
@@ -128,7 +132,10 @@ function BrowseCard({ word, addedBy, onPrev, onNext }: { word: Vocab; addedBy: s
           <div className="truncate text-sm font-semibold text-ink-faint">Added by {addedBy}</div>
         </motion.div>
       </div>
-      <div className="mt-5 grid grid-cols-2 gap-3 pb-4">
+      <div className="mt-4">
+        <WordSocial word={word} isMine={isMine} />
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3 pb-4">
         <Button variant="secondary" icon={<ChevronLeft className="size-5" />} disabled={!onPrev} onClick={() => go(1)}>Previous</Button>
         <Button variant="secondary" icon={<ChevronRight className="size-5" />} disabled={!onNext} onClick={() => go(-1)}>Next</Button>
       </div>

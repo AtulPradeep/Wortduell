@@ -23,6 +23,10 @@ const TYPE_LABEL: Record<Question['qtype'], string> = {
   listening: 'Listening',
   sentence_order: 'Sentence builder',
   typing: 'Type it',
+  choice: 'Multiple choice',
+  true_false: 'True or false',
+  fill_typed: 'Fill the gap',
+  open: 'Open question',
 }
 
 /**
@@ -60,7 +64,8 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
     onAnswer(opt)
   }
 
-  const isMc = ['de_en', 'en_de', 'article', 'fill_blank', 'listening'].includes(question.qtype)
+  const isMc = ['de_en', 'en_de', 'article', 'fill_blank', 'listening', 'choice', 'true_false'].includes(question.qtype)
+  const isTyped = ['typing', 'fill_typed', 'open'].includes(question.qtype)
 
   return (
     <div className="flex min-h-full flex-col">
@@ -84,7 +89,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
           ) : (
             <div className="flex items-start gap-3">
               <p className={clsx('flex-1 font-display font-extrabold leading-tight', (p.prompt?.length ?? 0) > 40 ? 'text-2xl' : 'text-4xl')}>
-                {question.qtype === 'fill_blank' ? <FillBlank text={p.prompt ?? ''} answer={feedback?.correct_answer} /> : p.prompt}
+                {question.qtype === 'fill_blank' || question.qtype === 'fill_typed' ? <FillBlank text={p.prompt ?? ''} answer={feedback?.correct_answer} /> : p.prompt}
               </p>
               {p.tts && (
                 <button onClick={() => speak(p.tts!)} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand" aria-label="Listen">
@@ -127,7 +132,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
           </div>
         )}
 
-        {question.qtype === 'typing' && (
+        {isTyped && (
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -139,8 +144,8 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
-              lang="de"
-              placeholder="Auf Deutsch…"
+              lang={question.qtype === 'typing' ? 'de' : undefined}
+              placeholder={question.qtype === 'typing' ? 'Auf Deutsch…' : 'Your answer…'}
               value={typed}
               disabled={locked}
               onChange={(e) => setTyped(e.target.value)}

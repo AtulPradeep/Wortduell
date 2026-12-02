@@ -119,7 +119,10 @@ export interface Vocab {
   state?: WordState | null
 }
 
-export type QType = 'de_en' | 'en_de' | 'article' | 'fill_blank' | 'listening' | 'sentence_order' | 'typing'
+export type QType = 'de_en' | 'en_de' | 'article' | 'fill_blank' | 'listening' | 'sentence_order' | 'typing' | CustomQType
+
+/** question types players can write themselves */
+export type CustomQType = 'choice' | 'true_false' | 'fill_typed' | 'open' | 'sentence_order'
 
 export interface QuestionPayload {
   prompt?: string
@@ -215,7 +218,7 @@ export interface DuelReviewItem {
   payload: QuestionPayload
   correct_answer: string
   explanation: string | null
-  answers: Record<string, { given: string; correct: boolean; points: number; time_ms: number }> | null
+  answers: Record<string, { given: string; correct: boolean; points: number; time_ms: number; message?: string | null }> | null
 }
 
 export interface MatchHistoryItem {
@@ -374,3 +377,90 @@ export interface WordSuggestion {
 }
 
 export type ActivityKind = 'grammar' | 'sentence' | 'listening' | 'speaking'
+
+// ------------------------------------------------------------ social
+export interface MiniProfile {
+  id: string
+  display_name: string
+  avatar_emoji: string
+}
+
+export interface Challenge {
+  id: string
+  kind: 'custom' | 'live'
+  title: string | null
+  status: 'pending' | 'active' | 'finished' | 'declined' | 'cancelled' | 'expired'
+  winner_id: string | null
+  created_at: string
+  started_at: string | null
+  finished_at: string | null
+  creator: MiniProfile
+  opponent: MiniProfile
+  total: number
+  players: { user_id: string; position: number; score: number; correct: number; duration_ms: number; finished: boolean }[]
+}
+
+export interface ChallengeReviewItem {
+  position: number
+  qtype: QType
+  payload: QuestionPayload
+  correct_answer: string
+  explanation: string | null
+  answers: Record<string, { given: string; correct: boolean; time_ms: number; message: string | null }> | null
+}
+
+export interface ChallengeDetail extends Challenge {
+  server_now: string
+  question: Question | null
+  review: ChallengeReviewItem[] | null
+}
+
+export interface ChallengeAnswer {
+  correct: boolean
+  correct_answer: string
+  explanation: string | null
+  points: number
+  speed_bonus: number
+  score: number
+  position: number
+  total: number
+  finished: boolean
+  next_question: Question | null
+}
+
+export interface CustomQuestion {
+  qtype: CustomQType
+  prompt: string
+  answer: string
+  hint?: string
+  options?: string[]
+}
+
+export interface WordSocial {
+  reactions: Record<string, number>
+  mine: string[]
+  reported: boolean
+  hints: { id: string; body: string; author: string; mine: boolean; votes: number; voted: boolean }[]
+}
+
+export interface HomeExtras {
+  open_challenges: number
+  freeze: { available: boolean; affordable: boolean; streak: number; cost: number }
+  team: { goal: number; done: number; mine: number; members: number; claimed: boolean; reward: number }
+  trickiest: { german: string; english: string; author: string; mine: boolean; count: number } | null
+}
+
+export interface WeeklyRecap {
+  from: string
+  to: string
+  players: { id: string; name: string; emoji: string; xp: number; wins: number; words: number; streak: number }[]
+  hardest: { german: string; english: string; author: string | null; wrong: number } | null
+}
+
+export interface WordReport {
+  vocab_id: string
+  german: string
+  english: string
+  added_by: string | null
+  reports: number
+}

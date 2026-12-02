@@ -8,6 +8,7 @@ import { useAsync } from '../hooks/useAsync'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
 import { useTone } from '../stores/auth'
 import type { Dashboard, PlayerSummary, ResultLetter } from '../lib/types'
+import { HomeExtras } from '../components/HomeExtras'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
@@ -30,10 +31,10 @@ export default function Home() {
   if (loading && !data) return <PageSkeleton />
   if (error && !data) return <ErrorState message={error} onRetry={() => void reload()} />
   if (!data) return null
-  return <DashboardView d={data} />
+  return <DashboardView d={data} onChanged={() => void reload({ silent: true })} />
 }
 
-function DashboardView({ d }: { d: Dashboard }) {
+function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }) {
   const tone = useTone()
   const navigate = useNavigate()
   const me = d.me
@@ -103,6 +104,7 @@ function DashboardView({ d }: { d: Dashboard }) {
         </Card>
       </Link>
 
+      <HomeExtras onChanged={onChanged}>
       {/* Daily learning progress */}
       <Card className="mt-3 flex items-center gap-4">
         <Ring value={Math.min(me.reviews_today, 20)} max={20} size={60} tone="brand">
@@ -114,6 +116,7 @@ function DashboardView({ d }: { d: Dashboard }) {
         </div>
         <Button size="sm" onClick={() => navigate('/learn/flashcards?mode=de_en&scope=due')}>Learn</Button>
       </Card>
+      </HomeExtras>
 
       {/* Circle */}
       <CircleCard me={me} friends={d.friends} />

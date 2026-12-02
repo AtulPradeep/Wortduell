@@ -10,7 +10,7 @@ import { useAuth } from '../stores/auth'
 import { toast } from '../stores/ui'
 import type { AdminUser, UserStatus } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
-import { Card } from '../components/ui/Card'
+import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
 import { Button } from '../components/ui/Button'
 import { Chip } from '../components/ui/Segmented'
@@ -148,6 +148,8 @@ export default function Admin() {
         </div>
       )}
 
+      <WordReports />
+
       <Sheet open={!!blocking} onClose={() => setBlocking(null)} title="Block user?">
         {blocking && (
           <div className="pb-4">
@@ -170,5 +172,46 @@ export default function Admin() {
         )}
       </Sheet>
     </div>
+  )
+}
+
+/** Words reported as misspelled or unfair. Two open reports stop a word from earning stump XP. */
+function WordReports() {
+  const { data, reload } = useAsync(() => api.adminWordReports(), [])
+  const [busy, setBusy] = useState<string | null>(null)
+  if (!data?.length) return null
+  return (
+    <>
+      <SectionTitle>Reported words</SectionTitle>
+      <Card className="divide-y divide-line overflow-hidden !p-0">
+        {data.map((r) => (
+          <div key={r.vocab_id} className="flex items-center gap-3 px-4 py-3">
+            <div className="min-w-0 flex-1">
+              <div className="break-words font-extrabold">{r.german}</div>
+              <div className="text-sm font-semibold text-ink-soft">{r.english}</div>
+              <div className="text-xs font-semibold text-ink-faint">Added by {r.added_by ?? 'a former player'} · 🚩 {r.reports}</div>
+            </div>
+            <Button
+              size="sm"
+              variant="secondary"
+              loading={busy === r.vocab_id}
+              onClick={async () => {
+                setBusy(r.vocab_id)
+                try {
+                  await api.adminClearReports(r.vocab_id)
+                  await reload({ silent: true })
+                } catch (e) {
+                  toast({ title: 'Could not clear reports', body: errorMessage(e), tone: 'error' })
+                } finally {
+                  setBusy(null)
+                }
+              }}
+            >
+              Word is fine
+            </Button>
+          </div>
+        ))}
+      </Card>
+    </>
   )
 }

@@ -94,6 +94,12 @@ building), +25 perfect quiz. Higher score wins; equal score → lower total answ
 Result is pending until both finish. After Berlin midnight: if only one player finished they win by forfeit; if
 nobody played the day is void (no streak changes). Win → streak +1; loss → streak 0, loss counter +1; draw → unchanged.
 
+**Social features (migration 6):** friends can send each other a 5-question exam they wrote themselves (multiple choice,
+fill in the blank, true/false, open, word order; no XP) or race a live duel (10 XP per win, max 30 a day). Wrong answers can
+carry a message such as "I knew it!". A word that stumps a friend in the daily duel earns its author 5 XP (max 30 a day), paid
+only after the author has played or the day is over; two open reports stop a word from earning. Cards have reactions and
+memory hints. A streak freeze costs 50 XP and covers yesterday (once per 7 days). Team goal: 100 words a week per circle.
+
 ## 3. Folder structure
 
 ```
@@ -145,7 +151,7 @@ scripts/create-admin.mjs    one-time creation of the admin account on a fresh pr
 
 1. **Create a Supabase project** (region EU recommended).
 2. **Run the migrations** — SQL editor → paste & run, in order:
-   `supabase/migrations/20261201000001_schema.sql`, then `…02_seed_content.sql`.
+   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261202000006_social.sql`.
    (Or with the CLI: `supabase link --project-ref … && supabase db push`.)
 3. **Sign-ups:** keep *Allow new users to sign up* **on** (Authentication → Sign In / Providers). New accounts are
    locked until the admin approves them. Turn *Confirm email* **off**: no e-mails

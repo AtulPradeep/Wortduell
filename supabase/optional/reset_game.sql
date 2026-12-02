@@ -7,6 +7,9 @@ begin;
 delete from public.vocabulary where source = 'seed' or contributed_by is null;
 delete from public.daily_quizzes;          -- cascades questions, keys, attempts, answers, daily results
 delete from public.punishment_cases;
+delete from public.challenges;             -- cascades questions, keys, players, answers
+delete from public.streak_freezes;
+delete from public.team_goal_claims;
 delete from public.user_achievements;
 delete from public.notifications;
 delete from public.xp_events;

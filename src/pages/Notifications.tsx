@@ -26,6 +26,9 @@ const ICON: Record<string, string> = {
   friend: '👋',
   signup: '🆕',
   approved: '🎉',
+  challenge: '🎯',
+  stump: '🧩',
+  report: '🚩',
 }
 
 export default function Notifications() {

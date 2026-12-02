@@ -14,4 +14,6 @@ awk -v fx="tests/fixture_words.sql" -v rs="optional/reset_game.sql" '
   /^-- @FIXTURE/ { while ((getline l < fx) > 0) print l; next }
   /^-- @RESET/   { while ((getline l < rs) > 0) if (l !~ /^(begin|commit);/) print l; next }
   { print }' tests/01_game_flow.sql | run
+echo "== tests/02_social.sql"
+run < tests/02_social.sql
 [[ "${KEEP_DB:-}" == "1" ]] || docker rm -f wd-pg >/dev/null

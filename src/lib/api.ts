@@ -6,6 +6,7 @@ import type {
   Achievement, ActivityKind, AnswerResult, AppNotification, DailyChallenge, Dashboard, DuelReviewItem,
   DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
   StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
+  Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, HomeExtras, WeeklyRecap, WordReport, WordSocial,
 } from './types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -126,6 +127,30 @@ export const api = {
   removeFriend: (userId: string) => rpc<void>('remove_friend', { p_user: userId }),
   adminListUsers: () => rpc<AdminUser[]>('admin_list_users'),
   adminSetStatus: (userId: string, status: 'approved' | 'rejected' | 'blocked') => rpc<void>('admin_set_user_status', { p_user: userId, p_status: status }),
+
+  // ------------------------------------------------------------ social
+  homeExtras: () => rpc<HomeExtras>('get_home_extras'),
+  weeklyRecap: (weeksAgo: number) => rpc<WeeklyRecap>('get_weekly_recap', { p_weeks_ago: weeksAgo }),
+  useStreakFreeze: () => rpc<number>('use_streak_freeze'),
+  claimTeamGoal: () => rpc<number>('claim_team_goal'),
+  friendChallenges: () => rpc<Challenge[]>('get_challenges'),
+  challenge: (id: string) => rpc<ChallengeDetail>('get_challenge', { p_id: id }),
+  createCustomChallenge: (opponent: string, title: string, questions: CustomQuestion[]) =>
+    rpc<string>('create_custom_challenge', { p_opponent: opponent, p_title: title, p_questions: questions }),
+  createLiveChallenge: (opponent: string) => rpc<string>('create_live_challenge', { p_opponent: opponent }),
+  respondChallenge: (id: string, accept: boolean) => rpc<void>('respond_challenge', { p_id: id, p_accept: accept }),
+  cancelChallenge: (id: string) => rpc<void>('cancel_challenge', { p_id: id }),
+  answerChallenge: (id: string, position: number, answer: string) =>
+    rpc<ChallengeAnswer>('answer_challenge', { p_id: id, p_position: position, p_answer: answer }),
+  setAnswerMessage: (kind: 'duel' | 'challenge', ref: string, position: number, message: string) =>
+    rpc<void>('set_answer_message', { p_kind: kind, p_ref: ref, p_position: position, p_message: message }),
+  wordSocial: (vocabId: string) => rpc<WordSocial>('get_word_social', { p_vocab: vocabId }),
+  toggleReaction: (vocabId: string, emoji: string) => rpc<WordSocial>('toggle_reaction', { p_vocab: vocabId, p_emoji: emoji }),
+  saveHint: (vocabId: string, body: string) => rpc<WordSocial>('save_hint', { p_vocab: vocabId, p_body: body }),
+  toggleHintVote: (hintId: string) => rpc<WordSocial>('toggle_hint_vote', { p_hint: hintId }),
+  reportWord: (vocabId: string) => rpc<WordSocial>('report_word', { p_vocab: vocabId }),
+  adminWordReports: () => rpc<WordReport[]>('admin_word_reports'),
+  adminClearReports: (vocabId: string) => rpc<void>('admin_clear_reports', { p_vocab: vocabId }),
 
   // ------------------------------------------------------------ notifications & prefs
   notifications: async () =>

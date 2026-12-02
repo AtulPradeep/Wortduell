@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import clsx from 'clsx'
-import { CheckCircle2, ChevronDown, Clock, Hourglass, Lock, Play, RotateCcw, Swords, Trophy, UserPlus } from 'lucide-react'
+import { CheckCircle2, ChevronDown, ChevronRight, Clock, Hourglass, Lock, Play, RotateCcw, Swords, Trophy, UserPlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
@@ -128,6 +128,17 @@ export default function Duel() {
           <CircleRow key={m.id} m={m} rank={m.finished && m.score !== null ? i + 1 : null} total={s.total_questions} />
         ))}
       </Card>
+
+      <Link to="/challenges" className="mt-3 block">
+        <Card interactive className="flex items-center gap-3">
+          <span className="text-2xl">🎯</span>
+          <div className="min-w-0 flex-1">
+            <div className="font-extrabold">Challenge a friend</div>
+            <div className="text-sm font-semibold text-ink-soft">Your own 5-question exam, or a live duel</div>
+          </div>
+          <ChevronRight className="size-5 text-ink-faint" />
+        </Card>
+      </Link>
 
       <SectionTitle action={<Link to="/leaderboard" className="text-sm font-extrabold text-brand">Leaderboard →</Link>}>Recent duels</SectionTitle>
       {history.loading && !history.data ? (
@@ -368,13 +379,14 @@ function Review({ quizId }: { quizId: string }) {
   )
 }
 
-function AnswerPill({ label, a }: { label: string; a: { given: string; correct: boolean; points: number; time_ms: number } }) {
+function AnswerPill({ label, a }: { label: string; a: { given: string; correct: boolean; points: number; time_ms: number; message?: string | null } }) {
   return (
-    <div className={clsx('truncate rounded-xl px-2 py-1 font-bold', a.correct ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
+    <div className={clsx('rounded-xl px-2 py-1 font-bold', a.correct ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
       {label}: {a.given || '∅'}{' '}
       <span className="text-xs opacity-70">
         +{a.points} · {formatDuration(a.time_ms)}
       </span>
+      {a.message && <div className="break-words text-ink">💬 {a.message}</div>}
     </div>
   )
 }

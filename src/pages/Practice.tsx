@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { saveQuestionMistake } from '../lib/mistakes'
 import clsx from 'clsx'
 import { loadWords } from '../lib/words'
 import { errorMessage } from '../lib/supabase'
@@ -91,6 +92,7 @@ export default function Practice() {
     const ok = checkPracticeAnswer(q, answer)
     haptic(ok ? 'success' : 'error')
     if (ok) setCorrect((c) => c + 1)
+    else saveQuestionMistake('practice', q.question, answer, q.answer, q.explanation)
     setFeedback({ correct: ok, correct_answer: q.answer, explanation: q.explanation })
   }
   const onContinue = () => {

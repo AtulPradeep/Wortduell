@@ -6,6 +6,7 @@ import { X } from 'lucide-react'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
 import { haptic } from '../lib/haptics'
+import { saveQuestionMistake } from '../lib/mistakes'
 import { formatDuration } from '../lib/text'
 import { toast } from '../stores/ui'
 import type { AnswerResult, DuelState, Question } from '../lib/types'
@@ -73,6 +74,7 @@ export default function DuelPlay() {
       const res = await api.answer(question.position, answer)
       haptic(res.correct ? 'success' : 'error')
       setFeedback({ correct: res.correct, correct_answer: res.correct_answer, explanation: res.explanation, points: res.points, speed_bonus: res.speed_bonus })
+      if (!res.correct) saveQuestionMistake('duel', question, answer, res.correct_answer, res.explanation)
       setScore(res.score)
       setPending(res)
     } catch (e) {

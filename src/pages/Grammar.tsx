@@ -8,6 +8,7 @@ import { GRAMMAR, type GrammarExercise } from '../content/grammar'
 import { api } from '../lib/api'
 import { shuffle } from '../lib/text'
 import { haptic } from '../lib/haptics'
+import { saveMistake } from '../lib/mistakes'
 import { useAuth } from '../stores/auth'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Segmented, Chip } from '../components/ui/Segmented'
@@ -77,6 +78,7 @@ export default function Grammar() {
     setLastXp(0)
     haptic(correct ? 'success' : 'error')
     setAnswers((a) => [...a, { ex, picked: opt, correct }])
+    if (!correct) saveMistake({ source: 'grammar', question: ex.prompt, context: `${ex.level} · ${ex.topic}`, given: opt, correct: ex.answer, why: ex.explanation })
     api
       .logActivity('grammar', correct)
       .then((xp) => {

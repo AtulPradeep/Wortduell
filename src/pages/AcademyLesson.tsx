@@ -132,6 +132,7 @@ function Lesson({ lesson }: { lesson: AcademyLesson }) {
             </Button>
           )}
           {result.stars < 3 && <Button block size="lg" variant={following ? 'secondary' : 'primary'} onClick={start}>{tr('Try for 3 stars')}</Button>}
+          {result.correct < result.total && <Button block variant="secondary" onClick={() => navigate('/mistakes')}>📒 {tr('See my mistakes')}</Button>}
           <Button block variant="secondary" onClick={() => setPhase('intro')}>{tr('Read the rules again')}</Button>
           <Button block variant="ghost" onClick={() => navigate('/learn/academy')}>{tr('Back to the Academy')}</Button>
         </div>

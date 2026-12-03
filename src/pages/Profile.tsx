@@ -2,7 +2,7 @@ import { locale, tr, trServer } from '../lib/i18n'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
-import { Bell, BookOpen, ChevronRight, LogOut, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, LogOut, NotebookPen, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
@@ -18,11 +18,13 @@ import { AnimatedNumber } from '../components/ui/AnimatedNumber'
 import { Button } from '../components/ui/Button'
 import { Sheet } from '../components/ui/Sheet'
 import { ErrorState, PageSkeleton } from '../components/ui/States'
+import { useMistakes } from '../lib/mistakes'
 
 export default function Profile() {
   const { me, signOut } = useAuth()
   const tone = useTone()
   const [confirmOut, setConfirmOut] = useState(false)
+  const mistakeCount = useMistakes().length
   const { data, error, loading, reload } = useAsync(async () => {
     const [dash, achievements, unlocked] = await Promise.all([api.dashboard(), api.achievements(), api.unlocked()])
     return { dash, achievements, unlocked }
@@ -127,6 +129,7 @@ export default function Profile() {
 
       <Card className="mt-4 divide-y divide-line overflow-hidden !p-0">
         {me.is_admin && <MenuLink to="/admin" icon={<ShieldCheck className="size-5 text-good" />} label={tr('Admin panel')} />}
+        <MenuLink to="/mistakes" icon={<NotebookPen className="size-5 text-bad" />} label={tr('My mistakes')} badge={mistakeCount} />
         <MenuLink to="/leaderboard" icon={<Trophy className="size-5 text-gold" />} label={tr('Leaderboard & stats')} />
         <MenuLink to="/punishments" icon={<Scale className="size-5 text-p2" />} label={tr('Punishments')} badge={dash.open_punishments} />
         <MenuLink to="/notifications" icon={<Bell className="size-5 text-brand" />} label={tr('Notifications')} badge={dash.unread_notifications} />

@@ -7,6 +7,7 @@ import { Flag, X } from 'lucide-react'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
 import { haptic } from '../lib/haptics'
+import { saveQuestionMistake } from '../lib/mistakes'
 import { formatDuration } from '../lib/text'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
 import { useAuth } from '../stores/auth'
@@ -102,6 +103,7 @@ export default function ChallengePlay() {
       const res = await api.answerChallenge(id, question.position, answer)
       haptic(res.correct ? 'success' : 'error')
       setFeedback({ correct: res.correct, correct_answer: res.correct_answer.split(';')[0].trim(), explanation: res.explanation, points: res.points, speed_bonus: res.speed_bonus })
+      if (!res.correct) saveQuestionMistake('challenge', question, answer, res.correct_answer.split(';')[0].trim(), res.explanation)
       setPending(res)
     } catch (e) {
       toast({ title: tr('Could not submit answer'), body: errorMessage(e), tone: 'error' })

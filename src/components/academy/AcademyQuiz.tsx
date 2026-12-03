@@ -9,6 +9,8 @@ import { normalize, shuffle } from '../../lib/text'
 import { haptic } from '../../lib/haptics'
 import { speak } from '../../lib/tts'
 import { addMistake, clearMistake, recordCombo } from '../../lib/academy'
+import { exerciseById } from '../../content/academy'
+import { saveMistake } from '../../lib/mistakes'
 import { Button } from '../ui/Button'
 import { ProgressBar } from '../ui/Progress'
 
@@ -52,7 +54,7 @@ export function AcademyQuiz({ items, onDone, title }: { items: QuizItem[]; onDon
   const firstTries = items.length
   const doneFirst = Math.min(pos, firstTries)
 
-  const answer = (ok: boolean) => {
+  const answer = (ok: boolean, given: string) => {
     setChecked(ok)
     setLastXp(0)
     haptic(ok ? 'success' : 'error')
@@ -66,6 +68,16 @@ export function AcademyQuiz({ items, onDone, title }: { items: QuizItem[]; onDon
         if (PRAISE[n]) setPraise(tr(PRAISE[n]))
       } else {
         addMistake(item.id)
+        const lesson = exerciseById(item.id)?.lesson
+        saveMistake({
+          source: 'academy',
+          question: item.kind === 'choice' ? item.prompt : item.kind === 'order' ? item.en : tr('Which sentence is correct?'),
+          context: lesson ? `${lesson.level} · ${lesson.de}` : undefined,
+          options: item.kind === 'spot' ? item.options : undefined,
+          given,
+          correct: solution(item),
+          why: item.why,
+        })
         setCombo(0)
         setQueue((q) => [...q, makeStep(item, true)])
       }
@@ -87,14 +99,14 @@ export function AcademyQuiz({ items, onDone, title }: { items: QuizItem[]; onDon
   const choose = (opt: string) => {
     if (checked !== null || item.kind === 'order') return
     setPicked(opt)
-    answer(opt === item.answer)
+    answer(opt === item.answer, opt)
   }
 
   const builtText = built.map((i) => (item.kind === 'order' ? item.tiles[i] : '')).join(' ')
   const checkOrder = () => {
     if (item.kind !== 'order' || checked !== null) return
     const mine = normalize(builtText)
-    answer(mine === normalize(item.tiles.join(' ')) || (item.alts ?? []).some((a) => normalize(a) === mine))
+    answer(mine === normalize(item.tiles.join(' ')) || (item.alts ?? []).some((a) => normalize(a) === mine), builtText)
   }
 
   const next = () => {

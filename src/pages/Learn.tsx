@@ -21,6 +21,7 @@ import type { DailyChallenge, Level } from '../lib/types'
 import { COMMON_CATEGORIES, COMMON_WORDS, commonWordOfTheDay } from '../content/common'
 import { flaggedIds, localStats } from '../lib/localProgress'
 import { AcademyCard } from '../components/academy/AcademyCard'
+import { useMistakes } from '../lib/mistakes'
 
 const CAT_ICON: Record<string, string> = {
   people: '👪', body: '🫀', home: '🏠', clothing: '👕', food: '🍎', shopping: '🛒', city: '🏙️', travel: '✈️',
@@ -152,6 +153,9 @@ export default function Learn() {
         )}
       </Card>
 
+      {/* Everything answered wrong, to revise */}
+      <MistakesLink />
+
       {/* Grammar Academy (from level 3) */}
       <AcademyCard />
 
@@ -280,6 +284,23 @@ export default function Learn() {
         <PracticeLink to="/learn/flashcards?mode=listen&scope=all" icon={<Ear className="size-6" />} tone="bg-good-soft text-good" title={tr('Listening drill')} desc={tr('Hear your words, recognise them')} />
       </div>
     </div>
+  )
+}
+
+function MistakesLink() {
+  const n = useMistakes().length
+  return (
+    <Link to="/mistakes" className="mt-4 block">
+      <Card interactive className="flex items-center gap-3">
+        <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-bad-soft text-2xl">📒</div>
+        <div className="min-w-0 flex-1">
+          <div className="font-extrabold">{tr('My mistakes')}</div>
+          <div className="truncate text-sm font-semibold text-ink-soft">{n ? tr('{0} questions to revise', n) : tr('Wrong answers from the whole app land here')}</div>
+        </div>
+        {n > 0 && <span className="grid h-7 min-w-7 place-items-center rounded-full bg-bad px-2 text-sm font-extrabold text-white">{n}</span>}
+        <ChevronRight className="size-5 text-ink-faint" />
+      </Card>
+    </Link>
   )
 }
 

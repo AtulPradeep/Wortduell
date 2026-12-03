@@ -1,7 +1,7 @@
 import { tr } from '../../lib/i18n'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { BookOpen, GraduationCap, Home, Swords, User, Trophy, Scale, Settings, Target, Users, ShieldCheck } from 'lucide-react'
+import { BookOpen, GraduationCap, Home, NotebookPen, Swords, User, Trophy, Scale, Settings, Target, Users, ShieldCheck } from 'lucide-react'
 import clsx from 'clsx'
 import { useAuth } from '../../stores/auth'
 import { useNotificationsFeed } from '../../hooks/useNotificationsFeed'
@@ -17,6 +17,7 @@ const tabs: { to: string; label: string; icon: typeof Home; end?: boolean; cente
 ]
 
 const extra: { to: string; label: string; icon: typeof Home; end?: boolean; admin?: boolean }[] = [
+  { to: '/mistakes', label: tr('My mistakes'), icon: NotebookPen },
   { to: '/friends', label: tr('Friends'), icon: Users },
   { to: '/challenges', label: tr('Challenges'), icon: Target },
   { to: '/leaderboard', label: tr('Leaderboard'), icon: Trophy },

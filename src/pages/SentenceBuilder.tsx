@@ -7,6 +7,7 @@ import clsx from 'clsx'
 import { SENTENCES, type SentenceItem } from '../content/sentences'
 import { api } from '../lib/api'
 import { normalize, shuffle } from '../lib/text'
+import { saveMistake } from '../lib/mistakes'
 import { speak } from '../lib/tts'
 import { haptic } from '../lib/haptics'
 import { useAuth } from '../stores/auth'
@@ -75,6 +76,15 @@ export default function SentenceBuilder() {
     const ok = [item.german, ...(item.alternatives ?? [])].some((s) => normalize(s) === normalize(built))
     setResult(ok)
     haptic(ok ? 'success' : 'error')
+    if (!ok)
+      saveMistake({
+        source: 'sentence',
+        question: item.english,
+        context: `${item.level} · ${item.focus}`,
+        given: built,
+        correct: item.german,
+        why: item.alternatives?.length ? tr('Also correct: {0}', item.alternatives.join(' · ')) : undefined,
+      })
     if (ok) setScore((s) => s + 1)
     api
       .logActivity('sentence', ok)

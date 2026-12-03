@@ -20,6 +20,7 @@ import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
 import type { DailyChallenge, Level } from '../lib/types'
 import { COMMON_CATEGORIES, COMMON_WORDS, commonWordOfTheDay } from '../content/common'
 import { flaggedIds, localStats } from '../lib/localProgress'
+import { AcademyCard } from '../components/academy/AcademyCard'
 
 const CAT_ICON: Record<string, string> = {
   people: '👪', body: '🫀', home: '🏠', clothing: '👕', food: '🍎', shopping: '🛒', city: '🏙️', travel: '✈️',
@@ -150,6 +151,9 @@ export default function Learn() {
           </Button>
         )}
       </Card>
+
+      {/* Grammar Academy (from level 3) */}
+      <AcademyCard />
 
       {/* Daily challenges */}
       <SectionTitle>{tr('Daily challenges')}</SectionTitle>

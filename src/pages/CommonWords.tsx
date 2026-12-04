@@ -1,8 +1,14 @@
 import { locale, tr } from '../lib/i18n'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Flag, Search, Volume2 } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Check, Flag, Plus, Search, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
+import { api } from '../lib/api'
+import { errorMessage } from '../lib/supabase'
+import { useAsync } from '../hooks/useAsync'
+import { toast } from '../stores/ui'
+import { haptic } from '../lib/haptics'
 import { COMMON_CATEGORIES, COMMON_WORDS } from '../content/common'
 import { articleColor, normalize } from '../lib/text'
 import { speak } from '../lib/tts'
@@ -17,6 +23,9 @@ import { EmptyState } from '../components/ui/States'
 
 const PAGE = 150
 
+/** Same key the database uses for duplicate checks (vocabulary.german_key). */
+const germanKey = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase()
+
 /** Built-in dictionary of common words (learning only — not in the duel or scores). */
 export default function CommonWords() {
   const navigate = useNavigate()
@@ -30,6 +39,82 @@ export default function CommonWords() {
   const flip = (id: string) => {
     toggleFlag(id)
     setFlags(flaggedIds())
+  }
+
+  // ---- pick built-in words for today's words (the daily limit is enforced by the server)
+  const { data: dash, reload: reloadDash } = useAsync(() => api.dashboard())
+  const { data: mine, reload: reloadMine } = useAsync(async () => new Set((await api.vocabulary()).map((v) => germanKey(v.german))))
+  const [picked, setPicked] = useState<Vocab[]>([])
+  const [adding, setAdding] = useState(false)
+  const goal = dash?.settings.daily_word_goal ?? 0
+  const left = dash ? Math.max(0, goal - dash.me.words_today) : 0
+  const owned = (w: Vocab) => !!mine?.has(germanKey(w.german))
+  const isPicked = (w: Vocab) => picked.some((p) => p.id === w.id)
+  const togglePick = (w: Vocab) => {
+    if (isPicked(w)) {
+      setPicked((ps) => ps.filter((p) => p.id !== w.id))
+      return
+    }
+    if (owned(w)) {
+      toast({ title: tr('“{0}” is already in your words', w.german) })
+      return
+    }
+    if (picked.length >= left) {
+      haptic('error')
+      toast({ title: left === 0 ? tr('You already added your {0} words today. Come back tomorrow!', goal) : tr('Max {0} words per day — you can pick {1} more today.', goal, left) })
+      return
+    }
+    haptic('tap')
+    setPicked((ps) => [...ps, w])
+  }
+
+  const addPicked = async (words: Vocab[]) => {
+    setAdding(true)
+    let added = 0
+    let skipped = 0
+    let stop: string | null = null
+    for (const w of words) {
+      const noun = w.word_type === 'noun' && !!w.article
+      try {
+        await api.addWord({
+          german: w.german,
+          english: w.english,
+          word_type: w.word_type === 'noun' && !w.article ? 'other' : w.word_type,
+          article: noun ? w.article : null,
+          plural: noun ? w.plural : null,
+          example_de: w.example_de,
+          example_en: w.example_en,
+          category: w.category || 'everyday',
+          level: w.level,
+        })
+        added++
+      } catch (e) {
+        const msg = errorMessage(e)
+        if (/already in your shared vocabulary|duplicate|unique/i.test(msg)) skipped++
+        else {
+          stop = msg
+          break
+        }
+      }
+    }
+    setAdding(false)
+    setPicked([])
+    setOpen(null)
+    await Promise.all([reloadDash({ silent: true }), reloadMine({ silent: true })])
+    if (added) {
+      haptic('success')
+      const total = (dash?.me.words_today ?? 0) + added
+      toast({
+        title: total >= goal ? tr('🎉 {0}/{1} — daily words complete!', goal, goal) : tr('Added {0} word{1} to today\'s words', added, added === 1 ? '' : 's'),
+        body: tr('+{0} XP · {1}/{2} today', added * 5 + (total >= goal ? 15 : 0), Math.min(total, goal), goal),
+        tone: 'xp',
+      })
+    }
+    if (skipped) toast({ title: tr('{0} already in your words — skipped', skipped) })
+    if (stop) {
+      haptic('error')
+      toast({ title: stop, tone: 'error' })
+    }
   }
 
   const results = useMemo(() => {
@@ -91,6 +176,15 @@ export default function CommonWords() {
         </Button>
       )}
 
+      {dash && (
+        <div className="mt-3 flex items-center gap-3 rounded-2xl bg-brand-soft px-4 py-3">
+          <div className="min-w-0 flex-1 text-sm font-bold">
+            <div className="font-extrabold text-brand">{tr('Today\'s words: {0}/{1}', Math.min(dash.me.words_today, goal), goal)}</div>
+            <div className="text-ink-soft">{left > 0 ? tr('Tap + to pick up to {0} word{1} for today.', left, left === 1 ? '' : 's') : tr('All done for today. Come back tomorrow for five more.')}</div>
+          </div>
+        </div>
+      )}
+
       <p className="mb-2 mt-3 px-1 text-xs font-bold text-ink-faint">{tr('{0} words', results.length.toLocaleString(locale))}</p>
 
       {results.length === 0 ? (
@@ -98,8 +192,8 @@ export default function CommonWords() {
       ) : (
         <ul className="overflow-hidden rounded-[var(--radius-card)] bg-elev shadow-card ring-1 ring-line/60">
           {results.slice(0, limit).map((w) => (
-            <li key={w.id} className="border-b border-line last:border-0">
-              <button onClick={() => setOpen(w)} className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-sunken">
+            <li key={w.id} className="flex items-center border-b border-line last:border-0">
+              <button onClick={() => setOpen(w)} className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 pr-2 text-left active:bg-sunken">
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-extrabold">
                     {w.article && <span className={clsx('mr-1.5', articleColor[w.article])}>{w.article}</span>}
@@ -110,6 +204,24 @@ export default function CommonWords() {
                 {flags.has(w.id) && <Flag className="size-4 shrink-0 fill-flame text-flame" aria-label={tr('Flagged')} />}
                 <span className="shrink-0 rounded-full bg-sunken px-2 py-0.5 text-[11px] font-extrabold text-ink-soft">{w.level}</span>
               </button>
+              {dash && (
+                owned(w) ? (
+                  <span className="grid size-12 shrink-0 place-items-center text-good" title={tr('In your words')} aria-label={tr('In your words')}>
+                    <Check className="size-5" />
+                  </span>
+                ) : (
+                  <button
+                    onClick={() => togglePick(w)}
+                    aria-pressed={isPicked(w)}
+                    aria-label={isPicked(w) ? tr('Unselect “{0}”', w.german) : tr('Select “{0}” for today', w.german)}
+                    className="grid size-12 shrink-0 place-items-center"
+                  >
+                    <span className={clsx('grid size-8 place-items-center rounded-full border-2 transition-colors', isPicked(w) ? 'border-brand bg-brand text-white' : left > picked.length ? 'border-line text-ink-soft' : 'border-line text-ink-faint opacity-40')}>
+                      {isPicked(w) ? <Check className="size-4" strokeWidth={3} /> : <Plus className="size-4" strokeWidth={3} />}
+                    </span>
+                  </button>
+                )
+              )}
             </li>
           ))}
         </ul>
@@ -119,6 +231,24 @@ export default function CommonWords() {
       )}
 
       <p className="mt-6 px-1 text-xs font-semibold text-ink-faint">{tr('Part of this list comes from')}{' '}<a className="underline" href="https://en.wiktionary.org" target="_blank" rel="noreferrer">{tr('Wiktionary')}</a>{' '}{tr('(via kaikki.org, CC BY-SA 4.0),')}{' '}<a className="underline" href="https://tatoeba.org" target="_blank" rel="noreferrer">{tr('Tatoeba')}</a>{' '}{tr('(CC BY 2.0 FR) and')}{' '}<a className="underline" href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noreferrer">{tr('FrequencyWords')}</a>{' '}{tr('(CC BY-SA 4.0), selected and shortened. Levels are estimates.')}</p>
+
+      <AnimatePresence>
+        {picked.length > 0 && (
+          <motion.div
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 40, opacity: 0 }}
+            className="fixed inset-x-4 bottom-[calc(6rem+max(env(safe-area-inset-bottom),var(--badge,0px)))] z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-bg shadow-card lg:bottom-6"
+          >
+            <div className="min-w-0 flex-1">
+              <div className="text-sm font-extrabold">{tr('{0}/{1} selected', picked.length, left)}</div>
+              <div className="truncate text-xs font-semibold opacity-70">{picked.map((p) => p.german).join(', ')}</div>
+            </div>
+            <button onClick={() => setPicked([])} className="text-sm font-extrabold opacity-70">{tr('Clear')}</button>
+            <Button size="sm" loading={adding} onClick={() => void addPicked(picked)}>{tr('Add {0}', picked.length)}</Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <Sheet open={!!open} onClose={() => setOpen(null)} title={open?.category ? tr(open.category).replace(/^./, (c) => c.toUpperCase()) : ''}>
         {open && (
@@ -161,7 +291,16 @@ export default function CommonWords() {
                 {open.example_en && <div className="mt-1 pl-6 text-sm font-semibold text-ink-soft">{open.example_en}</div>}
               </button>
             )}
-            <p className="mt-4 text-xs font-semibold text-ink-faint">{tr('Built-in word · learning only. Add it in the Words tab if you want it in your duels.')}</p>
+            {dash && (
+              owned(open) ? (
+                <p className="mt-4 flex items-center gap-1.5 text-sm font-extrabold text-good"><Check className="size-4" />{tr('Already in your words')}</p>
+              ) : (
+                <Button block className="mt-4" loading={adding} disabled={left === 0} icon={<Plus className="size-5" />} onClick={() => void addPicked([open])}>
+                  {left === 0 ? tr('Daily limit reached ({0}/{1})', goal, goal) : tr('Add to today\'s words ({0} left)', left)}
+                </Button>
+              )
+            )}
+            <p className="mt-3 text-xs font-semibold text-ink-faint">{tr('Added words join your shared vocabulary, daily revision and duels. Max {0} per day.', goal || 5)}</p>
           </div>
         )}
       </Sheet>

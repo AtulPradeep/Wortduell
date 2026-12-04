@@ -64,6 +64,8 @@ Punishments are chosen by the friend who beat you on the day you hit the loss th
 - **Common words** (`src/content/common/bank-*.ts`, ~2,200 entries A1–B2, built into the app) — for learning
   only: Learn → *Common German words* and the *Wörterbuch*. Never stored in the database, never in the duel,
   no XP. Progress is kept on the device. Validate edits with `node scripts/validate-common-words.mjs`.
+  In the *Wörterbuch* you can pick built-in words (tap +) and add them to today's words. They then become your
+  own words through `add_word`, so the daily 5-word limit and XP rules apply as usual.
 
 | Table | Purpose |
 |---|---|

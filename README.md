@@ -67,6 +67,13 @@ Punishments are chosen by the friend who beat you on the day you hit the loss th
   In the *Wörterbuch* you can pick built-in words (tap +) and add them to today's words. They then become your
   own words through `add_word`, so the daily 5-word limit and XP rules apply as usual.
 
+**Word mistakes (migration 12):** `src/lib/wordCheck.ts` compares a word with the built-in dictionary (wrong article,
+misspelling incl. ae/oe/ue/ss spellings, missing capital, different plural). *Add a word* shows a hint with a one-tap fix
+and asks once before saving a flagged word ("Keep mine"). Words → menu → *Check words for mistakes* (`/vocabulary/fixes`)
+lists flagged words: your own you fix directly, for others you send a fix (`suggest_word_fix`). The person who added the
+word gets a notification and accepts or rejects it (`resolve_word_fix`); ownerless words go to the admin. Words the
+dictionary doesn't know are never flagged.
+
 | Table | Purpose |
 |---|---|
 | `app_settings` | singleton: timezone (Europe/Berlin), loss threshold (5), quiz length (15), daily word goal (5), allowed e-mails |
@@ -158,7 +165,7 @@ scripts/create-admin.mjs    one-time creation of the admin account on a fresh pr
 
 1. **Create a Supabase project** (region EU recommended).
 2. **Run the migrations** — SQL editor → paste & run, in order:
-   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261204000011_import_limit.sql`.
+   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261205000012_word_fixes.sql`.
    (Or with the CLI: `supabase link --project-ref … && supabase db push`.)
 3. **Sign-ups:** keep *Allow new users to sign up* **on** (Authentication → Sign In / Providers). New accounts are
    active right away; the admin can block them. Turn *Confirm email* **off**: no e-mails

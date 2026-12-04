@@ -440,6 +440,17 @@ export interface CustomQuestion {
   options?: string[]
 }
 
+/** A correction someone suggested for a word; the person who added the word decides. */
+export interface WordFix {
+  id: string
+  vocab_id: string
+  created_at: string
+  note: string | null
+  by: string
+  current: { german: string; article: Article | null; plural: string | null; english: string; word_type: WordType }
+  proposed: { german: string; article: Article | null; plural: string | null; english: string }
+}
+
 export interface WordSocial {
   reactions: Record<string, number>
   mine: string[]

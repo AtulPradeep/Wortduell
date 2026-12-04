@@ -23,5 +23,5 @@ awk -v fx="tests/fixture_words.sql" -v rs="optional/reset_game.sql" '
   /^-- @RESET/   { while ((getline l < rs) > 0) if (l !~ /^(begin|commit);/) print l; next }
   { print }' tests/01_game_flow.sql > /tmp/wd-01.sql
 run < /tmp/wd-01.sql
-for f in tests/02_social.sql tests/03_account.sql tests/04_safety.sql tests/05_scope_usage.sql; do echo "== $f"; run < "$f"; done
+for f in tests/02_social.sql tests/03_account.sql tests/04_safety.sql tests/05_scope_usage.sql tests/06_word_fixes.sql; do echo "== $f"; run < "$f"; done
 [[ "${KEEP_DB:-}" == "1" ]] || docker rm -f wd-pg >/dev/null

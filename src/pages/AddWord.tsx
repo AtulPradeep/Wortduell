@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDown, Info, Sparkles, Volume2 } from 'lucide-react'
+import { BookOpen, ChevronDown, Info, Sparkles, Volume2 } from 'lucide-react'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
 import { useAsync } from '../hooks/useAsync'
@@ -11,6 +11,7 @@ import { toast } from '../stores/ui'
 import { haptic } from '../lib/haptics'
 import { speak } from '../lib/tts'
 import { articleColor } from '../lib/text'
+import { checkWord, dictionaryEntries, issueFix, issueText, type WordIssue } from '../lib/wordCheck'
 import { CATEGORIES, LEVELS, WORD_TYPES, type Article, type Level, type WordSuggestion, type WordType } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Button } from '../components/ui/Button'
@@ -68,10 +69,45 @@ export default function AddWord() {
   const [serverError, setServerError] = useState<string | null>(null)
   const [quick, setQuick] = useState(true)
   const [celebrate, setCelebrate] = useState(false)
+  const [kept, setKept] = useState('') // the entry the user chose to keep despite a dictionary hint
   const germanRef = useRef<HTMLInputElement>(null)
 
   if (loading && !dash) return <PageSkeleton />
   if (error || !dash) return <ErrorState message={error ?? 'Could not load.'} onRetry={() => void reload()} />
+
+  const isNounForm = form.word_type === 'noun'
+  const issues = checkWord({ german: form.german, word_type: form.word_type, article: isNounForm ? form.article : null, plural: isNounForm ? form.plural : null })
+  const checkSig = `${form.german.trim()}|${form.word_type}|${isNounForm ? form.article : ''}|${isNounForm ? form.plural.trim() : ''}`
+  const openIssues = kept === checkSig ? [] : issues
+  const dictEntry = !form.english.trim() && !issues.length ? dictionaryEntries(form.german).find((e) => e.english) : undefined
+  const fixIssue = (i: WordIssue) => {
+    haptic('tap')
+    if (i.kind === 'article') {
+      set('article', i.expected)
+    } else if (i.kind === 'plural') {
+      set('plural', i.entry.plural ?? '')
+      setQuick(false)
+    } else {
+      setForm((f) => ({
+        ...f,
+        german: i.entry.german,
+        word_type: i.entry.word_type,
+        article: i.entry.word_type === 'noun' ? f.article ?? i.entry.article : null,
+      }))
+      setTypeTouched(true)
+      setErrors((e) => ({ ...e, german: undefined }))
+    }
+  }
+  const fillFromDictionary = (e: NonNullable<typeof dictEntry>) => {
+    haptic('success')
+    setForm((f) => ({
+      ...f,
+      german: e.german, english: e.english, word_type: e.word_type, article: e.article, plural: e.plural ?? '',
+      example_de: e.example_de ?? '', example_en: e.example_en ?? '', level: e.level,
+    }))
+    setTypeTouched(true)
+    setErrors({})
+  }
 
   const goal = dash.settings.daily_word_goal
   const today = dash.me.words_today
@@ -130,6 +166,7 @@ export default function AddWord() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     const errs = validate(form)
+    if (!errs.german && openIssues.length) errs.german = tr('Please check the dictionary hint: tap the fix or “Keep mine”.')
     setErrors(errs)
     if (Object.keys(errs).length) {
       haptic('error')
@@ -163,6 +200,7 @@ export default function AddWord() {
       }
       setForm((f) => ({ ...EMPTY, word_type: 'other', category: f.category, level: f.level }))
       setTypeTouched(false)
+      setKept('')
       setAiFields(new Set())
       setSuggestion(null)
       setAiError(null)
@@ -309,6 +347,34 @@ export default function AddWord() {
               {errors.article && <p className="mt-1 px-1 text-sm font-bold text-bad">{errors.article}</p>}
             </div>
           )}
+
+          <AnimatePresence>
+            {openIssues.length > 0 && (
+              <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-2xl bg-gold-soft p-3">
+                <div className="flex items-center gap-2 text-sm font-extrabold"><BookOpen className="size-4 shrink-0" />{tr('Dictionary check')}</div>
+                <ul className="mt-2 space-y-2">
+                  {openIssues.map((i) => (
+                    <li key={i.kind} className="flex items-center gap-2">
+                      <span className="min-w-0 flex-1 text-sm font-bold">{issueText(i)}</span>
+                      <Button type="button" size="sm" onClick={() => fixIssue(i)}>{issueFix(i)}</Button>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" onClick={() => { setKept(checkSig); setErrors((e) => ({ ...e, german: undefined })) }} className="mt-2 text-xs font-extrabold text-ink-soft underline">
+                  {tr('Keep mine — I\'m sure it\'s right')}
+                </button>
+              </motion.div>
+            )}
+            {dictEntry && (
+              <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-2 rounded-2xl bg-brand-soft p-3">
+                <BookOpen className="size-4 shrink-0 text-brand" />
+                <span className="min-w-0 flex-1 text-sm font-bold">
+                  {tr('In the dictionary:')} {dictEntry.article && <span className={articleColor[dictEntry.article]}>{dictEntry.article} </span>}{dictEntry.german} — {dictEntry.english}
+                </span>
+                <Button type="button" size="sm" variant="secondary" onClick={() => fillFromDictionary(dictEntry)}>{tr('Fill in')}</Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <button type="button" onClick={() => setQuick((q) => !q)} className="flex w-full items-center justify-between rounded-2xl bg-sunken px-4 py-3 font-extrabold text-ink-soft">
             <span>{quick ? tr('More details (plural, example, level…)') : tr('Hide details')}</span>

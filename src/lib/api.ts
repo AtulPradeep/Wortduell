@@ -6,7 +6,7 @@ import type {
   Achievement, ActivityKind, AnswerResult, AppNotification, DailyChallenge, Dashboard, DuelReviewItem,
   DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
   StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
-  Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, BlockedUser, ContentReport, HomeExtras, PasswordRequest, ReportTarget, Usage, WeeklyRecap, WordReport, WordSocial,
+  Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, BlockedUser, ContentReport, HomeExtras, PasswordRequest, ReportTarget, Usage, WeeklyRecap, WordFix, WordReport, WordSocial,
 } from './types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -149,6 +149,10 @@ export const api = {
   saveHint: (vocabId: string, body: string) => rpc<WordSocial>('save_hint', { p_vocab: vocabId, p_body: body }),
   toggleHintVote: (hintId: string) => rpc<WordSocial>('toggle_hint_vote', { p_hint: hintId }),
   reportWord: (vocabId: string) => rpc<WordSocial>('report_word', { p_vocab: vocabId }),
+  suggestWordFix: (vocabId: string, f: { german: string; article: Article | null; plural: string | null; english: string; note?: string | null }) =>
+    rpc<void>('suggest_word_fix', { p_vocab: vocabId, p_german: f.german, p_article: f.article, p_plural: f.plural, p_english: f.english, p_note: f.note ?? null }),
+  wordFixes: () => rpc<WordFix[]>('get_word_fixes'),
+  resolveWordFix: (fixId: string, accept: boolean) => rpc<void>('resolve_word_fix', { p_fix: fixId, p_accept: accept }),
   adminWordReports: () => rpc<WordReport[]>('admin_word_reports'),
   adminClearReports: (vocabId: string) => rpc<void>('admin_clear_reports', { p_vocab: vocabId }),
 

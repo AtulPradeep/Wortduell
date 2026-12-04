@@ -24,6 +24,7 @@ const AcademyLesson = lazy(() => import('./pages/AcademyLesson'))
 const SentenceBuilder = lazy(() => import('./pages/SentenceBuilder'))
 const Speaking = lazy(() => import('./pages/Speaking'))
 const CommonWords = lazy(() => import('./pages/CommonWords'))
+const WordCheck = lazy(() => import('./pages/WordCheck'))
 const Friends = lazy(() => import('./pages/Friends'))
 const Admin = lazy(() => import('./pages/Admin'))
 const Duel = lazy(() => import('./pages/Duel'))
@@ -99,6 +100,7 @@ export default function App() {
               <Route path="duel/practice" element={<Practice />} />
               <Route path="vocabulary" element={<Vocabulary />} />
               <Route path="vocabulary/add" element={<AddWord />} />
+              <Route path="vocabulary/fixes" element={<WordCheck />} />
               <Route path="words" element={<WordDeck />} />
               <Route path="challenges" element={<Challenges />} />
               <Route path="challenges/new" element={<ChallengeCreate />} />

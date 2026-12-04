@@ -2,7 +2,7 @@ import { tr } from '../lib/i18n'
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
-import { Check, Download, Heart, MoreHorizontal, Pencil, Plus, Search, Trash2, Upload, Volume2, X } from 'lucide-react'
+import { BookOpen, Check, ChevronRight, Download, Heart, MoreHorizontal, Pencil, Plus, Search, Trash2, Upload, Volume2, X } from 'lucide-react'
 import { api } from '../lib/api'
 import { loadWords } from '../lib/words'
 import { errorMessage } from '../lib/supabase'
@@ -13,6 +13,8 @@ import { toast } from '../stores/ui'
 import { articleColor, formatDate, normalize, withArticle } from '../lib/text'
 import { download, parseCsv, toCsv } from '../lib/csv'
 import { speak } from '../lib/tts'
+import { checkWord, corrected, draftOf, issueText } from '../lib/wordCheck'
+import { SuggestFixForm } from '../components/words/SuggestFixForm'
 import { CATEGORIES, LEVELS, WORD_TYPES, type Level, type Vocab, type WordState, type WordType, type Article } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Button, IconButton } from '../components/ui/Button'
@@ -32,8 +34,8 @@ export default function Vocabulary() {
   const player = usePlayer()
   const tone = useTone()
   const { data, error, loading, reload } = useAsync(async () => {
-    const [words, states, dash] = await Promise.all([loadWords(), api.myWordStates(), api.dashboard()])
-    return { words, states: new Map(states.map((s) => [s.vocab_id, s])) as StateMap, dash }
+    const [words, states, dash, fixes] = await Promise.all([loadWords(), api.myWordStates(), api.dashboard(), api.wordFixes().catch(() => [])])
+    return { words, states: new Map(states.map((s) => [s.vocab_id, s])) as StateMap, dash, fixes: fixes.length }
   })
   useRealtime(['vocabulary', 'daily_contributions'], () => void reload({ silent: true }))
 
@@ -88,6 +90,9 @@ export default function Vocabulary() {
     return out
   }, [filtered, limit, sort, data])
 
+  // words I added that the dictionary thinks are wrong
+  const myIssues = useMemo(() => (data?.words ?? []).filter((w) => w.contributed_by === me.id && checkWord(w).length > 0).length, [data, me.id])
+
   const categories = useMemo(() => Array.from(new Set(data?.words.map((w) => w.category) ?? [])).sort(), [data])
 
   if (loading && !data) return <PageSkeleton />
@@ -132,6 +137,17 @@ export default function Vocabulary() {
           </Link>
         )}
       </Card>
+
+      {(data.fixes > 0 || myIssues > 0) && (
+        <Link to="/vocabulary/fixes" className="mt-3 flex items-center gap-3 rounded-2xl bg-gold-soft px-4 py-3">
+          <BookOpen className="size-5 shrink-0" />
+          <span className="min-w-0 flex-1 text-sm font-extrabold">
+            {data.fixes > 0 && <span className="block">{tr('{0} suggested fix{1} for your words', data.fixes, data.fixes === 1 ? '' : 'es')}</span>}
+            {myIssues > 0 && <span className="block">{tr('{0} of your words may have a mistake', myIssues)}</span>}
+          </span>
+          <ChevronRight className="size-5 shrink-0" />
+        </Link>
+      )}
 
       {/* Search */}
       <div className="sticky top-[calc(var(--header)+4.25rem)] lg:top-[calc(env(safe-area-inset-top)+4.25rem)] z-20 -mx-4 mt-4 bg-bg/85 px-4 pb-2 pt-1 backdrop-blur-xl">
@@ -273,12 +289,30 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
   const me = useAuth((s) => s.me)!
   const [editing, setEditing] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [suggesting, setSuggesting] = useState(false)
   const [busy, setBusy] = useState(false)
   const [flags, setFlags] = useState<{ fav?: boolean; diff?: boolean }>({})
 
   const fav = flags.fav ?? state?.is_favourite ?? false
   const diff = flags.diff ?? state?.is_difficult ?? false
   const mine = word.contributed_by === me.id
+  const issues = checkWord(word)
+  const fixed = corrected(word, issues)
+
+  const applyFix = async () => {
+    setBusy(true)
+    try {
+      const w = await api.updateWord(word.id, { german: fixed.german, article: fixed.article, plural: fixed.plural })
+      toast({ title: tr('Fixed: {0}', withArticle(fixed)), tone: 'success' })
+      onUpdated({ ...word, ...w })
+      onChanged()
+    } catch (e) {
+      const msg = errorMessage(e)
+      toast({ title: /duplicate|unique/i.test(msg) ? tr('That word already exists.') : msg, tone: 'error' })
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const toggle = async (key: 'is_favourite' | 'is_difficult', value: boolean) => {
     setFlags((f) => ({ ...f, [key === 'is_favourite' ? 'fav' : 'diff']: value }))
@@ -318,7 +352,9 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
 
   return (
     <>
-      {editing ? (
+      {suggesting ? (
+        <SuggestFixForm word={word} prefill={issues.length ? draftOf(fixed) : undefined} hint={issues.map(issueText).join(' ') || undefined} onCancel={() => setSuggesting(false)} onSent={() => setSuggesting(false)} />
+      ) : editing ? (
         <EditWordForm word={word} onCancel={() => setEditing(false)} onSaved={(w) => { onUpdated({ ...word, ...w }); setEditing(false); onChanged() }} />
       ) : (
         <div className="pb-2">
@@ -336,6 +372,20 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
             </button>
           </div>
           <p className="mt-3 text-xl font-bold">{word.english}</p>
+
+          {issues.length > 0 && (
+            <div className="mt-3 rounded-2xl bg-gold-soft p-3">
+              <div className="flex items-start gap-2 text-sm font-bold">
+                <BookOpen className="mt-0.5 size-4 shrink-0" />
+                <span>{issues.map(issueText).join(' ')}</span>
+              </div>
+              {mine ? (
+                <Button size="sm" className="mt-2" loading={busy} onClick={() => void applyFix()}>{tr('Fix: {0}', withArticle(fixed))}</Button>
+              ) : (
+                <Button size="sm" className="mt-2" onClick={() => setSuggesting(true)}>{tr('Suggest this fix')}</Button>
+              )}
+            </div>
+          )}
 
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-extrabold">
             <span className="rounded-lg bg-sunken px-2 py-1">{word.level}</span>
@@ -390,6 +440,9 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
             {word.source === 'import' && tr(' · imported')}
           </p>
 
+          {!mine && (
+            <Button block variant="ghost" className="mt-3" icon={<Pencil className="size-4" />} onClick={() => setSuggesting(true)}>{tr('Suggest a fix')}</Button>
+          )}
           {mine && !confirmDelete && (
             <div className="mt-4 grid grid-cols-2 gap-2">
               <Button variant="secondary" icon={<Pencil className="size-4" />} onClick={() => setEditing(true)}>{tr('Edit')}</Button>
@@ -524,6 +577,7 @@ function ImportExportSheet({ open, onClose, words, onImported }: { open: boolean
   return (
     <Sheet open={open} onClose={() => { setRows(null); setErr(null); onClose() }} title={tr('Import & export')}>
       <div className="space-y-3 pb-2">
+        <Link to="/vocabulary/fixes" className="block"><Button block variant="secondary" icon={<BookOpen className="size-5" />}>{tr('Check words for mistakes')}</Button></Link>
         <Button block variant="secondary" icon={<Download className="size-5" />} disabled={!words.length} onClick={() => { download(`wortduell-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(words)); toast({ title: tr('Exported {0} words', words.length), tone: 'success' }) }}>{tr('Export CSV ({0})', words.length)}</Button>
         <input ref={fileRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void pick(f); e.target.value = '' }} />
         <Button block variant="secondary" icon={<Upload className="size-5" />} onClick={() => fileRef.current?.click()}>{tr('Import CSV…')}</Button>

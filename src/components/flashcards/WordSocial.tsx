@@ -1,6 +1,6 @@
 import { tr } from '../../lib/i18n'
 import { useEffect, useState } from 'react'
-import { Flag, Lightbulb, ThumbsUp } from 'lucide-react'
+import { Flag, Lightbulb, Pencil, ThumbsUp } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../../lib/api'
 import { errorMessage } from '../../lib/supabase'
@@ -11,6 +11,8 @@ import { Button } from '../ui/Button'
 import { Textarea } from '../ui/Field'
 import { Sheet } from '../ui/Sheet'
 import { ReportSheet } from '../safety/ReportSheet'
+import { SuggestFixForm } from '../words/SuggestFixForm'
+import { checkWord, corrected, draftOf, issueText } from '../../lib/wordCheck'
 
 const REACTIONS = [
   { emoji: '😂', label: tr('Funny') },
@@ -26,6 +28,7 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
   const [report, setReport] = useState<ReportTarget | null>(null)
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
+  const [fixing, setFixing] = useState(false)
 
   useEffect(() => {
     let gone = false
@@ -85,7 +88,10 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
       {best && <p className="mt-2 line-clamp-2 px-2 text-center text-sm font-semibold text-ink-soft">💡 {best.body}</p>}
 
       <ReportSheet target={report} onClose={() => setReport(null)} />
-      <Sheet open={open} onClose={() => setOpen(false)} title={tr('Memory hints')}>
+      <Sheet open={open} onClose={() => { setOpen(false); setFixing(false) }} title={fixing ? tr('Suggest a fix') : tr('Memory hints')}>
+        {fixing ? (
+          <FixForm word={word} onDone={() => setFixing(false)} />
+        ) : (
         <div className="space-y-3 pb-4">
           {s.hints.length === 0 && <p className="font-semibold text-ink-soft">{tr('No hints yet. How do you remember this word?')}</p>}
           {s.hints.map((h) => (
@@ -122,12 +128,29 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
             {text.trim() || !s.hints.some((h) => h.mine) ? tr('Save my hint') : tr('Remove my hint')}
           </Button>
           {!isMine && (
+            <Button block variant="secondary" icon={<Pencil className="size-4" />} onClick={() => setFixing(true)}>{tr('Suggest a fix (spelling, article…)')}</Button>
+          )}
+          {!isMine && (
             <Button block variant="ghost" disabled={s.reported || busy} icon={<Flag className="size-4" />} onClick={() => void run(() => api.reportWord(word.id))}>
               {s.reported ? tr('Reported. Thanks!') : tr('Report word (misspelled or unfair)')}
             </Button>
           )}
         </div>
+        )}
       </Sheet>
     </>
+  )
+}
+
+function FixForm({ word, onDone }: { word: Vocab; onDone: () => void }) {
+  const issues = checkWord(word)
+  return (
+    <SuggestFixForm
+      word={word}
+      prefill={issues.length ? draftOf(corrected(word, issues)) : undefined}
+      hint={issues.map(issueText).join(' ') || undefined}
+      onCancel={onDone}
+      onSent={onDone}
+    />
   )
 }

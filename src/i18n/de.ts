@@ -128,6 +128,11 @@ export const DE: Record<string, string | Fn> = {
   '{0}/{1} selected': '{0}/{1} ausgewählt', 'Clear': 'Leeren', 'Add {0}': '{0} hinzufügen',
   'Daily limit reached ({0}/{1})': 'Tageslimit erreicht ({0}/{1})', 'Add to today\'s words ({0} left)': 'Zu den heutigen Wörtern ({0} übrig)',
   'Added words join your shared vocabulary, daily revision and duels. Max {0} per day.': 'Hinzugefügte Wörter kommen in euren gemeinsamen Wortschatz, die tägliche Wiederholung und die Duelle. Höchstens {0} pro Tag.',
+  // speech
+  'No German voice on this device': 'Keine deutsche Stimme auf diesem Gerät',
+  'iPhone: Settings → Accessibility → Spoken Content → Voices → German. Mac: System Settings → Accessibility → Spoken Content → System voice → Manage voices.': 'iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch. Mac: Systemeinstellungen → Bedienungshilfen → Gesprochene Inhalte → Systemstimme → Stimmen verwalten.',
+  'Android: Settings → Text-to-speech → Speech Services by Google → Install voice data → German.': 'Android: Einstellungen → Sprachausgabe → Sprachdienste von Google → Sprachdaten installieren → Deutsch.',
+  'Install a German voice in your system\'s speech settings, or use Chrome or Edge.': 'Installiere eine deutsche Stimme in den Sprachausgabe-Einstellungen deines Systems oder nutze Chrome oder Edge.',
   // dictionary check & suggested fixes
   'Dictionary check': 'Wörterbuch-Check', 'The dictionary says “{0} {1}”.': 'Laut Wörterbuch: „{0} {1}“.', 'Nouns start with a capital letter: “{0}”.': 'Nomen schreibt man groß: „{0}“.',
   'The dictionary plural is “die {0}”.': 'Im Wörterbuch heißt der Plural „die {0}“.', 'Did you mean “{0}”?': 'Meintest du „{0}“?', 'Use {0}': '{0} nehmen',

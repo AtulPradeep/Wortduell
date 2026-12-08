@@ -149,7 +149,7 @@ export const DE: Record<string, string | Fn> = {
   'All checked words match the dictionary.': 'Alle geprüften Wörter stimmen mit dem Wörterbuch überein.', 'It\'s correct': 'Stimmt so', 'Fix it': 'Korrigieren', 'Suggest fix': 'Vorschlagen',
   'Fix accepted': 'Korrektur übernommen', 'Fix rejected': 'Korrektur abgelehnt', 'Fix sent': 'Korrektur gesendet', '{0} will be asked to accept it.': '{0} wird gefragt, ob die Korrektur übernommen wird.',
   'The person who added it': 'Wer das Wort hinzugefügt hat', 'Correct what is wrong. The person who added “{0}” decides whether to accept it.': 'Korrigiere, was falsch ist. Wer „{0}“ hinzugefügt hat, entscheidet, ob es übernommen wird.',
-  'optional': 'optional', 'Why? (e.g. a source)': 'Warum? (z. B. eine Quelle)', 'Fußball is masculine: der Ball.': 'Fußball ist maskulin: der Ball.', 'Send fix': 'Korrektur senden',
+  'optional': 'optional', 'Why? (e.g. a source)': 'Warum? (z. B. eine Quelle)', 'Fußball is masculine: der Ball.': 'Fußball ist maskulin: der Ball.', 'Send fix': 'Korrektur senden', 'Edit (admin)': 'Bearbeiten (Admin)',
   'people': 'Menschen', 'body': 'Körper', 'home': 'Zuhause', 'clothing': 'Kleidung', 'food': 'Essen', 'shopping': 'Einkaufen', 'city': 'Stadt', 'travel': 'Reisen', 'nature': 'Natur', 'animals': 'Tiere', 'work': 'Arbeit', 'school': 'Schule', 'tech': 'Technik', 'time': 'Zeit', 'abstract': 'Abstraktes', 'feelings': 'Gefühle', 'leisure': 'Freizeit', 'verbs': 'Verben', 'adjectives': 'Adjektive', 'adverbs': 'Adverbien', 'function words': 'Funktionswörter', 'phrases': 'Wendungen', 'numbers': 'Zahlen', 'more nouns': 'Weitere Nomen', 'everyday': 'Alltag', 'health': 'Gesundheit', 'hobbies': 'Hobbys',
 
   // ------------------------------------------------------------ words

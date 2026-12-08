@@ -1,6 +1,6 @@
 import { tr } from '../lib/i18n'
-import { useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import clsx from 'clsx'
 import { BookOpen, Check, ChevronRight, Download, Heart, MoreHorizontal, Pencil, Plus, Search, Trash2, Upload, Volume2, X } from 'lucide-react'
 import { api } from '../lib/api'
@@ -49,6 +49,15 @@ export default function Vocabulary() {
   const [sort, setSort] = useState<'new' | 'az'>('new')
   const [limit, setLimit] = useState(300)
   const [selected, setSelected] = useState<Vocab | null>(null)
+  // /vocabulary?word=<id> opens that word (e.g. from the admin's reported words)
+  const [params, setParams] = useSearchParams()
+  const openId = params.get('word')
+  useEffect(() => {
+    if (!openId || !data) return
+    const w = data.words.find((x) => x.id === openId)
+    if (w) setSelected(w)
+    setParams({}, { replace: true })
+  }, [openId, data, setParams])
   const [menuOpen, setMenuOpen] = useState(false)
 
   const friendIds = useMemo(() => new Set((data?.dash.friends ?? []).map((f) => f.id)), [data])
@@ -296,6 +305,7 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
   const fav = flags.fav ?? state?.is_favourite ?? false
   const diff = flags.diff ?? state?.is_difficult ?? false
   const mine = word.contributed_by === me.id
+  const canEdit = mine || me.is_admin // the admin can correct any word
   const issues = checkWord(word)
   const fixed = corrected(word, issues)
 
@@ -379,7 +389,7 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
                 <BookOpen className="mt-0.5 size-4 shrink-0" />
                 <span>{issues.map(issueText).join(' ')}</span>
               </div>
-              {mine ? (
+              {canEdit ? (
                 <Button size="sm" className="mt-2" loading={busy} onClick={() => void applyFix()}>{tr('Fix: {0}', withArticle(fixed))}</Button>
               ) : (
                 <Button size="sm" className="mt-2" onClick={() => setSuggesting(true)}>{tr('Suggest this fix')}</Button>
@@ -440,8 +450,11 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
             {word.source === 'import' && tr(' · imported')}
           </p>
 
-          {!mine && (
+          {!canEdit && (
             <Button block variant="ghost" className="mt-3" icon={<Pencil className="size-4" />} onClick={() => setSuggesting(true)}>{tr('Suggest a fix')}</Button>
+          )}
+          {!mine && me.is_admin && (
+            <Button block variant="secondary" className="mt-4" icon={<Pencil className="size-4" />} onClick={() => setEditing(true)}>{tr('Edit (admin)')}</Button>
           )}
           {mine && !confirmDelete && (
             <div className="mt-4 grid grid-cols-2 gap-2">

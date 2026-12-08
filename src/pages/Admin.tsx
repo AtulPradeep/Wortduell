@@ -1,4 +1,5 @@
 import { tr } from '../lib/i18n'
+import { Link } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import clsx from 'clsx'
 import { ShieldCheck } from 'lucide-react'
@@ -183,6 +184,7 @@ function WordReports() {
               <div className="text-sm font-semibold text-ink-soft">{r.english}</div>
               <div className="text-xs font-semibold text-ink-faint">{tr('Added by {0} · 🚩 {1}', r.added_by ?? tr('a former player'), r.reports)}</div>
             </div>
+            <Link to={`/vocabulary?word=${r.vocab_id}`}><Button size="sm">{tr('Edit')}</Button></Link>
             <Button
               size="sm"
               variant="secondary"

@@ -165,7 +165,7 @@ scripts/create-admin.mjs    one-time creation of the admin account on a fresh pr
 
 1. **Create a Supabase project** (region EU recommended).
 2. **Run the migrations** — SQL editor → paste & run, in order:
-   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261205000012_word_fixes.sql`.
+   every file in `supabase/migrations/`, from `20261201000001_schema.sql` to `20261208000013_article_free_typing.sql`.
    (Or with the CLI: `supabase link --project-ref … && supabase db push`.)
 3. **Sign-ups:** keep *Allow new users to sign up* **on** (Authentication → Sign In / Providers). New accounts are
    active right away; the admin can block them. Turn *Confirm email* **off**: no e-mails

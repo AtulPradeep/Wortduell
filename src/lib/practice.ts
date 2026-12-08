@@ -86,7 +86,11 @@ export function buildPracticeQuiz(vocab: Vocab[], length = 10, opts: { germanOnl
 }
 
 export function checkPracticeAnswer(q: PracticeQuestion, given: string) {
-  if (q.question.qtype === 'typing') return normalize(given).replace(/^(der|die|das) /, '') === normalize(q.answer)
+  if (q.question.qtype === 'typing') {
+    // the article never matters when typing (also for words saved as e.g. "die Fußball")
+    const bare = (s: string) => normalize(s).replace(/^(der|die|das) /, '')
+    return bare(given) === bare(q.answer)
+  }
   if (q.question.qtype === 'sentence_order') return normalize(given) === normalize(q.answer)
   return given === q.answer
 }

@@ -145,6 +145,7 @@ export default function WordCheck() {
           {shown.map(({ word: w, issues }) => {
             const f = corrected(w, issues)
             const mine = w.contributed_by === me.id
+            const canFix = mine || me.is_admin // the admin fixes any word directly
             return (
               <li key={w.id} className="rounded-[var(--radius-card)] bg-elev p-4 shadow-card ring-1 ring-line/60">
                 <div className="flex flex-wrap items-center gap-2 font-extrabold">
@@ -165,7 +166,7 @@ export default function WordCheck() {
                   >
                     {tr('It\'s correct')}
                   </Button>
-                  {mine ? (
+                  {canFix ? (
                     <Button size="sm" loading={busy === w.id} disabled={!!busy && busy !== w.id} onClick={() => void fixMine(w, issues)}>{tr('Fix it')}</Button>
                   ) : (
                     <Button size="sm" onClick={() => setSuggest({ word: w, issues })}>{tr('Suggest fix')}</Button>

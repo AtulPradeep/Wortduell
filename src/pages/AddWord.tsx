@@ -165,8 +165,13 @@ export default function AddWord() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const errs = validate(form)
-    if (!errs.german && openIssues.length) errs.german = tr('Please check the dictionary hint: tap the fix or “Keep mine”.')
+    // "die Fußball" typed into the word field: the article goes to the article buttons
+    const lead = form.german.trim().match(/^(der|die|das)\s+(\S.*)$/i)
+    const f: Form = lead ? { ...form, german: lead[2], word_type: 'noun', article: lead[1].toLowerCase() as Article } : form
+    if (lead) setForm(f)
+    const errs = validate(f)
+    const pending = lead ? checkWord({ ...f, plural: f.plural }) : openIssues
+    if (!errs.german && pending.length) errs.german = tr('Please check the dictionary hint: tap the fix or “Keep mine”.')
     setErrors(errs)
     if (Object.keys(errs).length) {
       haptic('error')
@@ -177,16 +182,16 @@ export default function AddWord() {
     setServerError(null)
     try {
       await api.addWord({
-        german: form.german.trim(),
-        english: form.english.trim(),
-        word_type: form.word_type,
-        article: form.word_type === 'noun' ? form.article : null,
-        plural: form.word_type === 'noun' ? form.plural.trim() || null : null,
-        example_de: form.example_de.trim() || null,
-        example_en: form.example_en.trim() || null,
-        category: form.category.trim().toLowerCase() || 'everyday',
-        level: form.level,
-        pronunciation: form.pronunciation.trim() || null,
+        german: f.german.trim(),
+        english: f.english.trim(),
+        word_type: f.word_type,
+        article: f.word_type === 'noun' ? f.article : null,
+        plural: f.word_type === 'noun' ? f.plural.trim() || null : null,
+        example_de: f.example_de.trim() || null,
+        example_en: f.example_en.trim() || null,
+        category: f.category.trim().toLowerCase() || 'everyday',
+        level: f.level,
+        pronunciation: f.pronunciation.trim() || null,
         ai_assisted: aiFields.size > 0 || !!suggestion,
       })
       haptic('success')
@@ -196,7 +201,7 @@ export default function AddWord() {
         setTimeout(() => setCelebrate(false), 3200)
         toast({ title: tr('🎉 {0}/{1} — daily words complete!', goal, goal), body: tr('+5 XP and +15 XP bonus'), tone: 'xp' })
       } else {
-        toast({ title: tr('Added “{0}”', form.german.trim()), body: tr('+5 XP · {0}/{1} today', count, goal), tone: 'xp' })
+        toast({ title: tr('Added “{0}”', f.german.trim()), body: tr('+5 XP · {0}/{1} today', count, goal), tone: 'xp' })
       }
       setForm((f) => ({ ...EMPTY, word_type: 'other', category: f.category, level: f.level }))
       setTypeTouched(false)

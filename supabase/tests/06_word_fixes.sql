@@ -48,4 +48,15 @@ select resolve_word_fix((get_word_fixes()->0->>'id')::uuid, false);
 select pg_temp.assert(exists (select 1 from vocabulary where german = 'Fußball' and article = 'der'), 'rejecting keeps the word');
 select pg_temp.fails($q$ select resolve_word_fix((select id from word_fixes where status = 'rejected' limit 1), true) $q$, 'a decided fix cannot be decided again');
 reset role;
+-- the admin edits any word directly; other players cannot
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000e1');
+set role authenticated;
+update vocabulary set article = 'das' where german = 'Fußball';
+reset role;
+select pg_temp.assert(exists (select 1 from vocabulary where german = 'Fußball' and article = 'der'), 'players cannot edit others'' words');
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+set role authenticated;
+update vocabulary set english = 'football (soccer)' where german = 'Fußball';
+reset role;
+select pg_temp.assert(exists (select 1 from vocabulary where german = 'Fußball' and english = 'football (soccer)'), 'the admin edits any word');
 do $$ begin raise notice 'ALL WORD FIX TESTS PASSED'; end $$;

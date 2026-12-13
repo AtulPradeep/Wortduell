@@ -5,7 +5,8 @@ import { motion } from 'framer-motion'
 import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, UserPlus, X, Zap } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../lib/api'
-import { levelFor } from '../lib/levels'
+import { festiveGreeting } from '../lib/season'
+import { DAILY_XP_CAP, MISSED_DAY_PENALTY, levelFor } from '../lib/levels'
 import { useAsync } from '../hooks/useAsync'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
 import { useAuth, useTone } from '../stores/auth'
@@ -19,6 +20,8 @@ import { Button } from '../components/ui/Button'
 import { ErrorState, PageSkeleton } from '../components/ui/States'
 
 function greeting() {
+  const special = festiveGreeting()
+  if (special) return special
   const h = new Date().getHours()
   if (h < 11) return tr('Guten Morgen')
   if (h < 17) return tr('Guten Tag')
@@ -73,6 +76,10 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
               <AnimatedNumber value={me.stats.xp} />{' '}{tr('XP')}</span>
           </div>
           <ProgressBar value={lvl.progress} tone="gold" height="h-2" className="mt-1.5" />
+          <div className="mt-1 flex justify-between text-xs font-bold text-ink-faint">
+            <span>{lvl.next ? tr('{0} XP to {1}', lvl.toNext.toLocaleString(), tr(lvl.next.name)) : tr('Max level!')}</span>
+            <span className="tabular">{tr('{0}/{1} XP today', Math.max(0, me.xp_today), DAILY_XP_CAP)}</span>
+          </div>
         </div>
       </Link>
 
@@ -88,6 +95,7 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
 
       {/* Today */}
       <SectionTitle>{tr('Today')}</SectionTitle>
+      <MissedDayWarning wordsLeft={Math.max(0, goal - me.words_today)} duelLeft={d.total_words >= d.min_duel_words && !d.duel?.me_finished} />
       <div className="grid grid-cols-2 gap-3">
         <TodayWords me={me} friends={d.friends} goal={goal} />
         <TodayDuel d={d} />
@@ -129,6 +137,18 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
         <Stat icon={<Zap className="size-5 text-gold" />} label={tr('Day streak')} value={me.learning_streak} />
         <Stat icon={<BookOpen className="size-5 text-brand" />} label={tr('Learned')} value={me.words_learned} />
       </div>
+    </div>
+  )
+}
+
+/** Reminds what is still open today: each missed task costs XP after midnight. */
+function MissedDayWarning({ wordsLeft, duelLeft }: { wordsLeft: number; duelLeft: boolean }) {
+  if (!wordsLeft && !duelLeft) return null
+  const todo = [wordsLeft ? tr('{0} more words', wordsLeft) : null, duelLeft ? tr('the duel') : null].filter(Boolean).join(tr(' and '))
+  return (
+    <div className="mb-3 flex items-center gap-3 rounded-2xl bg-bad-soft px-4 py-3 text-sm font-bold text-bad">
+      <span className="text-xl">⏰</span>
+      <span>{tr('Before midnight: {0}. Each missed task costs {1} XP.', todo, MISSED_DAY_PENALTY)}</span>
     </div>
   )
 }

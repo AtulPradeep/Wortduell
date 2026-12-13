@@ -18,6 +18,7 @@ import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/States'
 
 const ICON: Record<string, string> = {
   duel_result: '🏆',
+  penalty: '💸',
   duel_finished: '🏁',
   duel_started: '⚔️',
   words_done: '✍️',

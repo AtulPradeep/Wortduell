@@ -22,14 +22,15 @@ function distractors(pool: Vocab[], exclude: Vocab, pick: (v: Vocab) => string, 
   return out
 }
 
-const ORDER: QType[] = ['de_en', 'article', 'en_de', 'fill_blank', 'listening', 'sentence_order', 'typing']
+// No der/die/das questions in the duel: articles are practised in Learn, not here.
+const ORDER: QType[] = ['de_en', 'en_de', 'fill_blank', 'listening', 'sentence_order', 'typing']
 
 export function buildPracticeQuiz(vocab: Vocab[], length = 10, opts: { germanOnly?: boolean } = {}): PracticeQuestion[] {
   const pool = shuffle(vocab)
   const used = new Set<string>()
   const out: PracticeQuestion[] = []
   // German-only mode skips English prompts/answers
-  const types = opts.germanOnly ? (['article', 'fill_blank', 'listening', 'sentence_order'] as QType[]) : ORDER
+  const types = opts.germanOnly ? (['fill_blank', 'listening', 'sentence_order'] as QType[]) : ORDER
 
   for (let i = 0; i < length; i++) {
     let qtype = types[i % types.length]

@@ -19,6 +19,7 @@ import { LEVELS, type Level, type Preferences } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Segmented } from '../components/ui/Segmented'
+import { useSeason } from '../lib/season'
 import { Button } from '../components/ui/Button'
 import { Avatar } from '../components/ui/Avatar'
 import { Input, Label } from '../components/ui/Field'
@@ -32,6 +33,7 @@ export default function Settings() {
   const { me, prefs, setPrefs, setProfile } = useAuth()
   const tone = useTone()
   const { theme, setTheme } = useUi()
+  const { festive, snow, setSnow } = useSeason()
   const { data: dash } = useAsync(() => api.dashboard())
   const [name, setName] = useState(me?.display_name ?? '')
   const [savingName, setSavingName] = useState(false)
@@ -200,6 +202,11 @@ export default function Settings() {
             { value: 'dark', label: <span className="flex items-center justify-center gap-1.5"><Moon className="size-4" />{tr('Dark')}</span> },
           ]}
         />
+        {festive && (
+          <div className="mt-4">
+            <Toggle label={tr('Falling snow ❄️')} description={tr('Christmas decoration, until 6 January.')} checked={snow} onChange={setSnow} />
+          </div>
+        )}
       </Card>
 
       <SectionTitle>{tr('Language')}</SectionTitle>

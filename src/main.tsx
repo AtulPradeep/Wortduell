@@ -6,8 +6,10 @@ import App from './App'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { lang } from './lib/i18n'
 import { keepAppUpdated } from './lib/appUpdate'
+import { applySeason } from './lib/season'
 
 document.documentElement.lang = lang
+applySeason()
 keepAppUpdated()
 
 createRoot(document.getElementById('root')!).render(

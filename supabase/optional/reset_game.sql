@@ -13,6 +13,8 @@ delete from public.team_goal_claims;
 delete from public.user_achievements;
 delete from public.notifications;
 delete from public.xp_events;
+delete from public.daily_penalty_checks;
+update public.app_settings set penalties_from = public.app_today() + 1 where id;   -- no penalties for days before the reset
 delete from public.activity_log;
 delete from public.daily_challenge_claims;
 delete from public.word_of_day;

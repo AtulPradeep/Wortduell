@@ -167,3 +167,64 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ------------------------------------------------------------------
+   Christmas season (1 Dec – 6 Jan): .xmas is set on <html> by lib/season.ts.
+   Brand turns festive red, gradients run red → gold → fir green.
+   Player colours (p1/p2) stay so players are still told apart.
+   ------------------------------------------------------------------ */
+.xmas {
+  --bg: #f8f5f1;
+  --bg-sunken: #f0ebe4;
+  --line: #e8dfd5;
+  --brand: #d62839;
+  --brand-strong: #b01e2e;
+  --brand-soft: #fde4e6;
+  --good: #1a8f5a;
+  --good-soft: #dcf2e6;
+  --shadow-pop: 0 2px 0 rgb(23 20 43 / 0.08), 0 18px 40px -16px rgb(214 40 57 / 0.45);
+}
+.xmas.dark {
+  --bg: #0d1412;
+  --bg-elev: #16201d;
+  --bg-sunken: #101917;
+  --line: #24332e;
+  --brand: #ff5c69;
+  --brand-strong: #ff8089;
+  --brand-soft: #3d1a1f;
+  --good: #3fcf8e;
+  --good-soft: #0f3326;
+  --shadow-pop: 0 2px 0 rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(255 92 105 / 0.4);
+}
+.xmas .brand-gradient { background: linear-gradient(135deg, #c8102e 0%, #e8443a 45%, #1f7a4d 100%); }
+.xmas .mesh {
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in oklab, #d62839 24%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, #1f7a4d 26%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 80% at 50% 120%, color-mix(in oklab, var(--gold) 30%, transparent) 0%, transparent 60%),
+    var(--bg-elev);
+}
+/* string of fairy lights under the app header */
+.xmas .app-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 6px; pointer-events: none;
+  background:
+    radial-gradient(circle, #ff4d5e 2.5px, transparent 3px) 0 0 / 48px 6px repeat-x,
+    radial-gradient(circle, #ffd34d 2.5px, transparent 3px) 16px 0 / 48px 6px repeat-x,
+    radial-gradient(circle, #3ccf7f 2.5px, transparent 3px) 32px 0 / 48px 6px repeat-x;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: 0.45; } }
+
+.snowfall { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.snowfall span {
+  position: absolute; top: -12px; border-radius: 999px; background: #fff;
+  box-shadow: 0 0 4px rgb(255 255 255 / 0.8);
+  animation-name: snow; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+:root:not(.dark) .snowfall span { background: #c9d8e8; box-shadow: none; }
+@keyframes snow {
+  to { transform: translate3d(var(--drift, 0), 105vh, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}

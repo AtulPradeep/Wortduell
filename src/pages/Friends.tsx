@@ -12,6 +12,7 @@ import type { FriendUser, ReportTarget, UserSearchResult } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
+import { StreakBadge } from '../components/ui/Streak'
 import { Button } from '../components/ui/Button'
 import { Input } from '../components/ui/Field'
 import { Sheet } from '../components/ui/Sheet'
@@ -173,7 +174,7 @@ export default function Friends() {
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-extrabold">{u.display_name}</div>
                     <div className="truncate text-sm font-semibold text-ink-soft">
-                      @{u.username} · <span className="text-gold">{tr('{0} XP', (u.xp ?? 0).toLocaleString(locale))}</span> · 🔥 {u.current_streak ?? 0}
+                      @{u.username} · <span className="text-gold">{tr('{0} XP', (u.xp ?? 0).toLocaleString(locale))}</span> · <StreakBadge days={u.daily_streak} />
                     </div>
                   </div>
                   <Link to={`/challenges/new?to=${u.id}`} aria-label={tr('Challenge {0}', u.display_name)} className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">

@@ -215,15 +215,25 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 }
 @keyframes twinkle { 50% { opacity: 0.45; } }
 
-.snowfall { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
-.snowfall span {
-  position: absolute; top: -12px; border-radius: 999px; background: #fff;
-  box-shadow: 0 0 4px rgb(255 255 255 / 0.8);
-  animation-name: snow; animation-timing-function: linear; animation-iteration-count: infinite;
+.snowfall {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden;
+  transition: opacity 1.5s ease-out;
 }
-:root:not(.dark) .snowfall span { background: #c9d8e8; box-shadow: none; }
-@keyframes snow {
-  to { transform: translate3d(var(--drift, 0), 105vh, 0); }
+.snowfall[data-fading] { opacity: 0; }
+.snowflake {
+  position: absolute; top: -2rem; line-height: 1; color: #fff;
+  text-shadow: 0 0 6px rgb(255 255 255 / 0.9), 0 0 1px rgb(160 190 225 / 0.9);
+  animation-name: snowflake; animation-timing-function: linear; animation-iteration-count: infinite;
+  will-change: transform;
+}
+:root:not(.dark) .snowflake { color: #a9c4e4; text-shadow: 0 0 1px rgb(90 130 180 / 0.6); }
+/* fall while swaying side to side and slowly turning */
+@keyframes snowflake {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%  { transform: translate3d(var(--sway), 26vh, 0) rotate(calc(var(--spin) * 0.25)); }
+  50%  { transform: translate3d(0, 52vh, 0) rotate(calc(var(--spin) * 0.5)); }
+  75%  { transform: translate3d(calc(var(--sway) * -1), 78vh, 0) rotate(calc(var(--spin) * 0.75)); }
+  100% { transform: translate3d(0, 106vh, 0) rotate(var(--spin)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }

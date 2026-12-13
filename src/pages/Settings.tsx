@@ -204,7 +204,7 @@ export default function Settings() {
         />
         {festive && (
           <div className="mt-4">
-            <Toggle label={tr('Falling snow ❄️')} description={tr('Christmas decoration, until 6 January.')} checked={snow} onChange={setSnow} />
+            <Toggle label={tr('Falling snow ❄️')} description={tr('Snowflakes for 10 seconds when you open the app, until 6 January.')} checked={snow} onChange={setSnow} />
           </div>
         )}
       </Card>

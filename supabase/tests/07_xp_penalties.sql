@@ -48,3 +48,23 @@ delete from daily_penalty_checks where user_id = '00000000-0000-0000-0000-000000
 select settle_due_quizzes();
 select pg_temp.assert((select xp from player_stats where user_id = '00000000-0000-0000-0000-0000000000e3') = 0, 'XP never goes below zero');
 update app_settings set penalties_from = app_today() + 1 where id;
+
+-- daily streak: words + duel per day; today counts once done, a freeze bridges a gap
+delete from daily_contributions where user_id = '00000000-0000-0000-0000-0000000000e3';
+delete from streak_freezes where user_id = '00000000-0000-0000-0000-0000000000e3';
+update profiles set created_at = now() - interval '10 days' where id = '00000000-0000-0000-0000-0000000000e3';
+-- the duel became playable 5 days ago (Altwort words above); before that only words count
+insert into daily_contributions (user_id, contribution_date, words_added)
+  select '00000000-0000-0000-0000-0000000000e3', app_today() - g, 5 from generate_series(1, 7) g;
+insert into daily_quizzes (quiz_date) select app_today() - g from generate_series(1, 5) g on conflict (quiz_date) do nothing;
+insert into quiz_attempts (quiz_id, user_id, finished_at)
+  select q.id, '00000000-0000-0000-0000-0000000000e3', now() from daily_quizzes q
+   where q.quiz_date between app_today() - 5 and app_today() - 1 and q.quiz_date <> app_today() - 3
+  on conflict do nothing;
+select pg_temp.assert(daily_streak('00000000-0000-0000-0000-0000000000e3') = 2, 'a day without the duel breaks the streak');
+insert into streak_freezes (user_id, day) values ('00000000-0000-0000-0000-0000000000e3', app_today() - 3);
+delete from daily_contributions where user_id = '00000000-0000-0000-0000-0000000000e3' and contribution_date = app_today() - 3;
+select pg_temp.assert(daily_streak('00000000-0000-0000-0000-0000000000e3') = 6, 'a freeze day bridges the gap (2 + 4 before it)');
+select pg_temp.assert((select _last_days('00000000-0000-0000-0000-0000000000e3')->6->>'state') = 'open', 'today is open until done');
+select pg_temp.assert((select _last_days('00000000-0000-0000-0000-0000000000e3')->3->>'state') = 'frozen', 'the frozen day is marked');
+select pg_temp.assert((_player_summary('00000000-0000-0000-0000-0000000000e3')->>'daily_streak')::int = 6, 'the summary carries the streak');

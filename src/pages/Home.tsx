@@ -2,7 +2,7 @@ import { tr } from '../lib/i18n'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, UserPlus, X, Zap } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, Crown, Flame, Scale, Swords, UserPlus, X } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../lib/api'
 import { festiveGreeting } from '../lib/season'
@@ -10,7 +10,8 @@ import { DAILY_XP_CAP, MISSED_DAY_PENALTY, levelFor } from '../lib/levels'
 import { useAsync } from '../hooks/useAsync'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
 import { useAuth, useTone } from '../stores/auth'
-import type { Dashboard, PlayerSummary, ResultLetter } from '../lib/types'
+import type { Dashboard, PlayerSummary } from '../lib/types'
+import { DayDots, StreakBadge } from '../components/ui/Streak'
 import { HomeExtras } from '../components/HomeExtras'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
@@ -95,7 +96,7 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
 
       {/* Today */}
       <SectionTitle>{tr('Today')}</SectionTitle>
-      <MissedDayWarning wordsLeft={Math.max(0, goal - me.words_today)} duelLeft={d.total_words >= d.min_duel_words && !d.duel?.me_finished} />
+      <MissedDayWarning streak={me.daily_streak ?? 0} wordsLeft={Math.max(0, goal - me.words_today)} duelLeft={d.total_words >= d.min_duel_words && !d.duel?.me_finished} />
       <div className="grid grid-cols-2 gap-3">
         <TodayWords me={me} friends={d.friends} goal={goal} />
         <TodayDuel d={d} />
@@ -133,8 +134,8 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
       {/* Streaks; the full stats live on Profile */}
       <SectionTitle action={<Link to="/profile" className="text-sm font-extrabold text-brand">{tr('All stats')}</Link>}>{tr('Your progress')}</SectionTitle>
       <div className="grid grid-cols-3 gap-3">
-        <Stat icon={<Flame className="size-5 text-flame" />} label={tr('Win streak')} value={me.stats.current_streak} />
-        <Stat icon={<Zap className="size-5 text-gold" />} label={tr('Day streak')} value={me.learning_streak} />
+        <Stat icon={<Flame className="size-5 text-flame" />} label={tr('Daily streak')} value={me.daily_streak ?? 0} />
+        <Stat icon={<Swords className="size-5 text-brand" />} label={tr('Win streak')} value={me.stats.current_streak} />
         <Stat icon={<BookOpen className="size-5 text-brand" />} label={tr('Learned')} value={me.words_learned} />
       </div>
     </div>
@@ -142,13 +143,16 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
 }
 
 /** Reminds what is still open today: each missed task costs XP after midnight. */
-function MissedDayWarning({ wordsLeft, duelLeft }: { wordsLeft: number; duelLeft: boolean }) {
+function MissedDayWarning({ streak, wordsLeft, duelLeft }: { streak: number; wordsLeft: number; duelLeft: boolean }) {
   if (!wordsLeft && !duelLeft) return null
   const todo = [wordsLeft ? tr('{0} more words', wordsLeft) : null, duelLeft ? tr('the duel') : null].filter(Boolean).join(tr(' and '))
   return (
     <div className="mb-3 flex items-center gap-3 rounded-2xl bg-bad-soft px-4 py-3 text-sm font-bold text-bad">
       <span className="text-xl">⏰</span>
-      <span>{tr('Before midnight: {0}. Each missed task costs {1} XP.', todo, MISSED_DAY_PENALTY)}</span>
+      <span>
+        {tr('Before midnight: {0}. Each missed task costs {1} XP.', todo, MISSED_DAY_PENALTY)}
+        {streak > 0 && <> {tr('Keep your 🔥 {0}-day streak alive!', streak)}</>}
+      </span>
     </div>
   )
 }
@@ -239,41 +243,22 @@ function CircleCard({ me, friends }: { me: PlayerSummary; friends: PlayerSummary
                 {leaderId === p.id && <Crown className="absolute -top-3 left-1/2 size-4 -translate-x-1/2 fill-gold text-gold" />}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-extrabold">{p.id === me.id ? tr('You') : p.display_name}</div>
-                <ResultDots results={p.recent_results} />
+                <div className="flex items-center gap-1.5">
+                  <span className="truncate font-extrabold">{p.id === me.id ? tr('You') : p.display_name}</span>
+                  {p.stats.current_streak > 0 && <span className="shrink-0 text-[11px] font-extrabold text-ink-faint" title={tr('Win streak')}>⚔️{p.stats.current_streak}</span>}
+                </div>
+                <DayDots days={p.last_days} />
               </div>
               <div className="text-right">
                 <div className={clsx('font-display text-lg font-extrabold tabular', p.id === me.id ? 'text-p1' : 'text-p2')}>
                   <AnimatedNumber value={p.stats.xp} />
                 </div>
-                <div className="text-xs font-extrabold text-flame">🔥 {p.stats.current_streak}</div>
+                <StreakBadge days={p.daily_streak} className="text-sm" />
               </div>
             </motion.li>
           ))}
         </ol>
       )}
-    </div>
-  )
-}
-
-function ResultDots({ results }: { results: ResultLetter[] }) {
-  if (!results.length) return <div className="text-[11px] font-semibold text-ink-faint">{tr('No results yet')}</div>
-  return (
-    <div className="mt-0.5 flex gap-1" aria-label={tr('Recent results')}>
-      {results.slice(0, 5).map((r, i) => (
-        <span
-          key={i}
-          className={clsx(
-            'grid size-4 place-items-center rounded-full text-[9px] font-extrabold text-white',
-            r === 'W' && 'bg-good',
-            r === 'L' && 'bg-bad',
-            r === 'D' && 'bg-gold',
-            r === 'V' && 'bg-line text-ink-faint',
-          )}
-        >
-          {r}
-        </span>
-      ))}
     </div>
   )
 }

@@ -45,6 +45,11 @@ export interface PlayerStats {
 
 export type ResultLetter = 'W' | 'L' | 'D' | 'V'
 
+export interface DayMark {
+  day: string
+  state: 'done' | 'missed' | 'frozen' | 'open' | 'none'
+}
+
 export interface PlayerSummary {
   id: string
   username: string
@@ -53,6 +58,9 @@ export interface PlayerSummary {
   avatar_color: string
   stats: PlayerStats
   learning_streak: number
+  /** days in a row with the daily words added and the duel played */
+  daily_streak?: number
+  last_days?: DayMark[]
   words_learned: number
   words_mastered: number
   words_this_week: number
@@ -332,6 +340,7 @@ export interface FriendUser {
   avatar_emoji: string
   xp?: number
   current_streak?: number
+  daily_streak?: number
   since?: string
   request_id?: string
   created_at?: string

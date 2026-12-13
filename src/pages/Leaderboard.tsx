@@ -10,6 +10,7 @@ import { useOnResume, useRealtime } from '../hooks/useRealtime'
 import { useAuth, usePlayer, useTone } from '../stores/auth'
 import { formatDate } from '../lib/text'
 import { levelFor } from '../lib/levels'
+import { StreakBadge } from '../components/ui/Streak'
 import type { DuelOutcome, MatchHistoryItem, PlayerSummary, StatsOverview } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Card, SectionTitle } from '../components/ui/Card'
@@ -161,7 +162,7 @@ function Podium({ players, meId }: { players: PlayerSummary[]; meId: string }) {
             </div>
             <div className="text-right">
               <div className="font-display font-extrabold tabular">{tr('{0} XP', p.stats.xp.toLocaleString(locale))}</div>
-              <div className="text-xs font-bold text-flame">🔥 {p.stats.current_streak}</div>
+              <StreakBadge days={p.daily_streak} className="text-xs" />
             </div>
           </li>
         ))}
@@ -176,7 +177,8 @@ function StatTable({ players, meId }: { players: PlayerSummary[]; meId: string }
     { label: tr('Wins'), get: (p) => p.stats.wins, best: 'max' },
     { label: tr('Losses'), get: (p) => p.stats.losses, best: 'min' },
     { label: tr('Draws'), get: (p) => p.stats.draws },
-    { label: tr('Streak 🔥'), get: (p) => p.stats.current_streak, best: 'max' },
+    { label: tr('Daily streak'), get: (p) => p.daily_streak ?? 0, best: 'max' },
+    { label: tr('Win streak'), get: (p) => p.stats.current_streak, best: 'max' },
     { label: tr('Longest'), get: (p) => p.stats.longest_streak, best: 'max' },
     { label: tr('Words added'), get: (p) => p.stats.words_contributed, best: 'max' },
     { label: tr('Mastered'), get: (p) => p.words_mastered, best: 'max' },

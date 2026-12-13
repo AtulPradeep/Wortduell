@@ -49,7 +49,8 @@ export default function Profile() {
   }
 
   const stats: [string, number | string, string?][] = [
-    [tr('Win streak'), s.current_streak, '🔥'],
+    [tr('Daily streak'), mine.daily_streak ?? 0, '🔥'],
+    [tr('Win streak'), s.current_streak, '⚔️'],
     [tr('Longest streak'), s.longest_streak, '🏔️'],
     [tr('Learning streak'), mine.learning_streak, '📅'],
     [tr('Words learned'), mine.words_learned, '📚'],

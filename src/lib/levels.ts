@@ -3,6 +3,8 @@
 // takes about a year of daily play — longer with missed-day penalties.
 export const DAILY_XP_CAP = 150
 export const MISSED_DAY_PENALTY = 200
+/** Each Learn → Daily challenge left open at midnight (listening and speaking excepted). */
+export const MISSED_TASK_PENALTY = 25
 
 export const PLAYER_LEVELS = [
   { name: 'Beginner', min: 0, icon: '🌱' },

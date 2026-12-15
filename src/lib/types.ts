@@ -308,6 +308,8 @@ export interface DailyChallenge {
   progress: number
   xp_reward: number
   claimed: boolean
+  /** XP lost after midnight if still open (0 = no penalty, e.g. listening and speaking) */
+  penalty?: number
 }
 
 export interface Preferences {

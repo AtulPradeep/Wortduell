@@ -9,6 +9,7 @@ import { useReminders } from '../../hooks/useReminders'
 import { useUsageTime } from '../../hooks/useUsageTime'
 import { useSeason } from '../../lib/season'
 import { Snowfall } from '../ui/Snowfall'
+import { DailyTasksPopup } from '../DailyTasksPopup'
 
 const tabs: { to: string; label: string; icon: typeof Home; end?: boolean; center?: boolean }[] = [
   { to: '/', label: tr('Home'), icon: Home, end: true },
@@ -96,6 +97,7 @@ export function AppShell() {
 
       {!hideNav && <BottomNav />}
       <Snowfall />
+      <DailyTasksPopup paused={hideNav || location.pathname === '/guide'} />
     </div>
   )
 }

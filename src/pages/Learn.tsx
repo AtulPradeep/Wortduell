@@ -20,6 +20,7 @@ import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
 import type { DailyChallenge, Level } from '../lib/types'
 import { COMMON_CATEGORIES, COMMON_WORDS, commonWordOfTheDay } from '../content/common'
 import { flaggedIds, localStats } from '../lib/localProgress'
+import { MISSED_TASK_PENALTY } from '../lib/levels'
 import { AcademyCard } from '../components/academy/AcademyCard'
 import { useMistakes } from '../lib/mistakes'
 
@@ -173,6 +174,7 @@ export default function Learn() {
         <p className="px-1 text-sm font-semibold text-ink-soft">{tr('No challenges today.')}</p>
       ) : (
         <div className="space-y-2">
+          <TaskPenaltyReminder tasks={challenges.data} />
           {challenges.data.map((c) => (
             <ChallengeRow key={c.key} c={c} onClaimed={() => void challenges.reload({ silent: true })} />
           ))}
@@ -287,6 +289,28 @@ export default function Learn() {
   )
 }
 
+/** Shown when opening Learn: which daily tasks are still open and what they cost after midnight. */
+function TaskPenaltyReminder({ tasks }: { tasks: DailyChallenge[] }) {
+  const open = tasks.filter((c) => (c.penalty ?? 0) > 0 && c.progress < c.target)
+  const penalty = tasks.find((c) => (c.penalty ?? 0) > 0)?.penalty ?? MISSED_TASK_PENALTY
+  if (!open.length) {
+    return (
+      <div className="flex items-center gap-3 rounded-2xl bg-good-soft px-4 py-3 text-sm font-bold text-good">
+        <span className="text-xl">✅</span>
+        <span>{tr('All daily tasks done — no XP lost tonight.')}</span>
+      </div>
+    )
+  }
+  return (
+    <div className="flex items-center gap-3 rounded-2xl bg-bad-soft px-4 py-3 text-sm font-bold text-bad">
+      <span className="text-xl">⏰</span>
+      <span>
+        {tr('{0} open — finish before midnight or lose {1} XP ({2} XP each). Listening and speaking are free.', open.length === 1 ? tr('1 task') : tr('{0} tasks', open.length), open.length * penalty, penalty)}
+      </span>
+    </div>
+  )
+}
+
 function MistakesLink() {
   const n = useMistakes().length
   return (
@@ -340,7 +364,10 @@ function ChallengeRow({ c, onClaimed }: { c: DailyChallenge; onClaimed: () => vo
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
           <span className="truncate font-extrabold">{trServer(c.title)}</span>
-          <span className="shrink-0 text-xs font-extrabold text-gold">{tr('+{0} XP', c.xp_reward)}</span>
+          <span className="shrink-0 text-xs font-extrabold">
+            <span className="text-gold">{tr('+{0} XP', c.xp_reward)}</span>
+            {!complete && (c.penalty ?? 0) > 0 && <span className="ml-1.5 text-bad">{tr('−{0} if missed', c.penalty)}</span>}
+          </span>
         </div>
         <div className="mt-1.5 flex items-center gap-2">
           <ProgressBar value={c.progress} max={c.target} tone={complete ? 'good' : 'brand'} height="h-2" />

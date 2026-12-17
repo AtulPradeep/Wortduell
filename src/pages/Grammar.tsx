@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import clsx from 'clsx'
 import { GRAMMAR, type GrammarExercise } from '../content/grammar'
+import { generatedGrammar } from '../content/grammarGenerated'
+import { freshFirst, markSeen } from '../lib/recent'
 import { api } from '../lib/api'
 import { shuffle } from '../lib/text'
 import { haptic } from '../lib/haptics'
@@ -22,24 +24,43 @@ import type { Level } from '../lib/types'
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
 type GLevel = (typeof LEVELS)[number]
 const ROUND = 10
+const SEEN_KEY = 'grammar'
 
 function defaultLevel(l?: Level): GLevel {
   if (!l) return 'A1'
   return l === 'C2' ? 'C1' : (l as GLevel)
 }
 
+// hand-written exercises plus ones generated from the word bank
+const ALL: GrammarExercise[] = [...GRAMMAR, ...generatedGrammar()]
+
 function buildRound(level: GLevel, topic: string | null): GrammarExercise[] {
   const idx = LEVELS.indexOf(level)
   const byTopic = (g: GrammarExercise) => !topic || g.topic === topic
-  let pool = shuffle(GRAMMAR.filter((g) => g.level === level && byTopic(g)))
+  const atLevel = (l: GLevel) => ALL.filter((g) => g.level === l && byTopic(g))
+
+  // one queue per topic, unseen exercises first; take turns between topics
+  // so a mixed round covers many topics instead of ten article questions
+  const groups = new Map<string, GrammarExercise[]>()
+  for (const g of freshFirst(atLevel(level), SEEN_KEY)) {
+    if (!groups.has(g.topic)) groups.set(g.topic, [])
+    groups.get(g.topic)!.push(g)
+  }
+  const queues = shuffle([...groups.values()])
+  const pool: GrammarExercise[] = []
+  while (pool.length < ROUND && queues.some((q) => q.length)) {
+    for (const q of queues) {
+      const g = q.shift()
+      if (g && pool.length < ROUND) pool.push(g)
+    }
+  }
   // top up with lower levels (then higher) so a round always has enough questions
   for (let d = 1; pool.length < ROUND && d < LEVELS.length; d++) {
-    const lower = LEVELS[idx - d]
-    const higher = LEVELS[idx + d]
-    if (lower) pool = pool.concat(shuffle(GRAMMAR.filter((g) => g.level === lower && byTopic(g))))
-    if (pool.length < ROUND && higher) pool = pool.concat(shuffle(GRAMMAR.filter((g) => g.level === higher && byTopic(g))))
+    for (const l of [LEVELS[idx - d], LEVELS[idx + d]]) {
+      if (l && pool.length < ROUND) pool.push(...freshFirst(atLevel(l), SEEN_KEY).slice(0, ROUND - pool.length))
+    }
   }
-  return pool.slice(0, ROUND).map((g) => ({ ...g, options: shuffle(g.options) }))
+  return shuffle(pool).map((g) => ({ ...g, options: shuffle(g.options) }))
 }
 
 interface Answer {
@@ -60,7 +81,7 @@ export default function Grammar() {
   const [xpGained, setXpGained] = useState(0)
   const [lastXp, setLastXp] = useState(0)
 
-  const topics = useMemo(() => Array.from(new Set(GRAMMAR.filter((g) => g.level === level).map((g) => g.topic))), [level])
+  const topics = useMemo(() => Array.from(new Set(ALL.filter((g) => g.level === level).map((g) => g.topic))), [level])
 
   const start = () => {
     setRound(buildRound(level, topic))
@@ -75,6 +96,7 @@ export default function Grammar() {
     const ex = round[i]
     const correct = opt === ex.answer
     setPicked(opt)
+    markSeen(SEEN_KEY, ex.id)
     setLastXp(0)
     haptic(correct ? 'success' : 'error')
     setAnswers((a) => [...a, { ex, picked: opt, correct }])

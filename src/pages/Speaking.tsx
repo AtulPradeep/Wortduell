@@ -3,10 +3,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronRight, Mic, MicOff, Snail, ThumbsDown, ThumbsUp, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
-import { SPEAKING } from '../content/speaking'
+import { SPEAKING, wordBankSentences } from '../content/speaking'
+import { freshFirst, markSeen } from '../lib/recent'
 import { api } from '../lib/api'
 import { hasSpeechConsent, listenOnce, recognitionSupported, setSpeechConsent } from '../lib/speech'
-import { normalize, shuffle, similarity } from '../lib/text'
+import { normalize, similarity } from '../lib/text'
 import { speak, ttsSupported } from '../lib/tts'
 import { haptic } from '../lib/haptics'
 import { useAuth } from '../stores/auth'
@@ -34,7 +35,9 @@ interface Attempt {
 export default function Speaking() {
   const prefs = useAuth((s) => s.prefs)
   const [level, setLevel] = useState<SLevel>(defaultLevel(prefs?.learning_level))
-  const items = useMemo(() => shuffle(SPEAKING.filter((s) => s.level === level)), [level])
+  // hand-written sentences plus word-bank examples; unseen ones first, so the
+  // same sentence doesn't come back every day
+  const items = useMemo(() => freshFirst([...SPEAKING.filter((s) => s.level === level), ...wordBankSentences(level)], 'speaking'), [level])
   const [i, setI] = useState(0)
   const [listening, setListening] = useState(false)
   const [interim, setInterim] = useState('')
@@ -52,12 +55,14 @@ export default function Speaking() {
     setI(0)
   }, [level])
 
+  const itemId = item?.id
   useEffect(() => {
+    if (itemId) markSeen('speaking', itemId)
     setAttempt(null)
     setInterim('')
     setSelfRated(null)
     return () => stopRef.current()
-  }, [item?.id])
+  }, [itemId])
 
   const log = (ok: boolean) => {
     setSessionCount((n) => n + 1)

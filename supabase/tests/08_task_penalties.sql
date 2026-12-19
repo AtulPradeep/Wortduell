@@ -4,6 +4,9 @@
 create or replace function pg_temp.assert(cond boolean, msg text) returns void language plpgsql as $$
 begin if not coalesce(cond, false) then raise exception 'ASSERTION FAILED: %', msg; end if; raise notice 'ok - %', msg; end $$;
 
+-- settle the duels 07_xp_penalties.sql left open first, so their win XP does not mix with the penalties below
+select settle_due_quizzes();
+
 select pg_temp.assert(not penalised, 'listening and speaking are exempt') from daily_challenge_defs where kind in ('listening', 'speaking');
 select pg_temp.assert((select count(*) from daily_challenge_defs where penalised) = 5, 'five tasks can cost XP');
 

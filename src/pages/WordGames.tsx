@@ -18,15 +18,17 @@ import { best, defaultLevel, full, gameWords, LEVELS, plainWord, saveBest, up, t
 import { ArticleRain } from './games/ArticleRain'
 import { MemoryPairs } from './games/MemoryPairs'
 import { Blitz } from './games/Blitz'
+import { WordSearch } from './games/WordSearch'
 
 // Optional games with the built-in words. Just for fun: no XP, no streaks, no penalties.
 
-type Game = 'hunt' | 'tiles' | 'rain' | 'pairs' | 'blitz'
+type Game = 'search' | 'hunt' | 'tiles' | 'rain' | 'pairs' | 'blitz'
 const LIVES = 6
 const TILE_SECONDS = 90
 const KEYS = ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß']
 
 const GAMES: { id: Game; icon: string; title: string; desc: string }[] = [
+  { id: 'search', icon: '🔍', title: tr('Wortsuche'), desc: tr('A new word-search board every day') },
   { id: 'rain', icon: '🌧️', title: tr('Artikel-Regen'), desc: tr('Catch falling words with der, die or das') },
   { id: 'hunt', icon: '🔎', title: tr('Wortjagd'), desc: tr('Guess the hidden word letter by letter') },
   { id: 'blitz', icon: '⚡', title: tr('Blitz'), desc: tr('Right or wrong? 60 seconds, go!') },
@@ -53,9 +55,12 @@ export default function WordGames() {
               transition={{ delay: i * 0.04 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setGame(x.id)}
-              className={clsx('rounded-3xl bg-elev p-4 text-left shadow-card ring-1 ring-line', i === GAMES.length - 1 && GAMES.length % 2 === 1 && 'col-span-2')}
+              className={clsx('rounded-3xl bg-elev p-4 text-left shadow-card ring-1 ring-line', i === 0 && 'col-span-2 bg-gradient-to-br from-brand-soft to-elev')}
             >
-              <div className="text-4xl">{x.icon}</div>
+              <div className="flex items-start justify-between">
+                <div className="text-4xl">{x.icon}</div>
+                {x.id === 'search' && <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-extrabold text-white">{tr('Daily')}</span>}
+              </div>
               <div className="mt-2 font-display text-lg font-extrabold">{x.title}</div>
               <div className="text-sm font-semibold leading-snug text-ink-soft">{x.desc}</div>
             </motion.button>
@@ -64,6 +69,7 @@ export default function WordGames() {
       ) : (
         <>
           <button onClick={() => setGame(null)} className="mt-3 px-1 text-sm font-extrabold text-brand">{tr('← All games')}</button>
+          {game === 'search' && <WordSearch key={level} level={level} />}
           {game === 'hunt' && <WordHunt key={level} level={level} />}
           {game === 'tiles' && <LetterTiles key={level} level={level} />}
           {game === 'rain' && <ArticleRain key={level} level={level} />}

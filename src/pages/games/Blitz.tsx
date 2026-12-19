@@ -60,9 +60,10 @@ export function Blitz({ level }: { level: GLevel }) {
 
   useEffect(() => {
     if (state !== 'play') return
+    if (flash) return
     timer.current = window.setInterval(() => setLeft((s) => s - 1), 1000)
     return () => window.clearInterval(timer.current)
-  }, [state])
+  }, [state, flash])
 
   useEffect(() => {
     if (state === 'play' && left <= 0) {
@@ -77,21 +78,24 @@ export function Blitz({ level }: { level: GLevel }) {
   }, [state, r])
 
   const answer = (yes: boolean) => {
-    if (!r || state !== 'play') return
-    if (yes === r.match) {
-      haptic('tap')
+    if (!r || state !== 'play' || flash) return
+    const ok = yes === r.match
+    if (ok) {
+      haptic('success')
       setScore((s) => s + mult)
       setStreak((s) => s + 1)
-      setFlash('ok')
     } else {
       haptic('error')
       setStreak(0)
       setMistakes((m) => [...m, r])
-      setFlash('bad')
     }
-    window.setTimeout(() => setFlash(null), 250)
-    if (n + 1 >= rounds.length) setLeft(0)
-    else setN((x) => x + 1)
+    // show the result on the card, then move on (the clock pauses meanwhile)
+    setFlash(ok ? 'ok' : 'bad')
+    window.setTimeout(() => {
+      setFlash(null)
+      if (n + 1 >= rounds.length) setLeft(0)
+      else setN((x) => x + 1)
+    }, ok ? 550 : 1500)
   }
 
   useEffect(() => {
@@ -123,7 +127,11 @@ export function Blitz({ level }: { level: GLevel }) {
         <Card className="text-center">
           <div className="text-5xl">⚡</div>
           <div className="mt-2 font-display text-4xl font-extrabold tabular">{score}</div>
-          <div className="font-bold text-ink-soft">{tr('{0} answered · best {1}', n, best(key))}</div>
+          <div className="mt-2 flex justify-center gap-3 font-extrabold">
+            <span className="rounded-full bg-good-soft px-3 py-1 text-good">✓ {n - mistakes.length}</span>
+            <span className="rounded-full bg-bad-soft px-3 py-1 text-bad">✗ {mistakes.length}</span>
+          </div>
+          <div className="mt-2 font-bold text-ink-soft">{tr('Best at {0}: {1}', level, best(key))}</div>
         </Card>
         {mistakes.length > 0 && (
           <div className="mt-4 space-y-2">
@@ -154,15 +162,26 @@ export function Blitz({ level }: { level: GLevel }) {
         </span>
       </div>
       <motion.div key={n} initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.12 }}>
-        <Card className={clsx('mt-3 py-10 text-center transition-colors', flash === 'ok' && 'ring-4 ring-good', flash === 'bad' && 'ring-4 ring-bad')}>
+        <Card className={clsx('mt-3 py-8 text-center transition-colors', flash === 'ok' && 'bg-good-soft/40 ring-4 ring-good', flash === 'bad' && 'bg-bad-soft/40 ring-4 ring-bad')}>
           <div className="font-display text-3xl font-extrabold">{full(r.word)}</div>
           <div className="my-3 text-2xl text-ink-faint">=</div>
           <div className="font-display text-2xl font-extrabold text-brand">{r.shown}</div>
+          {flash && (
+            <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={clsx('mx-auto mt-5 w-fit rounded-2xl px-4 py-2', flash === 'ok' ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
+              <div className="font-display text-xl font-extrabold">{flash === 'ok' ? tr('✓ Richtig!') : tr('✗ Falsch')}</div>
+              {flash === 'bad' && (
+                <div className="text-sm font-bold text-ink">
+                  {r.match ? tr('It does match: {0} = {1}', full(r.word), meaning(r.word)) : tr('{0} = {1}', full(r.word), meaning(r.word))}
+                </div>
+              )}
+              {flash === 'ok' && !r.match && <div className="text-sm font-bold text-ink">{full(r.word)} = {meaning(r.word)}</div>}
+            </motion.div>
+          )}
         </Card>
       </motion.div>
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <Button variant="danger" size="lg" icon={<X className="size-6" strokeWidth={3} />} onClick={() => answer(false)}>{tr('Wrong')}</Button>
-        <Button variant="good" size="lg" icon={<Check className="size-6" strokeWidth={3} />} onClick={() => answer(true)}>{tr('Right')}</Button>
+        <Button variant="danger" size="lg" disabled={!!flash} icon={<X className="size-6" strokeWidth={3} />} onClick={() => answer(false)}>{tr('Wrong')}</Button>
+        <Button variant="good" size="lg" disabled={!!flash} icon={<Check className="size-6" strokeWidth={3} />} onClick={() => answer(true)}>{tr('Right')}</Button>
       </div>
       <p className="mt-3 text-center text-xs font-semibold text-ink-faint">{tr('Keyboard: ← wrong · → right')}</p>
     </div>

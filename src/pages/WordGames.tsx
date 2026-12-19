@@ -1,10 +1,9 @@
 import { tr } from '../lib/i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Heart, Lightbulb, SkipForward, Timer, Volume2 } from 'lucide-react'
+import { Delete, Heart, Lightbulb, SkipForward, Timer, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
-import { COMMON_WORDS } from '../content/common'
-import { freshFirst, markSeen } from '../lib/recent'
+import { markSeen } from '../lib/recent'
 import { articleColor, shuffle } from '../lib/text'
 import { speak, ttsSupported } from '../lib/tts'
 import { haptic } from '../lib/haptics'
@@ -14,52 +13,64 @@ import { Segmented } from '../components/ui/Segmented'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Confetti } from '../components/ui/Confetti'
-import type { Level, Vocab } from '../lib/types'
+import type { Vocab } from '../lib/types'
+import { best, defaultLevel, full, gameWords, LEVELS, plainWord, saveBest, up, type GLevel } from './games/shared'
+import { ArticleRain } from './games/ArticleRain'
+import { MemoryPairs } from './games/MemoryPairs'
+import { Blitz } from './games/Blitz'
 
 // Optional games with the built-in words. Just for fun: no XP, no streaks, no penalties.
 
-const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
-type GLevel = (typeof LEVELS)[number]
-type Game = 'hunt' | 'tiles'
+type Game = 'hunt' | 'tiles' | 'rain' | 'pairs' | 'blitz'
 const LIVES = 6
 const TILE_SECONDS = 90
 const KEYS = ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß']
 
-const up = (c: string) => (c === 'ß' ? 'ß' : c.toUpperCase())
-const full = (w: Vocab) => (w.article ? `${w.article} ${w.german}` : w.german)
-
-function defaultLevel(l?: Level): GLevel {
-  if (!l) return 'A1'
-  return l === 'C2' ? 'C1' : (l as GLevel)
-}
-
-function wordsFor(level: GLevel, max: number) {
-  return COMMON_WORDS.filter(
-    (w) => w.level === level && ['noun', 'verb', 'adjective', 'adverb'].includes(w.word_type) && new RegExp(`^[a-zA-ZäöüÄÖÜß]{4,${max}}$`).test(w.german),
-  )
-}
-
-function best(key: string) {
-  return Number(localStorage.getItem(`wd-game-best:${key}`) ?? 0)
-}
-function saveBest(key: string, score: number) {
-  try {
-    if (score > best(key)) localStorage.setItem(`wd-game-best:${key}`, String(score))
-  } catch {
-    /* storage unavailable */
-  }
-}
+const GAMES: { id: Game; icon: string; title: string; desc: string }[] = [
+  { id: 'rain', icon: '🌧️', title: tr('Artikel-Regen'), desc: tr('Catch falling words with der, die or das') },
+  { id: 'hunt', icon: '🔎', title: tr('Wortjagd'), desc: tr('Guess the hidden word letter by letter') },
+  { id: 'blitz', icon: '⚡', title: tr('Blitz'), desc: tr('Right or wrong? 60 seconds, go!') },
+  { id: 'pairs', icon: '🃏', title: tr('Wortpaare'), desc: tr('Flip cards, match German and English') },
+  { id: 'tiles', icon: '🧩', title: tr('Buchstabensalat'), desc: tr('Unscramble letter tiles against the clock') },
+]
 
 export default function WordGames() {
   const prefs = useAuth((s) => s.prefs)
-  const [game, setGame] = useState<Game>('hunt')
+  const [game, setGame] = useState<Game | null>(null)
   const [level, setLevel] = useState<GLevel>(defaultLevel(prefs?.learning_level))
+  const g = GAMES.find((x) => x.id === game)
   return (
     <div>
-      <PageHeader title={tr('Word games')} subtitle={tr('Just for fun — no XP, no pressure')} back="/learn" />
-      <Segmented value={game} onChange={setGame} options={[{ value: 'hunt', label: tr('🔎 Wortjagd') }, { value: 'tiles', label: tr('🧩 Buchstabensalat') }]} />
-      <Segmented className="mt-2" value={level} onChange={setLevel} options={LEVELS.map((l) => ({ value: l, label: l }))} />
-      {game === 'hunt' ? <WordHunt key={level} level={level} /> : <LetterTiles key={level} level={level} />}
+      <PageHeader title={g ? `${g.icon} ${g.title}` : tr('Word games')} subtitle={tr('Just for fun — no XP, no pressure')} back="/learn" />
+      <Segmented value={level} onChange={setLevel} options={LEVELS.map((l) => ({ value: l, label: l }))} />
+      {!game ? (
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {GAMES.map((x, i) => (
+            <motion.button
+              key={x.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.04 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setGame(x.id)}
+              className={clsx('rounded-3xl bg-elev p-4 text-left shadow-card ring-1 ring-line', i === GAMES.length - 1 && GAMES.length % 2 === 1 && 'col-span-2')}
+            >
+              <div className="text-4xl">{x.icon}</div>
+              <div className="mt-2 font-display text-lg font-extrabold">{x.title}</div>
+              <div className="text-sm font-semibold leading-snug text-ink-soft">{x.desc}</div>
+            </motion.button>
+          ))}
+        </div>
+      ) : (
+        <>
+          <button onClick={() => setGame(null)} className="mt-3 px-1 text-sm font-extrabold text-brand">{tr('← All games')}</button>
+          {game === 'hunt' && <WordHunt key={level} level={level} />}
+          {game === 'tiles' && <LetterTiles key={level} level={level} />}
+          {game === 'rain' && <ArticleRain key={level} level={level} />}
+          {game === 'pairs' && <MemoryPairs key={level} level={level} />}
+          {game === 'blitz' && <Blitz key={level} level={level} />}
+        </>
+      )}
     </div>
   )
 }
@@ -67,7 +78,7 @@ export default function WordGames() {
 // ------------------------------------------------------------------ Wortjagd
 // Guess the hidden German word letter by letter from its English meaning.
 function WordHunt({ level }: { level: GLevel }) {
-  const queue = useMemo(() => freshFirst(wordsFor(level, 10), 'game-hunt'), [level])
+  const queue = useMemo(() => gameWords(level, 'game-hunt', plainWord(4, 12)), [level])
   const [n, setN] = useState(0)
   const [guessed, setGuessed] = useState<Set<string>>(new Set())
   const [misses, setMisses] = useState(0)
@@ -82,6 +93,18 @@ function WordHunt({ level }: { level: GLevel }) {
   useEffect(() => {
     if (word) markSeen('game-hunt', word.id)
   }, [word])
+
+  // a tapped letter is only selected; it counts once confirmed with "Guess"
+  const [pending, setPending] = useState<string | null>(null)
+  const select = (c: string) => {
+    if (done || guessed.has(c)) return
+    haptic('tap')
+    setPending(c)
+  }
+  const confirm = () => {
+    if (pending) guess(pending)
+    setPending(null)
+  }
 
   const guess = (c: string, hintCost = 0) => {
     if (!word || done || guessed.has(c)) return
@@ -115,10 +138,12 @@ function WordHunt({ level }: { level: GLevel }) {
   const hint = () => {
     const hidden = letters.filter((c) => !guessed.has(c))
     if (!hidden.length || done || misses >= LIVES - 1) return
+    setPending(null)
     guess(hidden[Math.floor(Math.random() * hidden.length)], 1)
   }
 
   const next = () => {
+    setPending(null)
     setGuessed(new Set())
     setMisses(0)
     setN((x) => x + 1)
@@ -128,8 +153,12 @@ function WordHunt({ level }: { level: GLevel }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase()
-      if (/^[a-zäöüß]$/.test(k)) guess(k)
-      else if (e.key === 'Enter' && done) next()
+      if (/^[a-zäöüß]$/.test(k)) select(k)
+      else if (e.key === 'Backspace') setPending(null)
+      else if (e.key === 'Enter') {
+        if (done) next()
+        else confirm()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -203,11 +232,12 @@ function WordHunt({ level }: { level: GLevel }) {
                   return (
                     <button
                       key={c}
-                      onClick={() => guess(c)}
+                      onClick={() => select(c)}
                       disabled={used}
                       className={clsx(
                         'h-11 min-w-0 flex-1 max-w-10 rounded-lg text-base font-extrabold transition-colors',
-                        !used && 'bg-elev shadow-[0_2px_0_0_var(--line)] ring-1 ring-line active:translate-y-[2px] active:shadow-none',
+                        !used && pending !== c && 'bg-elev shadow-[0_2px_0_0_var(--line)] ring-1 ring-line active:translate-y-[2px] active:shadow-none',
+                        !used && pending === c && 'bg-brand text-white ring-2 ring-brand',
                         hit && 'bg-good text-white',
                         used && !hit && 'bg-sunken text-ink-faint',
                       )}
@@ -218,6 +248,10 @@ function WordHunt({ level }: { level: GLevel }) {
                 })}
               </div>
             ))}
+          </div>
+          <div className="mt-3 flex items-center justify-center gap-2">
+            <Button variant="secondary" size="md" icon={<Delete className="size-5" />} onClick={() => setPending(null)} disabled={!pending}>{tr('Clear')}</Button>
+            <Button size="md" onClick={confirm} disabled={!pending}>{pending ? tr('Guess {0}', up(pending)) : tr('Pick a letter')}</Button>
           </div>
           <div className="mt-4 flex justify-center gap-2">
             <Button variant="secondary" size="sm" icon={<Lightbulb className="size-4" />} onClick={hint} disabled={misses >= LIVES - 1}>{tr('Reveal a letter (−1 ♥)')}</Button>
@@ -267,7 +301,7 @@ function LetterTiles({ level }: { level: GLevel }) {
   }
 
   const start = () => {
-    const q = freshFirst(wordsFor(level, 9), 'game-tiles').slice(0, 60)
+    const q = gameWords(level, 'game-tiles', plainWord(4, 10)).slice(0, 80)
     setQueue(q)
     setN(0)
     setScore(0)

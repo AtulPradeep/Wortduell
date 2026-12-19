@@ -23,6 +23,8 @@ const Mistakes = lazy(() => import('./pages/Mistakes'))
 const AcademyLesson = lazy(() => import('./pages/AcademyLesson'))
 const SentenceBuilder = lazy(() => import('./pages/SentenceBuilder'))
 const Speaking = lazy(() => import('./pages/Speaking'))
+const Talk = lazy(() => import('./pages/Talk'))
+const WordGames = lazy(() => import('./pages/WordGames'))
 const CommonWords = lazy(() => import('./pages/CommonWords'))
 const WordCheck = lazy(() => import('./pages/WordCheck'))
 const Friends = lazy(() => import('./pages/Friends'))
@@ -89,6 +91,8 @@ export default function App() {
               <Route path="learn" element={<Learn />} />
               <Route path="learn/flashcards" element={<Flashcards />} />
               <Route path="learn/grammar" element={<Grammar />} />
+              <Route path="learn/talk" element={<Talk />} />
+              <Route path="learn/games" element={<WordGames />} />
               <Route path="learn/academy" element={<Academy />} />
               <Route path="mistakes" element={<Mistakes />} />
               <Route path="learn/academy/:id" element={<AcademyLesson />} />

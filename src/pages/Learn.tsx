@@ -2,7 +2,7 @@ import { locale, tr, trServer } from '../lib/i18n'
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, BookMarked, Brain, Check, ChevronRight, Ear, Flag, Mic, Puzzle, Sparkles, Volume2 } from 'lucide-react'
+import { ArrowRight, BookMarked, Brain, Check, ChevronRight, Ear, Flag, Gamepad2, MessagesSquare, Mic, Puzzle, Sparkles, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../lib/api'
 import { speak } from '../lib/tts'
@@ -283,7 +283,14 @@ export default function Learn() {
         <PracticeLink to="/learn/grammar" icon={<Brain className="size-6" />} tone="bg-brand-soft text-brand" title={tr('Grammar challenges')} desc={tr('Articles, cases, word order, Konjunktiv…')} />
         <PracticeLink to="/learn/sentences" icon={<Puzzle className="size-6" />} tone="bg-p1-soft text-p1" title={tr('Sentence builder')} desc={tr('Build German sentences from English')} />
         <PracticeLink to="/learn/speaking" icon={<Mic className="size-6" />} tone="bg-p2-soft text-p2" title={tr('Speaking practice')} desc={tr('Read aloud and check your pronunciation')} />
+        <PracticeLink to="/learn/talk" icon={<MessagesSquare className="size-6" />} tone="bg-gold-soft text-flame" title={tr('Talk time')} desc={tr('Answer questions & role-play real situations')} />
         <PracticeLink to="/learn/flashcards?mode=listen&scope=all" icon={<Ear className="size-6" />} tone="bg-good-soft text-good" title={tr('Listening drill')} desc={tr('Hear your words, recognise them')} />
+      </div>
+
+      {/* Optional games */}
+      <SectionTitle>{tr('Games')}</SectionTitle>
+      <div className="space-y-3">
+        <PracticeLink to="/learn/games" icon={<Gamepad2 className="size-6" />} tone="bg-p1-soft text-p1" title={tr('Word games')} desc={tr('Wortjagd & Buchstabensalat — optional, just for fun')} />
       </div>
     </div>
   )

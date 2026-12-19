@@ -1,7 +1,7 @@
 import { tr } from '../lib/i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Delete, Heart, Lightbulb, SkipForward, Timer, Volume2 } from 'lucide-react'
+import { Heart, Lightbulb, SkipForward, Timer, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
 import { markSeen } from '../lib/recent'
 import { articleColor, shuffle } from '../lib/text'
@@ -100,18 +100,6 @@ function WordHunt({ level }: { level: GLevel }) {
     if (word) markSeen('game-hunt', word.id)
   }, [word])
 
-  // a tapped letter is only selected; it counts once confirmed with "Guess"
-  const [pending, setPending] = useState<string | null>(null)
-  const select = (c: string) => {
-    if (done || guessed.has(c)) return
-    haptic('tap')
-    setPending(c)
-  }
-  const confirm = () => {
-    if (pending) guess(pending)
-    setPending(null)
-  }
-
   const guess = (c: string, hintCost = 0) => {
     if (!word || done || guessed.has(c)) return
     const m = misses + hintCost
@@ -144,12 +132,10 @@ function WordHunt({ level }: { level: GLevel }) {
   const hint = () => {
     const hidden = letters.filter((c) => !guessed.has(c))
     if (!hidden.length || done || misses >= LIVES - 1) return
-    setPending(null)
     guess(hidden[Math.floor(Math.random() * hidden.length)], 1)
   }
 
   const next = () => {
-    setPending(null)
     setGuessed(new Set())
     setMisses(0)
     setN((x) => x + 1)
@@ -159,12 +145,8 @@ function WordHunt({ level }: { level: GLevel }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase()
-      if (/^[a-zäöüß]$/.test(k)) select(k)
-      else if (e.key === 'Backspace') setPending(null)
-      else if (e.key === 'Enter') {
-        if (done) next()
-        else confirm()
-      }
+      if (/^[a-zäöüß]$/.test(k)) guess(k)
+      else if (e.key === 'Enter' && done) next()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -238,12 +220,11 @@ function WordHunt({ level }: { level: GLevel }) {
                   return (
                     <button
                       key={c}
-                      onClick={() => select(c)}
+                      onClick={() => guess(c)}
                       disabled={used}
                       className={clsx(
                         'h-11 min-w-0 flex-1 max-w-10 rounded-lg text-base font-extrabold transition-colors',
-                        !used && pending !== c && 'bg-elev shadow-[0_2px_0_0_var(--line)] ring-1 ring-line active:translate-y-[2px] active:shadow-none',
-                        !used && pending === c && 'bg-brand text-white ring-2 ring-brand',
+                        !used && 'bg-elev shadow-[0_2px_0_0_var(--line)] ring-1 ring-line active:translate-y-[2px] active:shadow-none',
                         hit && 'bg-good text-white',
                         used && !hit && 'bg-sunken text-ink-faint',
                       )}
@@ -254,10 +235,6 @@ function WordHunt({ level }: { level: GLevel }) {
                 })}
               </div>
             ))}
-          </div>
-          <div className="mt-3 flex items-center justify-center gap-2">
-            <Button variant="secondary" size="md" icon={<Delete className="size-5" />} onClick={() => setPending(null)} disabled={!pending}>{tr('Clear')}</Button>
-            <Button size="md" onClick={confirm} disabled={!pending}>{pending ? tr('Guess {0}', up(pending)) : tr('Pick a letter')}</Button>
           </div>
           <div className="mt-4 flex justify-center gap-2">
             <Button variant="secondary" size="sm" icon={<Lightbulb className="size-4" />} onClick={hint} disabled={misses >= LIVES - 1}>{tr('Reveal a letter (−1 ♥)')}</Button>

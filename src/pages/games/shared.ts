@@ -1,7 +1,23 @@
-// Shared helpers for the optional word games (just for fun: no XP, no scores on the server).
+// Shared helpers for the optional word games. Wins earn a little XP (server-side, capped per day).
 import { COMMON_WORDS } from '../../content/common'
 import { freshFirst } from '../../lib/recent'
 import type { Level, Vocab } from '../../lib/types'
+import { api } from '../../lib/api'
+import { tr } from '../../lib/i18n'
+import { toast } from '../../stores/ui'
+
+export type GameId = 'wortsuche' | 'wortjagd' | 'buchstabensalat' | 'artikel_regen' | 'wortpaare' | 'blitz'
+
+/** Asks the server for XP after a win (10, or 15 for a great win; at most 100 a day). */
+export function rewardWin(game: GameId, great: boolean) {
+  api
+    .gameXp(game, great)
+    .then((xp) => {
+      if (xp > 0) toast({ title: tr('+{0} XP', xp), body: great ? tr('Great win! 🏆') : tr('Game won! 🎉'), tone: 'xp' })
+      window.dispatchEvent(new Event('wd-game-xp'))
+    })
+    .catch(() => {})
+}
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const
 export type GLevel = (typeof LEVELS)[number]

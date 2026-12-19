@@ -290,7 +290,7 @@ export default function Learn() {
       {/* Optional games */}
       <SectionTitle>{tr('Games')}</SectionTitle>
       <div className="space-y-3">
-        <PracticeLink to="/learn/games" icon={<Gamepad2 className="size-6" />} tone="bg-p1-soft text-p1" title={tr('Word games')} desc={tr('Wortjagd & Buchstabensalat — optional, just for fun')} />
+        <PracticeLink to="/learn/games" icon={<Gamepad2 className="size-6" />} tone="bg-p1-soft text-p1" title={tr('Word games')} desc={tr('Six games — win for up to 100 XP a day')} />
       </div>
     </div>
   )

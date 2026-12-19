@@ -87,6 +87,9 @@ export const api = {
     rpc<Vocab[]>('get_review_queue', { p_limit: limit, p_scope: scope }),
   recordReview: (vocabId: string, grade: 0 | 1 | 2 | 3) => rpc<WordState>('record_review', { p_vocab: vocabId, p_grade: grade }),
   logActivity: (kind: ActivityKind, correct: boolean) => rpc<number>('log_activity', { p_kind: kind, p_correct: correct }),
+  /** XP for winning a word game (10, or 15 for a great win; 100 a day). Returns the XP actually given. */
+  gameXp: (game: string, great: boolean) => rpc<number>('award_game_xp', { p_game: game, p_great: great }),
+  gameXpToday: () => rpc<{ earned: number; cap: number }>('get_game_xp_today'),
   wordOfTheDay: () => rpc<Vocab | null>('get_word_of_the_day'),
   challenges: () => rpc<DailyChallenge[]>('get_daily_challenges'),
   claimChallenge: (key: string) => rpc<number>('claim_daily_challenge', { p_key: key }),

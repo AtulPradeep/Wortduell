@@ -10,7 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
-import { full, LEVELS, meaning, type GLevel } from './shared'
+import { full, LEVELS, meaning, rewardWin, type GLevel } from './shared'
 
 // Wortsuche: a daily word-search board per level (the same for everyone that day).
 // The clues are English; find the German words hidden in the grid.
@@ -221,7 +221,10 @@ export function WordSearch({ level }: { level: GLevel }) {
       speak(full(hit.word))
       const next = [...found, hit.text]
       setFound(next)
-      if (next.length === board.placed.length && !extra) setDoneMs(Date.now() - started.current)
+      if (next.length === board.placed.length) {
+        if (!extra) setDoneMs(Date.now() - started.current)
+        rewardWin('wortsuche', !extra)
+      }
     } else if (!(a[0] === b[0] && a[1] === b[1])) {
       haptic('error')
       setWrong((w) => w + 1)

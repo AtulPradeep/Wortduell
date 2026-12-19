@@ -10,7 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
-import { best, full, gameWords, meaning, saveBest, type GLevel } from './shared'
+import { best, full, gameWords, meaning, rewardWin, saveBest, type GLevel } from './shared'
 
 // Blitz: does the German word match the English meaning? Answer as fast as you can.
 // Streaks multiply your points.
@@ -69,9 +69,11 @@ export function Blitz({ level }: { level: GLevel }) {
     if (state === 'play' && left <= 0) {
       window.clearInterval(timer.current)
       saveBest(key, score)
+      const right = n - mistakes.length
+      if (right >= 15) rewardWin('blitz', right >= 20 && right / Math.max(1, n) >= 0.9)
       setState('over')
     }
-  }, [left, state, key, score])
+  }, [left, state, key, score, n, mistakes.length])
 
   useEffect(() => {
     if (state === 'play' && r) markSeen('game-blitz', r.word.id)

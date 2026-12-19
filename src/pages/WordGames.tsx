@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Heart, Lightbulb, SkipForward, Timer, Volume2 } from 'lucide-react'
 import clsx from 'clsx'
 import { markSeen } from '../lib/recent'
+import { api } from '../lib/api'
 import { articleColor, shuffle } from '../lib/text'
 import { speak, ttsSupported } from '../lib/tts'
 import { haptic } from '../lib/haptics'
@@ -14,7 +15,7 @@ import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Confetti } from '../components/ui/Confetti'
 import type { Vocab } from '../lib/types'
-import { best, defaultLevel, full, gameWords, LEVELS, plainWord, saveBest, up, type GLevel } from './games/shared'
+import { best, defaultLevel, full, gameWords, LEVELS, plainWord, rewardWin, saveBest, up, type GLevel } from './games/shared'
 import { ArticleRain } from './games/ArticleRain'
 import { MemoryPairs } from './games/MemoryPairs'
 import { Blitz } from './games/Blitz'
@@ -41,9 +42,27 @@ export default function WordGames() {
   const [game, setGame] = useState<Game | null>(null)
   const [level, setLevel] = useState<GLevel>(defaultLevel(prefs?.learning_level))
   const g = GAMES.find((x) => x.id === game)
+  const [xpToday, setXpToday] = useState<{ earned: number; cap: number } | null>(null)
+  useEffect(() => {
+    const load = () => api.gameXpToday().then(setXpToday).catch(() => {})
+    load()
+    window.addEventListener('wd-game-xp', load)
+    return () => window.removeEventListener('wd-game-xp', load)
+  }, [])
   return (
     <div>
-      <PageHeader title={g ? `${g.icon} ${g.title}` : tr('Word games')} subtitle={tr('Just for fun — no XP, no pressure')} back="/learn" />
+      <PageHeader title={g ? `${g.icon} ${g.title}` : tr('Word games')} subtitle={tr('Win a game: +10 XP, great win: +15 XP')} back="/learn" />
+      {xpToday && (
+        <div className="mb-3 flex items-center gap-3 rounded-2xl bg-gold-soft px-4 py-2.5 text-sm font-extrabold text-flame">
+          <span>⭐</span>
+          <div className="min-w-0 flex-1">
+            <div>{xpToday.earned >= xpToday.cap ? tr('Game XP done for today — play on for fun!') : tr('Game XP today: {0} / {1}', xpToday.earned, xpToday.cap)}</div>
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/60">
+              <div className="h-full rounded-full bg-gold" style={{ width: `${Math.min(100, (xpToday.earned / xpToday.cap) * 100)}%` }} />
+            </div>
+          </div>
+        </div>
+      )}
       <Segmented value={level} onChange={setLevel} options={LEVELS.map((l) => ({ value: l, label: l }))} />
       {!game ? (
         <div className="mt-4 grid grid-cols-2 gap-3">
@@ -116,6 +135,7 @@ function WordHunt({ level }: { level: GLevel }) {
           return s + pts
         })
         setStreak((s) => s + 1)
+        rewardWin('wortjagd', m === 0)
         speak(full(word))
       }
     } else {
@@ -304,9 +324,11 @@ function LetterTiles({ level }: { level: GLevel }) {
     if (state === 'play' && left <= 0) {
       window.clearInterval(timer.current)
       saveBest(`tiles:${level}`, score)
+      const found = results.filter((r) => r.ok).length
+      if (found >= 5) rewardWin('buchstabensalat', found >= 10)
       setState('over')
     }
-  }, [left, state, level, score])
+  }, [left, state, level, score, results])
 
   const advance = (ok: boolean) => {
     if (!word) return

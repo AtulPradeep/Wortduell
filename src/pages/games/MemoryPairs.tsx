@@ -10,7 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
-import { best, full, gameWords, meaning, saveBest, type GLevel } from './shared'
+import { best, full, gameWords, meaning, rewardWin, saveBest, type GLevel } from './shared'
 
 // Wortpaare: flip two cards at a time and match each German word with its meaning.
 
@@ -60,8 +60,11 @@ export function MemoryPairs({ level }: { level: GLevel }) {
   }, [words])
 
   useEffect(() => {
-    if (done) saveBest(key, moves, true)
-  }, [done, key, moves])
+    if (!done) return
+    saveBest(key, moves, true)
+    rewardWin('wortpaare', moves <= 9)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done])
 
   const flip = (c: MCard) => {
     if (busy || open.includes(c.key) || matched.has(c.pair)) return

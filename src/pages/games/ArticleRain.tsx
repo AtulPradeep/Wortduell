@@ -10,7 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
-import { best, gameWords, meaning, saveBest, type GLevel } from './shared'
+import { best, gameWords, meaning, rewardWin, saveBest, type GLevel } from './shared'
 
 // Artikel-Regen: a noun falls down; catch it with der, die or das before it lands.
 // Every catch makes the next word fall faster.
@@ -40,6 +40,16 @@ export function ArticleRain({ level }: { level: GLevel }) {
     if (state === 'play' && area.current) setFall(area.current.offsetHeight - 70)
   }, [state])
   const word = queue[n]
+  const rewarded = useRef(false)
+
+  // XP once per game, when it ends
+  useEffect(() => {
+    if (state === 'play') rewarded.current = false
+    if (state === 'over' && !rewarded.current) {
+      rewarded.current = true
+      if (score >= 10) rewardWin('artikel_regen', score >= 25)
+    }
+  }, [state, score])
   const key = `rain:${level}`
 
   const start = () => {

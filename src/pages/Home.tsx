@@ -13,6 +13,7 @@ import { useAuth, useTone } from '../stores/auth'
 import type { Dashboard, PlayerSummary } from '../lib/types'
 import { DayDots, StreakBadge } from '../components/ui/Streak'
 import { HomeExtras } from '../components/HomeExtras'
+import { YearChallengeBanner } from '../components/YearChallengeCard'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
@@ -83,6 +84,8 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
           </div>
         </div>
       </Link>
+
+      <YearChallengeBanner />
 
       {/* Alerts */}
       {d.friend_requests > 0 && (

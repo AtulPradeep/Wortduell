@@ -3,7 +3,18 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lock, Play } from 'lucide-react'
 import type { YearChallenge } from '../lib/types'
+import { api } from '../lib/api'
+import { useAsync } from '../hooks/useAsync'
+import { useOnResume } from '../hooks/useRealtime'
 import { Button } from './ui/Button'
+
+/** Loads the challenge itself (for pages that do not load it anyway, like Home). Shows nothing once it is decided. */
+export function YearChallengeBanner() {
+  const { data, reload } = useAsync(() => api.yearChallenge().catch(() => null), [])
+  useOnResume(() => void reload({ silent: true }))
+  if (!data || data.phase === 'settled') return null
+  return <YearChallengeCard challenge={data} onPhaseChange={() => void reload({ silent: true })} />
+}
 
 function useNow(offsetMs: number) {
   const [now, setNow] = useState(() => Date.now() + offsetMs)

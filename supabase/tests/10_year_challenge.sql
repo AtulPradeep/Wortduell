@@ -1,4 +1,4 @@
--- New Year Challenge: locked until the start, 50 questions, champion gets +500 XP, certificates for all. Runs after 09_game_xp.sql.
+-- New Year Challenge: locked until the start, 50 questions, champion gets +1000 XP, certificates for all. Runs after 09_game_xp.sql.
 \set ON_ERROR_STOP 1
 \set QUIET 1
 create or replace function pg_temp.assert(cond boolean, msg text) returns void language plpgsql as $$
@@ -34,9 +34,9 @@ insert into auth.users (id, email, raw_user_meta_data) values
 update profiles set status = 'approved' where id in ('00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f2', '00000000-0000-0000-0000-0000000000f3');
 
 select pg_temp.assert((select count(*) from year_challenges) = 1, 'the 2026 challenge exists');
-select pg_temp.assert((select to_char(starts_at at time zone app_tz(), 'YYYY-MM-DD HH24:MI') from year_challenges where year = 2026) = '2026-12-28 12:00',
-  'it starts on 28.12. at 12:00 (app time)');
-select pg_temp.assert((select question_count = 50 and winner_xp = 500 from year_challenges where year = 2026), '50 questions, 500 XP for the winner');
+select pg_temp.assert((select to_char(starts_at at time zone app_tz(), 'YYYY-MM-DD HH24:MI') from year_challenges where year = 2026) = '2026-12-29 12:00',
+  'it starts on 29.12. at 12:00 (app time)');
+select pg_temp.assert((select question_count = 50 and winner_xp = 1000 from year_challenges where year = 2026), '50 questions, 1000 XP for the winner');
 
 -- not open yet
 update year_challenges set starts_at = now() + interval '1 hour', ends_at = now() + interval '2 hours' where year = 2026;
@@ -82,7 +82,7 @@ select pg_temp.fails($$select submit_year_challenge_answer(3, 'x')$$, 'no answer
 reset role;
 select settle_due_quizzes();
 select pg_temp.assert((select status = 'settled' and winner_id = '00000000-0000-0000-0000-0000000000f1' from year_challenges where year = 2026), 'f1 is the champion');
-select pg_temp.assert((select xp from player_stats where user_id = '00000000-0000-0000-0000-0000000000f1') = 1500, 'the champion gets +500 XP, not capped');
+select pg_temp.assert((select xp from player_stats where user_id = '00000000-0000-0000-0000-0000000000f1') = 2000, 'the champion gets +1000 XP, not capped');
 select pg_temp.assert((select xp from player_stats where user_id = '00000000-0000-0000-0000-0000000000f2') = 1000, 'the others get no prize XP');
 select pg_temp.assert((select count(*) from certificates) = 3, 'a certificate for each player who took part');
 select pg_temp.assert((select kind = 'champion' and title = 'Champion of the Year 2026' and rank = 1 and correct = 50 and total = 50
@@ -95,7 +95,7 @@ select pg_temp.assert(exists (select 1 from notifications n where n.kind = 'year
   and n.user_id not in (select user_id from certificates)), 'the others hear who won');
 
 select settle_due_quizzes();
-select pg_temp.assert((select xp from player_stats where user_id = '00000000-0000-0000-0000-0000000000f1') = 1500, 'the prize is paid only once');
+select pg_temp.assert((select xp from player_stats where user_id = '00000000-0000-0000-0000-0000000000f1') = 2000, 'the prize is paid only once');
 
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000f3', false);
 set role authenticated;

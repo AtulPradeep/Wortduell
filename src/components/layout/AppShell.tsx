@@ -30,7 +30,7 @@ const extra: { to: string; label: string; icon: typeof Home; end?: boolean; admi
 ]
 
 /** Routes that take over the whole screen (no bottom nav). */
-const immersive = [/^\/duel\/play/, /^\/duel\/practice/, /^\/learn\/flashcards/, /^\/vocabulary\/add/, /^\/words/, /^\/challenges\/./]
+const immersive = [/^\/duel\/play/, /^\/year-challenge/, /^\/duel\/practice/, /^\/learn\/flashcards/, /^\/vocabulary\/add/, /^\/words/, /^\/challenges\/./]
 
 export function AppShell() {
   const location = useLocation()

@@ -7,6 +7,7 @@ import type {
   DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
   StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
   Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, BlockedUser, ContentReport, HomeExtras, PasswordRequest, ReportTarget, Usage, WeeklyRecap, WordFix, WordReport, WordSocial,
+  YearChallenge, Certificate,
 } from './types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -98,6 +99,11 @@ export const api = {
   duelState: () => rpc<DuelState>('get_duel_state'),
   startDuel: () => rpc<StartDuelResult>('start_duel'),
   answer: (position: number, answer: string) => rpc<AnswerResult>('submit_duel_answer', { p_position: position, p_answer: answer }),
+  yearChallenge: () => rpc<YearChallenge | null>('get_year_challenge'),
+  startYearChallenge: () => rpc<StartDuelResult>('start_year_challenge'),
+  answerYearChallenge: (position: number, answer: string) =>
+    rpc<AnswerResult>('submit_year_challenge_answer', { p_position: position, p_answer: answer }),
+  certificates: () => rpc<Certificate[]>('get_my_certificates'),
   duelReview: (quizId: string) => rpc<DuelReviewItem[]>('get_duel_review', { p_quiz: quizId }),
   matchHistory: (limit = 60) => rpc<MatchHistoryItem[]>('get_match_history', { p_limit: limit }),
 

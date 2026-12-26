@@ -2,7 +2,7 @@ import { locale, tr, trServer } from '../lib/i18n'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
-import { Bell, BookOpen, ChevronRight, LogOut, NotebookPen, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, LogOut, NotebookPen, Printer, Scale, Settings as SettingsIcon, ShieldCheck, Trophy, UserPlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
@@ -19,22 +19,33 @@ import { Button } from '../components/ui/Button'
 import { Sheet } from '../components/ui/Sheet'
 import { ErrorState, PageSkeleton } from '../components/ui/States'
 import { useMistakes } from '../lib/mistakes'
+import type { Certificate as Cert } from '../lib/types'
+import { Certificate, ordinal, usePrintCertificate } from '../components/Certificate'
+import { YearChallengeCard } from '../components/YearChallengeCard'
 
 export default function Profile() {
   const { me, signOut } = useAuth()
   const tone = useTone()
   const [confirmOut, setConfirmOut] = useState(false)
+  const [openCert, setOpenCert] = useState<Cert | null>(null)
+  const printer = usePrintCertificate()
   const mistakeCount = useMistakes().length
   const { data, error, loading, reload } = useAsync(async () => {
-    const [dash, achievements, unlocked] = await Promise.all([api.dashboard(), api.achievements(), api.unlocked()])
-    return { dash, achievements, unlocked }
+    // the challenge and certificates are extras: the profile still loads if they fail
+    const [dash, achievements, unlocked, challenge, certificates] = await Promise.all([
+      api.dashboard(), api.achievements(), api.unlocked(),
+      api.yearChallenge().catch(() => null), api.certificates().catch(() => [] as Cert[]),
+    ])
+    return { dash, achievements, unlocked, challenge, certificates }
   })
   useRealtime(['player_stats', 'notifications', 'friendships'], () => void reload({ silent: true }))
 
   if (loading && !data) return <PageSkeleton />
   if (error || !data || !me) return <ErrorState message={error ?? 'Could not load your profile.'} onRetry={() => void reload()} />
 
-  const { dash, achievements, unlocked } = data
+  const { dash, achievements, unlocked, challenge, certificates } = data
+  const championOf = certificates.filter((c) => c.kind === 'champion')
+  const showChallenge = !!challenge && challenge.phase !== 'settled'
   const mine = dash.me
   const friends = dash.friends
   const s = mine.stats
@@ -70,6 +81,11 @@ export default function Profile() {
         <h2 className="mt-3 font-display text-3xl font-extrabold">{me.display_name}</h2>
         <div className="text-sm font-bold text-ink-faint">@{me.username}{me.is_admin && tr(' · admin')}</div>
         <div className="mt-1 font-extrabold text-brand">{lvl.current.icon} {tr(lvl.current.name)}</div>
+        {championOf.map((c) => (
+          <div key={c.id} className="mx-auto mt-2 w-fit rounded-full bg-gradient-to-r from-[#f7d774] to-[#c9971c] px-3 py-1 text-sm font-extrabold text-[#3b2a0f] shadow-card">
+            👑 {tr('Champion of the Year {0}', c.year)}
+          </div>
+        ))}
         <div className="mx-auto mt-4 max-w-xs">
           <ProgressBar value={lvl.progress} max={1} tone="gold" height="h-4" />
           <div className="mt-1.5 flex justify-between text-xs font-extrabold text-ink-soft">
@@ -78,6 +94,8 @@ export default function Profile() {
           </div>
         </div>
       </Card>
+
+      {showChallenge && <YearChallengeCard challenge={challenge} onPhaseChange={() => void reload({ silent: true })} />}
 
       <div className="mt-4 grid grid-cols-3 gap-2">
         {stats.map(([label, value, icon]) => (
@@ -90,6 +108,29 @@ export default function Profile() {
           </Card>
         ))}
       </div>
+
+      {(certificates.length > 0 || showChallenge) && (
+        <>
+          <SectionTitle action={certificates.length > 0 ? <span className="text-sm font-bold text-ink-faint">{certificates.length}</span> : undefined}>{tr('Certificates')}</SectionTitle>
+          {certificates.length === 0 ? (
+            <Card className="flex items-center gap-3">
+              <div className="text-3xl grayscale">📜</div>
+              <div className="text-sm font-semibold text-ink-soft">{tr('Take part in the {0} to earn your first certificate. The winner gets the champion certificate.', trServer(challenge?.title ?? ''))}</div>
+            </Card>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {certificates.map((c) => (
+                <button key={c.id} onClick={() => setOpenCert(c)} className="block rounded-[var(--radius-card)] text-left transition-transform active:scale-[.98]" aria-label={tr('Open certificate')}>
+                  <Certificate cert={c} />
+                  <div className="mt-1.5 px-1 text-xs font-extrabold text-ink-faint">
+                    {c.kind === 'champion' ? `👑 ${trServer(c.title)}` : tr('{0} · {1} of {2}', trServer(c.event), ordinal(c.rank), c.participants)}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </>
+      )}
 
       <UsageCard />
 
@@ -182,6 +223,16 @@ export default function Profile() {
       )}
 
       <Button className="mt-6" block variant="secondary" icon={<LogOut className="size-5" />} onClick={() => setConfirmOut(true)}>{tr('Sign out')}</Button>
+
+      <Sheet open={!!openCert} onClose={() => setOpenCert(null)} title={openCert?.kind === 'champion' ? trServer(openCert.title) : tr('Certificate of Participation')}>
+        {openCert && (
+          <div className="pb-2">
+            <Certificate cert={openCert} />
+            <Button className="mt-4" block icon={<Printer className="size-5" />} onClick={() => printer.print(openCert)}>{tr('Print or save as PDF')}</Button>
+          </div>
+        )}
+      </Sheet>
+      {printer.node}
 
       <Sheet open={confirmOut} onClose={() => setConfirmOut(false)} title={tr('Sign out?')}>
         <p className="font-semibold text-ink-soft">{tr('Your progress is saved in the cloud. You can sign back in any time.')}</p>

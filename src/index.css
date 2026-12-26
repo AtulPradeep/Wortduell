@@ -238,3 +238,14 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
 }
+
+/* Printing a certificate: only the certificate, on A4 landscape (see components/Certificate.tsx) */
+@media screen {
+  .cert-print-root { display: none; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  body > *:not(.cert-print-root) { display: none !important; }
+  .cert-print-root { display: block; width: 100%; }
+  .cert-print-root * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -525,3 +525,37 @@ export interface Usage {
   total: number
   days: { day: string; seconds: number }[]
 }
+
+export interface YearChallenge {
+  id: string
+  year: number
+  title: string
+  starts_at: string
+  ends_at: string
+  /** server clock, to count down correctly even if the phone's clock is off */
+  server_now: string
+  phase: 'upcoming' | 'live' | 'ended' | 'settled'
+  question_count: number
+  winner_xp: number
+  participants: number
+  me: { position: number; finished: boolean; score: number; correct: number } | null
+  winner: { id: string; display_name: string; avatar_emoji: string } | null
+  standings: { rank: number; display_name: string; avatar_emoji: string; score: number; correct: number; is_me: boolean }[] | null
+}
+
+export interface Certificate {
+  id: string
+  kind: 'champion' | 'participant'
+  title: string
+  event: string
+  year: number
+  rank: number
+  participants: number
+  score: number
+  correct: number
+  total: number
+  serial: string
+  issued_at: string
+  held_on: string
+  display_name: string
+}

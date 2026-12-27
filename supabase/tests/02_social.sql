@@ -218,6 +218,11 @@ select pg_temp.assert(use_streak_freeze() = 4, 'freeze restores the streak');
 select pg_temp.fails($q$ select use_streak_freeze() $q$, 'no second freeze');
 reset role;
 select pg_temp.assert((select xp from player_stats where user_id = '00000000-0000-0000-0000-0000000000e3') = 10, 'freeze costs 50 XP');
+select pg_temp.assert(_freeze_cost(60) = 50 and _freeze_cost(0) = 50, 'a freeze costs at least 50 XP');
+select pg_temp.assert(_freeze_cost(2000) = 200 and _freeze_cost(1234) = 124, 'a freeze costs 10% of the XP, rounded up');
+update player_stats set xp = 3000 where user_id = '00000000-0000-0000-0000-0000000000e3';
+select pg_temp.assert((_freeze_state('00000000-0000-0000-0000-0000000000e3') ->> 'cost')::int = 300, 'Home shows the 10% price');
+update player_stats set xp = 10 where user_id = '00000000-0000-0000-0000-0000000000e3';
 
 -- ================================================================ team goal & recap
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000e1');

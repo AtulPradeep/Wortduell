@@ -65,10 +65,19 @@ function Impressum() {
       <p>{operator.name || '[Name fehlt]'}, Anschrift wie oben</p>
       <p>Wortduell ist ein privates, kostenloses Lernspiel ohne Werbung.</p>
       <H>Quellen</H>
-      <p>
-        Ein Teil der eingebauten Wörter stammt aus Wiktionary (über kaikki.org, CC BY-SA 4.0), Tatoeba (CC BY 2.0 FR) und FrequencyWords (CC BY-SA 4.0),
-        ausgewählt und gekürzt. Schriften: Nunito und Bricolage Grotesque (SIL Open Font License).
-      </p>
+      <Ul>
+        <li>Lernwörter: Wiktionary (über kaikki.org, CC BY-SA 4.0), Tatoeba (CC BY 2.0 FR) und FrequencyWords (CC BY-SA 4.0), ausgewählt und gekürzt.</li>
+        <li>
+          Wörterbuch im Übersetzer: Ding-Wörterbuch Deutsch–Englisch, © 1995–2020 Frank Richter, TU Chemnitz,{' '}
+          <a className="text-brand underline" href="https://dict.tu-chemnitz.de/" target="_blank" rel="noreferrer">dict.tu-chemnitz.de</a>, GNU General Public License Version 2 oder später.
+          Umgewandelt in das Format der App; die umgewandelten Dateien liegen unter /dict/ und sind damit frei abrufbar.
+        </li>
+        <li>
+          Beispielsätze: <a className="text-brand underline" href="https://tatoeba.org" target="_blank" rel="noreferrer">Tatoeba</a>, CC BY 2.0 FR, automatisch den Wörtern zugeordnet.
+          Mit „Beispielsatz schreiben lassen“ erzeugte Sätze stammen von einer KI und können Fehler enthalten.
+        </li>
+        <li>Schriften: Nunito und Bricolage Grotesque (SIL Open Font License).</li>
+      </Ul>
     </>
   )
 }
@@ -85,6 +94,8 @@ function Datenschutz() {
         <li><b>Konto:</b> E-Mail-Adresse, Passwort (nur als Hash), Name, Benutzername, Avatar, Zeitpunkt und Version der Zustimmung zu den Nutzungsbedingungen.</li>
         <li><b>Spiel und Lernen:</b> von dir hinzugefügte Wörter, Antworten, Punkte, Serien, Lernstand, Duelle, Herausforderungen, Nachrichten zu falschen Antworten, Reaktionen, Merkhilfen, Meldungen, Blockierungen, Strafen, Nutzungszeit pro Tag (nur für dich sichtbar).</li>
         <li><b>Kontakte in der App:</b> Freundschaften und Freundschaftsanfragen.</li>
+        <li><b>Notizen:</b> Wörter, Bedeutungen und Texte, die du in deinen Notizen speicherst.</li>
+        <li><b>Neujahrs-Challenge:</b> deine Antworten, Punkte, Platzierung und deine Urkunde.</li>
         <li><b>Einstellungen:</b> Sprache, Design, Lernniveau, Erinnerungszeiten.</li>
         <li><b>Technische Daten:</b> IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browserangaben in Server-Protokollen.</li>
       </Ul>
@@ -93,6 +104,7 @@ function Datenschutz() {
       <Ul>
         <li>Bereitstellung des Kontos und des Spiels: Vertrag (Art. 6 Abs. 1 lit. b DSGVO).</li>
         <li>Sicherheit, Fehlersuche, Schutz vor Missbrauch (einschließlich Server-Protokolle): berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</li>
+        <li>Online-Übersetzung und KI-Vorschläge, die du selbst auslöst: Bereitstellung der von dir gewünschten Funktion (Art. 6 Abs. 1 lit. b DSGVO).</li>
         <li>Spracherkennung und Mitteilungen: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit für die Zukunft widerrufen, in den Einstellungen der App oder deines Browsers.</li>
       </Ul>
       <p>E-Mail-Adresse, Name, Benutzername und Passwort sind für das Konto erforderlich. Ohne sie kannst du die App nicht nutzen.</p>
@@ -101,7 +113,8 @@ function Datenschutz() {
       <Ul>
         <li><b>Alle angemeldeten Spieler:</b> Name, Benutzername, Avatar, deine Wörter, Merkhilfen und die Anzahl der Reaktionen. Wer deine vollständige E-Mail-Adresse kennt, kann dich darüber finden.</li>
         <li><b>Deine Freunde:</b> zusätzlich Punkte, Serien, Duellergebnisse sowie Antworten und Nachrichten, sobald sie selbst gespielt haben, und deine Spielerstatistik (zum Beispiel Fehler je Fragetyp und deine häufigsten falschen Wörter aus vergangenen Duellen).</li>
-        <li><b>Nur du:</b> deine Notizen.</li>
+        <li><b>Alle Spieler der Neujahrs-Challenge:</b> Name, Avatar, Punkte und Platz in der Rangliste der Challenge. Der Name des Champions des Jahres wird allen Spielern mitgeteilt und in seinem Profil angezeigt.</li>
+        <li><b>Nur du:</b> deine Notizen, deine Urkunden und deine Nutzungszeit.</li>
         <li><b>Der Administrator:</b> zusätzlich E-Mail-Adresse, Kontostatus sowie Meldungen mit dem gemeldeten Inhalt und dem Namen der meldenden Person. Auf deine Anfrage setzt er ein vorläufiges Passwort, das du sofort ändern musst.</li>
       </Ul>
 
@@ -109,10 +122,14 @@ function Datenschutz() {
       <Ul>
         <li><b>Supabase</b> (Supabase, Inc.): Anmeldung, Datenbank und Live-Aktualisierung. Speicherort: {operator.dataRegion || '[Region fehlt]'}.</li>
         <li><b>Netlify</b> (Netlify, Inc., USA): Auslieferung der App. Dabei fallen technische Daten an. Netlify kann ein Skript für das Hinweisfeld „Powered by Netlify“ einbinden.</li>
-        <li><b>MyMemory</b> (Translated srl, Italien): nur wenn du im Übersetzer auf „Online übersetzen“ tippst. Dann geht der eingegebene Text an diesen Dienst. Das eingebaute Wörterbuch funktioniert ohne ihn.</li>
+        <li><b>MyMemory</b> (Translated srl, Italien): nur wenn du im Übersetzer auf „Online übersetzen“ tippst. Dann geht der eingegebene Text direkt von deinem Gerät an diesen Dienst, dabei auch deine IP-Adresse. Das eingebaute Wörterbuch funktioniert ohne ihn. Gib dort keine persönlichen Angaben ein.</li>
+        <li><b>Anthropic</b> (Anthropic, PBC, USA): nur wenn du beim Hinzufügen eines Wortes einen KI-Vorschlag anforderst oder im Übersetzer „Beispielsatz schreiben lassen“ antippst. Übermittelt wird über unseren Server nur das Wort, nicht dein Name, deine E-Mail-Adresse oder deine IP-Adresse.</li>
       </Ul>
       <p>
-        Die Anbieter haben ihren Sitz in den USA, eine Verarbeitung dort ist daher möglich. Sie erfolgt nur, soweit die Voraussetzungen der Art. 44 ff. DSGVO
+        Das Wörterbuch und die Beispielsätze werden von unserem eigenen Angebot geladen (über Netlify). Dabei erfährt kein weiterer Anbieter, wonach du suchst.
+      </p>
+      <p>
+        Einige Anbieter haben ihren Sitz in den USA, eine Verarbeitung dort ist daher möglich. Sie erfolgt nur, soweit die Voraussetzungen der Art. 44 ff. DSGVO
         erfüllt sind, etwa durch einen Angemessenheitsbeschluss oder Standardvertragsklauseln.
       </p>
 
@@ -122,11 +139,23 @@ function Datenschutz() {
         übertragen. Das geschieht nur, wenn du vorher zustimmst. Wir selbst speichern keine Aufnahmen. Ohne Zustimmung kannst du dich selbst bewerten.
       </p>
 
-      <H>7. Speicherung auf deinem Gerät</H>
+      <H>7. Cookies und Speicherung auf deinem Gerät</H>
       <p>
-        Wir setzen keine Cookies zu Werbe- oder Analysezwecken. Gespeichert werden nur Daten, die für die von dir gewünschten Funktionen erforderlich sind
-        (§ 25 Abs. 2 Nr. 2 TDDDG): Anmeldung, Sprache, Design, Ton und Vibration, Lernstand der eingebauten Wörter, markierte Wörter und die App-Dateien für den schnellen Start.
-        Schriften werden von unserem eigenen Angebot geladen, nicht von Google.
+        Wortduell setzt <b>keine Cookies</b> und nutzt <b>keine Werbung, kein Tracking und keine Analysedienste</b>. Deshalb gibt es auch kein Cookie-Banner.
+        Im Speicher deines Browsers (Local Storage, Session Storage, Cache) legen wir nur ab, was für die von dir gewünschten Funktionen unbedingt erforderlich ist
+        (§ 25 Abs. 2 Nr. 2 TDDDG). Diese Daten bleiben auf deinem Gerät und werden nicht an uns übertragen, soweit nicht anders angegeben:
+      </p>
+      <Ul>
+        <li><b>Anmeldung:</b> deine Sitzung bei Supabase, damit du angemeldet bleibst (bis zur Abmeldung).</li>
+        <li><b>Einstellungen:</b> Sprache, Design, Ton und Vibration, Erinnerungen, Feuerwerk/Schneefall, Zustimmung zur Spracherkennung.</li>
+        <li><b>Lernen:</b> Lernstand und Markierungen der eingebauten Wörter, gespeicherte Fehler, Fortschritt in Akademie und Spielen, zuletzt gesehene Grammatik- und Satzübungen (damit sich nichts wiederholt).</li>
+        <li><b>Übersetzer:</b> deine letzten 10 Übersetzungen und von der KI geschriebene Beispielsätze (höchstens 300).</li>
+        <li><b>App-Dateien und Wörterbuch:</b> die App selbst und bereits geladene Teile des Wörterbuchs, damit die App schnell startet und offline funktioniert.</li>
+        <li><b>Begrüßung:</b> ein Hinweis für die laufende Sitzung, dass die Startanimation schon gezeigt wurde.</li>
+      </Ul>
+      <p>
+        Du kannst diese Daten jederzeit löschen, indem du die Website-Daten in deinem Browser löschst oder die App entfernst. Danach musst du dich neu anmelden;
+        der Lernstand der eingebauten Wörter geht dabei verloren. Schriften werden von unserem eigenen Angebot geladen, nicht von Google.
       </p>
 
       <H>8. Speicherdauer</H>
@@ -168,19 +197,32 @@ function Nutzung() {
       </p>
       <H>4. Fairness</H>
       <p>Betrug, automatisierte Nutzung und Angriffe auf die App sind nicht erlaubt. Strafen sind ein Spaß unter Freunden: Niemand ist verpflichtet, sie auszuführen.</p>
-      <H>5. Meldungen und Sperrung</H>
+      <H>5. XP, Titel und Neujahrs-Challenge</H>
+      <p>
+        XP, Serien, Titel, Urkunden und Preise der Neujahrs-Challenge sind Spielwerte ohne Geldwert. Sie können nicht ausgezahlt, gekauft oder übertragen werden.
+        An der Neujahrs-Challenge kann jede Person einmal teilnehmen; maßgeblich sind die gespeicherten Antworten. Bei Betrug oder technischen Fehlern können
+        Ergebnisse, XP und Urkunden berichtigt oder entfernt werden. Urkunden sind Erinnerungen an ein Spiel, keine Bescheinigung über Sprachkenntnisse.
+      </p>
+      <H>6. Wörterbuch, Übersetzung und KI</H>
+      <p>
+        Übersetzungen, Wörterbucheinträge, Beispielsätze und KI-Vorschläge werden automatisch erstellt oder zugeordnet und können falsch oder unpassend sein.
+        Prüfe sie, bevor du dich darauf verlässt. Für die Online-Übersetzung gelten zusätzlich die Bedingungen von MyMemory.
+      </p>
+      <H>7. Meldungen und Sperrung</H>
       <p>
         Wörter, Merkhilfen, Nachrichten, Prüfungen und Spieler kannst du in der App melden, Spieler auch blockieren. Anderes meldest du über die Kontaktadresse im Impressum. Bei Verstößen können Inhalte entfernt und Konten gesperrt werden. Gegen eine
         Sperrung kannst du dich über dieselbe Adresse wenden.
       </p>
-      <H>6. Haftung</H>
+      <H>8. Haftung</H>
       <p>
         Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Bei einfacher Fahrlässigkeit
         haften wir nur für die Verletzung wesentlicher Vertragspflichten und begrenzt auf den vorhersehbaren, typischen Schaden. Lerninhalte können Fehler enthalten.
       </p>
-      <H>7. Ende der Nutzung</H>
+      <H>9. Ende der Nutzung</H>
       <p>Du kannst dein Konto jederzeit in den Einstellungen löschen.</p>
-      <H>8. Recht</H>
+      <H>10. Änderungen</H>
+      <p>Wenn sich diese Bedingungen ändern, zeigen wir dir die neue Fassung beim nächsten Öffnen der App. Du kannst sie annehmen oder dein Konto löschen.</p>
+      <H>11. Recht</H>
       <p>Es gilt deutsches Recht. Zwingende Verbraucherschutzvorschriften deines Wohnsitzlandes bleiben unberührt.</p>
     </>
   )

@@ -124,3 +124,36 @@ export async function translateOnline(text: string, dir: Dir): Promise<string> {
     clearTimeout(timer)
   }
 }
+
+// ------------------------------------------------------------ meanings of answer options
+let playerWordsP: Promise<Vocab[]> | null = null
+function playerWords() {
+  playerWordsP ??= import('./api').then(({ api }) => api.vocabulary()).catch(() => {
+    playerWordsP = null
+    return [] as Vocab[]
+  })
+  return playerWordsP
+}
+const withArt = (w: { article: Article | null; german: string }) => (w.article ? `${w.article} ${w.german}` : w.german)
+const short = (en: string) => en.split(';').slice(0, 2).join(';').trim()
+
+/**
+ * The translation of a multiple-choice option, shown after a wrong answer so every
+ * option teaches something: English options get their German word, German options their meaning.
+ */
+export async function optionMeaning(option: string, optionLang: 'de' | 'en'): Promise<string | null> {
+  const words = await playerWords()
+  const o = option.trim()
+  if (optionLang === 'en') {
+    const own = words.find((w) => w.english.trim() === o)
+    if (own) return withArt(own)
+    const hit = (await lookup(o, 'en-de', words)).find((h) => h.exact)
+    return hit ? withArt(hit) : null
+  }
+  const own = words.find((w) => withArt(w) === o) ?? words.find((w) => w.german === o)
+  if (own) return short(own.english)
+  const hits = await lookup(o, 'de-en', words)
+  const art = o.match(/^(der|die|das) /)?.[1]
+  const hit = hits.find((h) => h.exact && (!art || h.article === art)) ?? hits.find((h) => h.exact)
+  return hit ? short(hit.english) : null
+}

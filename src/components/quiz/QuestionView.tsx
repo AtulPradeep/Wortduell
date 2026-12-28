@@ -8,6 +8,7 @@ import { fitText } from '../../lib/fitText'
 import { speak } from '../../lib/tts'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Field'
+import { optionMeaning } from '../../lib/translate'
 
 export interface Feedback {
   correct: boolean
@@ -67,6 +68,28 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
   }
 
   const isMc = ['de_en', 'en_de', 'article', 'fill_blank', 'listening', 'choice', 'true_false'].includes(question.qtype)
+
+  // after a wrong answer, show what every option means (German under English options and vice versa)
+  const optionLang = question.qtype === 'de_en' ? 'en' : ['en_de', 'listening', 'fill_blank'].includes(question.qtype) ? 'de' : null
+  const [meanings, setMeanings] = useState<{ id: string; map: Record<string, string> } | null>(null)
+  const wrong = !!feedback && !feedback.correct
+  useEffect(() => {
+    if (!wrong || !optionLang || !p.options?.length) return
+    let live = true
+    const opts = p.options
+    void Promise.all(opts.map((o) => optionMeaning(o, optionLang).catch(() => null))).then((res) => {
+      if (!live) return
+      const map: Record<string, string> = {}
+      res.forEach((m, k) => {
+        if (m && m.toLowerCase() !== opts[k].toLowerCase()) map[opts[k]] = m
+      })
+      setMeanings({ id: question.id, map })
+    })
+    return () => {
+      live = false
+    }
+  }, [wrong, optionLang, p.options, question.id])
+  const meaningOf = (opt: string) => (wrong && meanings?.id === question.id ? meanings.map[opt] : undefined)
   const isTyped = ['typing', 'fill_typed', 'open'].includes(question.qtype)
 
   return (
@@ -129,6 +152,11 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
                   )}
                 >
                   {question.qtype === 'true_false' ? tr(opt) : opt}
+                  {meaningOf(opt) && (
+                    <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} lang={optionLang === 'en' ? 'de' : 'en'} className="mt-0.5 block text-sm font-semibold opacity-75">
+                      = {meaningOf(opt)}
+                    </motion.span>
+                  )}
                 </motion.button>
               )
             })}

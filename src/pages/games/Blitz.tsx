@@ -10,6 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
+import { fitText } from '../../lib/fitText'
 import { best, full, gameWords, meaning, rewardWin, saveBest, type GLevel } from './shared'
 
 // Blitz: does the German word match the English meaning? Answer as fast as you can.
@@ -165,9 +166,9 @@ export function Blitz({ level }: { level: GLevel }) {
       </div>
       <motion.div key={n} initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.12 }}>
         <Card className={clsx('mt-3 py-8 text-center transition-colors', flash === 'ok' && 'bg-good-soft/40 ring-4 ring-good', flash === 'bad' && 'bg-bad-soft/40 ring-4 ring-bad')}>
-          <div className="font-display text-3xl font-extrabold">{full(r.word)}</div>
+          <div lang="de" className={clsx('word-fit px-3 font-display font-extrabold', fitText(full(r.word), 'md'))}>{full(r.word)}</div>
           <div className="my-3 text-2xl text-ink-faint">=</div>
-          <div className="font-display text-2xl font-extrabold text-brand">{r.shown}</div>
+          <div lang="en" className={clsx('word-fit px-3 font-display font-extrabold text-brand', r.shown.length > 40 ? 'text-lg' : 'text-2xl')}>{r.shown}</div>
           {flash && (
             <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={clsx('mx-auto mt-5 w-fit rounded-2xl px-4 py-2', flash === 'ok' ? 'bg-good-soft text-good' : 'bg-bad-soft text-bad')}>
               <div className="font-display text-xl font-extrabold">{flash === 'ok' ? tr('✓ Richtig!') : tr('✗ Falsch')}</div>

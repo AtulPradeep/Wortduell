@@ -11,6 +11,7 @@ import { speak } from '../lib/tts'
 import { useAsync } from '../hooks/useAsync'
 import { useAuth } from '../stores/auth'
 import type { Vocab } from '../lib/types'
+import { fitText } from '../lib/fitText'
 import { WordSocial } from '../components/flashcards/WordSocial'
 import { Button, IconButton } from '../components/ui/Button'
 import { ProgressBar } from '../components/ui/Progress'
@@ -66,7 +67,6 @@ function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; is
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-250, 0, 250], [-10, 0, 10])
   const leaving = useRef(false)
-  const longest = Math.max(...word.german.split(/\s+/).map((part) => part.length))
 
   const go = useCallback(
     (dir: 1 | -1) => {
@@ -107,14 +107,14 @@ function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; is
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 26 }}
         >
-          <div className="my-auto py-4">
+          <div className="my-auto w-full min-w-0 py-4">
             <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(word.word_type)} · {word.level}</div>
             <div lang="de" className="mt-2 font-display font-extrabold leading-tight">
               {word.article && <div className={clsx('text-2xl', articleColor[word.article])}>{word.article}</div>}
-              <div className={clsx('hyphens-auto break-words', longest > 18 ? 'text-2xl' : longest > 12 ? 'text-3xl' : 'text-4xl')}>{word.german}</div>
+              <div className={clsx('word-fit', fitText(word.german, 'lg'))}>{word.german}</div>
             </div>
             {word.plural && <div className="mt-1 text-sm font-semibold text-ink-faint">{tr('Plural: {0}', word.plural)}</div>}
-            <div className="mt-3 break-words text-xl font-bold text-ink-soft">{word.english}</div>
+            <div lang="en" className={clsx('word-fit mt-3 font-bold text-ink-soft', word.english.length > 50 ? 'text-base' : 'text-xl')}>{word.english}</div>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => speak(withArticle(word))}
@@ -125,8 +125,8 @@ function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; is
             </motion.button>
             {word.example_de && (
               <div className="mt-5 rounded-2xl bg-sunken p-3">
-                <div className="font-bold">{word.example_de}</div>
-                {word.example_en && <div className="mt-1 text-sm font-semibold text-ink-soft">{word.example_en}</div>}
+                <div lang="de" className="word-fit font-bold">{word.example_de}</div>
+                {word.example_en && <div lang="en" className="word-fit mt-1 text-sm font-semibold text-ink-soft">{word.example_en}</div>}
               </div>
             )}
           </div>

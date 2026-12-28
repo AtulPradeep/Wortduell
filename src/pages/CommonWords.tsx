@@ -16,6 +16,7 @@ import { articleColor, normalize } from '../lib/text'
 import { speak } from '../lib/tts'
 import { flaggedIds, toggleFlag } from '../lib/localProgress'
 import type { Level, Vocab } from '../lib/types'
+import { fitText } from '../lib/fitText'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Chip } from '../components/ui/Segmented'
 import { Input } from '../components/ui/Field'
@@ -261,9 +262,9 @@ export default function CommonWords() {
               <div className="min-w-0 flex-1">
                 <div lang="de" className="font-display font-extrabold leading-tight">
                   {open.article && <div className={clsx('text-xl', articleColor[open.article])}>{open.article}</div>}
-                  <div className={clsx('hyphens-auto break-words', open.german.length > 14 ? 'text-xl' : open.german.length > 9 ? 'text-2xl' : 'text-3xl')}>{open.german}</div>
+                  <div className={clsx('word-fit', fitText(open.german, 'md'))}>{open.german}</div>
                 </div>
-                <div className="mt-1 text-xl font-extrabold text-brand">{open.english}</div>
+                <div lang="en" className="word-fit mt-1 text-xl font-extrabold text-brand">{open.english}</div>
               </div>
               <button
                 onClick={() => flip(open.id)}

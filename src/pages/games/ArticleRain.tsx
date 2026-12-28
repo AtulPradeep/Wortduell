@@ -10,6 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
+import { fitText } from '../../lib/fitText'
 import { best, gameWords, meaning, rewardWin, saveBest, type GLevel } from './shared'
 
 // Artikel-Regen: a noun falls down; catch it with der, die or das before it lands.
@@ -179,9 +180,9 @@ export function ArticleRain({ level }: { level: GLevel }) {
           onAnimationComplete={() => !answered.current && finishWord(false, tr('Too slow! {0} {1}', word.article, word.german))}
           className="absolute inset-x-0 top-0 flex justify-center"
         >
-          <div className="rounded-2xl bg-elev px-5 py-3 text-center shadow-card ring-1 ring-line">
-            <div className="font-display text-2xl font-extrabold">{word.german}</div>
-            <div className="text-xs font-semibold text-ink-faint">{meaning(word)}</div>
+          <div className="mx-4 min-w-0 rounded-2xl bg-elev px-5 py-3 text-center shadow-card ring-1 ring-line">
+            <div lang="de" className={clsx('word-fit font-display font-extrabold', fitText(word.german, 'md'))}>{word.german}</div>
+            <div lang="en" className="word-fit line-clamp-2 text-xs font-semibold text-ink-faint">{meaning(word)}</div>
           </div>
         </motion.div>
         {flash && (

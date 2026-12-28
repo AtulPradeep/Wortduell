@@ -18,6 +18,7 @@ import { Button, IconButton } from '../components/ui/Button'
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
 import { Confetti } from '../components/ui/Confetti'
 import type { Level, Vocab } from '../lib/types'
+import { fitText } from '../lib/fitText'
 import { flaggedIds, gradeLocal, pickFlaggedDeck, pickLocalDeck, toggleFlag } from '../lib/localProgress'
 
 type Mode = 'de_en' | 'en_de' | 'article' | 'fill_blank' | 'listen' | 'sentence'
@@ -333,15 +334,15 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
       return (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(v.word_type)}</div>
-          <div className="mt-2 font-display text-4xl font-extrabold leading-tight break-words">{v.english}</div>
+          <div lang="en" className={clsx('word-fit mt-2 w-full font-display font-extrabold leading-tight', fitText(v.english, 'lg'))}>{v.english}</div>
           <Hint>{tr('How do you say this in German?')}</Hint>
         </div>
       )
     case 'article':
       return (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <div className="font-display text-5xl font-extrabold break-words">{v.german}</div>
-          <div className="mt-2 font-semibold text-ink-soft">{v.english}</div>
+          <div lang="de" className={clsx('word-fit w-full font-display font-extrabold leading-tight', fitText(v.german, 'hero'))}>{v.german}</div>
+          <div lang="en" className="word-fit mt-2 w-full font-semibold text-ink-soft">{v.english}</div>
           <div className="mt-8 grid w-full grid-cols-3 gap-3">
             {(['der', 'die', 'das'] as const).map((a) => (
               <button
@@ -362,7 +363,7 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
       return (
         <div className="flex flex-1 flex-col justify-center">
           <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr('Fill the gap')}</div>
-          <div className="mt-3 font-display text-3xl font-extrabold leading-snug">{blank(v)}</div>
+          <div lang="de" className={clsx('word-fit mt-3 font-display font-extrabold leading-snug', fitText(blank(v), 'md'))}>{blank(v)}</div>
           {v.example_en && <div className="mt-3 font-semibold text-ink-soft">{v.example_en}</div>}
           <Hint>{tr('Which word is missing?')}</Hint>
         </div>
@@ -379,8 +380,8 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
       return (
         <div className="flex flex-1 flex-col justify-center">
           <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr('Say it in German')}</div>
-          <div className="mt-3 font-display text-3xl font-extrabold leading-snug">{v.example_en ?? blank(v)}</div>
-          <div className="mt-4 rounded-2xl bg-sunken p-3 font-bold text-ink-soft">{tr('Use:')}{' '}<span className="text-ink">{v.english}</span>
+          <div className={clsx('word-fit mt-3 font-display font-extrabold leading-snug', fitText(v.example_en ?? blank(v), 'md'))}>{v.example_en ?? blank(v)}</div>
+          <div className="mt-4 rounded-2xl bg-sunken p-3 font-bold text-ink-soft">{tr('Use:')}{' '}<span lang="en" className="word-fit text-ink">{v.english}</span>
           </div>
           <Hint>{tr('Think of the full sentence, then flip')}</Hint>
         </div>
@@ -389,7 +390,7 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
       return (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(v.word_type)}</div>
-          <div className="mt-2 font-display text-5xl font-extrabold leading-tight break-words">
+          <div lang="de" className={clsx('word-fit mt-2 w-full font-display font-extrabold leading-tight', fitText(v.german, 'hero'))}>
             {v.article && <span className={clsx('mr-2', articleColor[v.article])}>{v.article}</span>}
             {v.german}
           </div>
@@ -427,7 +428,7 @@ function Back({ v, mode, guess }: { v: Vocab; mode: Mode; guess: string | null }
       )}
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <div className="font-display text-4xl font-extrabold leading-tight break-words">
+          <div lang="de" className={clsx('word-fit font-display font-extrabold leading-tight', fitText(v.german, 'lg'))}>
             {v.article && <span className={clsx('mr-2', articleColor[v.article])}>{v.article}</span>}
             {v.german}
           </div>
@@ -435,7 +436,7 @@ function Back({ v, mode, guess }: { v: Vocab; mode: Mode; guess: string | null }
         </div>
         <SpeakButton text={full} />
       </div>
-      <div className="mt-3 text-2xl font-extrabold text-brand">{v.english}</div>
+      <div lang="en" className={clsx('word-fit mt-3 font-extrabold text-brand', v.english.length > 60 ? 'text-lg' : v.english.length > 30 ? 'text-xl' : 'text-2xl')}>{v.english}</div>
       <div className="mt-3 flex flex-wrap gap-2 text-xs font-extrabold">
         <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{tr(v.word_type)}</span>
         <span className="rounded-full bg-sunken px-2.5 py-1 text-ink-soft">{v.level}</span>
@@ -446,12 +447,12 @@ function Back({ v, mode, guess }: { v: Vocab; mode: Mode; guess: string | null }
         <button data-noflip onClick={() => speak(v.example_de!)} className="mt-4 rounded-2xl bg-sunken p-3 text-left">
           <div className="flex items-start gap-2 font-bold">
             <Volume2 className="mt-0.5 size-4 shrink-0 text-brand" />
-            <span>{highlighted}</span>
+            <span lang="de" className="word-fit">{highlighted}</span>
           </div>
-          {v.example_en && <div className="mt-1 pl-6 text-sm font-semibold text-ink-soft">{v.example_en}</div>}
+          {v.example_en && <div lang="en" className="word-fit mt-1 pl-6 text-sm font-semibold text-ink-soft">{v.example_en}</div>}
         </button>
       )}
-      {v.state?.note && <div className="mt-3 rounded-2xl bg-gold-soft p-3 text-sm font-semibold">📝 {v.state.note}</div>}
+      {v.state?.note && <div className="word-fit mt-3 rounded-2xl bg-gold-soft p-3 text-sm font-semibold">📝 {v.state.note}</div>}
       {v.contributor_name && <div className="mt-auto pt-3 text-xs font-bold text-ink-faint">{tr('Added by {0}', v.contributor_name)}</div>}
     </div>
   )

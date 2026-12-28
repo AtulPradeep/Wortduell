@@ -10,6 +10,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
+import { fitText } from '../../lib/fitText'
 import { best, full, gameWords, meaning, rewardWin, saveBest, type GLevel } from './shared'
 
 // Wortpaare: flip two cards at a time and match each German word with its meaning.
@@ -117,16 +118,17 @@ export function MemoryPairs({ level }: { level: GLevel }) {
               animate={{ rotateY: 0 }}
               transition={{ duration: 0.18 }}
               className={clsx(
-                'h-24 rounded-2xl p-2 text-center text-sm font-extrabold leading-tight',
+                'h-24 min-w-0 overflow-hidden rounded-2xl p-1.5 text-center font-extrabold leading-tight',
+                isOpen && fitText(c.text, 'sm'),
                 !isOpen && 'brand-gradient text-2xl text-white/80 shadow-[0_3px_0_0_var(--brand-strong)]',
                 isOpen && !isMatched && (c.lang === 'de' ? 'bg-elev ring-2 ring-brand' : 'bg-elev ring-2 ring-line'),
                 isMatched && 'bg-good-soft text-good ring-2 ring-good',
               )}
             >
               {isOpen ? (
-                <span className="flex h-full flex-col items-center justify-center">
+                <span lang={c.lang} className="word-fit flex h-full flex-col items-center justify-center overflow-hidden">
                   {c.lang === 'en' && <span className="text-[10px] text-ink-faint">EN</span>}
-                  {c.text}
+                  <span className="line-clamp-4 w-full">{c.text}</span>
                 </span>
               ) : (
                 '?'

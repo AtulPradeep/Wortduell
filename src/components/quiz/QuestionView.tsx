@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Delete, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
 import type { Question } from '../../lib/types'
+import { fitText } from '../../lib/fitText'
 import { speak } from '../../lib/tts'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Field'
@@ -89,7 +90,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
             </div>
           ) : (
             <div className="flex items-start gap-3">
-              <p className={clsx('flex-1 font-display font-extrabold leading-tight', (p.prompt?.length ?? 0) > 40 ? 'text-2xl' : 'text-4xl')}>
+              <p className={clsx('word-fit flex-1 font-display font-extrabold leading-tight', (p.prompt?.length ?? 0) > 40 ? 'text-2xl' : fitText(p.prompt, 'lg'))}>
                 {question.qtype === 'fill_blank' || question.qtype === 'fill_typed' ? <FillBlank text={p.prompt ?? ''} answer={feedback?.correct_answer} /> : p.prompt}
               </p>
               {p.tts && (
@@ -99,7 +100,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
               )}
             </div>
           )}
-          {p.hint && question.qtype !== 'typing' && <p className="mt-2 font-semibold text-ink-soft">{p.hint}</p>}
+          {p.hint && question.qtype !== 'typing' && <p className="word-fit mt-2 font-semibold text-ink-soft">{p.hint}</p>}
           {question.qtype === 'typing' && p.hint && <p className="mt-2 text-sm font-bold uppercase tracking-wide text-ink-faint">{trServer(p.hint)}</p>}
         </motion.div>
 
@@ -118,7 +119,8 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
                   onClick={() => choose(opt)}
                   disabled={locked}
                   className={clsx(
-                    'min-h-14 rounded-2xl border-2 px-4 py-3 text-left text-lg font-extrabold transition-colors',
+                    'word-fit min-h-14 rounded-2xl border-2 px-4 py-3 text-left font-extrabold transition-colors',
+                    question.qtype !== 'article' && (opt.length > 40 ? 'text-base' : 'text-lg'),
                     question.qtype === 'article' && 'text-center text-2xl',
                     isCorrect && 'border-good bg-good-soft text-good',
                     isWrongPick && 'border-bad bg-bad-soft text-bad',

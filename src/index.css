@@ -153,6 +153,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 
 .brand-gradient { background: linear-gradient(135deg, var(--brand) 0%, #b05cff 50%, var(--p2) 100%); }
 
+/* Long words on cards: hyphenate (needs lang="de"/"en" on the element or a parent)
+   and, as a last resort, break anywhere. `anywhere` (unlike `break-word`) also
+   lowers the min-content width, so centred flex items shrink to the card instead
+   of overflowing it. */
+.word-fit { min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
 

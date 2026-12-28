@@ -21,8 +21,134 @@
         document.documentElement.classList.toggle('dark', dark);
       } catch (e) {}
     </script>
+    <style>
+      /* Opening animation on phones (about 3 s). Shown once per app start; lib/splash.ts hides it. */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999; overflow: hidden; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; color: #fff;
+        font-family: 'Bricolage Grotesque Variable', 'Nunito Variable', system-ui, -apple-system, sans-serif;
+        background: radial-gradient(120% 90% at 50% 35%, #2a1a6e 0%, #140d33 45%, #07060f 100%);
+        transition: opacity .55s ease, transform .55s ease;
+      }
+      #splash.sp-out { opacity: 0; transform: scale(1.08); pointer-events: none; }
+      .sp-aurora { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(60px); opacity: .55; }
+      .sp-a1 { background: #7c5cff; top: -30vmax; left: -25vmax; animation: sp-drift1 6s ease-in-out infinite alternate; }
+      .sp-a2 { background: #ff5c8a; bottom: -35vmax; right: -30vmax; animation: sp-drift2 7s ease-in-out infinite alternate; }
+      .sp-a3 { background: #ffc83d; width: 40vmax; height: 40vmax; bottom: -10vmax; left: -20vmax; opacity: .25; animation: sp-drift1 8s ease-in-out infinite alternate-reverse; }
+      @keyframes sp-drift1 { to { transform: translate(12vmax, 10vmax) scale(1.15); } }
+      @keyframes sp-drift2 { to { transform: translate(-10vmax, -12vmax) scale(1.1); } }
+
+      /* floating letters in the background */
+      .sp-float { position: absolute; bottom: -10vh; font-weight: 800; color: rgba(255,255,255,.14); animation: sp-rise linear infinite; }
+      @keyframes sp-rise { to { transform: translateY(-125vh) rotate(var(--r)); } }
+
+      .sp-stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+      /* the two words that "duel" in the middle */
+      .sp-duel { position: relative; width: min(300px, 86vw); height: 150px; display: flex; align-items: center; justify-content: center; }
+      .sp-bubble {
+        position: absolute; top: 50%; padding: 8px 14px; border-radius: 16px; font-weight: 800; font-size: 17px;
+        box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); opacity: 0;
+      }
+      .sp-bubble.de { left: 0; background: #fff; color: #2a1a6e; animation: sp-in-left .7s .25s cubic-bezier(.2,1.4,.4,1) forwards, sp-recoil-l .5s 1s ease-out forwards; }
+      .sp-bubble.en { right: 0; background: #ffc83d; color: #3a2a00; animation: sp-in-right .7s .25s cubic-bezier(.2,1.4,.4,1) forwards, sp-recoil-r .5s 1s ease-out forwards; }
+      @keyframes sp-in-left { from { opacity: 0; transform: translate(-90px, -50%) rotate(-12deg); } to { opacity: 1; transform: translate(34px, -50%) rotate(-6deg); } }
+      @keyframes sp-in-right { from { opacity: 0; transform: translate(90px, -50%) rotate(12deg); } to { opacity: 1; transform: translate(-34px, -50%) rotate(6deg); } }
+      @keyframes sp-recoil-l { from { opacity: 1; transform: translate(34px, -50%) rotate(-6deg); } to { opacity: 1; transform: translate(-6px, -95%) rotate(-14deg); } }
+      @keyframes sp-recoil-r { from { opacity: 1; transform: translate(-34px, -50%) rotate(6deg); } to { opacity: 1; transform: translate(6px, -95%) rotate(14deg); } }
+
+      /* the logo pops up where the words clash */
+      .sp-logo { position: relative; width: 108px; height: 108px; transform: scale(0); animation: sp-pop .75s .95s cubic-bezier(.2,1.6,.4,1) forwards; filter: drop-shadow(0 18px 40px rgba(124,92,255,.65)); }
+      .sp-logo svg { width: 100%; height: 100%; display: block; }
+      .sp-logo .sp-w { stroke: #fff; stroke-width: 10; stroke-linejoin: round; fill: transparent; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: sp-draw 1s 1.15s ease-out forwards, sp-fill .35s 1.9s ease forwards; }
+      .sp-logo .sp-dot { transform-origin: 400px 112px; transform: scale(0); animation: sp-pop .5s 2s cubic-bezier(.2,1.8,.4,1) forwards; }
+      .sp-logo::after { /* glint sweeping over the tile */
+        content: ""; position: absolute; inset: 0; border-radius: 24%; pointer-events: none;
+        background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat;
+        animation: sp-glint .9s 2.05s ease-in-out forwards;
+      }
+      @keyframes sp-pop { to { transform: scale(1); } }
+      @keyframes sp-draw { to { stroke-dashoffset: 0; } }
+      @keyframes sp-fill { to { fill: #fff; } }
+      @keyframes sp-glint { to { background-position: 150% 0; } }
+
+      /* spark ring when the words collide */
+      .sp-spark { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #ffd34d; box-shadow: 0 0 10px 2px #ffd34d; opacity: 0;
+        animation: sp-spark .7s .95s ease-out forwards; }
+      @keyframes sp-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-78px) scale(.4); } }
+
+      .sp-name { margin-top: 26px; display: flex; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+      .sp-name span { display: inline-block; opacity: 0; transform: translateY(26px) rotate(8deg);
+        background: linear-gradient(180deg, #fff 30%, #d9ccff); -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: sp-letter .55s cubic-bezier(.2,1.4,.4,1) forwards; }
+      @keyframes sp-letter { to { opacity: 1; transform: none; } }
+      .sp-tag { margin-top: 8px; font-family: 'Nunito Variable', system-ui, sans-serif; font-weight: 700; font-size: 15px; color: rgba(255,255,255,.7); opacity: 0; animation: sp-fade .6s 2.15s ease forwards; }
+      @keyframes sp-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      .sp-bar { position: absolute; bottom: calc(56px + env(safe-area-inset-bottom)); width: 140px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.14); overflow: hidden; }
+      .sp-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #7c5cff, #ff5c8a, #ffc83d); animation: sp-load 2.8s .1s cubic-bezier(.4,0,.2,1) forwards; }
+      @keyframes sp-load { to { width: 100%; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash *, #splash *::after { animation-duration: .01ms !important; animation-delay: 0s !important; }
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <div class="sp-aurora sp-a1"></div>
+      <div class="sp-aurora sp-a2"></div>
+      <div class="sp-aurora sp-a3"></div>
+      <div id="sp-floats"></div>
+      <div class="sp-stage">
+        <div class="sp-duel">
+          <div class="sp-bubble de">Hallo!</div>
+          <div class="sp-bubble en">Hello!</div>
+          <div id="sp-sparks"></div>
+          <div class="sp-logo">
+            <svg viewBox="0 0 512 512">
+              <defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#FF5C8A"/></linearGradient></defs>
+              <rect width="512" height="512" rx="120" fill="url(#spg)"/>
+              <path class="sp-w" d="M112 150h62l38 150 44-150h56l44 150 38-150h62l-74 232h-56l-42-140-42 140h-56z"/>
+              <circle class="sp-dot" cx="400" cy="112" r="34" fill="#FFC83D"/>
+            </svg>
+          </div>
+        </div>
+        <div class="sp-name" id="sp-name"></div>
+        <div class="sp-tag" id="sp-tag"></div>
+      </div>
+      <div class="sp-bar"><i></i></div>
+    </div>
+    <script>
+      // Splash only on phones/tablets and the installed app, once per app start (not on reloads in the same session).
+      (function () {
+        var el = document.getElementById('splash');
+        var show = false;
+        try {
+          var mobile = matchMedia('(max-width: 1023px)').matches || matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+          show = mobile && !sessionStorage.getItem('wd-splash');
+          if (show) sessionStorage.setItem('wd-splash', '1');
+        } catch (e) {}
+        if (!show) { el.remove(); window.__splash = null; return; }
+        window.__splash = { start: Date.now() };
+        var de = (localStorage.getItem('wd-lang') || (navigator.language || '').slice(0, 2)) === 'de';
+        document.getElementById('sp-tag').textContent = de ? 'Lerne Deutsch. Fordere Freunde heraus.' : 'Learn German. Challenge your friends.';
+        var name = 'Wortduell', html = '';
+        for (var i = 0; i < name.length; i++) html += '<span style="animation-delay:' + (1.45 + i * 0.06).toFixed(2) + 's">' + name[i] + '</span>';
+        document.getElementById('sp-name').innerHTML = html;
+        var sparks = '';
+        for (var k = 0; k < 12; k++) sparks += '<span class="sp-spark" style="--a:' + k * 30 + 'deg"></span>';
+        document.getElementById('sp-sparks').innerHTML = sparks;
+        var letters = ['ä', 'ö', 'ü', 'ß', 'der', 'die', 'das', 'A', 'W', 'Z', 'ich', 'du'], f = '';
+        for (var j = 0; j < 14; j++) {
+          f += '<span class="sp-float" style="left:' + Math.round(Math.random() * 92) + '%;font-size:' + (14 + Math.round(Math.random() * 22)) +
+            'px;animation-duration:' + (4 + Math.random() * 4).toFixed(1) + 's;animation-delay:-' + (Math.random() * 4).toFixed(1) + 's;--r:' +
+            Math.round(Math.random() * 60 - 30) + 'deg">' + letters[j % letters.length] + '</span>';
+        }
+        document.getElementById('sp-floats').innerHTML = f;
+        // never stay longer than 8 s, even if the app fails to load
+        setTimeout(function () { if (window.__splash) { el.classList.add('sp-out'); setTimeout(function () { el.remove(); }, 600); } }, 8000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

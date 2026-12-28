@@ -12,6 +12,7 @@ import { haptic } from '../lib/haptics'
 import { speak } from '../lib/tts'
 import { articleColor } from '../lib/text'
 import { checkWord, dictionaryEntries, issueFix, issueText, type WordIssue } from '../lib/wordCheck'
+import { useDictionary } from '../lib/dictionary'
 import { CATEGORIES, LEVELS, WORD_TYPES, type Article, type Level, type WordSuggestion, type WordType } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Button } from '../components/ui/Button'
@@ -72,6 +73,7 @@ export default function AddWord() {
   const [quick, setQuick] = useState(true)
   const [celebrate, setCelebrate] = useState(false)
   const [kept, setKept] = useState('') // the entry the user chose to keep despite a dictionary hint
+  useDictionary([form.german], true) // loads this letter of the full dictionary for the check and "Fill in"
   const germanRef = useRef<HTMLInputElement>(null)
 
   if (loading && !dash) return <PageSkeleton />
@@ -102,10 +104,11 @@ export default function AddWord() {
   }
   const fillFromDictionary = (e: NonNullable<typeof dictEntry>) => {
     haptic('success')
+    const full = e.id.startsWith('d:') // full dictionary: no level or example, many meanings
     setForm((f) => ({
       ...f,
-      german: e.german, english: e.english, word_type: e.word_type, article: e.article, plural: e.plural ?? '',
-      example_de: e.example_de ?? '', example_en: e.example_en ?? '', level: e.level,
+      german: e.german, english: full ? e.english.split('; ').slice(0, 3).join('; ').slice(0, 160) : e.english, word_type: e.word_type, article: e.article, plural: e.plural ?? '',
+      example_de: e.example_de ?? f.example_de, example_en: e.example_en ?? f.example_en, level: full ? f.level : e.level,
     }))
     setTypeTouched(true)
     setErrors({})

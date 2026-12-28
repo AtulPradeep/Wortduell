@@ -1,0 +1,3 @@
+Xylophon	das	Tom spielt Xylophon.	Tom plays the xylophone.
+x-mal		Das geht nicht. Ich habe es schon x-mal versucht.	It won't work. I've already tried it umpteen times.
+Xenon	das	Helium, Neon, Argon, Krypton, Xenon und Radon sind Edelgase.	Helium, neon, argon, krypton, xenon and radon are noble gases.

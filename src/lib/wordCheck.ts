@@ -1,6 +1,9 @@
 // Checks a German word against the built-in dictionary: wrong article, misspelling, missing capital letter.
 // Only flags what the dictionary knows; words it doesn't know are never reported as wrong.
+// Uses the learning bank (with examples) and, for letters already loaded, the full dictionary
+// (~180 000 entries, see lib/dictionary.ts): call useDictionary(words) in the component first.
 import { COMMON_WORDS } from '../content/common'
+import { fullEntries } from './dictionary'
 import { tr } from './i18n'
 import { normalize } from './text'
 import type { Article, Vocab, WordType } from './types'
@@ -90,9 +93,11 @@ function distance(a: string, b: string, max: number): number {
   return prev[b.length]
 }
 
-/** Dictionary entries for exactly this word (case-insensitive). */
+/** Dictionary entries for exactly this word (case-insensitive): learning bank first, then the full dictionary. */
 export function dictionaryEntries(german: string): Vocab[] {
-  return index().byLow.get(low(german)) ?? []
+  const bank = index().byLow.get(low(german)) ?? []
+  const full = fullEntries(german).filter((f) => !bank.some((b) => b.german === f.german && (b.article ?? '') === (f.article ?? '')))
+  return [...bank, ...full]
 }
 
 /** Closest dictionary word for a word the dictionary doesn't know (umlaut spellings, typos), or null. */
@@ -135,6 +140,7 @@ export function checkWord(w: { german: string; word_type: WordType; article: Art
   if (!german) return []
   const entries = dictionaryEntries(german)
   if (!entries.length) {
+    // a typo is only suggested from the learning bank; the full dictionary knows the word or not
     const near = closestWord(german, w.word_type)
     return near ? [{ kind: 'spelling', entry: near }] : []
   }

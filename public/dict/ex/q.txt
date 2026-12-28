@@ -1,0 +1,86 @@
+Quacksalber	der	Die Welt ist voller Quacksalber.	The world is full of incompetent doctors.
+Quadrant	der	Ich habe Tom einen Quadranten gegeben.	I gave Tom a quadrant.
+Quadrat	das	5 zum Quadrat ist 25.	The square of 5 is 25.
+Quadrat (geometrische Figur)	das	Das Quadrat von 5 ist 25.	The square of 5 is 25.
+Quadratkilometer	der	Island ist etwa 103000 Quadratkilometer groß.	Iceland has an area of about 103,000 square kilometres.
+Quadratmeter		Ein Pyeong sind circa 3,3 Quadratmeter.	A pyeong is about 3.3 square metres.
+Quadratwurzel	die	Die Quadratwurzel von 1 ist 1.	The square root of one is one.
+Quaken (des Frosches)	das	Ich vermisse das Quaken der Frösche.	I miss the croaking of the frogs.
+Quäker	der	William Penn war nicht von Geburt an Quäker.	William Penn was not born a Quaker.
+Qual	die	Die Qual der Wahl!	It's so hard to choose.
+Quälgeist	der	Sei kein Quälgeist!	Don't be a nuisance.
+Qualifikation	die	Ihm fehlt die fachliche Qualifikation.	He lacks qualifications in the subject.
+Qualität	die	Qualität kommt vor Quantität.	Quality comes before quantity.
+Qualitätsgarantie	die	Originalität allein ist keine Qualitätsgarantie.	Originality alone is no guarantee of quality.
+Qualitätskontrolle	die	Das System der Qualitätskontrolle ist doch stark ausbaubar.	The quality control system can be greatly expanded.
+Qualitätssicherung	die	Ich bin sehr beeindruckt von Ihrer Qualitätssicherung.	I'm very impressed with your quality control.
+Qualle	die	Die Qualle lebt im Meer.	The jellyfish lives in the sea.
+Qualm	der	Er erstickte im dichten Qualm.	He suffocated in the thick smoke.
+Quantenmechanik	die	Laut Dr. Kattnig finden Tauben mit Hilfe der Quantenmechanik nach Hause.	According to Dr. Kattnig, pigeons use quantum mechanics to find their way home.
+Quantenphysik	die	Das Buch handelte von Quantenphysik.	The book was about quantum physics.
+Quantentheorie	die	Wen die Quantentheorie nicht schockiert, der hat sie nicht verstanden.	Anyone who is not shocked by quantum theory has not understood it.
+Quarantäne	die	Ich befinde mich in Quarantäne.	I'm under quarantine.
+Quarantänemaßnahme	die	In Moskau wurden vorübergehende Quarantänemaßnahmen eingeführt.	Moscow introduced temporary quarantine measures.
+Quark	der	Woraus bestehen Quarks?	What are quarks made of?
+Quark	das	Was ist eigentlich ein Quark?	What even is a quark?
+Quartier	das	Sie bezogen in einem sehr teuren Hotel Quartier.	They stayed at a very expensive hotel.
+Quartier	die	Warum gehen Sie nicht zurück in Ihr Quartier?	Why don't you return to your quarters?
+Quarz	der	Wie viele Arten Quarz gibt es?	How many kinds of quartz are there?
+Quarzkristall	der	Tom glaubt, dass diese Quarzkristalle Heilkräfte haben.	Tom believes that these quartz crystals have healing powers.
+Quatsch	der	So ein Quatsch!	What a load of rubbish!
+Quecksilber	das	Sie ist das reinste Quecksilber.	It is the purest mercury.
+Quell	der	Wasser ist der Quell des Lebens.	Water is the source of life.
+Quelle	die	Die Quelle des Lebens.	Source of life.
+Quellcode	der	Hast du den Quellcode?	Do you have the source code?
+Quellen	das	Meine Quellen sind geheim.	My sources are secret.
+Quellenangaben		Man muss immer Quellenangaben machen.	It is always necessary to give sources.
+Quellenangabe	die	Man muss immer Quellenangaben machen.	It is always necessary to give sources.
+Quelltext	der	Der Quelltext dieser Treiber ist nicht öffentlich zugänglich.	These drivers are not open source.
+Quellwasser	das	Maria trinkt nur Quellwasser.	Maria only drinks spring water.
+Quengelei	die	Ich habe die Schnauze voll von deiner andauernden Quengelei.	I'm fed up with your constant complaining.
+Quäntchen	das	Ein Quäntchen Übung ist gleich viel wert wie ein Pfund Belehrung.	An ounce of practice is worth a pound of precept.
+Querele	die	Tom kennt nicht den Unterschied zwischen einem Meinungsstreit und einer Querele.	Tom doesn't know the difference between a conflict of opinions and a quarrel.
+Querflöte	die	Ich spiele Querflöte.	I play the flute.
+Querlatte	die	Der Ball prallte an der Querlatte zurück.	The ball came off the crossbar.
+Querstraße	die	Hinter der nächsten Querstraße gibt es einen Supermarkt.	There's a supermarket on the next block.
+Querulant	der	Matti ist im Moment ein solcher Querulant.	Matt is such a grumpy sod at the moment.
+Querverweis	der	Sein Text strotzte nur so vor Querverweisen.	His text was stuffed with cross references.
+Quintillion	die	Die Masse der Sonne beträgt etwa zwei Quintillionen Kilogramm.	The Sun weighs about two nonillion kilograms.
+Quittenbaum	der	Die Frucht des Quittenbaums ist die Quitte.	The fruit of the quince tree is the quince.
+Quitte (Frucht)	die	Asperl schmecken so ähnlich wie Quitten.	Medlars taste like quince.
+Quittung	die	Ich habe eine Quittung.	I have a receipt.
+Quiz	das	Das Quiz umfasst zehn Runden.	The quiz consists of ten rounds.
+Quorum	das	Wir können das Treffen nicht beginnen bis wir ein Quorum haben.	We can't begin the meeting until we have a quorum.
+Quote	die	Ich fürchte, die Quoten werden ein wenig sinken.	I'm afraid the odds will go down a bit.
+quadratisch		Wir haben ein quadratisches Bett gekauft.	We bought a square bed.
+quadratisch (Geometrie)		Quadratische Gleichungen haben zwei Wurzeln.	Quadratic equations have 2 roots.
+quälen		Er hat sich gequält.	He was in agony.
+quaken (Frosch)		Tote quaken nicht.	Dead men tell no tales.
+quaken (Ente)		Eine Ente quakt.	A duck quacks.
+sich qualifizieren		Tom ist qualifiziert.	Tom is qualified.
+qualitativ		Dieser Stoff ist qualitativ besser als jener.	This cloth is superior to that.
+qualmen		Ich mag die Leute, die im Nichtraucherbereich qualmen, nicht.	I don't like people who smoke in no smoking areas.
+qualvoll (körperlich)		Rauchen kann zu einem langsamen und qualvollen Tode führen.	Smoking can cause a slow and painful death.
+qualvoll		Rauchen kann zu einem langsamen und qualvollen Tode führen.	Smoking can cause a slow and painful death.
+quantitativ		Quantitative klinische Daten folgen einem breiten Spektrum an Verteilungen.	Quantitative clinical data follow a wide range of distributions.
+quasseln		Hör auf zu quasseln.	Stop babbling.
+quatschen		Tun, nicht quatschen!	Act. Don't talk.
+quatschen (Geräusch)		Tote quatschen nicht.	Dead men tell no tales.
+quellen		Die Quelle ist versiegt.	The well is dry.
+(aus etw.) quellen		Er trank aus der Quelle.	He drank from the spring.
+quelloffen		Alle Computerprogramme sollten quelloffen sein.	All computer programs should be open source.
+quer		Komm mir nicht in die Quere.	Don't get in my way.
+quer durch		Sie sind quer durch Europa geradelt.	They went across Europe by bike.
+quer über		Die Stöcke waren quer übereinandergelegt.	The sticks were laid across each other.
+querfeldein		Er kümmerte sich nicht um Wege, sondern lief querfeldein.	He didn't bother with paths, instead going across country.
+querschnittsgelähmt		Er ist querschnittsgelähmt.	He's paraplegic.
+quetschen		Diese Erdbeeren sind matschig gequetscht.	These strawberries are all squashed and mushy.
+quicklebendig		Er ist noch quicklebendig.	He is still very much alive.
+quieken		Die Maus quiekte.	The mouse squeaked.
+quietschend		Toms Hund mag quietschende Spielsachen.	Tom's dog likes squeaky toys.
+quittieren		Mein Fernsehgerät hat seinen Dienst quittiert.	My TV has quit working.
+Quebec (Provinz Kanadas)		Es lebe das freie Quebec!	Long live free Quebec!
+Quito (Hauptstadt von Ecuador)		Quito ist die Hauptstadt von Ecuador.	Quito is the capital of Ecuador.
+Quedlinburg (Stadt in Sachsen-Anhalt)		Maria wurde mit einem Rettungshubschrauber zu einer Klinik in Quedlinburg geflogen.	Maria was flown to a clinic in Quedlinburg by rescue helicopter.
+Qualifikationen		Elias hat keine relevanten Qualifikationen.	Elias had no relevant qualifications.
+Quaken (der Ente)	das	Tom kann das Quaken der Frösche gut imitieren.	Tom is good at imitating the croaking of frogs.

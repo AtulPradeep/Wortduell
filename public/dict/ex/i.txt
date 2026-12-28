@@ -1,0 +1,521 @@
+sich in der Stadt amüsieren		Amüsierst du dich in der Stadt?	Are you enjoying the city?
+sich in etw. aalen		In diesem Fluss gibt es Aale.	There are eels in this river.
+in etw. begriffen		Die Quantentheorie beschreibt die Welt in mathematischen Begriffen.	Quantum theory describes the world in mathematical terms.
+sich in etw. bohren (Sache)		Tom bohrte ein Loch in die Wand und traf ein Kabel.	Tom drilled a hole in the wall and hit an electrical cable.
+sich in etw. drängen		Er ist in die Ecke gedrängt worden.	She was cornered.
+sich in etw. einarbeiten		Schokolade in Stücke raspeln und in den Teig einarbeiten.	Grate the chocolate and work it into the dough.
+sich in etw. einbringen		Wie kann ich mich in dieses Projekt einbringen?	How can I contribute to this project?
+in etw. eindringen (Person)		Sie hat mich in sie eindringen lassen.	She let me penetrate her.
+in etw. eindringen		Sie hat mich in sie eindringen lassen.	She let me penetrate her.
+in etw. eingehen		Dieser Tag wird in die Geschichte eingehen.	This day will go down in history.
+sich in etw. einleben (Person)		Maria muss sich in ihrer neuen Wohnung noch einleben.	Mary's got to settle into her new flat.
+in etw. einmarschieren		Russland ist in die Ukraine einmarschiert.	Russia invaded Ukraine.
+in etw. eintreten		Ich möchte in einen Sportverein eintreten.	I want to join an athletic club.
+sich in etw. ergehen		Lass deinen Arbeitseifer in Stille ergehen – dein Erfolg möge tönen!	Work hard in silence, let your success be your noise.
+in etw. fischen		Es sind sechs Fische in der Dose.	There are six fish inside the tin can.
+in etw. gehen (eine Veranstaltung besuchen)		Geht in Frieden!	Go in peace!
+in etw. (Unerwünschtes) geraten		Tom ist in Panik geraten.	Tom panicked.
+in etw. herumschnüffeln		Du sollst nicht in meinen Schubladen herumschnüffeln!	Don't snoop in my drawers.
+in etw. herumwühlen		Es gefiel mir nicht, dass Tom in meinen Sachen herumwühlte.	I didn't like Tom going through my things.
+in etw. hineingeraten		Wie sind wir in so viel Ärger hineingeraten?	How did we get into so much trouble?
+sich in jdn. hineinversetzen		Tom kann sich nicht in andere hineinversetzen.	Tom cannot empathise with others.
+in Abwesenheit		Sie wurde in Abwesenheit zum Tode verurteilt.	She was sentenced to death in absentia.
+im Alleingang		Du kannst die Welt nicht im Alleingang retten.	You can't save the world by yourself.
+im Angebot		Die Erdnußbutter ist im Angebot.	Peanut butter is on sale.
+in diesem Augenblick		Was hast du in diesem Augenblick getan?	What were you doing at that moment?
+ins Ausland gehen		Ich will ins Ausland gehen.	I want to go abroad.
+in Begleitung sein		Er war in Begleitung seiner Frau.	He was accompanied by his wife.
+sich in Bewegung setzen		Er setzte sich in Bewegung.	He began to move.
+im Dienst		Ich war im Dienst.	I was on duty.
+im Einsatz		Die Feuerwehr ist im Einsatz.	The fire brigade is in attendance.
+im Ernst		Ich sage dir das im Ernst.	I'm telling you in earnestness.
+in weiter Ferne		Der Reisende sah in weiter Ferne ein Licht und jubelte.	The traveler saw a light from afar and rejoiced.
+in Folge		Es regnete fünf Tage in Folge.	It rained five days in a row.
+in Form		Du bist gut in Form.	You're in a good shape.
+im Gange		Es ist etwas im Gange.	Something is going on.
+in vollem Gang		In Tokio ist die Kirschblüte in vollem Gange.	In Tokyo, the cherry blossoms are in full bloom.
+im Ganzen		Dort waren im Ganzen 30 Mitglieder.	There were 30 members in all.
+im Grünen		Wir wollen ein Haus im Grünen. Die Stadt ist zu laut.	We want a house in the country. The town is too noisy.
+im Grunde		Es ist im Grunde das Gleiche.	Basically, it is the same thing.
+in dieser Hinsicht		Ich bin in dieser Hinsicht nicht anders als du.	I'm no different than you are in that respect.
+sich in die Hose machen		Tom macht sich in die Hose.	Tom is very afraid.
+Ideal	das	Das Zentrum ist ein Ideal.	The center is an ideal.
+Idealfall	der	Im Idealfall ist Essen lecker, billig, gesund und moralisch unbedenklich.	Ideally, food should be tasty, cheap, healthy, and morally inoffensive.
+Idealist	der	Tom muß Idealist sein.	Tom must be an idealist.
+Idee	die	Die Idee gefiel.	They liked the idea.
+Identität	die	Er gab seine Identität nicht preis.	He didn't reveal his identity.
+Identität (Äquivalenzrelation)	die	Danach nahm er eine neue Identität an.	Afterwards, he assumed a new identity.
+Identitäten		Sie erkannte den Meisterspion mit mehreren Identitäten, als seine Perücke herunterfiel.	She recognized the master spy with multiple identities when his wig fell off.
+Ideologie (politische Weltanschauung)	die	Die Ideologie breitet sich aus.	The ideology is spreading.
+Idiot	der	Sei kein Idiot.	Don't be an idiot.
+Idol (für jdn.)	das	Er ist mein Idol.	He's my idol.
+Igel (Erinaceidae) (zoologische Familie)		Igel sind süß.	Hedgehogs are cute.
+Igel	der	Ich liebe Igel.	I love hedgehogs.
+Iglu	das	Das Iglu ist nicht klein.	The igloo is not small.
+Ignorant	der	Tom ist ein Ignorant.	Tom is an ignoramus.
+Ignoranz	die	Freiheit beginnt, wo Ignoranz endet.	Freedom begins where ignorance ends.
+Ikebana	das	Ikebana ist Teil der japanischen Kultur.	Ikebana is part of Japanese culture.
+Ikone	die	Auf der Ikone war ein heiliger Märtyrer abgebildet.	A holy martyr was depicted on the icon.
+Illusion	die	Das ist eine Illusion.	It's an illusion.
+Illustration	die	Diese Illustrationen sind ziemlich gut.	These illustrations are quite good.
+Illustrationen		Die Illustrationen in dem Buch sind sehr gut.	The book's illustrations are very good.
+Illustrator	der	Er arbeitet als freier Illustrator.	He works as a freelance illustrator.
+Illustrierte	die	Sie liest gern Illustrierte.	She likes to read magazines.
+Iltis	der	Ich habe einen Iltis gesehen.	I saw a polecat.
+Image	das	Bitte wählen Sie eine Sprache für Image Viewer aus.	Please select a language for the Image Viewer interface.
+Imago	die	Das Insekt verwandelte sich aus der Puppe zu einer Imago.	The insect grew out of a pupa into an imago.
+Imago (Psychoanalyse)	die	Das Insekt verwandelte sich aus der Puppe zu einer Imago.	The insect grew out of a pupa into an imago.
+Imbiss	der	Nimm dir einen Imbiss!	Have a snack.
+Imbissstube	die	Dort an der Ecke ist eine nette Imbissstube.	There's a nice takeaway on the corner over there.
+Imitat	das	Das ist ein Imitat.	It's an imitation.
+Imitation	die	Er verglich die Imitation mit dem Original.	He compared the imitation with the original.
+Imker	der	Tom ist Imker.	Tom is a beekeeper.
+Imkerei	die	Tom betreibt die Imkerei als Hobby.	Tom does beekeeping as a hobby.
+(einzelne) Immobilie	die	Tom hat diese Immobilie 2013 gekauft.	Tom bought this property in 2013.
+Immobilienmakler	der	Er ist Immobilienmakler.	He is an estate agent.
+Immobilienpreise		Die Immobilienpreise gehen in den Keller.	Home prices are plummeting.
+Immunität	die	Er hat Immunität.	He has immunity.
+Immunität (Schutz vor Strafverfolgung)	die	Tom hat Immunität.	Tom has immunity.
+Immunsystem	das	Datteln stärken das Immunsystem.	Dates will give you a stronger immune system.
+Imperfekt	das	Wann benutzt man den Subjunktiv Imperfekt?	When do you use the imperfect subjunctive?
+Imperialismus	der	Wir haben den amerikanischen Imperialismus satt.	We are tired of American imperialism.
+Impfgegner	der	Impfgegner gefährden Menschenleben.	Anti-vaxxers endanger people's lives.
+Impfstoff	der	Hast du den Impfstoff?	Do you have the vaccine?
+Implantat	das	Einen Zahn kann man durch ein Implantat ersetzen.	A tooth can be replaced with an implant.
+Impotenz	die	Rauchen kann Impotenz verursachen.	Smoking can cause impotence.
+Impressionismus	der	Dieses Gemälde ist ein Meisterwerk des Impressionismus.	That painting is a masterpiece of impressionist art.
+Impressionist	der	Gefallen dir die Impressionisten?	Do you like the Impressionists?
+Impressum (Zeitung)	das	Das Impressum befindet sich auf Seite 5.	The Impressum is found on page 5.
+Impressum (Buchdruck)	das	Das Impressum befindet sich auf Seite 5.	The Impressum is found on page 5.
+Impressum (Internet)	das	Das Impressum befindet sich auf Seite 5.	The Impressum is found on page 5.
+Improvisation	die	Das war eine Improvisation.	It was an improvisation.
+Impuls	der	Zügel deine Impulse.	Restrain your impulses.
+Impulsivität	die	Drogenmissbrauch kann zu Impulsivität und Aggressivität führen.	Abusing drugs can lead to impulsivity and aggression.
+Inbetriebnahme	die	Die Inbetriebnahme des Flughafens wurde verschoben.	The opening of the airport was postponed.
+Inder (Sternbild)	der	Mein Freund ist Inder.	My friend is Indian.
+Index	der	Die Anwendung erlaubt ein schnelles Ausrechnen des Body Mass Index – BMI.	The application allows you to quickly calculate the ratio of body mass index - BMI.
+Indexfonds	der	Wo kann ich Indexfonds kaufen?	Where can I purchase index funds?
+Indianer	der	Er ist ein Indianer.	He is a Native American.
+Indianerin	die	Muiriel ist Indianerin.	Muiriel is a Native American.
+Indianerreservat	das	Wie viele Indianerreservate gibt es in den Vereinigten Staaten?	How many Native American reservations are there in the United States?
+Indigo	das	Es gibt sieben Regenbogenfarben: Rot, Orange, Gelb, Grün, Blau, Indigo und Violett.	There are seven colors in the rainbow: red, orange, yellow, green, blue, indigo, violet.
+Indikator	der	Ein Schulabbruch ist nicht notwendigerweise ein Indikator für zukünftigen Erfolg.	Flunking school is not necessarily a predictor of future success.
+Indikator (Hinweis auf eine Entwicklung/einen Sachverhalt)	der	Ein Schulabbruch ist nicht notwendigerweise ein Indikator für zukünftigen Erfolg.	Flunking school is not necessarily a predictor of future success.
+Industrialisierung	die	Industrialisierung geht oft mit Umweltverschmutzung einher.	Industrialization often goes hand in hand with pollution.
+Industrie	die	Sie studieren Industrie.	They study industry.
+Industrieanlage	die	Im Norden der Stadt befindet sich eine neue Industrieanlage.	There's a new industrial plant in the north of the city.
+Industrieland	das	Japan ist ein Industrieland.	Japan is an industrial nation.
+Industrielle		Viele Industrielle haben ihre Besorgnis über die Wirtschaft ausgedrückt.	Many industrialists have expressed their concern about the economy.
+Industriestaat	der	Israel ist ein Industriestaat.	Israel is a developed country.
+Industriezentrum	das	Neue Fabriken und Industriezentren wurden gebaut.	New factories and industrial centers were built.
+Industriezweig	der	Dieser Industriezweig ist noch nicht automatisiert.	This branch of industry is not yet automated.
+Infanterie	die	Er trat in die Infanterie ein.	He joined the infantry.
+Infektionsschutz	der	Die Hauptaufgabe der weissen Blutzellen ist der Infektionsschutz.	The main purpose of white blood cells is to protect against infection.
+Infinitiv	der	Wie lautet der Infinitiv dieses Verbs?	What's the infinitive of this verb?
+Inflation	die	Brauchen wir mehr Inflation?	Do we need more inflation?
+Inflationsrate	die	2008 hatte die Schweiz eine Inflationsrate von 2,4 %.	The rate of inflation in Switzerland in 2008 was 2.4%.
+Informant	der	Tom ist Informant.	Tom is an informer.
+Informatik	die	Tom studiert Informatik.	Tom is majoring in computer science.
+Informatiker	der	Tom ist Informatiker.	Tom is a software engineer.
+Informationsbüro	das	Ich bin der Leiter des Informationsbüros.	I am the boss of the information desk.
+Informationsverarbeitung	die	Die Informationsverarbeitung durchdringt alle Aspekte des Lebens.	Information processing permeates all aspects of life.
+Informationsvermittlung	die	Das Fernsehen ist ein sehr wichtiges Medium zur Informationsvermittlung.	Television is a very important medium through which to provide information.
+Informationszentrum	das	Deshalb rief ich gestern Nachmittag das Informationszentrum der Bahn an.	So, I phoned National Rail Enquiries yesterday afternoon.
+Infrarot	das	Infrarotes und ultraviolettes Licht sind für das menschliche Auge unsichtbar.	Infrared and ultraviolet light are invisible to the human eye.
+Infrastruktur	die	Algerien muss seine Infrastruktur modernisieren.	Algeria needs to modernize its infrastructure.
+Infusion (Vorgang)	die	Ich bekam eine Infusion im Krankenhaus.	I had an intravenous drip in hospital.
+Ingenieur	der	Er ist Ingenieur.	He's an engineer.
+Ingenieurskunst	die	Die alten Römer waren berühmt für ihre fortschrittliche Ingenieurskunst.	The ancient Romans were famous for their advanced engineering.
+Ingenieurwesen	das	Ingenieurwesen setzt Theorie in die Praxis um.	Engineering puts theory into practice.
+Ingwer (Gewürz)	der	Schmeckst du den Ingwer?	Can you taste the ginger?
+Ingwer (Zingiber) (botanische Gattung)	der	Ich hasse den Geschmack von Ingwer.	I hate the taste of ginger.
+Inhaber	der	Tom ist Inhaber eines Spielzeugladens.	Tom owns a toy store.
+(abstrakter) Inhaber	der	Tom ist der Inhaber eines Supermarktes.	Tom is the owner of a supermarket.
+(konkreter) Inhaber	der	Albert ist Inhaber eines Tätowierstudios.	Alberto owns a tattoo place.
+Inhaftierung	die	Nicht jede polizeiliche Ermittlung führt automatisch zur Inhaftierung eines Verdächtigen.	Not all police investigations necessarily lead to the arrest of a suspect.
+Inhalt	der	Der Inhalt des Briefs war geheim.	The contents of the letter were secret.
+Inhalt (als Gegensatz zu Form)	der	Der Inhalt des Briefes war geheim.	The contents of the letter were secret.
+Inhaltsangabe	die	Die Publikation besteht aus einer Inhaltsangabe und sechs Abschnitten.	The publication consists of a summary and six sections.
+Inhaltsübersicht	die	Ich las eine Inhaltsübersicht des Films.	I read a synopsis of the film.
+Inhaltsverzeichnis	das	Das Inhaltsverzeichnis befindet sich am Ende des Buches.	The table of contents is at the end of the book.
+Initiationsritus	der	Bei vielen Sekten gibt es für neue Mitglieder Initiationsriten.	Many sects have initiation rituals for new members.
+Initiative	die	Die Prese hat die Initiative gelobt.	The press praised the initiative.
+Initiative (politischer Vorstoß)	die	Ich halte dies für eine gute Initiative.	I consider this to be a good initiative.
+Initiator	der	Der Initiator des Esperanto, Zamenhof, war Augenarzt.	Zamenhof, the founder of Esperanto, was an ophthalmologist.
+Injektion	die	Der Arzt verabreicht eine Injektion.	The doctor is administering an injection.
+Inkontinenz (Unvermögen, Harn bzw. Stuhl zurückzuhalten)	die	Aufgrund seiner Inkontinenz trug er auf langen Flügen eine Windel.	He wore a diaper on long flights because of his incontinence.
+Innenministerium	das	Mein Papa hat früher im Innenministerium gearbeitet.	My dad used to work at the Home Office.
+Innenarchitekt	der	Tom ist Innenarchitekt.	Tom is an interior designer.
+Innenarchitektur	die	Er hat Innenarchitektur studiert.	He studied interior decoration.
+Innenhof	der	Sie spielen im Innenhof.	They're playing in the courtyard.
+Innenpolitik	die	Sie sollten sich nicht in die Innenpolitik anderer Länder einmischen.	They should not intervene in the internal affairs of another country.
+Innensechskantschlüssel	der	Man braucht einen Innensechskantschlüssel, um das zu öffnen.	You'll need an Allen key to open it.
+Innenseite	die	Die Türe verriegelt die Innenseite.	The door bolts on the inside.
+Innenstadt	die	Das ist in der Innenstadt.	It's in the town centre.
+Innere	das	Wir gehen ins Innere der Höhle.	We're going inside the cave.
+im Inneren		Diese Boxen haben im Inneren viel Platz.	These boxes have plenty space inside.
+Insasse	der	Ein paar Insassen griffen Elias an.	A couple of inmates attacked Elias.
+Inquisition	die	Die Heilige Inquisition begann unter Papst Lucius III.	The Holy Inquisition started with Pope Lucius III.
+Inschrift	die	Die Medaille hatte eine Inschrift.	The medal had an inscription.
+Insekt	das	Er hasst Insekten.	He hates insects.
+Insektenstich	der	Ich habe im Wald etliche Insektenstiche davongetragen.	I got a lot of insect bites in the woods.
+Insel	die	China baut Inseln.	China is building islands.
+Inselchen	das	Die Erde ist nur eine kleines Inselchen, und wir sind kleine Insulaner.	The Earth is just a little island and we are little islanders.
+Inselgruppe	die	Hawaii ist eine vulkanische Inselgruppe im Pazifischen Ozean.	Hawaii is a group of volcanic islands in the Pacific Ocean.
+Inselstaat	der	Japan ist ein Inselstaat.	Japan is an island country.
+Inspektion (Amt)	die	Korea stimmte einer Inspektion durch die IAEA zu.	Korea allowed an inspection by the IAEA.
+Inspektor	der	Der Verdächtige belog den Inspektor.	The suspect told a lie to the inspector.
+Inspiration	die	Ich brauche Inspiration.	I need inspiration.
+Inspirationsquelle	die	Was ist ihre größte Inspirationsquelle?	What is your greatest source of inspiration?
+Instabilität	die	Das Land durchlebt gerade eine Phase der wirtschaftlichen Instabilität.	The country is going through a period of economic instability.
+Installateur	der	Er ist Installateur.	He's a plumber.
+Installation (Anlage, System)	die	Wie lange dauert die Installation der Software?	How long does it take to install the software?
+Installation	die	Vor der Installation muss das Spiel erst heruntergeladen werden.	You must first download the game before you can install it.
+Installieren	das	Installieren Sie unbedingt eine Firewall!	Make sure you install a firewall.
+Instandhaltung	die	Viele archäologische Stätten sind aufgrund mangelhafter Instandhaltung gefährdet.	Many archaeological sites are at risk because of poor maintenance.
+Instandsetzung	die	Sie baten Tom, ihnen bei der Instandsetzung des Hauses zu helfen.	They asked Tom to help them renovate the house.
+Instinkt	der	Folgt euren Instinkten.	Follow your instincts.
+Institut	das	Tom verließ die Institute.	Tom left the institution.
+Institution	die	Sie ist eine Angehörige dieser Institution.	She is a member of this organization.
+Instrument	das	Tom spielt ein Instrument.	Tom plays an instrument.
+Instrumentalmusik	die	Ich mag Instrumentalmusik.	I like instrumental music.
+Instrumentenbauer	der	Ich bin Instrumentenbauer und baue momentan Cembali.	I'm an instrument maker and, at the moment, I'm making harpsichords.
+Insulaner	der	Die Insulaner werden ohne ersichtlichen Grund abgeschlachtet.	The islanders are being slaughtered for no apparent reason.
+Insulin	das	Die Bauchspeicheldrüse produziert Enzyme sowie Insulin.	The pancreas produces enzymes as well as insulin.
+Integral	das	Stammfunktion und Integral sind nicht genau das Gleiche.	An antiderivative and an integral aren't exactly the same.
+Integration	die	Sie verweigern die Integration.	They refuse to integrate.
+Intellektuelle		Bist du eine Intellektuelle?	Are you an intellectual?
+Intelligenz	die	Intelligenz ist keine Weisheit.	Intellect is not wisdom.
+Intelligenzquotient	der	Dr. Patterson, eine Psychologin, hat Kokos Intelligenzquotienten getestet.	Dr. Patterson, a psychologist, has tested Koko's IQ.
+Intelligenztest	der	Tom hat einen Intelligenztest gemacht.	Tom took an IQ test.
+Intendant	der	Er ist Intendant.	He's a director.
+Intensität	die	Er war von der Intensität ihrer Liebe überwältigt.	He was overwhelmed by the intensity of her love.
+Intensität (von Farben)	die	Länge hat nichts mit Tiefe, Dauer nichts mit Intensität zu tun.	Just as length has nothing to do with depth, duration has nothing to do with intensity.
+Intensivkurs	der	Intensivkurse sind immer die anstrengendsten.	Intensive courses are always the most exhausting.
+Interaktivität	die	Der größte Vorzug von Tatoeba ist seine Interaktivität.	Tatoeba's greatest virtue is its interactivity.
+Interesse	das	Wir haben Interesse.	We're interested.
+Interessenkonflikt	der	Wir haben hier einen Interessenkonflikt.	We have a conflict of interest here.
+Interessent	der	Es kamen überraschend viele Interessenten.	A surprising number of interested people came.
+Internat	das	Tom besuchte ein Internat.	Tom went to a boarding school.
+Internet	das	Er ist im Internet.	He is on the Internet.
+im Internet		Ich bin im Internet.	I am on the Internet.
+Internetauftritt	der	Ich finde das Konzept dieses Internetauftritts gut.	I really like the concept of this website.
+IP-Adresse	die	Meine IP-Adresse ist statisch.	My IP address is static.
+Internetanschluss	der	In zehn Jahren werden alle Haushalte einen Internetanschluss haben.	In ten years, all households will have an Internet connection.
+Internetdienstanbieter	der	Jeder Internetdienstanbieter muss diese Vorschriften verstehen.	Every Internet access provider must understand these regulations.
+im Internet tätig		Tom ist in seiner Freizeit als Forentroll im Internet tätig.	In his spare time, Tom keeps busy as a troll in internet forums.
+Internetseite	die	Die Internetseite lädt noch.	The website still loads.
+Internetzugang	der	Ich habe keinen Internetzugang.	I don't have Internet access.
+Interpretation (eines literarischen Textes)	die	Alles ist Interpretation.	Everything is interpretation.
+Interpretation	die	Das ist meine Interpretation des Ergebnisses.	This is my interpretation of the results.
+Intervall	das	Die Olympischen Spiele finden in Intervallen von vier Jahren statt.	The Olympic Games take place at intervals of four years.
+Intoleranz	die	Es gibt keine Toleranz für Intoleranz.	There is no such thing as tolerance of intolerance.
+Intonation	die	Versuche, deine Intonation zu ändern.	Try to change your intonation.
+Intuition	die	Glaube deiner Intuition!	Trust your intuition.
+Invalide		Ihr Vater wurde Invalide als Folge eines Herzinfarktes.	Her father became an invalid as a result of a heart attack.
+Invasion	die	Es ist nichts Geringeres als eine Invasion.	It is nothing less than an invasion.
+Inventar	das	Mein Inventar ist fast voll.	My inventory is almost full.
+Inventur	die	Ich mache Inventur.	I'm taking inventory.
+Inverse	die	Die Inverse einer nichtquadratischen Matrix ist ein gefährliches Ding.	The inverse of a non-square matrix is a dangerous thing.
+Inzucht	die	Inzucht erhöht das Risiko für viele genetisch bedingte Erkrankungen.	Inbreeding increases the risk of many genetic diseases.
+Io (Jupitermond)	die	Auf Io, einem der Monde des Jupiter, befinden sich aktive Vulkane.	One of Jupiter's moons, Io, has active volcanoes on it.
+Ion	das	Das positive Ion nennt man Kation.	Positive ions are called cations.
+Ionenbindung	die	Was ist eine Ionenbindung?	What's an ionic bond?
+Ironie	die	Wie übersetzt man Ironie?	How do you translate irony?
+Irrationalität	die	Vernunft ist der schmale Grat zwischen Irrationalität und Rationalität.	Reason is the narrow crest between irrationality and rationality.
+Irrer	der	Irren ist menschlich.	To err is human.
+Irreführung	die	Politische Rhetorik ist nichts anderes als Irreführung.	Political rhetoric is nothing but misleading.
+Irrenanstalt	die	Schumann wurde auf eigenen Wunsch hin in eine Irrenanstalt eingeliefert.	Schumann was admitted to a mental asylum at his own request.
+Irrenhaus	das	Es war ein Irrenhaus!	It was a madhouse!
+Irrgarten	der	Der Junge konnte nicht aus dem Irrgarten herausfinden.	The boy could not find his way out of the maze.
+Irrsinn	der	Was ist das für ein Irrsinn?	What is this insanity?
+Irrtum	der	Irrtum verlässt uns nie.	Error never leaves us.
+Ischiasnerv	der	Ein eingeklemmter Ischiasnerv kann unerträglich schmerzhaft sein.	A pinched sciatic nerve can be excruciatingly painful.
+Islam	der	Er sprach über den Islam.	He was talking about Islam.
+Islamfeindlichkeit	die	Islamfeindlichkeit ist eine Gefahr.	Islamophobia is a danger.
+Islamisierung	die	Die Islamisierung Nordafrikas verlief schnell.	The Islamization of North Africa was fast.
+Islamist	der	Islamisten wollen Algerien zu einer radikal-islamischen Theokratie machen.	Islamists want to make Algeria a radical Islamic theocracy.
+Isolation	die	Tom geriet immer mehr in Isolation.	Tom became increasingly isolated.
+Isolation (von Häftlingen)	die	Tom geriet immer mehr in Isolation.	Tom became increasingly isolated.
+Isolierband	das	Ich habe Isolierband, Gewebeband und Klebeband. Welches magst du lieber?	I've got electrical tape, duct tape, and adhesive tape. Which do you prefer?
+Isolierung	die	Isolierung ist für Warmduscher, die die Kälte nicht aushalten.	Insulation is for wimps who can't handle the cold.
+Isomorphismus	der	Das obige Diagramm kommutiert genau dann, wenn f ein Isomorphismus ist.	The diagram above commutes if and only if f is an isomorphism.
+Isopropanol	das	Elektronische Bauteile lassen sich mit reinem Isopropanol reinigen.	Electronic components can be cleaned using pure isopropyl alcohol.
+in Kürze		Tom wird in Kürze hier sein.	Tom will be here shortly.
+idyllische Landschaft	die	Das Bild zeigt eine idyllische Landschaft mit Schafen drauf.	The picture shows an idyllic landscape dotted with sheep.
+in erster Linie		Ich war in erster Linie stinksauer.	I was more mad than anything.
+in Maßen		Alkoholgenuss in Maßen ist nicht schädlich.	Drunk in moderation, alcohol is not harmful.
+in der Mitte		Ich bin der in der Mitte.	I'm the one in the middle.
+in der Mitte (liegend/gelegen)		Ich will in der Mitte sitzen.	I want to sit in the middle.
+im Mittelpunkt (des Interesses) stehen		Tom will im Mittelpunkt stehen.	Tom wants to be the center of attention.
+im Nu		Er verschwand im Nu.	He left in the blink of an eye.
+in Ohnmacht fallen		Tom könnte in Ohnmacht fallen.	Tom might faint.
+in Ordnung		Alles in Ordnung.	Everything is all right.
+in Ordnung sein		Es mag in Ordnung sein.	It may be all right.
+in Panik geraten		Ziris Chef ist in Panik geraten.	Ziri's boss panicked.
+in der Praxis		Was heißt das in der Praxis?	What does that mean in practice?
+in Pulverform		Das ist eine Medizin in Pulverform.	That's powdered medicine.
+in Rente gehen		Tom wird nicht in Rente gehen.	Tom won't retire.
+in Sachen		Ich finde, sie ist eine Fachfrau in Sachen Tanz.	I think she is an expert on dance.
+im Sand(e) verlaufen		Alle seine Bemühungen sind im Sand verlaufen.	All his efforts came to nothing.
+sich in Schale werfen		Werft euch in Schale.	Dress to impress.
+im Schneckentempo	das	Es geht alles im Schneckentempo voran.	Things are advancing at a snail's pace.
+sich in Sicherheit wiegen		Lassen Sie sich nicht in trügerischer Sicherheit wiegen!	Don't be lulled into a false sense of security.
+im Sterben liegen		Selbst wenn die Patienten im Sterben liegen, müssen die Familien ferngehalten werden.	Even when patients are dying, their families must be kept away.
+sich in Szene setzen		Sie setzt sich gern in Szene.	She likes to be in the limelight.
+innerhalb eines Tages (nachgestellt)		Der Schnee ist innerhalb eines Tages geschmolzen.	The snow melted within a day.
+in der Tat		Mir ist in der Tat kalt.	I sure am cold.
+in Tennessee		Sie blieben in Tennessee.	They remained in Tennessee.
+in Übersee		Viele Australier sitzen in Übersee fest.	Many Australians are stranded overseas.
+im Uhrzeigersinn		Den Knauf im Uhrzeigersinn drehen.	Turn the knob clockwise.
+in Verbindung (mit jdm.)	die	Bitte bleib in Verbindung.	Please keep in touch.
+im Vergleich zu		Deine Probleme sind nichts im Vergleich zu meinen.	Your problems are nothing compared to mine.
+im Vertrauen		Ich sage dir das im Vertrauen.	I'm telling you this confidentially.
+im Voraus bezahlen		Du musst im Voraus bezahlen.	You have to pay in advance.
+im Voraus		Danke im Voraus!	Thanks in advance.
+im Wesentlichen		Tom hatte im Wesentlichen recht.	Tom was essentially right.
+in Wirklichkeit		Ich sehe Sie wie in Wirklichkeit.	I see you as in reality.
+in Wut geraten		Gustavo ist in Wut geraten, als er das gehört hat.	Gustavo got infuriated when he heard about that.
+in Zeiten		Erinnere dich in Zeiten des Überflusses an Zeiten der Hungersnot!	In times of abundance, remember the times of famine.
+sich ins Zeug legen		Wir müssen uns ab jetzt mehr ins Zeug legen.	We'll have to do better from now on.
+im Zuge		Ich möchte eine Zeitung kaufen, die ich im Zuge lesen kann.	I want to buy a newspaper to read on the train.
+im Zuschauerraum		Wir standen Leib an Leib im Zuschauerraum.	We were packed like sardines in the auditorium.
+im Allgemeinen		Urinale sind im Allgemeinen weiß.	Urinals are generally white.
+irgendetwas		Hier stinkt irgendetwas.	Something stinks here.
+in finanziellen Schwierigkeiten		Er war in finanziellen Schwierigkeiten.	He was hard up.
+Ich fürchte		Ich fürchte nein.	I'm afraid not.
+(gründlich) in sich gehen		Geht in die Schule!	Go to school.
+in sich gekehrt		Tom ist in sich gekehrt und schüchtern.	Tom is introverted and shy.
+in hohem Maße		Es betrifft in hohem Maße uns.	It affects us to a great extent.
+im Nachhinein		Das ist im Nachhinein.	That's hindsight.
+ich		Ich bin 19.	I'm 19.
+ideal		Das war ideal.	That was ideal.
+idealisieren		In Zeiten einer Krise sollte man nie die Vergangenheit idealisieren.	In times of crisis one should never idealise the past.
+idealistisch		Außenstehende neigen dazu, Esperanto als idealistische Zeitverschwendung zu verspotten.	Outsiders tend to scoff at Esperanto as an idealistic waste of time.
+identisch		Sie sind identisch.	They're identical.
+identisch (mit etw.)		Ihr Stuhl ist identisch mit meinem.	Your chair is identical to mine.
+ideologisch		Die Europäer*innen sehen den Islam mehr als ideologisches Programm denn Religion.	Europeans see Islam more as an ideological program than a religion.
+idiomatisch		Hört es sich so idiomatischer an?	Is it more idiomatic if I say it like this?
+idiotensicher		Unser Plan ist idiotensicher.	Our plan is foolproof.
+idyllisch		Das Bild zeigt eine idyllische Landschaft mit Schafen drauf.	The picture shows an idyllic landscape dotted with sheep.
+igitt		Igitt! Du bist draufgetreten!	Ew! You stepped on it.
+ignorant		Er ist unhöflich, arrogant und ignorant.	He's rude, arrogant and ignorant.
+ihr		Gib es ihr.	Give it to her.
+ihretwillen		Ich habe es um ihretwillen getan.	I did it for her sake.
+illegal		Das ist illegal.	That's against the law.
+illustrieren		Dieses Buch ist schön illustriert.	This book is beautifully illustrated.
+illustriert		Hier ist die neueste Illustrierte.	Here is the newest magazine.
+imaginär		Drachen sind imaginäre Tiere.	A dragon is a creature of fancy.
+imitiert		Tom imitiert den Lehrer.	Tom is imitating the teacher.
+immanent		Die Probleme sind diesem System immanent.	The problems are inherent in this system.
+immateriell		Der Tango wurde 2009 in die UNESCO-Liste des immateriellen Kulturerbes aufgenommen.	The tango was added to the Unesco list of intangible cultural heritage in 2009.
+immer		Er lacht immer.	He is always laughing.
+immer (+ gesteigertes Adjektiv)		Tom lügt immer.	Tom always lies.
+immer wieder		Tom tut das immer wieder.	Tom keeps doing that.
+immerwährend		Meiner Meinung nach ist immerwährender Frieden nicht mehr als eine Traumvorstellung.	In my opinion, permanent peace is nothing but illusion.
+immerdar		Und sie lebten glücklich immerdar.	And they lived happy forever.
+immergrün		Dies ist ein immergrüner Baum.	This here is an evergreen tree.
+immerhin		Es ist immerhin vernünftig.	After all, it's reasonable.
+immun		Er ist immun.	He's immune.
+implodieren		Dieser Planet implodierte.	That planet imploded.
+impotent		Ich bin impotent geworden.	I've become impotent.
+improvisieren		Improvisieren Sie mehr!	Improvise more.
+improvisiert		Ich habe es improvisiert.	I improvised.
+improvisiert (Rede)		Tom hat improvisiert.	Tom improvised.
+impulsiv		Tom ist impulsiv.	Tom is impulsive.
+imstand		Tom ist dazu imstande.	Tom is capable of doing it.
+in einem		Ich bin in einem Boot.	I'm on a boat.
+in sich		Tom sah ein sich küssendes Pärchen.	Tom saw a couple kissing.
+inbegriffen		Im Preis ist das Porto inbegriffen.	The price includes postage.
+indianisch		Es gibt viele alte indianische Legenden.	There are many old Indian legends.
+indem (Mittel)		Indem man tut, lernt man!	Learning by doing!
+indem (zeitlich)		Man lernt, indem man lehrt.	One learns by teaching.
+indessen		Wir sind in eine Pizzeria, sie indessen ins Kino gegangen.	We went to a pizzeria while they went to the pictures.
+indirekt		Es wird indirekt helfen.	It'll help indirectly.
+indiskret		Tom war indiskret.	Tom was indiscreet.
+individuell		Jeder Mann hat seine individuellen Stärken.	Every man has his own strong points.
+industrialisieren		Das Land wurde sehr schnell industrialisiert.	The country was industrialized very quickly.
+industriell		Die industrielle Revolution ereignete sich zuerst in England.	The Industrial Revolution took place first in England.
+ineffizient		Das ist sehr ineffizient.	This is highly inefficient.
+ineinander		Seid ihr ineinander verliebt?	Are you in love with each other?
+infektiös		Das neue Coronavirus ist sehr infektiös.	The new coronavirus is very infectious.
+infizieren		Sie ist infiziert.	It's infected.
+inflationsbereinigt		Das ist eine inflationsbereinigte Zahl.	It's an inflation-adjusted figure.
+inflexibel		Sie sind eher inflexibel mit ihren Kindern.	They are rather inflexible with their children.
+infolge		Er wurde infolge des Unfalles blind.	He became blind because of the accident.
+informativ		Das ist ein sehr informativer Artikel.	This is a very informative article.
+informell		Es ist ein ziemlich informelles Treffen.	It's quite an informal meeting.
+infrarot		Unsere Augen können kein infrarotes Licht sehen.	Our eyes can't see infrared light.
+inhaftieren		Tom ist seit 2013 inhaftiert.	Tom has been incarcerated since 2013.
+inhärent		Ich zweifle am inhärenten Wert des Nihilismus.	I question the intrinsic value of nihilism.
+injektiv		In der Algebra ist ein Monomorphismus ein injektiver Homomorphismus.	In algebra a monomorphism is an injective homomorphism.
+injizieren		Der Impfstoff wird nicht in die Blutbahn, sondern in den Muskel injiziert.	The vaccine is not injected into the bloodstream, but into the muscle.
+inkognito		Sie arbeitet nicht inkognito für die Regierung.	She doesn't work undercover for the government.
+inkompetent		Er ist inkompetent.	He is incompetent.
+inländisch		Wir Verbraucher müssen mehr inländische Produkte kaufen.	We consumers must buy more domestic products.
+inmitten		Der Turm stand inmitten der Ruinen.	The tower stood amid the ruins.
+innehalten		Du musst innehalten, Tom!	You've got to stop, Tom.
+(wegen einer äußeren Störung) innehalten		Als ich damit anfing, hieß Tom mich innehalten.	When I started doing that, Tom told me to stop.
+innen		Wir sind innen.	We're inside.
+innenpolitisch		Jenes Land mischte sich in die innenpolitischen Angelegenheiten unseres Landes ein.	That country intervened in the internal affairs of our nation.
+innere		Meine innere Stimme hilft mir.	My inner voice helps me.
+inner		Meine innere Stimme leitet mich.	My inner voice guides me.
+innere Stimme	die	Ich höre auf meine innere Stimme.	I listen to my inner voice.
+innerer		Weißt du, was dir fehlt? Durchhaltevermögen und innerer Antrieb.	You know what you're missing? Perseverance and motivation.
+innerhalb		Innerhalb des Kinos gilt Rauchverbot.	Smoking is not permitted in the cinema.
+innerhalb von		Du mußt innerhalb von drei Stunden dort sein.	You have to get there in three hours' time.
+innerlich		Ich bin innerlich tot.	I'm dead inside.
+innerste		Bruno möchte erkennen, was die Welt im Innersten zusammenhält.	Bruno wants to know what holds the world together at its core.
+innig (Vortragsbezeichnung)		Sie liebte ihre Mutter innig.	She loved her mother dearly.
+inoffiziell		Das ist die inoffizielle Version.	That's the unofficial version.
+insbesondere		Tom und Maria mögen Obst, insbesondere Äpfel.	Tom and Mary like fruit, especially apples.
+insgeheim		Tom freute sich insgeheim.	Tom was secretly pleased.
+insgesamt		Wir sind insgesamt acht.	We are eight altogether.
+inspirierend		Tom schrieb ein inspirierendes Zitat an die Tafel.	Tom wrote an inspirational quote on the chalkboard.
+inspizieren		Der General inspizierte die Truppe.	The general inspected the troops.
+instabil		Das Wurmloch ist instabil.	The wormhole is unstable.
+inständig		Ich bat Tom inständig dazubleiben.	I begged Tom to stay.
+instand		Wer hält es instand?	Who's maintaining it?
+instinktiv		Er handelt instinktiv.	He acts on instinct.
+intakt		Es ist intakt.	It's in one piece.
+integrieren		Sie müssen sich in die Gesellschaft integrieren.	They have to integrate into society.
+intellektuell		Er ist ein Intellektueller.	He's an intellectual.
+intelligent		Er ist intelligent.	He is intelligent.
+intelligent sein		Er mag intelligent sein, aber weise ist er nicht.	Although he may be clever, he is not wise.
+intensiv		Tom ist sehr intensiv.	Tom is intense.
+interaktiv		Für die meisten hat Fernsehen nichts Interaktives.	Watching television isn't interactive for most people.
+interessant		Es ist interessant.	It's interesting.
+sich interessieren für jdn./etw.		Die interessieren sich für uns.	They're interested in us.
+interessieren (an)		Er ist interessiert.	He's interested.
+interessiert (an)		Ich bin interessiert.	I'm interested.
+interessiert		Tom ist interessiert.	Tom is interested.
+intern		Es ist ein interner Fehler aufgetreten.	An internal error has occurred.
+international		Wir wollen international sein.	We want to be international.
+internationalisieren		Sollten der Suez- und Panamakanal internationalisiert werden?	Should the Suez and Panama Canals be internationalized?
+interviewen (zu)		Ein Experte wurde interviewt.	An expert was interviewed.
+intim		Wir werden mehr und mehr intim.	We're getting closer.
+intolerant		Tom ist intolerant.	Tom is intolerant.
+intrigieren (gegen)		Der König war überzeugt, dass alle gegen ihn intrigierten.	The king was convinced that everyone was plotting against him.
+intrigieren		Der König war überzeugt, dass alle gegen ihn intrigierten.	The king was convinced that everyone was plotting against him.
+introvertieren		Er ist introvertiert.	He is introverted.
+introvertiert		Du bist introvertiert.	You're introverted.
+intrusiv		Intrusive Gedanken sind ichdyston.	Intrusive thoughts are egodystonic.
+intuitiv		Er wusste intuitiv, dass sie log.	By intuition he knew she was lying.
+invalid		Ihr Vater wurde Invalide als Folge eines Herzinfarktes.	Her father became an invalid as a result of a heart attack.
+invasiv		Wir Menschen sind das beste Beispiel einer invasiven Tierart.	We humans are the best example of an invasive species.
+invers		Die Inverse einer nichtquadratischen Matrix ist ein gefährliches Ding.	The inverse of a non-square matrix is a dangerous thing.
+invertiert		Durch die Linse wurde das Bild invertiert.	Through the lens the image was inverted.
+invertieren		Durch die Linse wurde das Bild invertiert.	Through the lens the image was inverted.
+investieren (Geld anlegen)		Man muss viel Zeit investieren.	A lot of time needs to be invested.
+inwiefern		Inwiefern hilft mir das?	How does this help me?
+inzwischen		Er ist mir inzwischen egal.	I don't care about him anymore.
+ionisieren		Das Schwarze Loch ist umgeben von einer rotierenden Scheibe ionisierten Gases.	The black hole is surrounded by a rotating disk of ionized gas.
+irden		Auf dem Tisch stand eine irdene Schüssel voller dampfender Kartoffeln.	On the table was an earthenware bowl filled with steaming potatoes.
+irdisch		Es muss ein Außerirdischer sein, denn kein irdisches Lebewesen sieht so aus.	It has to be an alien, since no terrestrial creature looks like that.
+irgendein		Sie summte irgendein Lied.	She was humming some song or other.
+irgendeiner		Irgendeiner ist besser als keiner.	Anybody would be better than nobody.
+irgendwann		Ich komme irgendwann.	Expect me when you see me.
+irgendwas		Frag Tom irgendwas.	Ask Tom anything.
+irgendwie		Ich mag es irgendwie.	I'm kind of into that.
+irgendwo		Es ist hier irgendwo.	It's here somewhere.
+irgendwoher		Ich kenne sie irgendwoher.	I know her from somewhere.
+ironisch		Es war ironisch.	It was ironic.
+irrational		Pi ist eine irrationale Zahl.	Pi is an irrational number.
+irre		Das ist irre.	That's crazy.
+irreführend		Das ist irreführend.	It's misleading.
+sich irren		Ich irre oft.	I often make mistakes.
+irren		Du irrst dich.	You are wrong.
+irreparabel		Die Beziehung dürfte irreparabel sein.	I don't think that's a relationship that can be salvaged.
+irritiert		Du siehst irritiert aus.	You look confused.
+irrsinnig		Das ist irrsinnig witzig.	That's hilarious.
+irrtümlich		Er hat irrtümlich Gift genommen.	He took poison by mistake.
+islamisch		Ich bin islamischen Glaubens.	I am of the Muslim faith.
+islamisch (die Kultur betreffend)		Pakistan ist ein islamischer Staat.	Pakistan is a Muslim country.
+isoliert		Unser Haus ist nicht isoliert.	Our house is not insulated.
+isoliert (von der Außenwelt)		Das Dach ist thermisch isoliert.	The roof is thermally isolated.
+iterativ		Das ist ein iterativer Prozess.	It's an iterative process.
+in etw. kramen		Ich kramte in meinen Taschen.	I fumbled in my pockets.
+innerhalb kürzester Zeit		Die Pflanze erholt sich innerhalb kürzester Zeit.	The plant recovered in no time.
+in letzter Zeit		Ich heule oft in letzter Zeit.	I've been crying a lot lately.
+in etw. münden (Fluss)		Der Fluss mündet in den See.	The river flows into the lake.
+in nächster Zeit		Das System wird in nächster Zeit in Betrieb genommen.	The system will go into operation in a short time.
+in den Neunzigern (Alter)		Sie wurde in den Neunzigern geboren.	She was born in the nineties.
+in puncto		Affen übertreffen Hunde in puncto Intelligenz.	Apes rank above dogs in intelligence.
+in etw. schwelgen		Tom fing an, in Erinnerungen zu schwelgen.	Tom started reminiscing.
+ich sollte (eigentlich)		Ich denke, ich sollte gehen.	I think I should go.
+sich in etw. sonnen		Leg dich in die Sonne.	Lie in the sun.
+sich in die Luft sprengen		Terroristen wollten das Gebäude in die Luft sprengen.	Terrorists attempted to blow up the building.
+in etw. stechen		Das Schiff ist dabei, in See zu stechen.	The ship is about to set sail.
+in etw. (Schwierigem) stecken		Ich stecke in der Klemme.	I am in the soup.
+in etw. (herum)stochern		Stochere nicht in deinen Zähnen herum vor mir!	Don't pick your teeth in front of me.
+in der Regel		Es hagelt in der Regel im Sommer.	As a rule, hail falls in the summer.
+in etw. (Negatives) verfallen		Ich will in Winterschlaf verfallen.	I want to hibernate.
+sich in etw. vergraben		Seine Hände waren tief in den Taschen vergraben.	His hands were deep in his pockets.
+sich in jdn. verknallen		Er war in sie verknallt.	He has had a crush on her.
+sich in jdn. verlieben		Er ist verliebt in sie.	He is in love with her.
+in jdn. verliebt sein		Sie soll in ihn verliebt sein.	She is said to be in love with him.
+in jdn. vernarrt		Er ist total in sie vernarrt.	He loves her like crazy.
+sich in etw. verstricken		Sie verstrickten ihn in ein Komplott.	They entangled him in a plot.
+in etw. vertieft sein		Er scheint in seine Arbeit vertieft zu sein.	He seems absorbed in his work.
+sich in etw. verwandeln		Hör auf, Leute in Eier zu verwandeln!	Stop turning people into eggs.
+in etw. zerfallen		Wenn du in die Sonne hinausgehst, wirst du zu Staub zerfallen.	If you go out into the sun, you'll crumble to dust.
+Island	das	Sie sind aus Island.	They're from Iceland.
+Indien (Kfz:)	das	Ich liebe Indien.	I love India.
+Indonesien (Kfz: )	das	Tom weiß nicht viel über Indonesien.	Tom doesn't know much about Indonesia.
+Iran	der	Der Iran ist groß.	Iran is big.
+Irak (Kfz:)	der	Iran ist nicht Irak.	Iran is not Iraq.
+Irland (Kfz:)	das	Ich gehe nach Irland.	I'll go to Ireland.
+Israel	das	Ich komme aus Israel.	I'm from Israel.
+Italien (Kfz:)	das	Das ist Italien.	This is Italy.
+Iller (Fluss)	der	Iller, Lech, Isar, Inn, ziehen rechts zur Donau hin.	On the right, the Iller, Lech, Isar and Inn rivers draw towards the Danube.
+Inder	der	Die Inder hatten Hunger.	The Indians were hungry.
+indisch		Er isst gerne indisch.	He likes Indian food.
+indonesisch		Ich will Indonesisch lernen.	I want to learn Indonesian.
+Inka	der	Wer waren die Inkas?	Who were the Incas?
+Inn (Fluss)	der	Das Stonewall Inn ist eine Gay-Bar.	Stonewall is a gay bar.
+Insel Man	die	Die Insel Man ist ein Steuerparadies.	The Isle of Man is a tax haven.
+Iraker	der	Die Iraker rüsteten sich zum Kampf.	The Iraqis were preparing for a fight.
+Iraner	der	Ich dachte immer, er sei Iraner.	I always thought he was Iranian.
+iranisch		Das iranische Atomprogramm wurde gerade Ziel eines Schadprogrammangriffs.	The Iranian nuclear program has just been attacked by malware.
+Ire	der	Dieser Ire ist zu allem fähig.	This Irishman is capable of anything.
+irisch		Ich lerne Irisch.	I'm learning Irish.
+Isar (Fluss)	die	Iller, Lech, Isar, Inn, ziehen rechts zur Donau hin.	On the right, the Iller, Lech, Isar and Inn rivers draw towards the Danube.
+Isländer	der	Ich bin Isländer.	I'm Icelandic.
+isländisch		Sprichst du isländisch?	Do you speak Icelandic?
+Israeli		Ich konnte mich nicht entsinnen, gehört zu haben, daß er Israeli war.	I didn't remember hearing he was Israeli.
+israelisch		Globes ist eine israelische Zeitung.	Globes is an Israeli newspaper.
+Italiener	der	Er ist Italiener.	He is an Italian.
+italienisch		Tom kann Italienisch.	Tom knows Italian.
+Istanbul (Stadt in der Türkei)		Ich bin in Istanbul.	I'm in Istanbul.
+Islamabad (Hauptstadt von Pakistan)		Islamabad ist Pakistans Hauptstadt.	Islamabad is Pakistan's capital.
+Innsbruck (Landeshauptstadt von Tirol)	das	Innsbruck, ich muss dich lassen.	Innsbruck, I must leave you.
+im Rückstand		Tom ist mit seiner Miete im Rückstand.	Tom is behind in his rent.
+in Sekundenschnelle		Es passierte in Sekundenschnelle.	It happened in a flash.
+illuminiert		Der Raum war von roten Lichtern illuminiert.	The room was illuminated with red lights.
+Imam	der	Ich bin Imam.	I'm an imam.
+Interlingua	die	Ich spreche Interlingua.	I speak Interlingua.
+in den Staaten		Er kam in den Staaten zur Welt.	He was born in the US.
+Inselwelt	die	Sie machten eine Reise durch die schottische Inselwelt.	They toured the Scottish islands.
+isolationistisch		Die isolationistische Politik des Präsidenten der USA gefährdet die Wirtschaft.	The isolationist policy of the US president is dangerous for the economy.
+Industriestadt	die	Es ist eine Industriestadt.	It's an industrial city.
+idiotisch		Sein idiotischer Vorschlag wurde einstimmig angenommen.	His foolish proposal was approved unanimously.
+in Fetzen		Sie riss den Brief in Fetzen.	She tore the letter to pieces.
+sich in etw. vertiefen		Sie war vertieft in das Video.	She was absorbed in the video.
+inklusive		Der Preis ist inklusive Steuer.	The price includes tax.
+im Abnehmen (begriffen)		Dieses Buch hat vielen beim Abnehmen geholfen.	This book has helped many people lose weight.
+im Überfluss		Wir haben Essen im Überfluss.	We have food in abundance.
+innovativ		Tom ist innovativ.	Tom is innovative.
+im Schneckentempo		Sie machen ihre Arbeit im Schneckentempo.	They're doing their work at a snail's pace!
+im Wahlkampf		Truman stand bis zum Wahltag im Wahlkampf.	Truman campaigned until Election Day.
+in Eigenregie		Ich lerne in Eigenregie Französisch.	I'm learning French on my own.
+im Trend		Das Tragen eines Bartes ist sehr im Trend.	Beards are very trendy.
+Irre	der	Irre ich mich?	Am I wrong?
+im Bezug auf		Das war im Bezug auf Tom gemeint.	I was referring to Tom.
+im Gegenteil		Leider nein; im Gegenteil.	No, unfortunately; on the contrary.
+in etw. verwickelt sein		Er scheint in diese Sache verwickelt zu sein.	He seems to be involved in that matter.
+in vollen Zügen		Tom genießt das Leben in vollen Zügen.	Tom lives life to the fullest.
+in Schwierigkeiten geraten		Tom war in Schwierigkeiten geraten.	Tom was troubled.
+Isomorphie	die	Der Modul hat bis auf Isomorphie nur abzählbar viele direkte Summanden.	The module has only countably many direct summands up to isomorphism.
+in jedem Fall		Diese Regel ist in jedem Fall anwendbar.	This rule holds good in every case.
+im wirklichen Leben		Es war toll, dich im wirklichen Leben zu treffen.	It was awesome to meet you in real life!
+ironisch gemeint		Das habe ich ironisch gemeint.	I was being ironic.

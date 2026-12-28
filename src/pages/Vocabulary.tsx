@@ -14,6 +14,7 @@ import { articleColor, formatDate, normalize, withArticle } from '../lib/text'
 import { download, parseCsv, toCsv } from '../lib/csv'
 import { speak } from '../lib/tts'
 import { checkWord, corrected, draftOf, issueText } from '../lib/wordCheck'
+import { useDictionary } from '../lib/dictionary'
 import { SuggestFixForm } from '../components/words/SuggestFixForm'
 import { CATEGORIES, LEVELS, WORD_TYPES, type Level, type Vocab, type WordState, type WordType, type Article } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -100,7 +101,11 @@ export default function Vocabulary() {
   }, [filtered, limit, sort, data])
 
   // words I added that the dictionary thinks are wrong
-  const myIssues = useMemo(() => (data?.words ?? []).filter((w) => w.contributed_by === me.id && checkWord(w).length > 0).length, [data, me.id])
+  // words the learning bank flags are checked again once their letter of the full dictionary has loaded
+  const flaggedMine = useMemo(() => (data?.words ?? []).filter((w) => w.contributed_by === me.id && checkWord(w).length > 0).map((w) => w.german), [data, me.id])
+  const dict = useDictionary(flaggedMine)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const myIssues = useMemo(() => (data?.words ?? []).filter((w) => w.contributed_by === me.id && checkWord(w).length > 0).length, [data, me.id, dict])
 
   const categories = useMemo(() => Array.from(new Set(data?.words.map((w) => w.category) ?? [])).sort(), [data])
 
@@ -306,6 +311,7 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
   const diff = flags.diff ?? state?.is_difficult ?? false
   const mine = word.contributed_by === me.id
   const canEdit = mine || me.is_admin // the admin can correct any word
+  useDictionary([word.german])
   const issues = checkWord(word)
   const fixed = corrected(word, issues)
 

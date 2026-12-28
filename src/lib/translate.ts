@@ -1,7 +1,9 @@
-// Word translation. First the built-in dictionary (the ~10 000-word bank plus the words players
-// added): instant and offline. For sentences or unknown words the user can ask for an online
+// Word translation. First the built-in dictionary: the ~10 000-word learning bank, the words players
+// added and the full Ding dictionary (~180 000 entries, public/dict/, loaded one letter at a time
+// and kept for offline use). For sentences or unknown words the user can ask for an online
 // translation (MyMemory); the text is only sent when they tap that button.
 import type { Article, Vocab } from './types'
+import { exampleFor, searchDictionary } from './dictionary'
 
 export type Dir = 'de-en' | 'en-de'
 
@@ -13,7 +15,7 @@ export interface DictHit {
   example_de: string | null
   example_en: string | null
   level: string
-  source: 'bank' | 'players'
+  source: 'bank' | 'players' | 'dict'
   exact: boolean
 }
 
@@ -34,8 +36,18 @@ async function loadBank() {
   return bank
 }
 
-/** Looks a word up in the built-in bank and the players' words. Exact matches first. */
+async function lookupFull(q: string, dir: Dir): Promise<(DictHit & { score: number })[]> {
+  const matches = await searchDictionary(q, dir)
+  const examples = await Promise.all(matches.slice(0, 12).map(({ row }) => exampleFor(row)))
+  return matches.map(({ row: r, score }, i) => ({
+    german: r.german, article: r.article, english: r.english, plural: r.plural, example_de: examples[i]?.de ?? null, example_en: examples[i]?.en ?? null,
+    level: '', source: 'dict' as const, exact: score < 1, score,
+  }))
+}
+
+/** Looks a word up in the learning bank, the players' words and the full dictionary. Exact matches first. */
 export async function lookup(query: string, dir: Dir, playerWords: Vocab[] = []): Promise<DictHit[]> {
+  const full = lookupFull(query, dir)
   const q = strip(query)
   if (q.length < 2) return []
   const words = await loadBank()
@@ -65,7 +77,15 @@ export async function lookup(query: string, dir: Dir, playerWords: Vocab[] = [])
       }
     }
   }
-  return hits.sort((a, b) => a.score - b.score || a.german.length - b.german.length).slice(0, 8)
+  for (const h of await full) {
+    const key = `${h.article ?? ''}|${h.german.toLowerCase()}`
+    if (!seen.has(key)) {
+      seen.add(key)
+      hits.push(h)
+    }
+  }
+  const rank = { players: 0, bank: 1, dict: 2 }
+  return hits.sort((a, b) => a.score - b.score || rank[a.source] - rank[b.source] || a.german.length - b.german.length).slice(0, 12)
 }
 
 /** Guesses the language of the text: German if it looks German, otherwise English. */

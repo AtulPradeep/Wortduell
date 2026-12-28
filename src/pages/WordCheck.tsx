@@ -11,6 +11,7 @@ import { toast } from '../stores/ui'
 import { haptic } from '../lib/haptics'
 import { articleColor, withArticle } from '../lib/text'
 import { checkWord, corrected, draftOf, issueText, type WordIssue } from '../lib/wordCheck'
+import { useDictionary } from '../lib/dictionary'
 import type { Vocab, WordFix } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Button } from '../components/ui/Button'
@@ -50,12 +51,15 @@ export default function WordCheck() {
   const [busy, setBusy] = useState<string | null>(null)
   const [suggest, setSuggest] = useState<{ word: Vocab; issues: WordIssue[] } | null>(null)
 
+  // the full dictionary for every letter the words start with, so it checks against ~180 000 entries
+  const dict = useDictionary(useMemo(() => (data?.words ?? []).map((w) => w.german), [data]))
   const found = useMemo(
     () => (data?.words ?? []).flatMap((w) => {
       const issues = checkWord(w)
       return issues.length ? [{ word: w, issues }] : []
     }),
-    [data],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data, dict],
   )
   const shown = found.filter((f) => !skip.has(sig(f.word)) && (scope === 'all' || f.word.contributed_by === me.id))
 

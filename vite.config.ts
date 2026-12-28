@@ -31,6 +31,14 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: '/index.html',
         importScripts: ['sw-notifications.js'],
+        // the full dictionary is loaded one letter at a time and then kept for offline use
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/dict/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'wd-dictionary-v1', expiration: { maxEntries: 60 } },
+          },
+        ],
         // never cache Supabase API responses — data must always be live
       },
     }),

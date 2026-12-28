@@ -1,5 +1,5 @@
 import { locale, tr } from '../lib/i18n'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, Flag, Plus, Search, Volume2 } from 'lucide-react'
@@ -10,6 +10,8 @@ import { useAsync } from '../hooks/useAsync'
 import { toast } from '../stores/ui'
 import { haptic } from '../lib/haptics'
 import { COMMON_CATEGORIES, COMMON_WORDS } from '../content/common'
+import { guessDir } from '../lib/translate'
+import { exampleFor, plainWord, searchDictionary, type DictRow, type Example } from '../lib/dictionary'
 import { articleColor, normalize } from '../lib/text'
 import { speak } from '../lib/tts'
 import { flaggedIds, toggleFlag } from '../lib/localProgress'
@@ -135,7 +137,7 @@ export default function CommonWords() {
 
   return (
     <div>
-      <PageHeader back="/learn" title={tr('Dictionary')} subtitle={tr('{0} common words · learning only', COMMON_WORDS.length.toLocaleString(locale))} />
+      <PageHeader back="/learn" title={tr('Dictionary')} subtitle={tr('{0} learning words + full dictionary (~180 000)', COMMON_WORDS.length.toLocaleString(locale))} />
 
       <label className="relative block">
         <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-faint" />
@@ -230,6 +232,8 @@ export default function CommonWords() {
         <Button block variant="secondary" className="mt-3" onClick={() => setLimit((l) => l + PAGE)}>{tr('Show more ({0} left)', (results.length - limit).toLocaleString(locale))}</Button>
       )}
 
+      {q.trim().length >= 2 && <FullDictionary q={q} exclude={results} />}
+
       <p className="mt-6 px-1 text-xs font-semibold text-ink-faint">{tr('Part of this list comes from')}{' '}<a className="underline" href="https://en.wiktionary.org" target="_blank" rel="noreferrer">{tr('Wiktionary')}</a>{' '}{tr('(via kaikki.org, CC BY-SA 4.0),')}{' '}<a className="underline" href="https://tatoeba.org" target="_blank" rel="noreferrer">{tr('Tatoeba')}</a>{' '}{tr('(CC BY 2.0 FR) and')}{' '}<a className="underline" href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noreferrer">{tr('FrequencyWords')}</a>{' '}{tr('(CC BY-SA 4.0), selected and shortened. Levels are estimates.')}</p>
 
       <AnimatePresence>
@@ -305,5 +309,77 @@ export default function CommonWords() {
         )}
       </Sheet>
     </div>
+  )
+}
+
+/** Matches from the full dictionary (~180 000 entries) below the learning words. */
+function FullDictionary({ q, exclude }: { q: string; exclude: Vocab[] }) {
+  const navigate = useNavigate()
+  const [rows, setRows] = useState<{ q: string; rows: (DictRow & { ex: Example | null })[] } | null>(null)
+  useEffect(() => {
+    let live = true
+    const t = setTimeout(() => {
+      const dirs = guessDir(q) === 'de-en' ? (['de-en', 'en-de'] as const) : (['en-de', 'de-en'] as const)
+      void Promise.all(dirs.map((d) => searchDictionary(q, d, 25))).then(([a, b]) => {
+        if (!live) return
+        const seen = new Set<string>()
+        const out: DictRow[] = []
+        for (const m of [...a, ...b].sort((x, y) => x.score - y.score)) {
+          const k = `${m.row.article ?? ''}|${m.row.german}`
+          if (!seen.has(k)) {
+            seen.add(k)
+            out.push(m.row)
+          }
+        }
+        const top = out.slice(0, 30)
+        return Promise.all(top.map((r) => exampleFor(r))).then((exs) => live && setRows({ q, rows: top.map((r, i) => ({ ...r, ex: exs[i] })) }))
+      })
+    }, 250)
+    return () => {
+      live = false
+      clearTimeout(t)
+    }
+  }, [q])
+  const known = new Set(exclude.map((w) => `${w.article ?? ''}|${w.german.toLowerCase()}`))
+  const list = (rows?.q === q ? rows.rows : []).filter((r) => !known.has(`${r.article ?? ''}|${plainWord(r.german).toLowerCase()}`)).slice(0, 30)
+  if (!list.length) return null
+  return (
+    <>
+      <p className="mb-2 mt-6 px-1 text-xs font-bold text-ink-faint">{tr('More in the full dictionary')}</p>
+      <ul className="overflow-hidden rounded-[var(--radius-card)] bg-elev shadow-card ring-1 ring-line/60">
+        {list.map((r) => (
+          <li key={`${r.article}|${r.german}`} className="flex items-center border-b border-line last:border-0">
+            <button onClick={() => navigate(`/translate?q=${encodeURIComponent(plainWord(r.german))}`)} className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-4 pr-2 text-left active:bg-sunken">
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-extrabold">
+                  {r.article && <span className={clsx('mr-1.5', articleColor[r.article])}>{r.article}</span>}
+                  {r.german}
+                </div>
+                <div className="truncate text-sm font-semibold text-ink-soft">{r.english}</div>
+                {r.ex && <div className="truncate text-xs font-semibold italic text-ink-faint">{r.ex.de}</div>}
+              </div>
+            </button>
+            <button
+              onClick={() => speak(`${r.article ?? ''} ${plainWord(r.german)}`.trim())}
+              aria-label={tr('Listen')}
+              className="grid size-12 shrink-0 place-items-center text-brand"
+            >
+              <Volume2 className="size-5" />
+            </button>
+            <button
+              onClick={() => navigate('/vocabulary/add', { state: { prefill: { german: plainWord(r.german), english: r.english.split('; ').slice(0, 3).join('; ').slice(0, 160), article: r.article, word_type: r.article ? 'noun' : /^to /.test(r.english) ? 'verb' : undefined, plural: r.plural ?? '', example_de: r.ex?.de ?? '', example_en: r.ex?.en ?? '' } } })}
+              aria-label={tr('Add “{0}” to your words', plainWord(r.german))}
+              className="grid size-12 shrink-0 place-items-center"
+            >
+              <span className="grid size-8 place-items-center rounded-full border-2 border-line text-ink-soft"><Plus className="size-4" strokeWidth={3} /></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 px-1 text-[11px] font-semibold text-ink-faint">
+        {tr('Dictionary:')} <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noreferrer" className="underline">Ding, TU Chemnitz</a> (GPL) · {tr('Examples:')}{' '}
+        <a href="https://tatoeba.org" target="_blank" rel="noreferrer" className="underline">Tatoeba</a> (CC BY 2.0 FR)
+      </p>
+    </>
   )
 }

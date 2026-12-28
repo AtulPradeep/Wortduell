@@ -1,11 +1,12 @@
 import { tr } from '../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeftRight, Copy, Globe, NotebookPen, Plus, Volume2, X } from 'lucide-react'
+import { ArrowLeftRight, Copy, Globe, NotebookPen, Plus, Sparkles, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
 import { guessDir, lookup, translateOnline, type DictHit, type Dir } from '../lib/translate'
+import { plainWord } from '../lib/dictionary'
 import { speak } from '../lib/tts'
 import { toast } from '../stores/ui'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -35,6 +36,25 @@ function saveHistory(items: HistoryItem[]) {
 
 let playerWords: Vocab[] | null = null
 
+// examples the AI wrote for rare words, remembered on this device
+const AI_EX_KEY = 'wd-ai-examples'
+type Ex = { de: string; en: string }
+function loadAiExamples(): Record<string, Ex> {
+  try {
+    return JSON.parse(localStorage.getItem(AI_EX_KEY) ?? '{}') as Record<string, Ex>
+  } catch {
+    return {}
+  }
+}
+function saveAiExample(key: string, ex: Ex) {
+  try {
+    const all = Object.entries({ ...loadAiExamples(), [key]: ex }).slice(-300)
+    localStorage.setItem(AI_EX_KEY, JSON.stringify(Object.fromEntries(all)))
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 export default function Translate() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -46,6 +66,8 @@ export default function Translate() {
   const [online, setOnline] = useState<string | null>(null)
   const [onlineLoading, setOnlineLoading] = useState(false)
   const [history, setHistory] = useState<HistoryItem[]>(loadHistory)
+  const [aiExamples, setAiExamples] = useState<Record<string, Ex>>(loadAiExamples)
+  const [aiBusy, setAiBusy] = useState<string | null>(null)
   const seq = useRef(0)
 
   // the players' words (loaded once per session) take part in the dictionary search
@@ -99,7 +121,25 @@ export default function Translate() {
     }
   }
 
-  const german = (h: DictHit) => `${h.article ? `${h.article} ` : ''}${h.german}`
+  const german = (h: DictHit) => `${h.article ? `${h.article} ` : ''}${plainWord(h.german)}`
+  const exKey = (h: DictHit) => `${h.article ?? ''}|${h.german}`
+  const exampleOf = (h: DictHit): Ex | null => (h.example_de ? { de: h.example_de, en: h.example_en ?? '' } : aiExamples[exKey(h)] ?? null)
+
+  const writeExample = async (h: DictHit) => {
+    const key = exKey(h)
+    setAiBusy(key)
+    try {
+      const s = await api.suggestWord(german(h))
+      if (!s.example_de) throw new Error(tr('No example came back. Try again.'))
+      const ex = { de: s.example_de, en: s.example_en }
+      saveAiExample(key, ex)
+      setAiExamples((all) => ({ ...all, [key]: ex }))
+    } catch (e) {
+      toast({ title: errorMessage(e), tone: 'error' })
+    } finally {
+      setAiBusy(null)
+    }
+  }
   const [from, to] = activeDir === 'de-en' ? ['🇩🇪 Deutsch', '🇬🇧 English'] : ['🇬🇧 English', '🇩🇪 Deutsch']
   const onlineGerman = activeDir === 'en-de' ? online : text.trim()
   const onlineEnglish = activeDir === 'en-de' ? text.trim() : online
@@ -147,6 +187,10 @@ export default function Translate() {
           {tr('Translate online')}
         </Button>
         <p className="mt-2 text-center text-[11px] font-semibold text-ink-faint">{tr('The dictionary works offline. Online translation sends the text to MyMemory.')}</p>
+        <p className="mt-1 text-center text-[11px] font-semibold text-ink-faint">
+          {tr('Dictionary:')} <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noreferrer" className="underline">Ding, TU Chemnitz</a> (GPL) · {tr('Examples:')}{' '}
+          <a href="https://tatoeba.org" target="_blank" rel="noreferrer" className="underline">Tatoeba</a> (CC BY 2.0 FR)
+        </p>
       </Card>
 
       {online && (
@@ -189,21 +233,30 @@ export default function Translate() {
                         {h.plural && <span className="ml-1.5 text-sm font-bold text-ink-faint">· {tr('pl.')} {h.plural}</span>}
                       </div>
                       <div className="font-bold text-ink-soft">{h.english}</div>
-                      {h.example_de && (
-                        <div className="mt-2 rounded-xl bg-sunken px-3 py-2 text-sm">
-                          <div className="font-bold">{h.example_de}</div>
-                          {h.example_en && <div className="font-semibold text-ink-faint">{h.example_en}</div>}
-                        </div>
+                      {exampleOf(h) ? (
+                        <button onClick={() => speak(exampleOf(h)!.de)} className="mt-2 block w-full rounded-xl bg-sunken px-3 py-2 text-left text-sm">
+                          <div className="font-bold" lang="de">{exampleOf(h)!.de}</div>
+                          {exampleOf(h)!.en && <div className="font-semibold text-ink-faint">{exampleOf(h)!.en}</div>}
+                          {!h.example_de && <div className="mt-1 text-[11px] font-bold text-ink-faint">✨ {tr('Written by AI')}</div>}
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => void writeExample(h)}
+                          disabled={aiBusy === exKey(h)}
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-sunken px-3 py-2 text-sm font-extrabold text-brand disabled:opacity-60"
+                        >
+                          <Sparkles className="size-4" /> {aiBusy === exKey(h) ? tr('Writing…') : tr('Write an example sentence')}
+                        </button>
                       )}
                       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                        <span className="rounded-full bg-sunken px-2 py-0.5 text-ink-faint">{h.level}</span>
+                        {h.level && <span className="rounded-full bg-sunken px-2 py-0.5 text-ink-faint">{h.level}</span>}
                         {h.source === 'players' && <span className="rounded-full bg-gold-soft px-2 py-0.5 text-gold">{tr('Added by a player')}</span>}
                         <button onClick={() => void saveNote(german(h), h.english)} className="inline-flex items-center gap-1 text-brand">
                           <NotebookPen className="size-3.5" /> {tr('Save to notes')}
                         </button>
-                        {h.source === 'bank' && (
+                        {h.source !== 'players' && (
                           <button
-                            onClick={() => navigate('/vocabulary/add', { state: { prefill: { german: h.german, english: h.english, article: h.article, word_type: h.article ? 'noun' : undefined, plural: h.plural ?? '', example_de: h.example_de ?? '', example_en: h.example_en ?? '' } } })}
+                            onClick={() => navigate('/vocabulary/add', { state: { prefill: { german: plainWord(h.german), english: h.english.split('; ').slice(0, 3).join('; ').slice(0, 160), article: h.article, word_type: h.article ? 'noun' : /^to /.test(h.english) ? 'verb' : undefined, plural: h.plural ?? '', example_de: exampleOf(h)?.de ?? '', example_en: exampleOf(h)?.en ?? '' } } })}
                             className="inline-flex items-center gap-1 text-brand"
                           >
                             <Plus className="size-3.5" /> {tr('Add to words')}

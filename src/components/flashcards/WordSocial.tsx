@@ -13,6 +13,7 @@ import { Sheet } from '../ui/Sheet'
 import { ReportSheet } from '../safety/ReportSheet'
 import { SuggestFixForm } from '../words/SuggestFixForm'
 import { checkWord, corrected, draftOf, issueText } from '../../lib/wordCheck'
+import { useDictionary } from '../../lib/dictionary'
 
 const REACTIONS = [
   { emoji: '😂', label: tr('Funny') },
@@ -143,6 +144,7 @@ export function WordSocial({ word, isMine }: { word: Vocab; isMine: boolean }) {
 }
 
 function FixForm({ word, onDone }: { word: Vocab; onDone: () => void }) {
+  useDictionary([word.german])
   const issues = checkWord(word)
   return (
     <SuggestFixForm

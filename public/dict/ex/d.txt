@@ -1,0 +1,891 @@
+sich durch etw. auszeichnen		Kopffüßer sind Meerestiere, die sich durch Fangarme und Bilateralsymmetrie auszeichnen.	Cephalopods are marine animals characterised by tentacles and bilateral body symmetry.
+sich durch etw. auszeichnen (Person, Sache)		Kopffüßer sind Meerestiere, die sich durch Fangarme und Bilateralsymmetrie auszeichnen.	Cephalopods are marine animals characterised by tentacles and bilateral body symmetry.
+den Weg für etw. bereiten		Hoffentlich bereitet das den Weg für eine bessere Zukunft.	Hopefully this will set the stage for a better future.
+Diät	die	Er ist auf Diät.	He is on a diet.
+diplomatische Beziehungen		Japan hat diplomatische Beziehungen mit China.	Japan has diplomatic relations with China.
+dumm wie Bohnenstroh		Er ist dumm wie Bohnenstroh.	He's as dumb as a rock.
+D	das	Tom ist Oberst a. D.	Tom is a retired Army colonel.
+Dach	das	Das Dach leckt.	The roof leaks.
+Dachboden	der	Hol es vom Dachboden!	Fetch it from the loft.
+Dachdecker	der	Tom ist Dachdecker.	Tom is a roofer.
+Dachdecker (für Reetdächer)	der	Tom ist Dachdecker.	Tom is a roofer.
+Dachfenster	das	Maria öffnet das Dachfenster.	Mary is opening the roof light.
+Dachfirst	der	Ich werde über jenen Dachfirst wandeln, Diana, oder bei dem Versuche sterben.	I shall walk that ridgepole, Diana, or perish in the attempt.
+Dachgeschoss	das	Mein Dachgeschoss wird ausgebaut.	My attic will be expanded.
+Dachrinne	die	Regenwasser plätschert in der Dachrinne.	Rainwater was gurgling in the gutter.
+Dachs	der	Das ist der Dachs!	That's the badger!
+Dachschaden	der	Tom hat einen Dachschaden.	Tom is a psycho.
+Dachterrasse	die	Von der Dachterrasse aus sieht man die Berge.	From the rooftop terrace you can see the mountains.
+Dachwohnung	die	Diese Dachwohnung ist großzügig.	This penthouse is spacious.
+Dachziegel	der	Die Dachziegel sind rot.	The roof tiles are red.
+Dalai Lama	der	Tom möchte einmal dem Dalai Lama begegnen, bevor er stirbt.	Tom wants to meet the Dalai Lama before he dies.
+Dämmerlicht	das	Ich mag Dämmerlicht.	I love twilight.
+Dämmerung (Morgen- oder Abenddämmerung)	die	Ich mag die Dämmerung.	I love twilight.
+Dämon	der	Er ist ein Dämon.	He's a demon.
+Dämpfe		Dämpfe deine Stimme!	Keep your voice down!
+Dame	die	Tag, die Damen!	Hello, ladies.
+Dame (Adelsprädikat)	die	Die Dame ist über 80.	The lady is over eighty.
+Dame (Schachfigur)	die	Die Dame blieb ruhig.	The lady remained silent.
+Dame (Spielkarte - französisches Blatt)	die	Er begrüßte die Dame.	He greeted the lady.
+Dame (Doppelstein beim Damespiel)	die	Tom spielt gerne Dame.	Tom likes checkers.
+Damenbinde	die	Wo gibt es Damenbinden?	Where are the sanitary napkins?
+Damentoilette	die	Wo ist die Damentoilette?	Where's the women's toilet?
+Damespiel	das	Tom schlug Mary im Damespiel.	Tom beat Mary at checkers.
+Damm	der	Ich bin nicht ganz auf dem Damm.	I am not feeling quite up to par.
+Dampf	der	Wasser wird zu Dampf.	Water changes into steam.
+Dampfer	der	Der Dampfer ist jetzt außer Sichtweite.	The steamer is now out of sight.
+Dampfmaschine	die	Eine Dampfmaschine ist eine Maschine, mithilfe derer Wärme in Arbeit umgewandelt wird.	A steam engine is a machine by means of which heat is transformed into work.
+Dampfschiff	das	Wir brauchen ein Dampfschiff.	We need a steamboat.
+Dampfwalze	die	Die Dampfwalze kann sich nur langsam bewegen.	The steamroller can only move slowly.
+Dan	der	Ich sehe Dan.	I see Dan.
+Dank	der	Gott sei Dank.	Thank God.
+Dankbarkeit	die	Dankbarkeit ist die Erinnerung des Herzens.	Gratitude is the heart's memory.
+Danksagung	die	Es gibt in jedem Lehrbuch eine Danksagung.	There are acknowledgements in every textbook.
+Danksagung (des Autors in einem Buch)	die	Es gibt in jedem Lehrbuch eine Danksagung.	There are acknowledgements in every textbook.
+Danksagung (auf ein Kondolenzschreiben)	die	Es gibt in jedem Lehrbuch eine Danksagung.	There are acknowledgements in every textbook.
+Dankesbrief	der	Du solltest Tom einen Dankesbrief schreiben.	You should write Tom a thank-you letter.
+Dankeschön	das	Ein Dankeschön an alle Helfer!	Thanks to everybody who helped.
+Dankeswort	das	Bob sprach Dankesworte im Namen seiner Klassenkameraden.	Bob expressed words of thanks on behalf of his classmates.
+Darlehensantrag	der	Toms Darlehensantrag wurde abgelehnt.	Tom's loan request was turned down.
+Darlehensbedingungen		Die Darlehensbedingungen kamen einer Bestrafung gleich.	The terms of the loan were punitive.
+Darm	der	Der Darm ist sehr lang.	The intestine is very long.
+Darmkrebs	der	Bogdan Tanjevic möchte wegen Darmkrebs sein Amt aufgeben.	Bogdan Tanjević will resign because of colon cancer.
+Darstellung	die	Diese Darstellung ist zu abstrakt.	This description is too abstract.
+(genaue) Darstellung	die	Die Darstellung ist nicht sehr übersichtlich.	The description isn't very clear.
+Dasein	das	Wir müssen unser Dasein so weit, als es irgend geht, annehmen.	We must accept our existence as far as possible.
+Daseinsberechtigung	die	Es gibt keine Daseinsberechtigung.	There is no right to exist.
+Dateipfad	der	Im Dateipfad fehlt ein Buchstabe.	The file path is missing a letter.
+Daten		Diese Daten sind falsch.	This data is incorrect.
+Datenbank	die	Ich habe keine Verbindung zur Datenbank.	I can't access the database.
+Datenmenge	die	Algorithmen durchsieben große Datenmengen, um unerwartete Muster zu entdecken.	Algorithms sift through large data sets to detect unexpected patterns.
+Datenquelle	die	Was ist Ihre Datenquelle?	What's your data source?
+Datensatz	der	Dieser Datensatz ist von guter Qualität.	This dataset is of good quality.
+Datenschutzbestimmungen		Die Datenschutzbestimmungen in diesem Netzangebot sind schwer verständlich.	This online store's privacy policy is hard to understand.
+Datenschutzerklärung	die	Ich habe die Datenschutzerklärung gelesen, verstanden und akzeptiere sie.	I read, understood and accepted the privacy statement.
+(technische) Datenübertragung	die	Diese neue Technologie ermöglicht eine schnellere Datenübertragung.	This new technology allows for faster data transfer.
+Datenübertragung	die	Diese neue Technologie ermöglicht eine schnellere Datenübertragung.	This new technology allows for faster data transfer.
+Dativ	der	Der Dativ ist des Genitivs Tod.	Dative is the death of genitive.
+Dattel	die	Datteln sind gesund.	Dates are a healthy food.
+Dattelpflaume	die	Wie oft isst du Dattelpflaumen?	How often do you eat persimmons?
+Datum	das	Schreibt das Datum.	Write the date.
+Datumsgrenze	die	Er hat gesagt, dass wir gerade die internationale Datumsgrenze überquert haben.	He said we just crossed the International Date Line.
+Dauer	die	Kein Schmerz ist von Dauer.	No pain is permanent.
+Dauerausstellung	die	In einer Dauerausstellung zeigt das Museum die Entwicklung der Filmtechnik.	In a permanent exhibition, the museum shows the development of film technology.
+Dauerlauf	der	Tom macht jeden Abend einen Dauerlauf.	Tom jogs every evening.
+Dauerschleife	die	Sie spielte das Lied in einer Dauerschleife ab.	She played the song on repeat.
+Dauerwelle (Frisur)	die	Dauerwelle kostet extra.	A permanent costs extra.
+Dauerwelle	die	Die Dauerwelle bitte nicht zu eng machen!	Don't make the perm too tight, please.
+Daumen	der	Drücke die Daumen.	Cross your fingers.
+Daumennagel	der	Ich habe mir den Daumennagel abgerissen.	I had my thumbnail torn off.
+Davidstern	der	Er sprühte einen Davidstern an die Tunnelwand.	He spray-painted a Star of David onto the wall of the tunnel.
+Debatte	die	Die Debatte wurde vertagt.	The debate has been postponed.
+Debüt	das	Die Schauspielerin gab ihr Debüt, als sie acht war.	The actress made her debut when she was eight.
+Deck (eines Schiffs)	das	Kapitän an Deck!	Captain on deck.
+(dünne) Decke	die	Decke den Tisch!	Lay the table!
+Decke	die	Falte die Decke!	Fold the blanket.
+Deckel	der	Der Deckel ist zu.	The lid is closed.
+Deckel (Blasinstrument)	der	Mach ihr einen Deckel.	Open up a tab for her.
+Decken	das	Hol ein paar Decken.	Get some blankets.
+Deckenhöhe	die	Die Deckenhöhe beträgt 4,3 Meter, und die Wohnung ist voll möbliert.	The ceiling height is 14 feet, and the apartment comes fully furnished.
+Deckmantel	der	Sie hat mir die Geschichte unter dem Deckmantel der Verschwiegenheit erzählt.	She told me the story in confidence.
+Deckung (Schutz)	die	Geh in Deckung!	Take cover!
+Deckung (Boxen, Kampfsport)	die	Geht in Deckung!	Take cover!
+Deckung	die	Tom ging in Deckung.	Tom took cover.
+Deckung (von etw.)	die	Gehen Sie in Deckung!	Take cover!
+Deckung (Schach)	die	Wir müssen in Deckung gehen.	We need to take cover.
+Defekt	der	Warum hast du nicht nach der Ursache des Defekts gefragt?	Why have you not inquired about the cause of the defect?
+Defekt (Dimension des Matrixkerns)	der	Warum hast du nicht nach der Ursache des Defekts gefragt?	Why have you not inquired about the cause of the defect?
+Defibrillator	der	Das ist ein Defibrillator.	This is a defibrillator.
+Definition	die	Die Definition im Wörterbuch lautet anders.	The definition according to the dictionary is different.
+Definition (Logik)	die	Ich werde Ihnen die Definition morgen erklären.	I'll explain the definition to you tomorrow.
+Defizit	das	Das Defizit sinkt allmählich.	The deficit has been diminishing little by little.
+Deflation	die	Warum ist Deflation gefährlich für die Wirtschaft?	Why is deflation dangerous for the economy?
+Dekade	die	Hundert Dekaden ergeben ein Millennium.	A hundred decades make a millennium.
+Dekadenz	die	Ein grober Fehler wäre es, Kadenz und Dekadenz miteinander zu verwechseln.	Mistaking cadenza with decadence would be a great mistake.
+Dekan	der	Ohne Zögern wählt der Dekan unendliche Weisheit.	Without hesitating, the dean selects infinite wisdom.
+Deklination	die	Das ist die falsche Deklination.	That's the wrong declension.
+Dekodierung	die	Jede Konversation beinhaltet die Kodierung und Dekodierung von Information.	All conversation involves the encoding and decoding of information.
+Dekorateur	der	Die prächtigen Auslagen in den Schaufenstern lassen den fachkundigen Dekorateur erkennen.	The beautiful displays in the shop windows reveal the work of an expert window dresser.
+Dekoration	die	Wer macht dir die Dekoration?	Who does your decorating?
+Dekret (eines Staatsoberhaupts)	das	Putin hat ein Dekret zur Ernennung einer neuen Regierung unterzeichnet.	Putin signed a decree about the appointment of a new government.
+Delegierte		Sechzig Delegierte wurden gewählt.	Sixty delegates were elected.
+Delfin	der	Delfine sind Säugetiere.	Dolphins are mammals.
+Delfin (Sternbild)	der	Der Delfin ist ein Säugetier.	A dolphin is a mammal.
+Delfinarium	das	Ein Delfinarium ist ein Aquarium für Delfine.	A dolphinarium is an aquarium for dolphins.
+Delle	die	Warum haben Golfbälle Dellen?	Why do golf balls have dimples?
+Delta (griechischer Buchstabe)	das	2008 fusionierten Delta und Northwest Airlines zur weltgrößten Fluggesellschaft.	In 2008, Delta and Northwest airlines united to form the world's largest airline.
+Delta	das	2008 fusionierten Delta und Northwest Airlines zur weltgrößten Fluggesellschaft.	In 2008, Delta and Northwest airlines united to form the world's largest airline.
+Demokrat	der	Ich bin Demokrat.	I'm a democrat.
+Demokratie	die	Demokratie ist lustig.	Democracy is fun.
+Demokratische Partei (der USA)	die	Sie unterstützt die Demokratische Partei.	She supports the Democratic Party.
+Demonstrant	der	Mehrere Demonstranten kamen ums Leben.	Several of the demonstrators were killed.
+Demonstration	die	Diese Demonstration ist krass.	This demonstration is amazing.
+Demütigung	die	Es ist ihr gegenüber eine Demütigung.	It is an insult to her.
+Demut	die	Demut erreicht oft mehr als Hochmut.	Humility often achieves more than pride.
+Denise	die	Maria sieht ein bißchen so aus wie die junge Denise Richards.	Mary looks a bit like Denise Richards when she was young.
+Denken	das	Denken tut weh.	Thinking hurts.
+Denker	der	Er ist ein unabhängiger Denker.	He's an independent thinker.
+Denkfabrik	die	Was ist eine Denkfabrik?	What is a think tank?
+Denkmal	das	Es ist vor dem Denkmal.	It is in front of the monument.
+Denkmalschutz	der	Dieses Gebäude steht unter Denkmalschutz.	This building is listed.
+Denkvermögen	das	Sein logisches Denkvermögen ist unter aller Sau.	His understanding of logic is abysmal.
+Denkweise	die	Seiner Denkweise fehlt der Humor.	Humor is absent in his way of thinking.
+Denkzettel	der	Er wollte ihm einen Denkzettel verpassen.	He wanted to teach him a lesson.
+Denunziant	der	Tom ist ein Denunziant.	Tom is a snitch.
+Deo	das	Du solltest Deo benutzen.	You should use deodorant.
+Deponie	die	Tonnen von Abfall enden jeden Monat in der Deponie.	Every month, tonnes of rubbish end up in landfill.
+Depression	die	Sie hatte Depressionen.	She was depressed.
+Deserteur	der	Sie beherbergte den Deserteur.	She harbored the deserter.
+Designer	der	Wir sind Designer.	We're designers.
+Desinfektionsmittel	das	Sonnenlicht soll das beste Desinfektionsmittel sein.	Sunlight is said to be the best of disinfectants.
+Desinformation	die	Das ist Desinformation.	This is misinformation.
+Desinteresse	das	Tom täuscht sein Desinteresse nur vor.	Tom is only pretending he's not interested.
+Dessert	das	Ich esse selten Dessert.	I seldom eat dessert.
+Detektiv	der	Er ist Detektiv.	He is a detective.
+Detektivgeschichte	die	Ich habe diese Detektivgeschichte jetzt zur Hälfte gelesen.	I am halfway through this detective story.
+Determinante	die	Wohin man auch guckt, baut das Dachprodukt Determinanten ein.	The wedge product is building in determinants everywhere you look.
+Deutschamerikaner	der	In der amerikanischen Mannschaft sind fünf Deutschamerikaner.	There are five German-Americans on the American team.
+Deutsche		Ich bin Deutsche.	I am German.
+Deutscher Schäferhund	der	Rex ist ein Deutscher Schäferhund.	Rex is a German Shepherd.
+Deutschlehrer	der	Mein Deutschlehrer ist sehr geduldig.	My German teacher is very patient.
+Deutschunterricht	der	Ich nehme Deutschunterricht.	I take German classes.
+Dezember	der	Der Dezember ist da.	It has turned to December.
+Dezimalstelle	die	Tom behauptet, er kenne die ersten tausend Dezimalstellen von Pi.	Tom claims he knows the value of pi to a thousand places.
+Dezimaltrennzeichen	das	Im Englischen verwendet man statt eines Kommas einen Punkt als Dezimaltrennzeichen.	In English, we use a decimal point instead of a comma.
+Dia	das	Bitte das nächste Dia.	Next slide, please.
+Diabetes	der	Tom hat Diabetes.	Tom has diabetes.
+Diabetiker	der	Ich bin Diabetiker.	I have diabetes.
+Diagnose	die	Was ist Ihre Diagnose?	What's your diagnosis?
+Diagonale	die	Der Kampf findet nur auf den dunklen Diagonalen statt.	The fight takes place only on the dark diagonals.
+Diagramm	das	Tom liebt Tabellen und Diagramme.	Tom loves charts and graphs.
+Dialog	der	Vervollständige bitte die Dialoge!	Please complete the dialogues.
+Dialyse	die	Er benötigt eine Dialyse.	He needs a dialysis.
+Diamant	der	Ich verkaufe Diamanten.	I sell diamonds.
+Diamantenhalskette	die	Tom versprach Maria, ihr eine Diamantenhalskette zu kaufen.	Tom promised Mary he'd buy her a diamond necklace.
+Dichte	die	Dichte das Leck ab!	Plug up that leak!
+Dichter	der	Er ist Dichter.	He is a poet.
+Dichtkunst	die	Ich scheiße auf Dichtkunst.	I don't give a damn about poetry.
+Dichtung	die	Mary hat mehrere Preise für ihre Dichtung bekommen.	Mary has received several prizes for her poetry.
+Dichtungsring	der	Wir haben einen neuen Dichtungsring gekauft.	We bought a new washer.
+Dickdarm	der	Der Magen sowie der Dünn- und Dickdarm bilden das Verdauungssystem.	The stomach and the large and small intestines form the digestive system.
+Dicke	die	Dicke sind kuschelig.	Fat people are cuddly.
+Dicke	der	Dicke sind schwerer zu entführen.	Fat people are harder to kidnap.
+Dickicht	das	Wir werden uns einen Weg durch dieses Dickicht bahnen müssen.	We'll need to push our way through this thicket.
+Dickkopf	der	Sei kein Dickkopf!	Don't be stubborn.
+Dieb	der	Wir sind Diebe.	We're thieves.
+Dieb (in Zusammensetzungen)	der	Er ist ein Dieb.	He is a thief.
+Diebstahl (Straftatbestand)	der	Eigentum ist Diebstahl.	Property is theft.
+Diele	die	Ein Telefon ist in der Diele.	There's a telephone in the hall.
+Diener	der	Tom ist Diener.	Tom is a butler.
+Dienerschaft	die	Er hat keinerlei Dienerschaft.	He has no servants at all.
+Dienst (Tätigkeitsbereich in der öffentlichen Verwaltung)	der	Tom hat Dienst.	Tom is on duty.
+Dienst (einzelne Hilfeleistung)	der	Er ist im Dienst.	He is on duty.
+Dienst	der	Ich bin im Dienst.	I'm on duty.
+Dienstag	der	Es ist Dienstag.	It's Tuesday.
+Dienstalter	das	Tom hat ein hohes Dienstalter.	Tom has seniority.
+Dienstgrad	der	Er erreichte den Dienstgrad eines Generals.	He reached the rank of general.
+Dienstleister	der	Die Firma hat dazu einen externen Dienstleister unter Vertrag genommen.	To that end, the company signed with an external contractor.
+Dienstleistung	die	Wir behalten uns das Recht vor, Dienstleistungen zu verweigern.	We reserve the right to refuse service to anyone.
+Dienstmädchen	das	Er hat ein Dienstmädchen.	He has a maid.
+Dienstmarke	die	Der Polizist zeigte Tom seine Dienstmarke.	The policeman showed Tom his badge.
+Dienstreise	die	Er war auf Dienstreise.	He traveled on business.
+Dieselmotor	der	Der Dieselmotor wurde von Rudolf Diesel erfunden.	The diesel engine was invented by Rudolf Diesel.
+Diesseits	das	Diesseits des Berges regnet es nicht viel.	On this side of the mountain, it doesn't rain much.
+Dietrich	der	Tom hat einen Dietrich.	Tom has a skeleton key.
+Differentialgleichung	die	Er verstand nicht, was Differentialgleichungen sind.	He didn't understand the concept of differential equations.
+Differenz	die	Wir werden die Differenz bezahlen.	We'll pay the difference.
+Diktator	der	Ich bin kein Diktator.	I'm not a dictator.
+Diktatur	die	Das ist eine Diktatur.	It's a dictatorship.
+Dildo	der	Mary hat einen Dildo in Toms Arsch geschoben.	Mary stuck a dildo up Tom's ass.
+Dilemma	das	Das ist unser Dilemma.	That's our dilemma.
+Dilettant	der	Tom ist ein Dilettant.	Tom is an amateur.
+Dimension	die	Tom reiste in eine andere Dimension.	Tom traveled to another dimension.
+Dimensionen		Katzen sind die Brücken zwischen den Dimensionen.	Cats are the bridges between dimensions.
+Dinar (Währung)	der	Ziri hat mehr als vierzig tausend Dinar gespart.	Ziri saved over forty thousand dinars.
+Ding	das	Tom sieht Dinge.	Tom sees things.
+Ding (Produkt)	das	Gib mir das Ding.	Give me that thing.
+Dings	das	Kannst du mir mal das Dings geben?	Can you pass me that thingamajig?
+Dingsbums	das	Herr Dingsbums hat dich angerufen.	Mr What's-his-name rang you.
+Dinosaurier	der	Ich liebe Dinosaurier.	I love dinosaurs.
+Diphthong	der	Die beiden Vokale bilden einen schwer aussprechbaren Diphthong.	The two vowels form a diphthong that is difficult to pronounce.
+Diplom (erster akademischer Grad)	das	Glückwunsch zum Diplom!	Congratulations on getting your degree!
+Diplomarbeit	die	Hast du Toms Diplomarbeit gelesen?	Have you read Tom's thesis?
+Diplomat (Beamter im auswärtigen Dienst)	der	Tom ist Diplomat.	Tom is a diplomat.
+Diplomatie	die	Geschickte Diplomatie trägt dazu bei, Kriege abzuwenden.	Skillful diplomacy helps to avert war.
+Direktflug	der	Ist es ein Direktflug?	Is it a direct flight?
+Direktheit	die	Ich schätze Ihre Direktheit.	I appreciate your directness.
+Direktive	die	Das wäre ein Verstoß gegen die Oberste Direktive.	That would break the Prime Directive.
+Direktor	der	Er ist Direktor.	He's a director.
+Direktor (einer Firma, nicht offiziell ernannt)	der	Ich mußte heute zum Direktor.	I was sent to the principal's office today.
+Direktorin	die	Dies ist das Büro der Direktorin.	This is the principal's office.
+Dirigent	der	Er ist Dirigent.	He's a director.
+Dirk	die	Der betrunkene Dirk denkt, dass deine dicken Tauben tanzen.	Drunk Dirk thinks your fat pigeons are dancing.
+Dirndl	das	Zum Oktoberfest trugen viele Frauen ein Dirndl und Männer eine Lederhose.	At Oktoberfest, many women wore a dirndl and men lederhosen.
+Diskette	die	Diese Diskette nicht kopieren!	Don't duplicate this floppy.
+Diskettenlaufwerk	das	Dieser Rechner verfügt über ein Diskettenlaufwerk.	This computer has a floppy disk drive.
+Diskontsatz	der	Die Bundesbank senkte ihren Diskontsatz auf ein 18-Jahres-Tief.	The Federal Reserve cut its benchmark discount rate to an 18-year low.
+Diskothek	die	Mary versuchte, in die Diskothek zu schleichen.	Mary tried to sneak into the nightclub.
+Diskretion	die	Ich weiß deine Diskretion zu schätzen.	I appreciate your discretion.
+Diskurs	der	Haben Sie Angst vor einem offenen Diskurs mit den Studenten?	Are you afraid of an open discourse with the students?
+Diskussion	die	Ende der Diskussion.	End of story.
+Disponent	der	Tom hat als Disponent gearbeitet.	Tom has been working as a dispatcher.
+Disponent (am Theater)	der	Tom hat als Disponent gearbeitet.	Tom has been working as a dispatcher.
+Distanz	die	Tom hielt Distanz.	Tom kept his distance.
+Disteln (Carduus) (botanische Gattung)		Reißen Sie aus der Erde dieses Beetes alle Disteln heraus!	Pull all the thistles out of this bed.
+Distelfalter (Vanessa Cardui)	der	Der Distelfalter ist ein Wanderfalter.	The painted lady is a migratory butterfly.
+Distelfink	der	Ich lausche gerne dem Gesang der Distelfinken.	I like listening to the goldfinches singing.
+Distribution	die	Diese beiden Konsonanten befinden sich wahrscheinlich in komplementärer Distribution.	It is likely that these two consonants are in complementary distribution.
+Disziplin	die	Ihm fehlt Disziplin.	He lacks discipline.
+Diva	die	Sie war vom Scheitel bis zur Sohle eine echte Diva.	She was a real diva from head to toe.
+Divergenz	die	Die Koalition versucht ihre Divergenzen zu verstecken.	The coalition is trying to paper over the cracks.
+Division	die	Zwei Divisionen haben sich ergeben.	Two divisions have surrendered.
+Docht	der	Eine Kerze ohne Docht ist mitnichten eine Kerze.	A candle without a wick is no candle at all.
+Dock (zum Trockensetzen von Schiffen bei Reparaturarbeiten)	das	Das Schiff ist im Dock, um überholt zu werden.	The ship is now in dock for a refit.
+Dodo	der	Der Dodo ist ein ausgestorbenes Tier.	The dodo is an extinct animal.
+Dogenpalast	der	Tom und Maria besuchten den Dogenpalast in Venedig.	Tom and Mary visited the Doge’s Palace in Venice.
+Dogma	das	Die Trinität ist ein zentrales Dogma des Christentums.	The Trinity is a central dogma of Christianity.
+Dohle	die	Das ist keine Krähe, sondern eine Dohle.	It's not a crow, but a jackdaw.
+Doktor	der	Guten Tag, Doktor!	Good morning, doctor!
+Doktorand	der	Tom ist Doktorand.	Tom is a graduate student.
+Doktorarbeit	die	Hast du Toms Doktorarbeit gelesen?	Have you read Tom's thesis?
+Doktortitel	der	Sie erhielt den Doktortitel.	She received a doctorate.
+Doktrin	die	Lehren heißt lernen.	Teaching is learning.
+Dokumentarfilm	der	Ich schaue selten Dokumentarfilme.	I rarely watch documentaries.
+Dokumentation	die	Mir gefiel die Dokumentation.	I liked the documentary.
+Dokumentation (Sammlung, Zusammenstellung)	die	Die Dokumentation gefiel mir.	I liked the documentary.
+Dokumentation (Zeugnis )	die	Sie schaute jene Dokumentation.	She watched that documentary.
+Dolch	der	Der Dolch drang in sein Herz ein.	The dagger penetrated his heart.
+Dole	die	Wir haben eine neue Dole verlegt, um die Entwässerung zu verbessern.	We installed a new culvert to improve drainage.
+Dollar (Währung)	der	7 Dollar, bitte.	Seven dollars, please.
+Dollar	der	Er hatte 50 Dollar.	He had fifty dollars.
+Dolmetschen	das	Dolmetschen ist viel schwieriger als Übersetzen.	Interpreting is much more difficult than translating.
+Dolmetscher	der	Tom ist Dolmetscher.	Tom is an interpreter.
+Dominanz (eines Berges)	die	Die Dominanz des Englischen tötet die europäische Debatte.	The dominance of English kills the European debate.
+Domino	das	Hast du jemals Domino gespielt?	Have you ever played dominoes?
+Dominoeffekt	der	Das wird einen Dominoeffekt auslösen!	This will trigger a domino effect.
+Dompteur	der	Tom ist kein Dompteur.	Tom isn't an animal trainer.
+Donner	der	Der Donner grollte.	The thunder roared.
+Donnergrollen	das	Heute Morgen wurde ich von Donnergrollen geweckt.	I was woken up by the sound of thunder this morning.
+Donnerkeil (Mythologie)	der	Wie schleudert Jupiter einen Donnerkeil?	How does Iuppiter hurl a thunderbolt?
+Donnerschlag	der	Ein scharfer Donnerschlag spaltete den Himmel.	A sharp crack of thunder split the sky.
+Donnerstag	der	Heute ist Donnerstag.	Today is Thursday.
+Doping	das	Doping ist gesundheitsgefährdend und in sportlichen Wettkämpfen verboten.	Doping is dangerous to health and is prohibited in sports competitions.
+Dopamin	das	Alle Suchtmittel steigern die Freisetzung von Dopamin im Gehirn.	All drugs of addiction increase the release of dopamine in the brain.
+Dopingmittel	das	Erythropoetin kann als Dopingmittel verwendet werden.	EPO can be used as a blood doping agent.
+Doppelbett	das	Übergroße Doppelbetten sind schon Kaventsmänner.	King size beds are really big.
+Doppelgänger	der	Er ist mein Doppelgänger.	He's my doppelganger.
+Doppelkinn	das	Sie hat ein Doppelkinn.	She has a double chin.
+Doppelleben	das	Sami lebte ein Doppelleben.	Sami was living a double life.
+Doppelname	der	Sie hat einen Doppelnamen.	She has a double-barrelled name.
+Doppelpunkt	der	Ein Doppelpunkt ist ein Interpunktionszeichen.	A colon is a punctuation mark.
+Doppelzimmer	das	Er sucht ein Doppelzimmer.	He's looking for a double room.
+Dorf	das	Es ist ein Dorf.	It's a village.
+Dorfbewohner	der	Ich bin ein Dorfbewohner.	I'm a villager.
+Dörfchen	das	In diesem Dörfchen leben fünfzig Familien.	Fifty families live in this tiny village.
+Dörfler	der	Die Soldaten haben viele Dörfler umgebracht.	The soldiers killed many villagers.
+Dorftrottel	der	Tom ist der Dorftrottel.	Tom is the village idiot.
+Dorn	der	Rosen haben Dornen.	Roses have thorns.
+Dose	die	Tom öffnete die Dose.	Tom opened the can.
+Dosenöffner	der	Ich habe keinen Dosenöffner.	I don't have a can opener.
+Dosis	die	Ihr Arzt wird es Ihnen mitteilen, falls sich Ihre Dosis ändert.	Your doctor will let you know if your dose changes.
+(zu verabreichende) Dosis	die	Ich wusste, dass ich dir eine stärkere Dosis hätte geben sollen.	I knew I should've given you a stronger dose.
+Dotter	das	Er trennte den Dotter vom Eiweiß.	He separated the yolk from the white.
+Down-Syndrom	das	Alle ihre Kinder wurden mit dem Down-Syndrom geboren.	All of her children were born with Down syndrome.
+Dozent	der	Sind Sie Dozent oder Student?	Are you a lecturer or a student?
+Drache	der	Es ist ein Drache!	It's a dragon!
+Drache (Sternbild)	der	Der Drache sah sie.	The dragon saw her.
+Drachen	der	Hier sind Drachen.	Here be dragons.
+Drachenfliegen	der	Tom hat mit dem Drachenfliegen angefangen.	Tom took up hang gliding.
+Drachenflieger	der	Ein Drachenflieger ist von der Klippe aus gestartet.	A hang glider launched off the cliff.
+Drahtesel	der	Ich habe meinen alten Drahtesel zum Schrotthändler gegeben.	I gave my old bike to the scrap merchant.
+Drahtseil	das	Sie wagte es, ohne Netz über das Drahtseil zu laufen.	She dared to walk the tightrope without a net.
+Drahtzieher	der	Tom war der Drahtzieher des Betrugs.	Tom was the mastermind behind the fraud.
+Drama	das	Ich hasse Drama.	I hate drama.
+Drängelei	die	Was ist das für eine Drängelei!	What's all this pushing and shoving?
+Drang	der	Ich verspüre keinen Drang danach.	I have no desire to do that.
+Draufgänger	der	Er ist ein Draufgänger.	He is a daredevil.
+Dreck	der	Du bist der letzte Dreck.	You're scum.
+Drecksloch (ekliger Ort)	das	Was für ein Drecksloch.	What a dump.
+Drehbuch	das	Er schreibt Drehbücher.	He writes scripts.
+Drehbuchautor	der	Er ist Drehbuchautor.	He's a scriptwriter.
+Drehen	das	Drehen Sie um, bitte!	Turn back, please.
+Drehleier	die	Tom spielt Drehleier.	Tom plays the hurdy-gurdy.
+Drehmoment	das	Das ist der Erhaltung des Drehmoments zu verdanken.	This is due to conservation of angular momentum.
+Drehstuhl	der	Tom lehnte sich in seinem Drehstuhl zurück.	Tom leaned back in his swivel chair.
+Drehzahl	die	Die Turbinen haben eine Drehzahl von 3000 Umdrehungen pro Minute.	The turbines revolve at a speed of 3000 revolutions a minute.
+Drei	die	Drei Eis, bitte.	Give me three ice creams, please.
+Dreißig	die	Er ist Ende Dreißig.	He's in his late thirties.
+Dreieck	das	Ich mag Dreiecke.	I like triangles.
+Dreieck (Sternbild)	das	Das ist ein Dreieck.	This is a triangle.
+Dreiecksbeziehung	die	Die Geschichte dreht sich um eine Dreiecksbeziehung.	The story revolves around a love triangle.
+Dreier (Eiskunstlauffigur)	der	Tom versuchte Mary zu einem Dreier zu überreden.	Tom tried to persuade Mary to have a threesome.
+Dreifache	das	Ihr Preis stieg um das Dreifache.	Its price has trebled.
+Dreifaltigkeit	die	Die Zeugen Jehovas glauben nicht an die heilige Dreifaltigkeit.	Jehovah's Witnesses don't believe in the Holy Trinity.
+Dreifuß	der	Der Schuster ist auf der Suche nach einem neuen Dreifuß.	The cobbler is looking for a new anvil.
+Dreijähriger	der	Tom konnte das schon als Dreijähriger.	Tom has known how to do that since he was three.
+Dreirad (für Kleinkinder)	das	Tom hat ein Dreirad.	Tom has a tricycle.
+Dreispitz	der	Der Pirat trug einen Dreispitz.	The pirate wore a tricorn hat.
+Dreisprung	der	Er wird bestimmt im Dreisprung einen neuen Rekord aufstellen.	He is sure to set a new record in the triple jump.
+Dreitagebart	der	Tom hat einen Dreitagebart.	Tom has a three-day beard.
+Dreizimmerwohnung	die	Der alte Mann lebte in der Dreizimmerwohnung.	The old man lived in the three-room apartment.
+Dreschen	das	Er tat so, als hätten sie ihn zum Dreschen bestellt.	He acted as if she had ordered him to do the threshing.
+Drilling	der	Im Poker schlägt ein Drilling zwei Paare.	In poker, three of a kind beats two pairs.
+Dringlichkeit	die	Die Angelegenheit ist von großer Dringlichkeit.	The matter is really pressing.
+Dritte		Tom war der Dritte in der Reihe.	Tom was third in line.
+Drittel	das	Ein Drittel von neun ist drei.	One third of nine is three.
+Drittklässler	der	Wird sind Drittklässler.	We're third graders.
+Drogenabhängige		Der Drogenabhängige starb an einer Überdosis.	The addict died from a drug overdose.
+Drogenhändler	der	Die CIA ist der größte Drogenhändler der Welt.	The CIA are the world's biggest drug dealers.
+Drogenkonsum	der	Ich flehte ihn an, seinen Drogenkonsum einzustellen.	I begged him to stop using drugs.
+Drogenkonsument	der	Diese Sozialarbeiter verteilen kostenlose Spritzen an Drogenkonsumenten.	These social workers hand out free syringes to drug users.
+Drogenmissbrauch	der	Drogenmissbrauch kann zu Impulsivität und Aggressivität führen.	Abusing drugs can lead to impulsivity and aggression.
+Drogenproblem	das	Tom hat ein Drogenproblem.	Tom has a drug problem.
+Drogenrausch	der	Sie war im Drogenrausch.	She was stoned.
+Drogerie	die	Ich arbeite in einer Drogerie.	I work in a chemist's.
+Drohbrief	der	Schnüffel-Software kann nicht zwischen Drohbriefen und Liebesbriefen unterscheiden.	Spyware can't distinguish between threatening letters and love letters.
+Drohgebärde	die	Die neue Regierung ist mit Drohgebärden einer benachbarten Großmacht konfrontiert.	The new government is faced with the threatening gestures of a neighboring great power.
+Drohne	die	Das ist eine Drohne.	This is a drone.
+Drohung	die	Das ist keine Drohung.	This is not a threat.
+Drossel	die	Die Drossel ernährt sich von Beeren.	Thrushes feed on berries.
+Druck	der	Drucken Sie es aus!	Print it out!
+Druck (Druckergebnis)	der	Ich war unter Druck.	I was under pressure.
+Druckbleistift	der	Tom bevorzugt Druckbleistifte.	Tom prefers mechanical pencils.
+Druckbuchstabe	die	Ich schreibe lieber in Druckbuchstaben.	I prefer to write in print.
+Drucken	das	Seine Arbeit hat mit Drucken zu tun.	His job has to do with printing.
+Drucker	der	Der Drucker braucht Papier.	The printer needs paper.
+Druckerei	die	Wir arbeiteten in derselben Druckerei.	We were working at the same printing works.
+Druckfehler	der	Das ist vermutlich ein Druckfehler.	That's probably a misprint.
+Druckknopf	der	Drücke den Druckknopf!	Push the button.
+Druckknopf (eines Kugelschreibers)	der	Drücke hier den Druckknopf!	Push the button here.
+Druckmittel	das	Tom nutzte das, was er von John erfahren hatte, als Druckmittel.	Tom used what John told him as leverage.
+Druckschrift	die	Bitte in Druckschrift ausfüllen!	Please fill in using block letters.
+Drückeberger	der	Tom ist ein Drückeberger.	Tom is a draft dodger.
+Drücken	das	Drücken Sie Tom!	Hug Tom.
+Drücken (Umformen)	das	Drücken Sie die Taste.	Press the button.
+Drücker (Schlüssel für Schnappschloss)	der	Er macht alles auf den letzten Drücker.	He does everything at the last moment.
+Druse	die	Ich komme aus Israel. Ich bin Druse. Ich spreche Arabisch.	I'm from Israel. I'm Druze. I speak Arabic.
+Drüse	die	Die Schilddrüse ist eine endokrine Drüse.	The thyroid gland is an endocrine gland.
+Dschihadist	der	Er war Dschihadist.	He was a jihadist.
+Dschinn	der	Ich glaube nicht an Dschinn.	I don't believe in djinns.
+Dschungel	der	Wilde Tiere leben im Dschungel.	Wild animals live in the jungle.
+Dudelsack	der	Er spielt Dudelsack.	He plays the bagpipes.
+Düker (Rohrleitung unterhalb eines Bauwerks oder Gewässers)	der	Der Düker ging unter der Straße hindurch.	The sewer ran under the road.
+Duell	das	Sein Sohn wurde bei einem Duell getötet.	His son had been killed in a duel.
+Düne	die	Wir liefen über die Düne.	We walked on the dune.
+Dünndarm	der	Der Dünndarm besteht aus drei Teilen.	The small intestine consists of three parts.
+Dünnpfiff	der	Ich habe Dünnpfiff.	I've got diarrhea.
+Dürre	die	Es herrscht Dürre.	There's a drought.
+Duett	das	Laß uns ein Duett spielen!	Let's play a duet.
+Duft	der	Die Blume hat einen starken Duft.	That flower has a strong smell.
+Duftblüten (Osmanthus) (botanische Gattung)		Sie hat im Garten Süße Duftblüten gepflanzt.	She planted fragrant olives in the garden.
+Duftstoff	der	Diese Seife enthält natürliche Duftstoffe.	This soap is infused with natural fragrances.
+der Dumme (bei einer Doppelconference)	der	Er war der Dumme.	He got the short end of the stick.
+Dummheit	die	Was für eine Dummheit!	What a piece of folly!
+Dummkopf	der	Tom, du Dummkopf!	Tom, you idiot!
+Dumpfbacke	die	Du bist eine richtige Dumpfbacke.	You're a pretty stupid guy.
+Dunkelheit	die	Ich mag die Dunkelheit nicht.	I don't like the dark.
+die Dunkelziffer	die	Doch die Dunkelziffer dürfte um einiges höher liegen.	The number of unrecorded cases, however, will probably be somewhat higher.
+(feuchter) Dunst	der	Er hat keinen blassen Dunst.	He hasn't got the foggiest.
+Dunstabzugshaube (in der Küche)	die	Schalte doch bitte die Dunstabzugshaube ein, wenn du kochst!	Turn on the extractor fan when you're cooking, please.
+Dunstabzugshaube	die	Schalte doch bitte die Dunstabzugshaube ein, wenn du kochst!	Turn on the extractor fan when you're cooking, please.
+Duo	das	Ihr beiden seid ein starkes Duo.	You two make quite a team.
+Duplikat	das	Duplikate dieses Satzes wurden gelöscht.	Duplicates of this sentence have been deleted.
+Dur (Tongeschlecht)	das	Dieses Stück ist in Dur.	This piece is in a major key.
+Durchblutungsstörung	die	Er hat Durchblutungsstörungen in den Beinen.	He suffers from poor blood circulation to his legs.
+Durchbruch (Mannschaftssport)	der	Der Durchbruch ist geschafft.	The breakthrough has been made.
+Durchdrehen (Rad)	das	Ich bin kurz vorm Durchdrehen.	I'm about to lose my mind.
+Durcheinander	das	Was für ein Durcheinander!	What a mess!
+Durcheinander	der	Entschuldige das Durcheinander!	Sorry about the mess.
+Durchfahrt	die	Das ist die Durchfahrt zum Meer.	This is the passage to the sea.
+Durchfall	der	Tom hat Durchfall.	Tom has diarrhoea.
+(baulich geschlossener) Durchgang	der	Kein Durchgang zum Strand.	No access to the beach.
+Durchgang	der	Stell deine Sachen nicht in den Durchgang.	Don't put your things in the passage.
+Durchhaltevermögen	das	Tom hat Durchhaltevermögen.	Tom has stamina.
+Durchlauferhitzer	der	Tom hat einen Durchlauferhitzer.	Tom has a tankless water heater.
+Durchmesser	der	Der Durchmesser beträgt etwa 3 cm.	The diameter is about three centimeters.
+Durchsage	die	Hast du die Durchsage gehört?	Did you hear the announcement?
+Durchschnitt	der	Der Durchschnitt von 3, 4 und 5 ist 4.	The average of 3, 4 and 5 is 4.
+Durchschnitt (von Mengen)	der	Meine Note liegt über dem Durchschnitt.	My grade is above the average.
+Durchschnittsbürger	der	Der Präsident wurde beschuldigt, sich nicht um den Durchschnittsbürger zu kümmern.	They accused the president of not caring about the common man.
+Durchschnittsmensch	der	Der Durchschnittsmensch hat etwa fünf Liter Blut im Körper.	The average adult has about five liters of blood in the body.
+(geistiger) Durchschnittsmensch	der	Der Durchschnittsmensch hat etwa fünf Liter Blut im Körper.	The average adult has about five liters of blood in the body.
+Durchschnittsnote	die	Schlimmstenfalls werde ich eine Durchschnittsnote kriegen.	At worst, I will get an average mark.
+Durchschnittstemperatur	die	Die Durchschnittstemperatur ist gestiegen.	The average temperature has gone up.
+Durchsetzungsfähigkeit	die	Frauen werden für Durchsetzungsfähigkeit bei der Arbeit bestraft.	Women get penalized for being assertive at work.
+Durchsetzungsvermögen	das	Sie zeigt Durchsetzungsvermögen.	She's assertive.
+Durst	der	Er hat Durst.	He is thirsty.
+Dusche	die	Raus aus der Dusche!	Get out of the shower!
+Duschbad	das	Ich nahm ein Duschbad.	I took a shower.
+Duschgel	das	Mama, Papa, ich kann das Duschgel nicht finden!	Mom, dad, I can't find the shower gel!
+Duschkopf	der	Der Duschkopf dieser Dusche ist zu niedrig.	The shower head in this shower is too low.
+Duschraum	der	Es ist Schimmel im Duschraum.	There's some mould in the showers.
+Duschvorhang	der	Ich liebe deinen Duschvorhang.	I love your shower curtain.
+Dussel	der	Ich war ein Dussel, dass ich auf sie gehört habe.	I was a fool to listen to her.
+Dutzend (12 Stück)	das	Tom hat Dutzende Geliebte.	Tom has dozens of mistresses.
+Dynamik	die	Die Dynamik ist völlig falsch.	The dynamics are all wrong.
+Dynamik (bei Dingen)	die	Die Dynamik ist völlig falsch.	The dynamics are all wrong.
+Dynamit	das	Das ist Dynamit.	This is dynamite.
+(für jdn./etw.) das Ende sein		Und so lebte er glücklich bis an das Ende seiner Tage.	And so he lived happily ever after.
+dunkle Energie	die	Was genau ist dunkle Energie?	What exactly is dark energy?
+(vertretungsweise) die Leitung übernehmen		Du solltest die Leitung übernehmen.	You should be in charge.
+den Mund halten		Er kann nicht den Mund halten.	He can't keep his mouth shut.
+den Sieg davontragen		Tom wird bei dem Wettbewerb, denke ich, den Sieg davontragen.	Tom will win the contest, I think.
+den Sommer verbringen		Wir wissen, wie wir den Sommer verbringen werden.	We know how we'll be spending summer.
+den Ton angeben		Obwohl Skorpione den Ton angeben, folgen Steinböcke dicht dahinter.	Even though Scorpios rule the whole zodiac game, Capricorns come a close second right after them.
+sich die Zähne putzen		Ich putze mir die Zähne.	I am brushing my teeth.
+an der Küste (liegend)		Die Stadt liegt an der Küste.	The town lies on the seashore.
+damit aufhören		Du musst damit aufhören.	You've got to stop doing this.
+da		He, du da!	Hey, you there!
+da sein		Es wird da sein.	It'll be there.
+dabei (bei diesem Vorgang)		Ich bin dabei!	Count me in.
+dabei		Ich bin dabei.	I'm game.
+dabeibleiben		Tom muss dabeibleiben.	Tom needs to stay involved.
+dabei sein		Tom wird nicht dabei sein.	Tom won't be there.
+dabei sein (als Teilnehmer)		Ich möchte nicht dabei sein.	I don't want to stick around.
+dabei sein (als Beobachter)		Willst du dabei sein?	Do you want in on this?
+dabei sein (Teil des Phänomens sein) (Sache)		Ich werde nicht dabei sein können.	I won't be able to make it.
+(mit) dabei sein (Teil einer Gruppe sein)		Ich möchte gerne dabei sein, kann aber nicht.	I'd like to be there, but unfortunately I can't.
+dableiben		Du musst dableiben.	You need to stay there.
+dadurch		Dadurch wurde Tom berühmt.	That's how Tom became famous.
+dämmern		Der Tag dämmerte.	Day began to break.
+dämonisch		Ziri hörte eine Art dämonisches Heulen.	Ziri heard some sort of a demonic howl.
+(Enthusiasmus) dämpfen		Tom dämpfte seine Stimme.	Tom lowered his voice.
+dämpfen		Atme die Dämpfe nicht ein!	Don't breathe the fumes.
+(Ton) dämpfen		Das wird die Kosten dämpfen.	That'll bring the cost down.
+(Klang) dämpfen		Er dämpfte die Stimme, bis er flüsterte.	He lowered his voice to a whisper.
+dafür (für diesen Zweck)		Ich bin dafür.	I'm for that.
+dafür		Sie sind dafür.	They approve.
+dafür (zugunsten einer Sache)		Dafür lebe ich.	That's what I live for.
+dagegen		Ich bin dagegen.	I oppose it.
+dahingehend		Meine Zweifel dahingehend haben sich vollständig verflüchtigt.	All my doubts about it have been driven away.
+dahinschmelzen		Sein Blick lässt mein Inneres dahinschmelzen.	His glance makes my insides melt.
+dahinter		Da steckt Tom dahinter.	Tom is behind this.
+dahinterstecken		Ich wusste, dass du dahintersteckst!	I knew you were behind this.
+damals		So war es damals.	That's the way things were back then.
+damit		Hör auf damit!	Come off it!
+damit nicht		Tom hat damit nichts zu tun.	Tom is unrelated.
+dampfen		Der Wasserkessel dampft.	The kettle is steaming.
+dampfend		Ich hätte gerne eine dampfend heiße Tasse Tee.	I'd like a steaming hot cup of tea.
+danach		Frag ihn danach.	Ask him about it.
+dankbar		Er war dankbar.	He was grateful.
+danke		Ich danke ab.	I abdicate.
+danken		Danke an alle!	Thanks, everyone.
+danken (allg. ohne Personenbezug)		Sehr gut, danke.	Very good, thank you.
+dann		Dann nimm es.	So take it.
+daran		Tom denkt daran.	Tom is thinking about it.
+sich daranmachen		Ich werde mich gleich daranmachen.	I'll get on that right away.
+darauf		Darauf zähle ich.	I'm counting on it.
+darauf (zeitlich)		Er bestand darauf.	He insisted.
+daraus		Daraus wird nichts.	Forget it!
+darben		Ich werde alsbald darben.	I am about to suffer.
+darin		Tom ist gut darin.	Tom is good at this.
+darlegen		Der Lehrer wird darlegen, wie dies zu tun ist.	The teacher will illustrate how to do it.
+darstellen		Das wird überhaupt gar kein Problem darstellen.	That won't be any problem at all.
+darüber		Frag Tom darüber.	Ask Tom about it.
+das		Er mag das.	He likes this.
+dass		Gut, dass ihr kamt.	Good that you came.
+dastehen		Tom hat mich wie einen Dummkopf dastehen lassen.	Tom made me look stupid.
+dauerhaft		Ich bin dauerhaft angestellt.	I have tenure.
+dauern		Das wird dauern.	This will take time.
+dauern (Zeit erfordern)		Das dauert ewig!	This is taking forever.
+dauernd		Tom raucht dauernd.	Tom is always smoking.
+davon (Teil einer Menge)		Ich weiß davon.	I know about that.
+davonkommen (mit etw.)		Er wird nicht davonkommen.	He won't get away.
+davonlaufen		Meine Frau singt zum Davonlaufen.	My wife's singing makes you want to run a mile.
+davonlaufen (statt sich zu verteidigen)		Wir können ihnen nicht davonlaufen.	We can't outrun them.
+sich davonmachen		Erledige ihn, ehe er sich davonmacht!	Finish him off before he gets away.
+sich (nach einem Ort) davonmachen		Erledige ihn, ehe er sich davonmacht!	Finish him off before he gets away.
+davor (räumlich)		Tom warnte Maria davor.	Tom warned Mary about that.
+dazu		Zähl mich dazu.	Count me in.
+dazu (Zweck)		Das gehört dazu.	That's part of it.
+dazugehören		Tom hat nie dazugehört.	Tom never fit in.
+dazwischen		Jemand trat dazwischen.	Somebody intervened.
+dazwischenkommen		Ich mache das morgen, sofern nichts Unvorhergesehenes dazwischenkommt.	I'll do that tomorrow unless something unexpected comes up.
+deaktivieren		Alle Sprengladungen wurden deaktiviert.	All demolition charges have been deactivated.
+debütieren		Die Schauspielerin debütierte mit acht Jahren.	The actress made her debut when she was eight.
+debattieren		Wir haben keine Zeit zum Debattieren.	We don't have time to debate.
+decken		Tom sah zur Decke.	Tom looked at the ceiling.
+den Tisch decken		Muss ich den Tisch decken?	Do I need to set the table?
+deckungsgleich		Die Zustellbezirke und die Gemeindebezirke sind nicht deckungsgleich.	Postal districts don't cover the same areas as council wards.
+defekt		Das ist defekt.	This is defective.
+defensiv		Tom ist defensiv.	Tom is defensive.
+definieren		Wie definierst du Treue?	How do you define fidelity?
+definitiv		Tom hatte definitiv Angst.	Tom was definitely afraid.
+deformieren		Das Fahrzeug ist so deformiert, dass die Feuerwehr das Dach abschneiden muss.	The vehicle is so deformed that the fire department needs to cut off the roof.
+deformiert		Das Fahrzeug ist so deformiert, dass die Feuerwehr das Dach abschneiden muss.	The vehicle is so deformed that the fire department needs to cut off the roof.
+defragmentieren		Sie müssen ihr Laufwerk regelmäßig defragmentieren.	You need to defragment the drive on a regular basis.
+deftig (Essen)		Ich könnte einen richtig deftigen Tee gebrauchen.	I could do with a builder's tea.
+degradieren		Sie hofft, nicht degradiert zu werden.	She hopes she won't be demoted.
+dehnen		Wasser dehnt sich beim Gefrieren aus.	Water expands when it freezes.
+sich dehnen		Dieses Material dehnt sich leicht aus.	This material stretches easily.
+dehydrieren		Tom ist dehydriert.	Tom's dehydrated.
+dein		Mach dein Bett!	Make your bed.
+deinerseits		Ich würde jede Hilfe deinerseits begrüßen.	I'd appreciate any help you can give me.
+deinetwegen		Ich komme deinetwegen.	I'm coming for you.
+deinetwillen		Um deinetwillen werde ich das erledigen.	For your sake, I will do this job.
+deklarieren		Ich habe nichts zu deklarieren.	I have nothing to declare.
+dekorativ		Es ist eine sehr dekorative Pflanze.	It's a very decorative plant.
+delikat		Das ist eine delikate Angelegenheit.	It's a delicate matter.
+dement		Maria wird dement.	Mary is becoming demented.
+dementsprechend (auch)		Er ist ein berühmter Maler und sollte dementsprechend behandelt werden.	He is a famous painter and should be treated as such.
+demgegenüber		Doch demgegenüber bestehen auch beträchtliche Unterschiede zwischen ihnen.	But on the other hand, there are significant differences between them.
+demnach		Gewohnheit ist demnach die große Richtschnur im menschlichen Leben.	Custom, then, is the great guide of human life.
+demnächst		Bis demnächst, Tom!	I'll see you around, Tom.
+demokratisch		Taiwan ist das demokratische China.	Taiwan is the democratic China.
+demonstrieren		In Hongkong wird demonstriert.	People are protesting in Hong Kong.
+demotivieren		Tom war sehr demotiviert.	Tom got very discouraged.
+demütig		Demütige dich nicht!	Don't humiliate yourself.
+demütigend		Das ist wirklich demütigend.	This is really humbling.
+denen		Ich glaube denen.	I believe them.
+denkbar		Es ist denkbar.	It's conceivable.
+denkbar (+ )		Das ist durchaus denkbar.	This is perfectly conceivable.
+denken (an)		Wir denken ja.	We think so.
+denkend		Ich bin ein denkendes Wesen.	I am a thinking being.
+denkwürdig		Es war ein denkwürdiger Abend.	It was a memorable evening.
+denn (Partikel, das Interessensfragen anzeigt)		So sei es denn!	So be it.
+denn		Wer denn dann?	Then who?
+depressiv		Sie war depressiv.	She was depressed.
+deprimierend		Es war deprimierend.	It was depressing.
+deprimiert sein		Tom wird wahrscheinlich deprimiert sein.	Tom will probably be depressed.
+der		In der Tat.	In fact.
+derb (Humor)		Ich werde ihn dir als derben Führer geben.	I'll give them to you as a rough guide.
+derb (Leder)		Ich würde dir raten diese derben Ausdrücke zu unterlassen.	You had better not use those four-letter words.
+derb		Der Dolmetscher hat Toms derbe Sprache beträchtlich abgeschwächt.	The interpreter toned down Tom's coarse language considerably.
+deren		Es ist deren Schuld.	It's their fault.
+derjenige		Du bist derjenige.	You are the one.
+dermaßen		Ich war noch nie dermaßen betrunken.	I've never been this drunk before.
+derselbe		Der Sinn ist derselbe.	It means the same thing.
+derzeit		Tom ist derzeit Student.	Tom is now a college student.
+derzeitig (jetzig)		Ihm scheint seine derzeitige Arbeit zu gefallen.	It seems that he likes his present job.
+derzeitig		Tom ist mit seinem derzeitigen Gehalt zufrieden.	Tom is content with his present salary.
+deshalb		Deshalb kam Tom.	That's why Tom came.
+desinteressiert		Tom bemühte sich, desinteressiert zu wirken.	Tom tried to sound uninterested.
+despektierlich		Das ist despektierlich.	That's disrespectful.
+despotisch		Seine Herrschaft war despotisch.	His rule was despotic.
+dessen		Tom rühmte sich dessen.	Tom bragged about it.
+deswegen		Deswegen schrie Tom.	That was why Tom screamed.
+detaillieren		Detailliere mir das.	Break it down.
+detailliert		Das ist sehr detailliert.	That is very detailed.
+deutlich		Er spricht deutlich.	He speaks clearly.
+deutlich erkennbar		Ein Missverhältnis zwischen Aufwand und Ergebnis ist deutlich erkennbar.	There's a glaring imbalance between the costs and results.
+deutsch		Er lernt Deutsch.	He's learning German.
+Deutsch	das	Ich lerne Deutsch.	I study German.
+deutschsprachig		Österreich ist ein deutschsprachiges Land.	Austria is a German-speaking country.
+diagnostizieren		Wer hat das diagnostiziert?	Who diagnosed it?
+diagonal		Der Läufer zieht diagonal.	The bishop moves diagonally.
+diagonalisierbar		Zeigen Sie, dass die Matrix diagonalisierbar ist.	Show that the matrix is diagonalisable.
+diakritisch		In der englischen Sprache gibt es keine diakritischen Zeichen.	There's no diacritics in English.
+diametral		Das sind diametral entgegengesetzte Dinge.	These things are diametrically opposed.
+dicht		Ich werd' dicht.	I'm getting high.
+dicht besiedelt		Der Südosten Englands ist dicht besiedelt.	The South East region of England is densely populated.
+dicht gedrängt		Der Laden war dicht gedrängt mit jungen Leuten.	The shop was crowded with young people.
+dichten		Er hat einen dichten Bart.	He's got a thick beard.
+dichterisch		Es lebe die dichterische Freiheit!	Long live poetic licence!
+dichtmachen		Die Schüler freuten sich zunächst, als die Schulen dichtmachten.	Students at first rejoiced when schools closed.
+dick (Sache)		Ich bin dick.	I'm fat.
+dick (Person)		Tom ist dick.	Tom's fat.
+dick (Weingeschmack)		Tom wird dick.	Tom is getting fat.
+dick		Sie wird dick.	She is gaining weight.
+dicklich		Ich war ein dickliches Kind.	I was a chubby kid.
+dienlich		Die Kiste ist mir dienlich.	The box serves me well.
+dienstags		Ich werde dienstags kommen.	I'm going to come Tuesday.
+dienstfrei		Er hat heute dienstfrei.	He is off duty today.
+dienstlich		Mein Vater fährt oft dienstlich ins Ausland.	My father often goes abroad on business.
+diesbezüglich		Er log diesbezüglich.	He lied about it.
+dies		Dies ist Tom.	This is Tom.
+diesig		Es war diesig und kalt.	It was cold and misty.
+diesjährig		Der diesjährige Sommer ist nun endgültig vorbei.	Summer this year is finally over.
+differenzierbar		Eine überall differenzierbare Funktion ist stetig.	A function that is differentiable everywhere is continuous.
+differenzieren		Der Unterricht muss einen umfassenden und differenzierten Wortschatz vermitteln.	The lessons must provide a comprehensive and differentiated vocabulary.
+sich differenzieren		Der Unterricht muss einen umfassenden und differenzierten Wortschatz vermitteln.	The lessons must provide a comprehensive and differentiated vocabulary.
+differieren		Meine und Ihre Meinung differieren komplett.	My opinion is entirely different from yours.
+digital		Deine Uhr ist digital.	Your watch is digital.
+diktatorisch		Sie herrscht fast diktatorisch.	Her rule is almost dictatorial.
+dilettantisch		Eure Propaganda ist echt dilettantisch.	Your propaganda is so amateur.
+dingen		Tom sammelt Dinge.	Tom is collecting things.
+diplomatisch		Tom ist diplomatisch.	Tom is diplomatic.
+direkt		Ich bin direkt.	I'm direct.
+dirigieren		Tom dirigierte das Orchester mit einem Taktstock.	Tom conducted the orchestra using a baton.
+diskret		Er war diskret.	He was discreet.
+diskriminierend		Dieses Buch gilt jetzt als diskriminierend.	This book is now considered politically incorrect.
+diskutieren		Lasst uns diskutieren.	Let us discuss.
+distanziert		Manchmal scheint er sehr distanziert.	Sometimes he seems very distant.
+divergent		Die harmonische Reihe ist divergent.	The harmonic series is divergent.
+divergieren		Die harmonische Reihe divergiert.	The harmonic series is divergent.
+divergierend		Divergierende Berichte veranlassten den Chef, seinen Standpunkt zu überdenken.	Conflicting reports prompted the director to reconsider her position.
+diverse		Die Welt ist ein diverser Ort.	The world is a diverse place.
+dösen		Wir dösen weg.	We are dozing off.
+doch		Mach es doch!	Just do it.
+dogmatisch		Hinter einem dogmatischen Tonfall steht tiefe Unkenntnis.	Profound ignorance is what is behind a dogmatic tone.
+dolmetschen (für jdn.) (von einer/in eine Sprache)		Er dolmetschte für mich.	He interpreted for me.
+dominieren		Mary will Tom dominieren.	Mary wants to dominate Tom.
+donnern		Es blitzt und donnert.	There's thunder and lightning.
+donnern (mit wuchtiger Stimme sprechen)		Es donnert und blitzt.	There are thunder and lightning.
+doof		Sie ist doof.	She's stupid.
+donnerstags		Donnerstags trinken wir Bier.	On Thursdays, we drink beer.
+doppeldeutig		Dieses Wort ist doppeldeutig.	This word has a double meaning.
+doppelläufig		Er kaufte sich ein doppelläufiges Gewehr.	He bought a double-barreled shotgun.
+doppelt		Doppelt hilft besser.	A belt and braces approach is better.
+dornenlos		Eine dornenlose Rose gibt es nicht.	Every rose has its thorns.
+dort		Dort ist es.	That's where it is.
+dort drüben		Warte dort drüben.	Wait over there.
+dorthin		Wirf es dorthin!	Throw it there.
+drängen		Die Zeit drängt.	Time is of the essence.
+sich drängen		Niemand will euch drängen.	Nobody wants to rush you.
+(Menschen) drängen		Niemand will dich drängen.	Nobody wants to rush you.
+drängeln		Hör auf zu drängeln.	Stop pushing.
+drakonisch		Maria verhängte selbst für kleinste Vergehen drakonische Strafen über ihren Sohn.	Mary imposed draconian punishments on her son for committing even the smallest infractions.
+dramatisch		Du bist immer so dramatisch.	You're always so dramatic.
+drankommen		Du wirst schon noch drankommen.	You'll have your turn.
+drastisch		Die Kälte ist drastisch.	The cold is intense.
+draufkommen (die Lösung finden)		Ich dachte, Tom würde schon von selbst draufkommen.	I thought Tom would figure it out for himself.
+draußen		Ich bin draußen.	I'm out of here.
+dreckig		Sie waren dreckig.	They were dirty.
+sich drehen		Drehe es zu.	Turn it off.
+drehen		Tom drehte um.	Tom turned back.
+(Metall) drehen		Tom drehte durch.	Tom went bonkers.
+sich (um einen Punkt/eine Achse) drehen		Drehe das Gas auf!	Turn on the gas.
+sich (um seine Achse) drehen		Tom dreht Däumchen.	Tom is twiddling his thumbs.
+sich (um eine Achse) drehen		Das Rad dreht sich.	The wheel revolves.
+(einen Film, ein Video usw.) drehen		Tom drehte sich um.	Tom turned around.
+sich drehen (durch den Luftstrom)		Alle drehten durch.	Everybody panicked.
+sich (um ein Drehgelenk) drehen		Drehe die Musik auf!	Turn the music up!
+sich (im Uhrzeigersinn) drehen		Die Erde dreht sich.	The earth rotates.
+sich (gegen den Uhrzeigersinn) drehen		Der Wind dreht sich.	The wind is shifting.
+drei		Um drei geht.	I can come at three.
+dreidimensional		Spinnen weben stets dreidimensionale Netze.	Spiders always weave their webs in three dimensions.
+dreieckig		Ein Dreieck hat drei Ecken und ist dreieckig.	A triangle has three corners and is triangular.
+dreifach		Sein Wert stieg um das Dreifache.	Its value has tripled.
+dreierlei		Das freut mich aus dreierlei Gründen.	I'm glad for three reasons.
+dreihundert		Ich habe dreihundert Dollar.	I have $300.
+dreijährig		Tom sitzt jetzt eine dreijährige Strafe ab.	Tom is now serving a three-year sentence.
+dreijährig (Pflanzen, die drei Jahre alt werden)		Ich verfüge über eine dreijährige Erfahrung.	I have three years of experience.
+dreimal		Er hupte dreimal.	He honked his horn three times.
+dreiseitig		Ich schrieb Tom einen dreiseitigen Brief.	I wrote Tom a three-page letter.
+dreisprachig		Porsanger ist eine dreisprachige Kommune.	Porsanger is a trilingual municipality.
+dreißig		Er ist dreißig.	He is thirty years old.
+dreißigst		Sie feiert ihren dreißigsten Geburtstag.	She's celebrating her thirtieth birthday.
+dreistöckig		Das Haus ist dreistöckig.	The house has three floors.
+dreist		Sie war äußerst dreist.	She was extremely forward.
+dreistellig		Es ist eine dreistellige Nummer.	It's a three-digit number.
+dreiundzwanzig		Der menschliche Schädel besteht aus dreiundzwanzig Knochen.	The human skull consists of 23 bones.
+dreiundzwanzigste		Heute ist der dreiundzwanzigste November zweitausendundsechzehn.	Today is 23 November 2016.
+dreiwöchig		Nach dreiwöchiger Suche fand er eine gutbezahlte Arbeit.	After three weeks of searching, he found well-paid work.
+dreizehn		Tom ist dreizehn.	Tom is thirteen.
+dreizehnte		Sie hat den dreizehnten Apfel.	She has the thirteenth apple.
+dribbeln (Ballsport)		Wie schnell kannst du einen Basketball dribbeln?	How fast can you dribble a basketball?
+driften		Das Boot driftete stromabwärts.	The boat drifted down the stream.
+drin		Ich bin drin!	I'm in!
+dringen		Ich dringe zu Tom nicht durch.	I can't get through to Tom.
+dringend		Es war dringend.	It was urgent.
+dritte		Wir sind dritter.	We're in third place.
+dritteln		Mama drittelte den Kuchen.	Mum divided the cake into three.
+drittens		Drittens stellt sich da die Frage der Energie.	Thirdly, there's the question of energy.
+drittgrößte		Es ist die drittgrößte Stadt Serbiens.	It's the third biggest city in Serbia.
+drittklassig		Sie ist so tief gefallen, dass sie in einem drittklassigen Nachtclub singt.	She has fallen so low as to sing at a third-rate night club.
+drittletzte		Er war der drittletzte, der ankam.	He was the last but two to arrive.
+droben		Der Himmel droben war tiefblau.	The sky above was deep blue.
+dröhnen		Es ist Herbsteszeit, und die Laubbläser dröhnen weit und breit.	It's fall, and leaf blowers are roaring far and wide.
+dröhnend		Tom hat dröhnende Kopfschmerzen.	Tom has a pounding headache.
+drogensüchtig		Er ist drogensüchtig.	He's addicted to drugs.
+drohend		Das Knurren wurde lauter und drohender.	The growling grew louder and more menacing.
+drollig		Sind sie nicht drollig?	Aren't they adorable?
+drosseln		Ich kann Tom nicht dazu bringen, das Tempo zu drosseln.	I can't get Tom to slow down.
+drucken		Tom lügt wie gedruckt.	Tom lies like a press release.
+druckfertig		Ist der Text druckfertig?	Is the text ready to print?
+druckfrisch		Dieses Buch ist druckfrisch.	This book is hot off from the press.
+drüben		Es ist da drüben.	It's just over there.
+drücken		Tom drückte ab.	Tom pulled the trigger.
+drückend		Das Wetter ist so drückend.	The weather is so oppressive.
+sich ducken		Er duckte sich.	He ducked.
+ducken		Tom duckte sich.	Tom ducked down.
+sich duellieren (mit jdm.)		Tom und sein Freund duellierten sich mit Plastikschwertern.	Tom and his friend were duelling with plastic swords.
+dünken		Der Mann dünkt mich unehrlich.	The man strikes me as being dishonest.
+dünn		Du bist dünn.	You're thin.
+dünn besiedelt		Kanada ist dünn besiedelt.	Canada is sparsely populated.
+dünnflüssig		Der Teig, der für Pfannkuchen benutzt wird, ist dünnflüssig.	The dough used for pancakes is thin.
+dürfen (die Erlaubnis haben)		Die dürfen gehen.	They may go.
+dürfen (Höflichkeitsform)		Das dürfen Sie nicht!	You aren't allowed to do that.
+dürftig		Mein Deutsch ist sehr dürftig.	My German is very meager.
+dürr		Tom ist ein dürres Kind.	Tom is a scrawny kid.
+düster		Es sah düster aus.	Things were looking grim.
+düster (Situation, Meinung)		Der Abend war düster.	The evening was gloomy.
+duften		Das duftet gut.	This smells good.
+duftend		Er aß gutes, frisches, duftendes Brot.	He was eating good, fresh, fragrant bread.
+duftend (nach)		Ich schenke dir diese lieblich duftenden Rosen.	These sweet-scented roses I give to you.
+duftig		Langsam schwebt der Nachmittag einem duftigen Sommerabend entgegen.	The afternoon is drifting slowly into a hazy summer's evening.
+dulden		Gewalt wird nicht geduldet.	Violence will not be tolerated.
+duldsam		Trotz der vielen Angriffe leisten wir duldsam Widerstand.	We resist patiently despite the many attacks.
+dumm		Es war dumm.	It was stupid.
+dumm (Umstände)		Er ist dumm.	He is foolish.
+dummes Zeug	das	Das ist dummes Zeug!	That's bullshit!
+dunkel		Es ist dunkel.	It's dark.
+dunkel werden		Es wird bald dunkel werden.	It will soon grow dark.
+dunkelblau		Es war dunkelblau.	It was dark blue.
+dunkelbraun		Er hatte dunkelbraune Haare.	He had dark brown hair.
+dunkelgelb		Welche Farbe hat dein Urin: hell, dunkelgelb, rötlich oder goldbraun?	What color is your urine: bright, tawny, reddish or golden brown?
+dunkelgrün		Das Handtuch ist dunkelgrün.	The towel is dark green.
+dunkelhaarig		Er heiratete eine dunkelhaarige Italienerin.	He married a dark-haired Italian girl.
+dunkelhäutig		Sie ist dunkelhäutig.	She is dark-skinned.
+dunkeln		Tom stand im Dunkeln.	Tom stood in the dark.
+dunkelrot		Ich mag Dunkelrot lieber.	I like dark red better.
+dunstig		Die Luft ist dunstig.	The air is hazy.
+durch		Atme tief durch.	Take a deep breath.
+durch und durch		Er ist Japaner durch und durch.	He is Japanese to the bone.
+durcharbeiten		Sie hat die Nacht durcharbeitet.	She worked through the night.
+durchaus		Tom küsst durchaus gut.	Tom isn't a bad kisser.
+durchbrochen		Jemand hat den Sperrkreis durchbrochen.	The perimeter has been breached.
+durchbrochen (Mode)		Jemand hat den Sperrkreis durchbrochen.	The perimeter has been breached.
+(gut) durchdacht		Tom hat das sehr genau durchdacht.	Tom has really thought this through.
+durchdacht		Danke für den durchdachten Kommentar!	Thanks for your thoughtful comment.
+durchdrehen		So wie sie aussieht, ist sie fast am Durchdrehen.	She looks as if she's almost lost it.
+durchdringen		Im Ofen durchdringen Mikrowellen das Essen.	Microwaves penetrate the food in the oven.
+durchdringend		Tom hat eine durchdringende Stimme.	Tom has a piercing voice.
+durchdringend (Laut)		Draußen herrschte eine durchdringende Kälte.	It was piercingly cold outside.
+durchdrungen		Sein Herz war von Kummer durchdrungen.	His heart was pierced with grief.
+durchdrungen (von)		Die Luft war vom Meeresgeruch durchdrungen.	The air was permeated by the smell of the sea.
+durcheilen		Erzählungen über ihre mutigen Taten durcheilten das Land.	Tales of her courageous deeds rang through the country.
+durcheinander		Ich war durcheinander.	I was confused.
+durcheinandergebracht		Du hast alles durcheinandergebracht.	You have put everything out of order.
+durchfahren		Ein umgefallener Baum blockierte die Durchfahrt.	A fallen tree blocked the path.
+durchfallen		Tom wird durchfallen.	Tom will fail.
+durchführbar		Tom sprach davon, dass er das für durchführbar halte.	Tom said he thought that it would be possible to do that.
+durchgeben		Ich werde es in ein paar Minuten durchgeben.	I'll get it through in a couple of minutes.
+durchgebraten		Das Steak ist durchgebraten.	The steak is well done.
+durchgeführt werden		Dieser Plan sollte durchgeführt werden.	The plan should be carried through.
+durchgehen		Er kann als Weißer durchgehen.	He can pass for white.
+durchgehend		Dieser Minimarkt hat durchgehend geöffnet.	This convenience store is open 24/7.
+durchgreifen		Sie sagte, dass sie hart gegen das Verbrechen durchgreife.	She says that she's tough on crime.
+durchhalten		Du wirst nicht lange durchhalten.	You won't last long.
+durchhauen		Der berühmte gordische Knoten wurde mit einem Schwert durchhauen.	The famous Gordian Knot was cut with a sword.
+durchkommen		Er wird immer durchkommen.	He'll always come through.
+durchkreuzen		Das Wetter hat unsere Pläne durchkreuzt.	The weather thwarted our plans.
+durchkreuzen (Plan)		Tom versuchte, ihre Pläne zu durchkreuzen.	Tom tried to thwart her plans.
+durchlassen		Ich kann Sie nicht durchlassen.	I can't let you through.
+durchlaufen		Der neue Motor muss alle notwendigen Tests durchlaufen.	The new engine must undergo all the necessary tests.
+durchlöchert		Tom trug ein altes, durchlöchertes T-Shirt.	Tom was wearing an old t-shirt with holes in it.
+durchmachen		Er weiß, was ich durchmache.	He knows what I'm going through.
+durchnässen		Tom ist durchnässt.	Tom is drenched.
+durchnässt		Tom war völlig durchnässt.	Tom was drenched from head to toe.
+durchqueren		Ich durchquerte den Park.	I cut across the park.
+sich durchringen		Ich kann mich nicht dazu durchringen, so etwas zu tun.	I cannot bring myself to do such a thing.
+durchschaubar		Du bist durchschaubar.	You're predictable.
+durchscheinend		Ihre Haut war fast durchscheinend.	Her skin was almost translucent.
+durchschlafen		Ich wünsche mir nur, dass ich die Nacht ruhig durchschlafen kann.	I just wish I could sleep peacefully through the night.
+(durch Papier) durchschlagend		Es war ein durchschlagender Erfolg.	It was a resounding success.
+durchschneiden		Soll ich das durchschneiden?	Shall I cut it in half?
+durchschnittlich		Tom ist durchschnittlich.	Tom is average.
+durchsegeln		Er durchsegelte die Sieben Meere.	He sailed the Seven Seas.
+sich durchsetzen (bei jdm.) (Sache)		Die Wahrheit wird sich immer durchsetzen.	Truth will always prevail.
+durchsetzt		Hoffen wir, dass sich der gesunde Menschenverstand durchsetzt.	Let's hope that common sense prevails.
+durchsichtig		Glas ist durchsichtig.	Glass is transparent.
+durchsickern		Seine Sekretärin bestritt, die Information durchsickern gelassen zu haben.	His secretary denied leaking the information.
+durchsickern (bekannt werden/öffentlich werden)		Seine Sekretärin bestritt, die Information durchsickern gelassen zu haben.	His secretary denied leaking the information.
+durchgestrichen (Schriftauszeichnung)		Siehst du das, das durchgestrichene L? Das ist wahrscheinlich Polnisch.	Do you see the L with the line through it? That's probably Polish.
+(ein Schiff) durchsuchen (Völkerrecht)		Tom wurde durchsucht.	Tom was searched.
+durchwachsen (Speck)		Das Wetter war durchwachsen.	The weather was streaky.
+durchwachsen (Schinken)		Die Rezensionen waren durchwachsen.	The reviews were mixed.
+durchwachsen		Das Wetter war durchwachsen.	The weather was streaky.
+durchwandern		Wir durchwandern unzureichend kartiertes Gelände.	We are wandering through inadequately mapped territory.
+durchweg		Die Helden in Toms Geschichten sind durchweg Tiere, die Bösen dagegen Menschen.	The main protagonists in Tom's stories are always animals, however the bad guys are always humans.
+durchweichen		Ich wurde bis auf die Haut durchweicht.	I got soaked to the skin.
+durchweicht		Ich wurde bis auf die Haut durchweicht.	I got soaked to the skin.
+sich durch etw. zwängen		Tom zwängte sich durch das Loch in der Wand.	Tom squeezed through the gap in the wall.
+durstig		Er war durstig.	He was thirsty.
+dutzendweise		Äpfel werden dutzendweise verkauft.	Apples are sold by the dozen.
+dynamisch		Sie ist nicht mehr so dynamisch, wie sie mal war.	She isn't as energetic as she once was.
+den Betrieb einstellen		Die amerikanische Post könnte bereits nächstes Jahr den Betrieb einstellen.	The U.S. Postal Service could shut down as early as next year.
+damit fertig werden		Ich muss allein damit fertig werden.	I have to deal with this alone.
+dafür notwendig		Es war der Großteil meines Urlaubs dafür notwendig, es fertigzustellen.	It took the best part of my holiday to finish it.
+sich die Nase putzen		Tom putzt sich die Nase.	Tom is wiping his nose.
+sich die Haare raufen		Ich hätte mir die Haare raufen können.	I felt like tearing my hair out.
+sich durch etw. schlängeln		Der Weg schlängelt sich durch den Wald.	The path winds through the woods.
+darüber schlafen		Ich werde darüber schlafen.	I'm going to sleep on it.
+durch etw. schneiden (Ding)		Schneide es mitten durch.	Cut it in half.
+du selbst		Sei du selbst!	Be yourself!
+darauf wetten		Ich würde nicht darauf wetten.	I wouldn't bet on that.
+sich den Kopf zerbrechen		Wir zerbrechen uns den Kopf, um das Problem zu lösen.	We beat our brains to solve this problem.
+Dänemark	das	Ich komme aus Dänemark.	I'm from Denmark.
+Dominica (Kfz:)	das	Roseau ist die Hauptstadt von Dominica.	Roseau is the capital of Dominica.
+Deutschland (Kfz:)	das	Ich mag Deutschland.	I like Germany.
+Dagestan	das	In Dagestan gibt es 6.225 Flüsse.	There are 6,225 rivers in Dagestan.
+Däne	der	Am Anfang des Gesprächs versucht der Däne italienisch zu sprechen.	The Danish person tries to speak Italian at the beginning of the conversation.
+dänisch		Er spricht Dänisch.	He's speaking Danish.
+Detroit (Fluss)	der	Tom wohnt in Detroit.	Tom lives in Detroit.
+Don (Fluss)	der	Sei bei ihm vorsichtig! Er ist ein Don Juan.	Be careful with him. He's a Don Juan.
+Donau (Fluss)	die	Die Donau steigt.	The River Danube rises.
+Detroit (Stadt in den USA)		Detroit ist eine gefährliche Stadt.	Detroit is a dangerous city.
+Dallas (Stadt in den USA)		Er fuhr mit dem Lastwagen nach Dallas.	He drove the truck to Dallas.
+Damaskus (Hauptstadt von Syrien)		Wir leben in Damaskus.	We live in Damascus.
+Denver (Stadt in den USA)		Wann kommt Yuko nach Denver?	When will Yuko come to Denver?
+Dakar (Hauptstadt von Senegal)		Die Hauptstadt von Senegal ist Dakar.	The capital of Senegal is Dakar.
+Düsseldorf (Stadt in Deutschland)		Morgen um sechs Uhr fünfundzwanzig kommt mein Zug in Düsseldorf an.	My train arrives in Düsseldorf at 6.25 a.m. tomorrow.
+Dublin (Hauptstadt von Irland)		Dublin ist in Irland.	Dublin is in Ireland.
+Duschanbe (Hauptstadt von Tadschikistan)		Duschanbe ist Tadschikistans Hauptstadt.	Dushanbe is Tajikistan's capital.
+Dortmund (Stadt in Deutschland)		Dortmund ist Deutscher Meister.	Dortmund are champions of Germany.
+Dresden (Stadt in Deutschland)		Dresden war als das Florenz an der Elbe bekannt.	Dresden was known as Florence on the Elbe.
+Den Haag (Stadt in den Niederlanden)		Sie wohnt nicht in Den Haag, sondern in Rotterdam.	She doesn't live in The Hague, but in Rotterdam.
+Dünkirchen (Stadt in Frankreich)	das	Die britische Armee saß in Dünkirchen fest.	The British Army was stranded at Dunkirk.
+Dessau (Stadt in Deutschland)		Die Ido-Konferenz 2022 findet in Dessau statt.	The Ido conference 2022 is held in Dessau.
+DVD	die	Das ist eine DVD.	This is a DVD.
+Datenvolumen	das	Mir ist das Datenvolumen auf dem Handy ausgegangen.	I've run out of data on my phone.
+(Borland) Delphi (Programmiersprache)		Delphi ist auch eine kleine Stadt.	Delphi is also a small town.
+Dokumentationssystem	das	Das neue Dokumentationssystem hat einen Wert von viertausend Dollar.	The new document system is worth $4,000.
+Drecksarbeit	die	Lass Tom die Drecksarbeit machen.	Let Tom do the dirty work.
+Darmstadt (Stadt in Hessen, Deutschland)		Ich lerne Deutsch, seit ich in Darmstadt jenes Mädchen kennengelernt habe.	I have been studying German since I met that girl in Darmstadt.
+Drachenfrucht	die	Ich mag Drachenfrucht.	I like dragon fruit.
+detailreich		Der Flügel eines Schmetterlings ist sehr detailreich.	A butterfly's wing contains many details.
+Dollarkurs	der	Wie ist der Dollarkurs?	What is the exchange rate for the dollar?
+dunkelgrau		Warum ist der Rauch dunkelgrau?	Why is the smoke dark grey?
+Daiquiri (Cocktail)	der	Ich hätte gern einen Daiquiri.	I'd like a daiquiri.
+darein		Geh bitte nicht darein!	Please don't go in there.
+Damenbekleidung	die	Dieses Geschäft handelt mit Damenbekleidung.	This shop deals in women's clothing.
+davonfliegen		Ich sah einen Schwarm Vögel davonfliegen.	I saw a flock of birds fly away.
+dreitausend		Tom hat dreitausend Bücher.	Tom has three thousand books.
+davonfahren		Tom hörte Marias Wagen davonfahren.	Tom heard Mary's car drive off.
+Dasselfliege	die	Eine Dasselfliege ist ein Insekt.	A botfly is an insect.
+Dubai (Stadt in den Vereinigten Arabischen Emiraten)		Ich bin in Dubai.	I'm in Dubai.
+Danzig (Stadt in Polen)		Anja lebt in Danzig.	Ania lives in Gdańsk.
+Dreckhaufen	das	Was für ein Dreckhaufen!	What an utter shower.
+Durchschnittsgewicht	das	Was ist wohl das Durchschnittsgewicht einer Erdbeere?	I wonder what the average weight of a strawberry is.
+Dorfrand	der	Tom wohnt in einem Haus am Dorfrand.	Tom lives in a house on the edge of the village.
+sich durchsetzen		Tom will immer seinen Willen durchsetzen.	Tom always wants to have his own way.
+Dienerin	die	Sehe ich wie deine Dienerin aus?	Do I look like your servant?
+Durchschnittsgröße	die	Was ist die Durchschnittsgröße der Spieler?	What is the average height of the players?
+Drachen (aufbrausende Frau)	der	Sie ist ein Drachen.	She's a dragon.
+Diskrepanz	die	Mir fällt keine Erklärung für die Diskrepanz ein.	I can't think of an explanation for the discrepancy.
+Didgeridoo (traditionelles Blasinstrument der Aborigines)	das	Er verführte sie mit seinem Didgeridoo.	He seduced her with his didgeridoo.
+dominierend		Effizienz ist der dominierende Gedanke in der Wirtschaft.	Efficiency is the dominant idea in business.
+Dreistigkeit	die	An Dreistigkeit mangelt es dir nicht.	You've got some nerve.
+Düsternis (duch Nebel oder Rauch)	die	Sporadische Blitze erhellten die finstere Düsternis des Waldes.	Intermittent flashes of lightning illuminated the dark gloom of the forest.
+demotisch		André lernt jetzt Demotisch.	André is studying Demotic now.
+dazumal		Die wohnen hier schon seit anno dazumal.	They've lived here since the year dot.
+sich (über etw.) den Kopf zerbrechen		Wir können uns darüber jetzt nicht den Kopf zerbrechen.	We can't worry about that right now.
+durchschlagend		Es war ein durchschlagender Erfolg.	It was a resounding success.
+donnernd		Für seine großartige Vorstellung erntete er donnernden Applaus beim Publikum.	His great performance drew thundering applause from the audience.
+der Dreißigjährige Krieg		Wann fand der Dreißigjährige Krieg statt?	When did the Thirty Years' War take place?
+(bis zum Ende) durchhalten		Sie werden nicht lange durchhalten.	You won't last long.
+Deutschkurs	der	Ich besuche einen Deutschkurs.	I take German classes.
+Deutschkenntnisse		So weit reichen meine Deutschkenntnisse nicht.	My knowledge of German doesn't extend that far.
+Denkblockade	die	Eine Denkblockade hinderte mich am Sprechen.	A mental block stopped me from speaking.
+Durstlöscher	der	Ein Radler ist ein ausgezeichneter Durstlöscher.	A Radler is a great thirst extinguisher.
+Dienstschluss	der	Wann hast du Dienstschluss?	When do you get off duty?
+Dorfleben	das	Sie stellte sich schnell auf das Dorfleben ein.	She soon adjusted herself to village life.
+Deutschbuch	das	Mein kleiner Bruder hat sein Deutschbuch gestern verloren.	My little brother lost his German book yesterday.
+dreiunddreißig		Sie ist dreiunddreißig.	She's thirty-three.
+Donnerstagabend	der	Donnerstagabends ist das Bier umsonst.	Thursday night is free beer night.
+Dorfmatratze	die	Sie ist unsere Dorfmatratze.	She's the village bike.
+Dienstagabend	der	Guten Tag, ich möchte für Dienstagabend nächster Woche einen Tisch reservieren.	Hello, I'd like to book a table for Tuesday evening next week.
+Duisburger	der	Die Täter flüchteten in einem schwarzen Kombi mit Duisburger Kennzeichen.	The perpetrators made their getaway in a black estate car with a Duisburg number plate.
+diesmal		Diesmal zahle ich.	It's my treat.
+Dünne	die	Der Dünne hat den Dicken getötet.	The thin man killed the fat man.
+darauffolgend		Die Situation änderte sich im darauffolgenden Jahr.	The situation changed the following year.
+durchgeweicht		Wegen des heftigen Regens ist der Boden ganz durchgeweicht.	It's raining heavily so the ground is very soggy.
+darüber hinaus		Ich habe darüber hinaus nichts zu sagen.	I have nothing more to say.
+dichter Nebel	der	Regen und dichter Nebel erschwerten die Suche nach den vermissten Buschwanderern.	Heavy fog and rain hindered the search for the missing bushwalkers.
+Dan	das	Sie sehen Dan.	They see Dan.
+diamanten		Diamanten sind für ewig.	Diamonds are forever.
+Dom	der	Unser Dom ist ein stolzer Bau.	Our cathedral is a proud building.
+durchkreuzen (z. B. Schichten)		Ich lasse Tom nicht meine Pläne durchkreuzen.	I won't let Tom thwart my plans.
+durchsetzen		Sie wußte genau, wie sie sich durchsetzen konnte.	She knew exactly how to get what she wanted.
+durchtränken		Heute Nacht hat es viel geregnet. Alles ist durchtränkt.	There was a lot of rain last night. Everything has had a good soaking.

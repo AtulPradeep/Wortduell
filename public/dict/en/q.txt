@@ -1,0 +1,866 @@
+Abbau (von Sand, Kies, Steinen) im Tagebau	der		quarrying
+Abbauwand (Steinbruch)	die		quarry face
+Abendstille	die		quiet of the evening
+Abfallmenge	die		waste quantity; quantity of waste
+Abfrage (von Daten)	die		query; interrogation (of data)
+Abfrageeditor	der		query editor
+Abfrageergebnis	das	Abfrageergebnisse	query result
+Abfragefenster	das		query window
+Abfrageplatz	der	Abfrageplätze	query station; inquiry station; retrieval terminal
+Ableitbarkeitsfrage	die	Ableitbarkeitsfragen	question of derivability
+Abschreckanlage	die		quenching equipment
+Abschreckdauer	die		quenching time
+Abschrecken	das		quenching (of steel)
+Abschreckmittel	das		quenchant
+Absitztank	der	Absitztanks	quiescent tank
+Achtelnote	die	Achtelnoten	quaver; eighth note
+Achtelpause	die	Achtelpausen	quaver rest; eighth note rest
+Achterdeck	das		quarterdeck; afterdeck; rear deck
+Anfassvermögen	das		grab; quick stick; tackifying quality
+Anführungszeichen	das		quotation mark; quote; inverted comma
+Angebot	das	Angebote	quote; overture
+Angebotsdatum	das		quotation date
+Anspruch auf etw. haben			to qualify for sth. (of a person)
+Anstellungsprüfung	die	Anstellungsprüfungen	qualifying test
+Anwartschaftszeit	die	Anwartschaftszeiten	qualifying period; eligibility period
+Artemisinin	das		artemisinin; qinghaosu
+Aufgeben	das		quitting; leaving (of a place)
+Auflösungszeichen	das		natural sign; natural; quadrat
+Aufnahmevoraussetzungen			qualifying standards
+Auftragsvolumen	das		volume of orders; quantity of orders; quantity ordered
+Augenlidzittern	das		quivering of the eyelid; cillosis
+Ausscheidungsrennen	das		qualifying race; qualifying game; qualifier
+Ausstellfenster	das		swivel nozzle; quarterlight; hinged window; vent window
+Australischer Feuerradbaum	der		Queensland firewheel tree; firewheel tree; white beefwood; white silky oak
+Baggersee	der	Baggerseen	quarry pond (in a gravel pit); flooded gravel pit; flooded borrow pit; flooded sandpit
+Baukostenkalkulator	der		quantity surveyor
+Bedenken			concerns; qualm; qualms; misgivings (about sth.)
+Befähigung	die	Befähigungen	qualification
+Befragung	die	Befragungen	interview; interrogation; inquiry; questioning; consultation; consult
+Berechtigungsnachweis	der	Berechtigungsnachweise	qualifying certificate; credential
+Berechtigungsschein	der	Berechtigungsscheine	qualification certificate
+Beschaffenheit	die		habit; texture; character; quality structure; condition; state; constitution; quality
+Beschlussfähigkeit	die		quorum; presence of a quorum
+nähere Bestimmung (eines Wortes im Satz)	die		modifier; qualifier (of a word in a sentence)
+Beteiligung mit besonderen Rechten	die		qualifying holding
+Betrag	der		amount; sum (of + numerical figure); quantum
+dekorative Bettdecke	die	dekorative Bettdecken	quilt
+Beutelmarder (Dasyurus) (zoologische Gattung)			quolls (zoological genus)
+(getötetes) Beutetier	das		kill; quarry (of a huntsman or predator)
+Bezugnahme	die		quotation
+Bienenkönigin	die	Bienenköniginnen	queen bee
+Bildqualität	die		picture quality; quality of image
+Billiarde	die	Billiarden	quadrillion; thousand billion; thousand million million
+Binderverband	der		heading bond; header bond; quarter bond
+Bittereschengewächse			simaroubaceous plants; simarubaceous plants; tree-of-heaven family; quassia family (botanical family)
+Börsenfähigkeit	die		marketableness; qualification for stock exchange trading
+Börsenzulassungsgebühr	die	Börsenzulassungsgebühren	stock exchange admission fee; quotation fee
+Bonmot	das		bon mot; mot; well-chosen word(s); a witty remark; quip
+Bootsstange	die	Bootsstangen	quant; quant pole; barge pole
+Brachsenkrautgewächse			quillwort family (botanical family)
+Bräune	die		quinsy
+Branntkalk	der		anhydrous lime; calcinated lime; common lime; quick lime; quicklime; caustic lime; unslaked lime; calcium oxide
+Bruchstein	der	Bruchsteine	broken stone; broken rock; quarrystone; quarry block; rubble stone; stone rubble; rubble
+Bruchsteingewölbe	das		quarrystone vault; rubble vault
+Bruchsteinmauer	die	Bruchsteinmauern	rubble masonry wall; rough rubble wall; quarrystone wall
+Bruchsteinverband	der		quarrystone bond
+B-Verstärker im Gegentaktbetrieb	der		quiescent push-pull amplifier; QPP amplifier
+Chinaldin	das		chinaldine; quinaldine
+Chinarindenbäume			cinchona trees; quina trees (botanical genus)
+Chinasäure	die		quinic acid
+Chinhydron	das		quinhydrone
+Chinin	das		quinine
+Chinolin	das		quinoline
+Chinon	das		quinone
+Chinoxalin	das		quinoxaline
+Chor	der		choir; quire (part of the chancel)
+Dame (Schachfigur)	die	Damen	queen (chessman)
+Dame (Spielkarte - französisches Blatt)	die		queen (playing card)
+Damenflügel (Schach)	der		queenside
+Damengabel (Schach)	die		queen fork
+Damenopfer (Schach)	das		queen sacrifice
+Daten abfragen			to query data; to interrogate data
+Datenbankabfragesprache	die		query language
+Datenbank-Abfragesprache	die		database query language; query language; database retrieval language; retrieval language
+Datenmenge	die	Datenmengen	quantity of data; amount of data; volume of data; amount of information
+Detailfragen			questions of detail
+Dialogsystem	das		query-reply system
+Dienstgüte	die		quality of service (QoS)
+Dilemma	das	Dilemmas	dilemma; fix; catch-22 situation; quandary
+Dividendenberechtigung	die		qualification for dividend
+Doppelzentner (100 kg)	der	Doppelzentner	quintal (100 kgs)
+Eigentümlichkeit	die	Eigentümlichkeiten	peculiarity; singularity; quirkiness; idiosyncracy (of a person or thing); medievalism
+Eignungstest	der	Eignungstests	aptitude test; qualifying test
+Einbürgerungsvoraussetzungen			qualifications (required) for naturalization
+Ende	das	Enden	ending; quietus; tail; expiration; finish; cessation
+Erdbeben	das		earthquake; quake; seism; shake; temblor
+Erfassung der persönlichen Körperdaten	die		self-tracking; personal informatics; the quantified self
+Erschütterung	die	Erschütterungen	agitation; vibration; shaking; quake; tremor
+Erzeugungsmenge (von Produkten)	die		quantity produced; production
+Expressschlinge (Klettern)	die		extender; quickdraw; quick (climbing)
+Fachbesucher	der		qualified visitor
+Fachpersonal	das		specialized staff; qualified personnel
+Fahrweise	die		way of driving; quality of driving
+Faltenrohr	das	Faltenrohre	quill tube
+Feder	die	Federn	quill; spring
+Federfuchser	der		quilldriver
+Feierabend	der		end of work; closing time; knocking-off time; quitting time
+Fischfangquote	die	Fischfangquoten	fishing quota; catch quota; quota of catch
+Flinkheit	die		quickness
+Format	das	Formate	format; size; quality; calibre; caliber; stature
+Frage	die	Fragen	question; interrogation; query; concern
+für etw. in Frage kommend			qualifying for sth.
+etw. in Frage stellen			to bring/call/throw sth. into question (matter); to question sth.; to query sth.
+Fragebogen	der	Fragebögen	questionnaire; questionary; question sheet
+Fragebogenerhebung	die	Fragebogenerhebungen	questionnaire survey
+Fragebogentechnik	die		questionnaire technique
+Frageform	der		interrogative form; question
+Fragepartikel	das		question particle
+Frager	der		questioner
+Fragesteller	der		questioner; inquirer; enquirer
+Fragestellung	die		issue; issue at stake (topic for discussion); question; problem; formulation of a question; way of putting a question
+Fragestunde (im Parlament)	die		question time (in Parliament)
+Fragezeichen	das		question mark; interrogation mark; interrogation point
+(anzweifelndes) Fragezeichen (Buchdruck)	das		query
+Fraglichkeit	die		questionability
+Fragwürdigkeit	die		dubious nature; questionableness
+Fügung des Schicksals	die		twist of fate; quirk of fate
+Füllmaterial (z. B. zur Isolierung)	das		quilting
+Fünfling	der	Fünflinge	quintuplet; quin; quint
+Fünfpass (Ornament)	der		quintafoil (ornament)
+Fünftelwert	der		quintile rank; quintile (of a distribution)
+Fünfzehnminutenleistung	die		quarter-hourly rating
+Gänsefüßchen			quotations marks; inverted commas
+Gärtnermeister	der		qualified gardener; master gardener
+Gebrauchswert	der		use value; value in use; quality for use
+Gefriergemüse	das		quick-frozen vegetables
+ungutes/unangenehmes Gefühl	das		qualm
+Gegend	die	Gegenden	quarter; region; scenery; clime; climes (literary)
+Gehwegplatte	die	Gehwegplatten	promenade tile; quarry tile
+Geistesgegenwart	die		presence of mind; quick thinking
+Geldmenge	die		money supply; money stock; quantity of money; volume of money
+Gequake	das		croaking; quacking
+Geschmackssache	die		matter of taste; question of taste
+Geviert	das		quadrat; quad (movable spacer type in hot-lead composition)
+Gewässerqualität	die		quality of water bodies
+Gewinnung von Natursteinen und Erden	die		quarrying
+Glaubensfrage	die	Glaubensfragen	question of faith
+die Gottesfrage	die		the question of God; the God question
+Grenzmenge (für etw.)	die		quantity limit (for sth.)
+Gretchenfrage	die		crunch question; question of conscience
+Größengleichung	die	Größengleichungen	dimensional equation; quantity equation
+Größenwert	der	Größenwerte	quantity value
+Grubenkies	der		quarry gravel
+Grundsatzfrage	die	Grundsatzfragen	question of principle
+Grundstücksübertragungsurkunde	die	Grundstücksübertragungsurkunden	quitclaim deed
+Gütegrenzfrequenz (Halbleiter)	die		Q-cut-off frequency (semiconductors)
+Gütekette	die	Güteketten	quality chain
+Gütekriterium	das	Gütekriterien	quality factor; quality coefficient
+Güteprüflehre	die	Güteprüflehren	quality control gauge
+Gütesicherung	die		quality assurance
+Gütesiegel	das		hallmark of excellence; seal of quality; quality seal
+Gütesiegelgemeinschaft	die		quality seal network
+Haartolle	die		quiff; pompadour (men's hairstyle)
+Handmühle	die	Handmühlen	quern
+Himmelsrichtung (des Windes)	die		quarter (from which the wind blows)
+Hochschulzugangsberechtigung	die		qualification for admission to higher education
+Hochwassermenge	die		quantity of flood
+Hohlbohrer (Fassherstellung)	der	Hohlbohrer	quill bit (cask manufacturing)
+Hohlwelle	die	Hohlwellen	hollow shaft; quill
+Interessensfrage	die	Interessensfragen	question of interest
+Jähzorn	der		irascibility; irascibleness; quick temper
+Kai	der	Kaje	quay; quayside; wharf; dock (for loading/unloading ships)
+Kaimauer	die	Kaimauern	quay wall
+Kanat (unterirdischer Bewässerungskanal) (Wasserbau)	der		qanat (underground irrigation channel) (water engineering)
+Kapitonierung	die		quilting
+Kapriolen			vagaries; quirks; caprices (of a thing)
+Kasachen			Kazakhs; Kazaks; Qazaqs
+Kasbah	die		kasbah; Qassabah
+Kathstrauch	der		chat tree; chat; khat shrub; khat; qat; Abyssinian tea
+Kennzeichnung	die	Kennzeichnungen	marker; identification marking; qualification; labeling; marking
+Kernpunkt	der	Kernpunkte	crucial point; core issue; quintessence
+Kettennotglied	das		quick link
+Kiesschaufel	die	Kiesschaufeln	quarry shovel
+Knappe (gelernter Bergmann)	der	Knappen	qualified miner
+Köcher	der		quiver
+Königin	die	Königinnen	queen
+Königinmutter	die		queen mother
+Königinwitwe	die		queen dowager
+Königin-Engelfisch	der		queen angel
+Körperdatenerfasser (Person)	der	Körperdatenerfasser	self-tracker; quantified selfer
+Kontingent (Teil einer Menge)	das		quota
+Kontingentjahr	das	Kontingentjahre	quota year
+Koran	der		Koran; Quran; Qur'an
+Kostenfrage	die		question of cost
+Kostenvoranschlag	der	Kostenvoranschläge	estimate of cost; cost estimate; quotation
+schneller Kostümwechsel	der		quick costume changing
+Kreuzrebe (Bignonia capreolata)	die		crossvine; quartervine
+kleiner Kritikpunkt	der		quibble; quiddity; cavil; niggle
+Kronanwalt	der		Queen's Counsel; silk
+Kurpfuscher	der		quack
+Kurpfuscherei (Straftatbestand)	die		quackery (criminal offence)
+Kurs (eines Wertpapiers) (Börse)	der		price; rate; quotation
+Kursblatt (Börse)	das	Kursblätter	quotation list; list of quotations; stock exchange list; (stock exchange) official list
+Kursnotierung	die		quotation
+Kurstafel (Börse)	die	Kurstafeln	marking board; quotations board (stock exchange)
+Kurswert (Börse)	der	Kurswerte	quoted price; listed price; market price; market value (stock exchange)
+Lage	die	Lagen	posture; ply; situation; course (of building bricks); quire (bookbinding)
+Lambda-Viertelleitung	die		quarter-wave transmission line
+Latinum	das		qualification in Latin
+Lebensfrage	die		question of life and death
+Lebensqualität	die		quality of life
+Lehrbefähigung	die		teaching qualification; qualification to teach
+Liefermenge	die		quantity delivered; supplying quantity
+Löscher	der		quencher
+Löschglied	das		quenching circuit
+Mahlstein	der	Mahlsteine	grinding stone; quern
+Mahnwache (für etw.)	die		quiet demonstration; a group of demonstrators quietly drawing attention (to sth.)
+Mandelabszess	der		quinsy; tonsillar abscess
+Marotte	die	Marotten	quirk; crotchet; foible; kink; idiosyncrasy; personal peculiarity; crank
+Massenberechnung	die		quantity computation
+Massenherstellung	die		quantity manufacturing
+Massenprüfung	die	Massenprüfungen	quantity check
+Mauerecke	die	Mauerecken	quoin
+Menge	die	(große) Mengen	amount; crowd; quantity; pile; mass; plenty; quantum; quiverful
+Mengenberechnung	die	Mengenberechnungen	quantity calculation
+Mengenbeschränkung	die	Mengenbeschränkungen	restriction of quantity; quantity restriction
+Mengeneinheit	die	Mengeneinheiten	quantity unit
+Mengeneinstellung	die		quantity presetting
+Mengengerüst der Kosten	das		quantity structure of costs
+Mengengerüst	das		quantity schedule
+Mengenrabatt	der	Mengenrabatte	quantity discount; bulk discount; volume discount
+Mengenregulierung	die		quantity control
+erforderliche Mindestbeteiligung	die		qualifying participation; qualifying interest
+Momentunterbrechung	die		quick-break
+Moor	das	Moore	bog; mire; quagmire
+Naturstein	der		natural stone; quarry stone; stone; quarry block
+Notierung (an der Börse)	die	Notierungen	quotation
+Ober (Spielkarte - deutsches Blatt)	die		queen (playing card)
+Oberschenkelsehne	die	Oberschenkelsehnen	quadriceps tendon
+Pendelfrequenz	die	Pendelfrequenzen	quench frequency; quenching frequency
+Pendelfrequenzgenerator	der	Pendelfrequenzgeneratoren	quenching oscillator
+Peritonsillarabszess	der	Peritonsillarabszesse	quinsy; peritonsillar abscess; retrotonsillar abscess
+Perzentilabstand	der		quantile deviation
+Plaudertasche	die	Plaudertaschen	chatterbox; blabbermouth; big talker; quite a talker; babbler; chatterer; jabberer
+Pflichtaktien			qualifying shares
+Polsterhaar	das		quilt hair
+Polsterwatte	die		quilting cotton
+Preisanfrage	die		quote request
+Preisangabe	die		quotation of prices
+Preisangebot	das	Preisangebote	price quote; quoted price
+Probequadrat	das	Probequadrate	sample quadrat; permanent quadrat; permanent sample plot; quadrat (square plot used for ecological studies)
+Probezeit	die		probationary period; probation period; probation; trial period; qualifying period; time of probation
+Prüfung der Bergbautauglichkeit	die		quarrying test
+Prüfungsangaben			question paper; paper
+Quästor	der		quaestor
+Quacksalber	der		quack; charlatan; mountebank
+Quacksalberei	die	Quacksalbereien	quackery
+Quad (vierrädriges Motorrad)	das	Quads	quad bike
+Quaden			Quadi
+Quadrant	der	Quadranten	quadrant
+Quadrantenabhängigkeit	die		quadrant dependence
+Quadratbein	das		quadrate bone; quadrate; quadratum
+Quadratur	die		quadrature
+Quadraturamplitudenumtastung	die		quadrature amplitude shift keying
+Quadratur-Amplitudenmodulation	die		quadrature amplitude modulation
+Quadriceps			quadriceps
+Quadrille	die		quadrille
+Quadrillion	die	Quadrillionen	septillion; quadrillion
+Quadrocopter	der		quadrotor; quadrotor helicopter; quadrocopter; quadcopter
+Quadrofonie	die		quadrophony
+Quadrupelfuge	die	Quadrupelfugen	quadruple fugue
+Quadrupelpunkt	der	Quadrupelpunkte	quadruple point
+Quäker	der		Quaker
+Quäkertum	das		Quakerism
+Qualifizierung	die		qualification
+Qualifizierter (Sportler, der sich qualifiziert hat)	der		qualifier
+Qualifizierungsanforderung	die		qualification requirements
+Qualifizierungsmaßnahme	die	Qualifizierungsmaßnahmen	qualification measure
+Qualifizierungsprozess	der		qualification process
+Qualifikation	die	Qualifikationen	qualification; qualifying; qualification (for sth.)
+die Qualifikation als jd. erwerben			to qualify as sb.; to gain the qualification/certification for an activity (of a person)
+Qualifikationsbedarf	der		qualification requirements
+Qualifikationsrunde	die	Qualifikationsrunden	qualifying round
+Qualifikationsstand	der		qualification status
+Qualität	die	Qualitäten	quality; sort
+Qualitätsbausteine			quality components
+Qualitätsbewertung	die		quality evaluation
+Qualitätsdokument	das	Qualitätsdokumente	quality document
+Qualitätseinstufung (nach etw.)	die		quality grading (according to sth.)
+Qualitätsgarantie	die		quality assurance
+Qualitätskontrolle	die		quality control
+Qualitätskreis (Qualitätssicherung)	der	Qualitätskreise	quality loop (quality assurance)
+Qualitätslenkung	die		quality control
+Qualitätsmanagement	das		quality management
+QM-Anhang zur Projektübergabe	der		QM attachment for project hand-over
+Qualitätsmanagement-Beauftragte			quality management representative
+Qualitätsmanagement-Handbuch	das	Qualitätsmanagement-Handbücher	quality manual
+Qualitätsmanagement-Manager	der		quality management manager
+Qualitätsmanagement-Plan	der		quality management plan
+Qualitätsmanagementsystem	das		quality management system
+Qualitätsmangel	der	Qualitätsmängel	defective quality; quality defect; quality failure
+Qualitätsplan	der	Qualitätspläne	quality plan
+Qualitätspolitik	die		quality policy
+Qualitätsplanung	die		quality planning
+Qualitätsprüfung	die		quality test; checking of quality
+Qualitätssicherung	die		quality assurance
+Qualitätssicherungssystem	das	Qualitätssicherungssysteme	quality assurance system
+Qualitätsstahl	der		quality steel
+Qualitätsstandard	der	Qualitätsstandards	quality standard
+Qualitätsstufe	die	Qualitätsstufen	quality level; quality grade
+Qualitätssystem	das		quality system
+Qualitätsüberwachung	die		quality surveillance
+Qualitätsverbesserung	die		quality improvement; upgrading
+Qualitätsverbindlichkeiten			quality-related liabilities
+Qualitätsware	die	Qualitätswaren	quality goods
+Qualitätswesen	das		quality control
+Quant	das	Quanten	quantum
+Quanten-Chromodynamik	die		quantum chromodynamics
+Quantenausbeute	die		quantity yield
+Quantenflavourdynamik	die		quantum flavour dynamics
+Quantenmechanik	die		quantum mechanics
+Quantenphysik	die		quantum physics
+Quantenpunkt	der		quantum dot
+Quantensprung	der	Quantensprünge	quantum leap
+Quantenstatistik	die		quantum statistics
+Quantentheorie	die		quantum theory
+Quantentheorie der Wellenfelder	die		quantum field theory
+Quantenverschränkung	die		quantum entanglement
+Quantenzahl	die		quantum number
+Quantifikator	der	Quantifikatoren	quantifier
+Quantisierer	der		quantizer
+Quantisierung	die		quantization; quantisation
+Quantisierungsverzerrung	die		quantization distortion; quantisation distortion
+Quantifizierung	die		quantification
+Quantil	das	Quantile	quantile; fractile
+Quantil-Quantil-Diagramm	das		quantile-quantile plot; QQ plot
+Quantitätstheorie des Geldes	die		quantity theory of money
+Quantitätsbestimmung	die		quantification
+Quantum	das	Quanten	quota; quantum (of)
+Quap (Quark + Antiproton)	das		quap (quark + antiproton)
+Quarantäne	die	Quarantänen	quarantine
+jdn. unter Quarantäne stellen			to put / place sb. in / under quarantine; to quarantine sb.
+Quarantänebecken	das		quarantine tank; isolation tank; hospital tank
+Quarantänebestimmungen			quarantine regulations
+Quarantäneflagge	die	Quarantäneflaggen	quarantine flag; yellow flag
+Quarantänehafen	der	Quarantänehäfen	quarantine harbour; quarantine harbor
+Quarantänemaßnahme	die	Quarantänemaßnahmen	quarantine measure
+Quarantänezeit	die	Quarantänezeiten	quarantine period
+Quark	der		cream cheese; curd cheese; quark
+Quark	das	Quarks	quark
+Quark-Flavour	der		quark flavour
+Quarkfamilie	die		quark family
+Quarkmodell	das		quark model
+Quarkoniumspektroskopie	die		quarkonium spectroscopy
+Quarkstern	der	Quarksterne	quark star; strange star
+Quart (Hohlmaß)	die		quart (qt)
+Quartalsabschluss	der	Quartalsabschlüsse	end-of-quarter financial report; quarterly statement of accounts
+Quartalsausschüttung	die	Quartalsausschüttungen	quarterly disbursement
+Quartalsbericht	der	Quartalsberichte	quarterly report
+Quartalsdividende	die	Quartalsdividenden	quarterly dividend
+Quartalstag (für Zahlungen)	der	Quartalstage	quarter day
+Quartalszahlung	die	Quartalszahlungen	quarterly payment
+Quartär	das		Quaternary
+Quarterback	der		quarterback (American football)
+Quartett	das	Quartette	quartet
+Quartformat	das		quarto
+Quartiermeister	der		quartermaster; billeting officer
+Quartierung	die		inquartation; quartation
+Quartole	die	Quartolen	quadruplet
+Quarz	der		quartz
+Quarzader	die	Quarzadern	quartz vein
+Quarzkristall	der	Quarzkristalle	quartz crystal; pseudodiamond
+Quarzlampe	die	Quarzlampen	quartz lamp
+Quarzmehl	das		quartz flour; silica flour; quartz powder
+Quarzrohr	das	Quarzrohre	quartz tube
+Quarzsand	der		arenaceous quartz; quartz sand; quartzose sand; silica sand
+Quarzsprung	der		quartz inversion
+Quarzuhr	die	Quarzuhren	quartz clock; quartz watch
+Quasi-Geld	das		quasi-money; near-money
+Quasikristall	der		quasicrystal; Shechtmanite
+Quasiteilchen	das		quasiparticle
+Quassiaholzbäume			quassia trees; quassiawood (botanical genus)
+Quaternion	die	Quaternionen	quaternion
+Quecksilber	das		quicksilver; mercury
+Quengeligkeit	die		querulousness
+Quattuorvigintillion	die		septenquadragintillion; quattuorvigintillion
+Querkomponente	die	Querkomponenten	shunt component; quadrature-axis component
+Querulant	der	Querulanten	troublemaker; querulous person; malcontent
+Quibinärcode	der		quibinary code
+Quiche	die		quiche
+Quiddität	die		quiddity
+Quietismus	der		quietism
+Quinärcode (binärer Zahlencode aus 5 Bits)	der		quinary code
+Quinärzahl (Zahl auf der Basis 5)	die	Quinärzahlen	quinary number
+Quindezillion	die		novemvigintillion; quindecillion
+Quintessenz	die		quintessence; essential point
+Quintett	das		quintet
+Quintole	die	Quintolen	quintuplet
+Quinvigintillion	die		novemquadragintillion; quinvigintillion
+Quisling	der		quisling
+Quiteron (Halbleiter)	das		quasiparticle injection tunneling effect; quiteron (semiconductors)
+Quittenbaum	der	Quittenbäume	quince tree; quince
+Quitte (Frucht)	die	Quitten	quince (fruit)
+Qittenbrot	das		quince bread
+Quittung	die	Quittungen	receipt; quittance
+Quiz	das		quiz
+Quizfrage	die		quickie
+Quizsendung	die	Quizsendungen	quiz program; quiz programme
+Quorum	das		quorum
+Quotativ	das		quotative
+Quote	die	Quoten	quota; share; rate; proportion
+Quotenjagd (Medienbranche)	die		quest for ratings (media industry)
+Quotenregelung (für Minderheiten)	die		quota system (for minorities)
+Quotient	der	Quotienten	quotient
+Quotenstichprobe	die	Quotenstichproben	quota sample
+Quotientenregel	die		quotient rule
+Quotierung	die	Quotierungen	quotation
+QR-Zerlegung	die		QR decomposition
+QT-Intervall (im EKG Zeitspanne von Beginn bis zum Ende)	das		QT interval
+Q-Zacke (EKG)	die		Q wave (ECG)
+Rauchentwöhnung	die		smoking cessation; quitting smoking; giving up smoking
+Rechtsfrage	die	Rechtsfragen	question of law
+oberflächliche Reinigung	die		quick wash; a lick and a promise
+Rennpedal	das	Rennpedale	quill pedal
+Rohr-Isoliermatte (Sanitärinstallation)	die		quilt (plumbing)
+Rohrpfeife	die	Rohrpfeifen	quill
+Routinesache	die		routine matter; matter of routine; question of routine
+mit schnellem Rückgang			quick-return
+Rüsche	die	Rüschen	ruffle; frill; flounce; quilling
+Ruhe	die	Pausen	silence; rest; ease; quiescence; quietude; tranquility; tranquillity; tranquilness
+Ruhebereich	der	Ruhebereiche	rest area; quiet zone
+Ruhespannung	die		quiescent voltage
+Ruhestrom (im Ruhestromkreis)	der		closed-circuit current; closed current; quiescent current
+Ruhestromentnahme	die		quiescent power supply drain
+Ruhezustand	der		dormancy; quiescence; quiescency; dormant state; resting state; sleep mode; sleep level; idle state
+Schall dämmen			to quieten; to absorb sound
+eine ganze Schar Kinder			a quiver full of children
+Scheidenwind	der		vaginal flatulence; vaginal fart; fanny fart; queef
+Schlagfertigkeit	die		quick-wittedness; repartee; repercussiveness
+Schlichtheit	die		simplicity; plainness; unsophisticatedness; quietness; sobriety; demureness
+Schnappschalter	der		quick break switch; sensitive switch
+Schnäpschen	das		quickie
+Schnellansicht	die		quick view
+Schnellbereitschaftskessel	der		quick-starting boiler
+Schnellbinderzement	der		rapid-setting cement; rapid-hardening cement; quick-drying cement
+Schnelldurchlauf (von etw.)	der		quick tour (of sth.)
+Schnellfutter	das		quick-action chuck
+Schnellgericht	das	Schnellgerichte	quick lunch
+Schnelligkeit	die		speed; swiftness; quickness; fastness; speediness; nippiness; celerity; promptness
+Schnellkupplung	die		quick connect
+Schnellnachweis-Service	der		quick reference service
+Schnellrüsten	das		quick changeover
+Schnellschnittdiagnose	die		rapid histological diagnosis; quick section diagnosis
+Schnellschnittdiagnostik	die		rapid section diagnosis; quick section diagnosis
+Schnellschritt	der		quickstep
+Schnellsortieren	das		quick
+Schnellspannachse	die	Schnellspannachsen	quick-release hub axle
+Schnellspann-Achsmutter	die		quick-release hub adjusting nut
+Schnellspann-Bohrfutter	das		quick-action drill chuck; quick-action chuck; quick-catch chuck
+Schnellspannbolzen	der		quick-release hub skewer
+Schnellspanner	der		quick release; quick-release clamp
+Schnellspannhebel	der		quick-release lever
+Schnellspannung	die		quick gripping
+Schnellstart	der	Schnellstarts	quickstart
+Schnellstartbereitschaft (Alarmrotte)	die		quick reaction alert
+Schnelltrennung	die		quick disconnect
+Schnellverriegelung	die		quick lock
+Schnellverschluss	der		quick release fastener; quick acting closure
+Schnellwechselfutter	das		quick-change chuck
+Schnellwechselobjektiv	das	Schnellwechselobjektive	quick-change object lens
+Schnellzugriff	der	Schnellzugriffe	quick access; rapid access; zero access; fast access
+die Schuldfrage	die		the question of guilt (or innocence) (in criminal proceedings)
+Schuldtilgung	die		acquittance; quittance; quietus
+Schwuchtel	die		shirt-lifter; queen; pansy; poof; pouf; poove; poofter; fag
+Schwule	der	Schwulen	gay; queer; poof; poofter; poove; fairy
+Schwungfeder	die		quill
+Sechzehnerleitung	die		quadruple phantom circuit
+Seinsfrage	die		question of being
+Seite (die Akteure in einem bestimmten Lebensbereich)	die		quarter
+nach allen Seiten (hin)			quaquaversal
+Seitenhiebe			needling; gibes; quip
+Seltsamkeit	die		quizzicalness; singularness; unusualness
+Septendezilliarde	die		quattuortrigintillion; thousand septendecillion
+Sinnfrage	die		question of meaning; meaning of life
+Skandalnudel	die	Skandalnudeln	queen of scandal
+Sofortlösung	die	Sofortlösungen	quick-fix solution; quick-fire solution
+Weißer Sonntag	der		Low Sunday; Second Sunday of Easter; Octave Day of Easter; St. Thomas Sunday; Quasimodo Sunday; Quasimodogeniti
+Sperrlager	das		quarantine store
+Spielleiter	der		quizmaster; quiz presenter; quiz host
+Sprungkontakt	der		quick action contact
+Standglasversuch (Abwasser)	der		quiescent column test (sewage)
+Steinbruch	der	Steinbrüche	quarry; stone pit
+Steinbrucharbeiter	der		quarrier; quarryman
+Steinbruchwerkzeug	das	Steinbruchwerkzeuge	quarrying tool
+Steppdeckenbezug	der	Steppdeckenbezüge	duvet cover; quilt cover; comforter cover
+Steppen	das		quilting
+Steppjacke	die	Steppjacken	quilted jacket
+Steppmaschine für Steppdecken	die	Steppmaschinen für Steppdecken	quilting machine
+Stichtag	der	Stichtage	qualifying date; effective date; record date; deadline; cut-off date
+Stille	die		calmness; calm; quietness; silence; silentness; still; stillness
+Streit	der	Streite	argument; quarrel; row; fight; tangle (with sb. / over/about sth.); controversy; falling-out; barney
+Streithahn	der	Streithähne	quarreler; squabbler
+Streitsucht	die		contentiousness; disputatiousness; litigiousness; quarrelsomeness; pugnacity; cantankerousness
+Suche	die		search; hunt; searching; finding; quest (for)
+Suchende			seeker; searcher; quester
+Sucher	der		searcher; seeker; quester
+Sumpf	der	Sümpfe	bog; swamp; swampland; marsh; quagmire; sump; slough; cesspool
+Täuschungsschiff	das	Täuschungsschiffe	decoy ship; decovy vessel; special service ship; Q-ship; Q-boat; mystery ship
+kleiner Test (in der Schule)	der		quiz
+Tetraplegie	die		tetraplegia; tetraparesis; quadriplegia (paralysis of all four limbs)
+Tetrapylon	das		tetrapylon; quadrifrons
+Tick	der	Ticks	tic; quirk; spleen
+Tiefkühlung	die		deep-freezing; quick-freezing
+Tredezillion	die		quinvigintillion; tredecillion
+Treibsand	der		quick sand; quicksand; eolian sands; drift sand; running sand; shifting sand
+Tremolo	das	Tremoli	tremolo; quaver
+Trevigintillion	die		quinquadragintillion; trevigintillion
+Trillion	die	Trillionen	quintillion; trillion
+schottische Trinkschale	die		quaich
+Übelkeit	die		nausea; sickness; sick feeling; sicchasia; queasiness
+(leichte) Übelkeit	die		qualm; squeamishness; queasiness
+schneller Überblick	der		quick-look
+Übungssache	die		matter of practice; question of practice
+naives, aussichtsloses Unterfangen	das		quixotic project; quixotic act
+Unterkünfte			quarters
+Unterscheidungsbit	das	Unterscheidungsbits	qualifier bit; Q-bit
+Urigkeit	die		quaintness (of sth.)
+Vakuumstern	der	Vakuumsterne	vacuum star; gravastar; quasi black hole
+Verfeindung	die		quarreling
+Vergeltung	die	Vergeltungen	quittance; repayment; requital; retribution; payback; retaliation
+Vergütungsstahl (Metallurgie)	der		tempering steel; heat-treatable steel; steel for quenching and tempering; Q & T steel (metallurgy)
+Verlassen	das		quitting; egress
+Verlegenheit	die		awkward situation; disconcertedness; quandary
+Vermerk	der	Vermerke	note; comment; qualifiers; notation; annotation mark; endorsement
+die Verschuldensfrage	die		the question of fault (accident, divorce, damage)
+Versorgungsqualität	die		quality of supply
+Vervierfachung	die		quadruplication
+Verwandlungskünstler	der		quick change artist
+Vierbeiner	der		quadruped
+Vierbund	der		Quadruple Alliance; Central Powers
+Viereck	das	Vierecke	quadrangle; quadrilateral; quad; tetragon
+Vierergruppe	die	Vierergruppen	quartet
+Vierfachbindung	die	Vierfachbindungen	quadruple bond
+Vierfachmord	der	Vierfachmorde	quadruple murder
+Vierfachpfeil (Bildschirmmarke)	der		quadruple arrow (on-screen indicator)
+Vierfüßler	der		quadruped
+Vierkernprozessor	der	Vierkernprozessoren	quad-core processor
+Vierling	der	Vierlinge	quadruplet
+Viermächteabkommen	das		four nations agreement; quadripartite agreement
+Vierpass (Ornament)	der		quatrefoil (ornament)
+Vierpol	der		quadripole
+Viertagefieber	das		quartan fever; quartan ague; quartan malaria; quartan
+Viertel	das		quarter
+Viertel-Zoll-Kassette	die		quarter-inch cartridge
+Vierteldollar	der		quarter; two bits
+Viertelfinale	das		quarter final; quarterfinal; quarterfinal round
+Viertelfinalist	der	Viertelfinalisten	quarter-finalist
+Viertelfinalspiel	das	Viertelfinalspiele	quarterfinal match; quarterfinal
+Viertelholz	das		quarter timber
+Vierteljahr	das	Vierteljahre	quarter of year; quarterly period; three-month period
+Vierteljahresheft	das		quarterly
+Vierteljahrhundert	das		quarter of a century
+Viertelnote	die	Viertelnoten	crotchet; quarter note
+Viertelpause	die	Viertelpausen	crotchet rest; quarter-note rest
+Viertelpfund	das		quarter of a pound
+Viertelstab	der		ovolo; quarter round
+Viertelstunde	die		quarter of an hour; quarter-hour
+Viertelwert	der	Viertelwerte	quartile rank; quartile (of a distribution)
+Viertorschaltung	die		quad gate
+Vierung	die		quartering (of a heraldic shield) (heraldry)
+Vierzeiler	der		four lined stanza; quatrain
+die Voraussetzungen für etw. erfüllen			to qualify for sth. (of a thing)
+Vorrunde	die		preliminaries; preliminary round; qualifying round
+Wachtel	die	Wachteln	quail
+Wachtelei	das	Wachteleier	quail's egg
+Wärmequantum	das		quantity of heat
+Warenmenge	die	Warenmengen	quantity of goods
+Warteschlange	die	Warteschlangen	queue; line; waiting line
+ein Datenelement in die Warteschlange einreihen			to enqueue; to queue a data item; to add a data item to a waiting queue
+Warteschlangenbildung	die		queue formation; queueing; queuing
+Warteschlangentheorie	die		queueing theory; queuing theory
+Wartezeit	die		time of waiting; waiting period; period of restriction; qualifying period (insurances); waiting time; wait; latency
+im Wartezustand			quiescent; quiescently
+Wassermenge	die		amount of water; water amount; volume of water; water volume; quantity of water; water quantity
+Wattestäbchen	das		cotton swab; cotton bud; cotton-wool tip; Q-tip
+Wattierfuß (Nähmaschine)	der		quilter foot (sewing machine)
+Wattierlineal (Nähmaschine)	das		quilting guide (sewing machine)
+Quelea-Webervögel (Quelea) (zoologische Gattung)			queleas (zoological genus)
+Wellblechhütte	die	Wellblechhütten	quonset; corrugated iron shed
+witzige Bemerkung	die	witzige Bemerkungen	quip
+Wortklauber	der		quibbler
+Wortklauberei	die	Wortklaubereien	quibbling
+Wunderdoktor	der		quack
+Wunderlichkeit	die		fantasticalness; queerness
+Wurfring	der	Wurfringe	quoit
+Zahltag	der	Zahltage	quarter day
+Zeitraffer	der		time lapse; time lapse camera; fast motion; quick motion; quick-motion apparatus
+Zeittrainingssitzung	die		qualifying session
+Zerwürfnis	das		discord; quarrel; row; disagreement
+schnelles Ziehen	das		quick draw; fast draw (of a gunslinger)
+Zielperson	die		quarry
+(wörtliches) Zitat	das	Zitate	quotation; quote (from sb.)
+Zittergräser (Briza) (botanische Gattung)			quaking grasses (botanical genus)
+Zittern	das		quiver; serration (TV, radar)
+Zugangsbedingungen			qualifying conditions; conditions for entrance; conditions for entry
+Zwickmühle	die		quagmire
+abfragbar			searchable; queryable
+abkühlen			to cool off; to quench
+jdn. etw. abprüfen			to test sb. on sth.; to quiz sb. on sth.
+etw. abweisen			to dismiss sth.; to quash sth.; to repel sth. (of a material)
+alle fünf Jahre stattfindend			quinquennial
+allseitig abfallend			quaquaversal
+allseitig geneigt			quaquaversal
+(in der Eigenschaft) als			qua
+schnell abbindend			quick-setting; quick-taking
+schnell ablaufend (Flüssigkeit)			quick-running (liquid)
+aneinandergeraten			to quarrel with each other
+(Thema			to introduce; to broach; to touch on (topic; question); to go through
+anstehen			to be standing in a queue /line; to queue (up); to line up (for sth.); to crop out; to outcrop; to basset; to appear on the surface
+sich anstellen (um etw.)			to queue (up); to line up (for sth.)
+aufgeben			to give up; to surrender; to quit; to cry uncle; to say uncle
+jemand, der immer gleich aufgibt			quitter
+etw. aufheben			to keep sth.; to save sth.; to nullify sth.; to quash sth.; to repeal sth.; to raise; to elevate; to sublate sth. (Hegel)
+aufspulen			to spool; to reel; to reel up; to quill
+ausgebildet			qualified; skilled; trained; schooled
+an jdm./etw. etwas auszusetzen haben			to find fault with sth.; to carp at/about sth.; to quibble with sb. / about/over sth.; to cavil at sth.
+aus einer Institution austreten			to withdraw (from an institution); to resign (from an institution); to leave (an institution); to quit (an institution)
+bändigen			to control; to quell
+baldig			quick; speedy; early
+bangen			to quail
+bebend			tremulous; quaky; quiveringly; tremulously
+bedenklich			questionable; alarming; scrupulously
+bedingt			conditionally; qualified
+jdn. befragen (zu etw.)			to question sb.; to query sb. (about sth.)
+jdn. befragen (zu/über etw.)			to quiz sb. (about sth.)
+jdn. ausführlich/hart befragen			to question sb. intensely; to grill sb.; to give sb. a grilling (about/on sth.)
+berechtigt			validly; eligible; qualified
+jdn. zu etw. berechtigen (Sache)			to qualify sb. for sth. (of a thing)
+beruhigen			to calm; to calm down; to becalm; to quieten; to quiet; to quiesce; to soothe; to still
+sich beruhigen			to calm down; to quieten; to quieten down; to quiet down (of a person or thing); to cool down
+beschleunigen			to accelerate; to quicken; to force the pace; to pick up the pace; to gear up; to expedite
+jds. Argwohn beschwichtigen			to quieten sb.'s suspicions
+(Angst) bezwingen			to quell (fear)
+biquadratisch			quartic
+börsennotiert			quoted on the stock exchange; publicly quoted; quoted; listed on the stock exchange; publicly listed; listed; traded on the stock exchange; publicly traded
+(Steine) brechen			to quarry
+cholerisch			choleric; irascible; quick-tempered; hotheaded; hot-tempered; irascibly
+diplomiert			graduate; grad (of a person); qualified
+doch			yet; question tags like don't you?; won't you?; aren't you?
+durch und durch			through and through (postpositive); unmitigated; capaciously; quintessentially
+ehemalig			past; quondam; erstwhile
+einfrieren			to quick-freeze; to flash-freeze
+einquartieren			to quarter
+empfindlich			delicately; pettish; queasily; irritable; sensitive; touchy (of a thing); sensitively; touchily
+erzittern			to tremble; to shake; to quake (of a structure or the earth)
+etliche			(quite) a number of; quite a few; several
+feinhörig			quick of hearing
+flott			quick; speedy; fast; peppy (of a person, smile, music etc.); dashing; dashingly; jaunty; jauntily
+flugs			quickly
+fragen			to ask; to query
+fragend			questioning; enquiring; inquisitive; interrogative; interrogatory (of an expression on your face or tone of voice); quizzical; questioningly; queryingly
+fragwürdig			questionably; shonky
+frickeln			to fiddle with; to fiddle around; to fumble (around); to tinker (with); quickly put together an improvised solution
+fünffach			fivefold; quintuple
+fünfjährig			five-year-old (age); five years old; five-year (time period); quinquennial
+fünfpassförmig			quintafoil-shaped
+fünfwertig			pentavalent; quinquevalent
+geeignet			qualified (for); suitable (for); convenient (for sb.); appropriate; fitting; likely (only before noun); eligible; eligibly
+geistesgegenwärtig			quick-thinking
+geistreich			quick-witted; witty; intellectually stimulating; ingenious; quick-wittedly; scintillating
+an allen Gliedern gelähmt			quadriplegic
+gelehrig			quick and eager to learn; teachably
+als jdm. gelten			to qualify as sb. (of a person)
+als etw. gelten können			to qualify as sth. (of a thing)
+gerichtsähnlich			quasi-judicial
+gerissen			sly; cunning (of a person); slippery; quirkily; shiftily; gaped; chinky; chapped (porcelain)
+gleichsam			quasi; so to speak; as it were
+grafengleich			quasi-comital
+sich (als Universitätslehrer) habilitieren			to qualify as a university lecturer / college lecturer; to habilitate as a university lecturer
+hadern (mit			to quarrel; to wrangle (with; over)
+halblaut			low; quiet; in a low voice; in an undertone
+halbstaatliche Institution			quasi-autonomous non-governmental organisation
+heikel			fussy; delicate; queasily; scabrously; sensitive; subtle; fastidious; dainty (person)
+auf etw. herumreiten			to quibble; to cavil; to niggle about/over/at sth.; to rub it in
+jähzornig			irascible; quick-tempered; irascibly
+kasernieren			to quarter in barracks; to barrack
+etw. (Alkoholisches) kippen			to knock back sth.; to quaff sth.; to quaff off sth. (alcoholic)
+königlich			kingly; kinglike; queenly; queenlike; regal; regally; royal; royally
+komisch			weird; funny; queer; hilarious; comical; comic; comically; freaky
+kompetent			competent; qualified; competently; proficient (at; in); authoritative; magisterial; authoritatively
+koranisch			Koranic; Quranic; Qur'anic
+(seine Anstellung) kündigen			to give notice; to quit (your job)
+latent			latent; quiescently; latently
+leise			quiet; sotto voce; quietly; gentle; faint
+leise sein			to quiet down; to pipe down
+löschbar			erasable; quenchable; deletable
+löschen			to quench; to slake
+mengenmäßig			quantitatively
+(Angst) mildern			to quieten
+mucksmäuschenstill			(as) quiet as a mouse/lamb; dead quiet
+(eine Äußerung			to add another (statement; question; publication; action)
+jdm. etw. (als Preis) nennen			to quote sb. sth. (as the price)
+niederdrücken			to weigh down; to quell (feelings); to oppress
+niederschlagen			to knock down; to knockdown; to quell (riot)
+etw. niederwerfen			to quash sth.; to crush sth. (rebellion, resistance)
+etw. (mit einem bestimmten Kurswert) notieren (Börse)			to quote sth. (at a given market price) (stock exchange)
+offiziell			official; officially; on the record; on-the-record; quotable
+ordensähnliche Gemeinschaft	die		quasi-monasteric community
+parafiskalisch			para-fiscal; quasi-fiscal
+plappern			to jabber; to burble; to quack
+quacksalbern			to quack
+quadratfrei			squarefree; quadratfrei
+quadriert (Wappenkunde)			quadrate (heraldry)
+quadratisch			quadratic; of the second degree (equations); quadratically
+quadratisch (Geometrie)			square; quadratic (geometry)
+quaken (Ente)			to quack (duck)
+sich qualifizieren			to qualify
+qualifizierbar			qualifiable
+qualitativ			qualitative; qualitatively
+qualitätsverbessernd			quality-improving
+etw. quanteln			to quantize sth.; to quantise sth.
+etw. quantisieren			to quantize sth.; to quantise sth.
+quantitativ			quantitative
+etw. quantitativ/mengenmäßig bestimmen			to quantify sth.
+quantitative Lockerung	die		quantitative easing
+quantitativ bestimmbar			quantifiable
+quarantänepflichtig			quarantinable
+quartär			quaternary
+quarzgesteuert			crystal-controlled; quartz-controlled
+quasi-stetig			quasi-steady; quasi-continuous
+quasistellare Radioquelle	die	quasistellare Radioquellen	quasi-stellar radio source; quasi-stellar radio object; quasar
+quatrinieren (viermal am Tag die Messe lesen)			to quatrinate (say Mass four times a day)
+quinär			quinary
+quengelig			querulous; querulously
+quibinär			quibinary
+etw. schätzen			to estimate sth. (at); to quantify sth. (at); to cherish sth.; to estimate sth.; to make an estimate of sth.; to roughly calculate sth.
+scharfsichtig			sharp-sighted; sharp-eyed; quick-sighted; lynx-eyed; keen-sighted; keen; perceptive; clear-sighted
+schlagfertig			quick at repartee; skillful at repartee
+schnatternd			quackish
+schnell			fast (speed); fast; quick (lapse of time); quickly (lapse of time); rapid; smart; pacy; speedily
+schnell einziehend (Creme usw.)			quick-absorbing (cream etc.)
+schnell reagierend			quick-acting; quick-action
+schrulliger Typ	der		strange fellow; oddball; odd fish; queer fish; (old) coot
+schutzwürdig			warranting protection; qualifying for protection
+spitzfindig			quibbling; niggling; cavilling; nitpicking; pernickety; persnickety; captious; pedantic
+spöttisch			mocking; taunting; quizzical; teasingly; quizzically; derisively
+etw. steppen			to quilt sth.
+stilllegen			to quiesce
+nach etw. stöbern			to quarry for sth.
+(sich) mit jdm. streiten (über etw.)			to argue with sb.; to quarrel with sb. (about/over sth.)
+streitsüchtig			quarrelsome; quarrelsomely
+nach jdn./etw. suchen			to quest for/after b/sth.
+tagtäglich			day-to-day; everyday; workaday; quotidian (as opposed to special events)
+tiefgekühlt			deep-frozen; quick-frozen
+tremolieren			to quaver
+typisch			typical (of); patented; quintessential
+(Ängste) überwinden			to quell (anxieties)
+unbedenklich			harmless; safe; quite safely; without coming to any harm
+unbewegt			quiescent; unmoved; deadpan; poker-faced; unmovedly; unstirred; impassive; emotionless
+unwohl			qualmishly; queasy; unwell; off-color
+urig			quaint; quaintly
+etw. verfünffachen			to quintuple sth.; to multiply sth. fivefold; to increase sth. fivefold
+sich verfünffachen			to quintuple; to multiply fivefold; to increase fivefold
+verlassen			derelict; abandoned; to desert; to loose; to quit
+etw. vervierfachen			to quadruple sth.; to quadruplicate sth.; to multiply sth. fourfold; to increase sth. fourfold
+sich vervierfachen			to quadruple; to multiply fourfold; to increase fourfold
+vier Exemplare			quadruplicates
+viereckig (Geometrie)			quadrangular (geometry)
+vierfach			fourfold; quadruple; quad
+etw. in vierfacher Ausfertigung bereitstellen			to quadruplicate sth.
+vierfachbasisch			tetrabasic; quadribasic
+vierfüßig			four-footed; quadrupedal; quadruped
+viergleisiger Ausbau einer Strecke	der		quadrupling of the track (railway)
+vierjährlich			quadrennial
+vierpassförmig			quatrefoil-shaped
+vierseitig (Geometrie)			quadrilateral (geometry)
+vierspaltig			quadrifid
+viersprachig			quadrilingual; in four languages
+jdn. vierteilen			to quarter sb.
+vierteilig			four-part; fourfold; quadripartite
+vierteljährig			quarterly
+vierteljährlich			quarterly
+etw. vierteln			to quarter sth.
+vierwertig			tetravalent; quadrivalent; four-valued
+vollkommen			unflawed; plenarily; quintessentially; consummately
+aktiv wahlberechtigt			entitled to vote; eligible to vote; qualified to vote (postpositive)
+etw. wegdiskutieren			to argue sth. away; to argue with sth.; to quarrel with sth.
+weltfremd			impractical; quixotic; unrealistic; out of touch with reality; away-with-the-fairies; airy-fairy (of a thing); unworldly; head-in-the-clouds (of a person)
+wesentlich			essential; substantially; quintessential; constitutive; constitutively; substantial; substantive; material
+wirklich			sure; genuine; quite; real; real-life; real-world; really; truly
+witzeln			to quip; to gag; to wisecrack
+ziemlich			rather; fairly; quite
+zitierbar			quotable; citable
+jdn./etw. (wörtlich) zitieren			to quote sb./sth.
+zitierend			quotative
+zittern			to jitter; to shake; to tremble; to quiver; to quake; to shiver; to shudder (of a person)
+zittern (Stimme)			to quaver (of your voice)
+zitternd			quavery; tremulously; quaveringly; tremblingly; trembly
+Es fragt sich, ob das wahr ist.			The question is whether this is true.
+Los, verschwinden wir!			Quick, let's beat it!
+Mach keine Witze!			Quit joking!
+So ein Bart!			Queen Anne is dead!
+Was sich liebt, das neckt sich.			The quarrel of lovers is the renewal of love.
+Wohl wahr, aber …			Quite true but …
+Katar (Kfz:)	das		Qatar
+Königin Elisabeth-Inseln			Queen Elizabeth Islands
+Quebec (Provinz Kanadas)			Québec; capital: Québec City
+Queensland (Bundesstaat Australiens)			Queensland; capital: Brisbane
+Qingdao (Stadt in China)			Qingdao (city in China)
+Quito (Hauptstadt von Ecuador)			Quito (capital of Ecuador)
+Qiqihar (Stadt in China)			Qiqihar (city in China)
+Deckengarnitur (Decke und Kissen für Särge)	die		quilt and pillow (for coffins)
+Quarzglas	das		quartz glass; fused silica; fused quartz
+Stück (Stückzahl)			quantity
+Schnelltest	der		quicktest; rapid test
+quantenmechanisch			quantum mechanical
+Quadrupol	der		quadrupole; quadrapole
+Schweigsamkeit	die		quietness; silence; silentness; taciturnity
+Kandahar (Stadt in Afghanistan)			Kandahar; Qandahar (city in Afghanistan)
+Quadrivium (4 Fächer, die nach dem Trivium gelehrt werden)	das		quadrivium (4 subjects taught after the trivium)
+Quedlinburg (Stadt in Sachsen-Anhalt)			Quedlinburg (town in Saxony-Anhalt, Germany)
+schnell verdientes Geld			fast buck; quick buck
+Quaken (der Ente)	das		quack
+qualitätsbewusst			quality-conscious
+Qualitätsbewusstsein	das		quality awareness
+Qi (Daoismus)	das		qi (Daoism)
+Strommenge	die		amount of electricity; quantity of electricity
+Qualitätszirkel	der		quality circle
+Steckachse	die	Steckachsen	quick-release axle
+Qualitätskriterium	das	Qualitätskriterien	quality criterion
+Beben	das		quaver
+quecksilbrig			quicksilver (e.g. personality)
+sich vordrängeln (in der Warteschlange)			to jump the queue; to queue jump
+Q-Fieber	das		Q fever
+tetraplegisch			quadriplegic
+die Natur von etw.			the quiddity of sth.
+Kennzeichner	der		qualifier
+etw. unterdrücken (z. B. Gerüchte, Widerspruch, ...)			to quash sth.
+Schmucksteißhuhn	das		quebracho crested tinamou
+Lerchenlaufhühnchen (Ortyxelos meiffrenii)	das		lark buttonquail; African larkquail; lark-plover; quail-plover
+Carolaparadiesvogel	der		Queen Carola's parotia
+Victoriaparadiesvogel	der		Queen Victoria riflebird
+Bergfeuchte	die		water of imbibition; inerstitial water; quarry water
+Fließton	der		quick clay
+periklinal			periclinal; quaquaversal
+Quarzdiorit	der		quartz diorite; tonalite
+quarzführend			quartz-bearing; quartziferous; quartzose; quartzous; quartzic; quartzy
+Quarzgang	der	Quarzgänge	quartz dike; quartz vein
+Quarzit	der		quartzite; quartz rock; granular quartz
+Quarzkeil	der	Quarzkeile	quartz wedge
+Quarzkeratophyr	der		quartz keratophyre
+Quarzsandstein	der		aposandstone; quartzite
+Quer-Kluft	die		dip joint; Q-joint
+Quicksand	der		quicksand; running sand
+Schwimmsand	der		float sand; shifting sand; running sand; wet sand; quicksand
+Sickerwassermenge	die		quantity of percolation
+Vierteln	das		quartering; inquartation
+Viertel...			quarter
+'Die Feenkönigin' (von Shelley / Werktitel)			'Queen Mab' (by Shelley / work title)
+'Stille Tage in Clichy' (von Miller / Werktitel)			'Quiet Days in Clichy' (by Miller / work title)
+Chindecamin	das		quindecamine
+Chingestanol	das		quingestanol
+Chinuclidin-3-ol	das		quinuclidin-3-ol
+Chinuclidin	das		quinuclidine
+Chinupramin	das		quinupramine
+Quinoclamin	das		quinoclamine

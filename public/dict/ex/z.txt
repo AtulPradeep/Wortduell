@@ -1,0 +1,925 @@
+sich zu etw. äußern		Tom war äußerst nett zu Maria.	Tom was extremely nice to Mary.
+sich zu etw. aufraffen		Ich kann mich nicht dazu aufraffen, etwas zu essen.	I can't bring myself to eat anything.
+zu jdm. aufschließen (bei Leistungen / bei einem Wettbewerb)		Ich bezweifle, dass wir zu Tom aufschließen können.	I doubt that we can catch up to Tom.
+sich zu etw. aufschwingen		Ich kann mich nicht dazu aufschwingen, so etwas zu tun.	I cannot bring myself to do such a thing.
+zu etw. beitragen (Sache)		Dieses Medikament könnte zu seiner Genesung beitragen.	This medicine may aid his recovery.
+sich zu etw. bekennen (zu einer Religion/Weltanschauung)		Zwinge Tom, Farbe zu bekennen.	Call Tom's bluff.
+sich zu etw. bekennen		Tom zwang Mary, Farbe zu bekennen.	Tom called Mary's bluff.
+sich zu etw. entwickeln		Es hat sich zu einer sehr großen Stadt entwickelt.	It has developed into a very large city.
+sich zu etw. erweitern		Das Fernsehen hilft uns dabei, unser Wissen zu erweitern.	Television helps us widen our knowledge.
+zu etw. führen		Das führt zu nichts.	It won't get anywhere.
+sich zu etw. hingezogen fühlen		Ich fühle mich zu ihm hingezogen.	I'm attracted to him.
+zu jdm./etw. gehören		Es gehört zu uns.	It belongs to us.
+zu etw. Lust haben		Ich habe Lust zu tanzen.	I feel like dancing.
+zu jdm. halten		Verträge sind zu halten!	Contracts must be observed!
+(zu etw.) zu spät kommen		Ich werde zu spät kommen.	I'm going to be late.
+zu Lasten (von etw./jdm.)		Mein Französisch ist zu Lasten meines Englisch besser geworden.	My French has improved at the expense of my English.
+sich (mit etw.) Zeit lassen		Lasst euch Zeit.	Take your time.
+sich (absichtlich) Zeit lassen		Lassen Sie sich Zeit.	Take your time.
+zu etw. meinen		Meine Tür war zu.	My door was closed.
+sich zu etw. melden		Ich habe etwas Wichtiges zu melden.	I have something important to report.
+sich (mit etw.) zu Wort melden		Tom hat sich kaum einmal zu Wort gemeldet.	Tom rarely ever spoke.
+zu etw. mutieren		Der Virus fängt an zu mutieren.	The virus is starting to mutate.
+zu viel von etw. nehmen		Ich möchte nicht zu viel von deiner Zeit in Anspruch nehmen.	I don't want to take up too much of your time.
+zu etw. neigen		Er neigte sich mir zu.	He leaned towards me.
+sich zu etw. ordnen		Ich habe keine Zeit, meine Bücher zu ordnen, bevor ich gehe.	I have no time to put my books in order before I go.
+zu etw. raten		Ich rate dir, das zu tun.	I advise you to do that.
+zu jdm. spielen		Er kam, um zu spielen.	He came to play.
+zu jdm. sprechen		Er fing an zu sprechen.	He began to talk.
+zu etw. stehen		Es steht eins zu eins.	The score is one all.
+zu etw. tendieren		Er tendiert dazu, zu der schwächeren Seite zu halten.	He tends to take sides with the weaker party.
+zu etw. übergehen		Wir müssen von Worten zu Taten übergehen.	We must move from words to actions.
+sich zu etw. überwinden		Ist die Krise zu überwinden?	Can the crisis be overcome?
+sich zu etw. verpflichten		Ich bin dir zu Dank verpflichtet.	I'm indebted to you.
+zu etw. verpflichtet		Tom ist Mary zu Dank verpflichtet.	Tom is indebted to Mary.
+sich zu helfen wissen		Man muss sich nur zu helfen wissen.	You just have to know how to help.
+zu etw. werden		Werde nicht zu dick!	Don't get too fat!
+zwischen den Abteilungen		Die Ursache des Problems liegt im Mangel an Kommunikation zwischen den Abteilungen.	The root of the problem is a lack of communication between departments.
+zur Ansicht		Ich habe es dir zur Ansicht geschickt.	I sent it for you to look at.
+zum Beispiel		Einige Tiere, zum Beispiel Tiger, fressen Fleisch.	Some animals, such as tigers, eat meat.
+zu Fuß		Er geht zu Fuß.	He's walking.
+zur Gänze		Wer von allem etwas versteht, beherrscht nichts zur Gänze.	A jack of all trades is master of none.
+zur Genüge		Das erhellte seine Gefühle ihr gegenüber zur Genüge.	That threw adequate light on his feelings toward her.
+zum Greifen nah		Der Sieg schien zum Greifen nahe.	Victory seemed within easy reach.
+zum Kotzen		Du bist echt zum Kotzen!	You're really revolting!
+zum Mitnehmen		Hier oder zum Mitnehmen?	To eat in or take away?
+zu Pferde		Der Reiter saß rittlings zu Pferde.	The rider sat astride his horse.
+zum Quadrat		Acht zum Quadrat ergibt 64.	Eight squared is sixty-four.
+Zahl der Todesopfer	die	Die Zahl der Todesopfer beträgt beinahe 500.	The death toll is nearly 500.
+Zahl der Todesopfer		Die Zahl der Todesopfer des Orkans ist auf 200 gestiegen.	The death toll from the hurricane climbed to 200.
+zu Wort kommen		Lasst auch Maria zu Wort kommen.	Let's let Mary talk, too.
+Z (Buchstabe)	das	Ihre Worte sind von A bis Z erlogen.	Her words are lies from A to Z.
+Zähigkeit	die	Offenheit und Zähigkeit charakterisieren die koreanische Diplomatie.	Openness and toughness characterize Korean diplomacy.
+Zähigkeit (Kerntechnik)	die	Offenheit und Zähigkeit charakterisieren die koreanische Diplomatie.	Openness and toughness characterize Korean diplomacy.
+Zähler	der	Bitte lesen Sie den Zähler ab.	Please read the meter.
+Zähler (Bruch)	der	Der Zähler wurde auf Null gestellt.	The meter is set at zero.
+Zärtlichkeit	die	Die Welt braucht mehr Zärtlichkeit.	The world needs more tenderness.
+Zahl	die	Die Zahlen lügen nicht.	The numbers don't lie.
+(statistische) Zahl (meist im Plural)	die	12 ist eine gerade Zahl.	Twelve is an even number.
+Zahlenreihe	die	Summiere diese Zahlenreihe!	Add up this column of figures.
+Zahlenschloss	das	Der Zugang ist über ein Zahlenschloss gesichert.	The entrance is secured with a combination lock.
+Zahlensystem	das	Das binäre Zahlensystem verwendet nur zwei Ziffern: 0 und 1.	The binary number system uses only two digits: 0 and 1.
+Zahler	der	In Europa gibt es viele Fluggesellschaften für den einfachen Zahler.	There are many budget airlines in Europe.
+Zahltag	der	Morgen ist Zahltag.	Tomorrow is payday.
+Zahlung (über / in der Höhe von + Zahlenangabe)	die	Der Laden lässt nur Zahlungen in bar zu.	The shop only admits payments in cash.
+Zahlungsanweisung	die	Schicken Sie mit den Betrag per Zahlungsanweisung!	Send me the amount by money order.
+Zahlungsart	die	Welche Zahlungsarten stehen zur Verfügung?	What payment options are available?
+Zahlungsmethode	die	Welche Zahlungsmethoden akzeptieren Sie?	What methods of payment do you accept?
+Zahlungsmittel	das	Bitte aktualisieren Sie Ihr Zahlungsmittel.	Please update your payment method.
+Zahlungsrückstand	der	Wir wollen nicht in Zahlungsrückstand geraten.	We don't want to get into arrears.
+Zahn	der	Au! Mein Zahn!	Ouch! My tooth!
+Zähne		Putz dir die Zähne!	Clean your teeth!
+Zahnarzt	der	Er ist Zahnarzt.	He is a dentist.
+Zahnarzttermin	der	Ich habe einen Zahnarzttermin.	I have a dentist appointment.
+Zahnbelag	der	Zahnstein ist eine Form verhärteten Zahnbelags.	Tartar is a form of hardened dental plaque.
+Zahnbürste	die	Das ist meine Zahnbürste.	That's my toothbrush.
+Zahnersatz	der	Die Kosten für Zahnersatz steigen immer weiter.	The cost of dentures continues to rise.
+Zähneputzen	das	Er isst vor dem Zähneputzen.	He eats before brushing his teeth.
+Zahnfleisch	das	Mein Zahnfleisch blutet.	My gums bleed.
+Zahnfleischbluten	das	Haben Sie Zahnfleischbluten?	Do your gums bleed?
+Zahnfleischentzündung	die	Er hat Zahnfleischentzündung.	He has gingivitis.
+Zahngeschwür	das	Ich habe ein Zahngeschwür.	I've got a dental abscess.
+Zahnheilkunde	die	Tom ist ein Experte auf dem Gebiet der Geschichte der europäischen Zahnheilkunde.	Tom is an expert on the history of European dentistry.
+Zahnpasta	die	Ich brauche Zahnpasta.	I need toothpaste.
+Zahnprothese	die	Haben Sie eine Zahnprothese?	Do you wear dentures?
+Zahnschmerzen		Tom hat Zahnschmerzen.	Tom has a toothache.
+Zahnseide	die	Hast du Zahnseide?	Do you have some dental floss?
+Zahnspange	die	Er hat eine Zahnspange.	He has braces.
+Zahnstein	der	Zahnstein ist eine Form verhärteten Zahnbelags.	Tartar is a form of hardened dental plaque.
+Zahnstellung	die	Sie hat eine unregelmäßige Zahnstellung.	She has a set of irregular teeth.
+Zahnstocher	der	Tom benutzte einen Zahnstocher.	Tom used a toothpick.
+Zahntechniker	der	Tom ist Zahntechniker.	Tom is a dental technician.
+Zange	die	Reich mir die Zange!	Hand me the pliers.
+Zapfen		Am Zapfen sparen und am Spundloch herauslassen spart nicht.	Using the taps is worth it and releasing the vents is not.
+Zapfen (von Nadelbaum)	der	Am Zapfen sparen und am Spundloch herauslassen spart nicht.	Using the taps is worth it and releasing the vents is not.
+Zapfen (Holz)	der	Am Zapfen sparen und am Spundloch herauslassen spart nicht.	Using the taps is worth it and releasing the vents is not.
+Zapfen	der	Am Zapfen sparen und am Spundloch herauslassen spart nicht.	Using the taps is worth it and releasing the vents is not.
+Zapfen (Auge)	der	Am Zapfen sparen und am Spundloch herauslassen spart nicht.	Using the taps is worth it and releasing the vents is not.
+Zapfenstreich (Signal für das Ende der Ausgehzeit)	der	Wann hast du Zapfenstreich?	What time's your curfew?
+Zapfsäule	die	Ich hätte gern für 20 Dollar Benzin an Zapfsäule 3.	Can I get 20 dollars on pump 3?
+Zappelphilipp	der	Er ist ein schrecklicher Zappelphilipp.	He is a terrible fidget.
+Zar	der	Der Zar war der Herrscher Russlands.	The czar was the ruler of Russia.
+Zauber (Faszination)	der	Der Zauber ist sehr mächtig.	The magic is very powerful.
+Zauberbann	der	Ich glaube an keinen Zauberbann.	I don't believe in magic spells.
+Zauberei	die	Es ist wie Zauberei.	It's like magic.
+Zauberer	der	Tom ist ein Zauberer.	Tom is a sorcerer.
+Zauberkunst	die	Willst du etwas Zauberkunst sehen?	Do you want to see some magic?
+Zauberkünstler	der	Ist er ein Zauberkünstler?	Is he a magician?
+Zauberkunststück	das	Kinder lieben Zauberkunststücke.	Children love magic tricks.
+Zauberspruch	der	Der Zauberspruch wirkte.	The spell worked.
+Zauberstab	der	Das ist ein Zauberstab.	This is a magic wand.
+Zaubertrank	der	Das ist ein Zaubertrank.	It's a magic potion.
+Zauberwald	der	In dem Zauberwald leben Einhörner.	Unicorns live in the enchanted forest.
+Zauberwort	das	Du hast das Zauberwort vergessen.	You didn't say the magic word.
+Zaun	der	Tom stand am Zaun.	Tom was standing by the fence.
+Zaunpfahl	der	Das war ein Wink mit dem Zaunpfahl.	That was a broad hint.
+Zebra	das	Du bist ein Zebra.	You're a zebra.
+Zeche	die	Wer wird die Zeche zahlen?	Who will foot the bill?
+Zecher	der	Ich bin kein großer Zecher.	I'm not a big drinker.
+Zechgelage	das	Am Tag nach dem Zechgelage fühlten wir uns hundeelend.	The day after our night on the lash, we felt awful.
+Zechtour	die	Bei der letzten Zechtour durfte ich den Fahrer spielen.	The last time we all went out drinking, I was the designated driver.
+Zecken (Ixodida) (zoologische Ordnung)		Ich hasse Zecken!	I hate ticks!
+Zehe	die	Ein Fuß hat fünf Zehen.	A foot has five toes.
+Zehennagel	der	Sie lackierten sich die Zehennägel.	They painted their toenails.
+Zehenspitze	die	Maria ließ ihren Schuh von ihrer Zehenspitze herabbaumeln.	Mary dangled her shoe off the tip of her toes.
+Zehn	die	Zehn Tage vergingen.	Ten days passed by.
+Zehner	der	Tom fragte Maria, ob sie ihm einen Zehner leihen würde.	Tom asked Mary whether he could borrow a tenner.
+Zehner (Banknote mit dem Nennwert zehn)	der	Tom fragte Maria, ob sie ihm einen Zehner leihen könne.	Tom asked Mary if he could borrow a tenner.
+Zehnfingersystem	das	Nur wenige beherrschen das Zehnfingersystem.	Few people can type using all fingers.
+Zehnte	der	Jeder Zehnte ist kurzsichtig.	One in ten people are nearsighted.
+Zehntel	das	Ich verfüge nicht einmal über ein Zehntel deiner Macht!	I don't have even a tenth of your power!
+Zeichen (Buchstabe, Zahl oder Symbol)	das	Das ist ein Zeichen!	This is a sign.
+Zeichen	das	Das ist ein Zeichen.	That's a sign.
+Zeichen der Hoffnung	das	Ich nehme es als ein Zeichen der Hoffnung.	I take it as a sign of hope.
+Zeichenkette	die	Wir machen aus dieser Variablen eine Zeichenkette.	We're going to make this variable a string.
+Zeichensetzung	die	Zeichensetzung ist wichtig.	Punctuation is important.
+Zeichensprache	die	Er spricht in Zeichensprache.	He speaks in sign language.
+Zeichentrickfilm	der	Ich mag Zeichentrickfilme.	I like cartoons.
+Zeichentrickserie	die	Welche Zeichentrickserie siehst du am liebsten?	What's your favorite Anime TV series?
+Zeichentrickserie (in Zeitungen/Zeitschriften)	die	Ist das die Titelmelodie einer Zeichentrickserie?	Is this an anime theme song?
+Zeichnen	das	Zeichnen wir einen Stein.	Let's draw a stone.
+Zeichner	der	Tom ist ein schlampiger Zeichner.	Tom is a sloppy painter.
+Zeichnung	die	Das ist Toms Zeichnung.	That's Tom's drawing.
+Zeichnung (eines Tieres)	die	Ich mag diese Zeichnung.	I like this drawing.
+Zeigefinger	der	Mir tut der Zeigefinger weh.	My index finger hurts.
+Zeiger	der	Sie stellte die Zeiger der Uhr vor.	She advanced the hands on the clock.
+Zeile	die	Lies ab Zeile 13.	Start reading at line thirteen.
+Zeit	die	Er hat Zeit.	He has time.
+Zeit im Bett		Ich musste für einige Zeit im Bett bleiben.	I had to stay in bed for a while.
+Zeit schinden		Tom will damit nur Zeit schinden.	Tom is doing that just to buy time.
+Zeit herausschinden		Tom scheint Zeit herausschinden zu wollen.	Tom appears to be stalling for time.
+Zeitalter	das	Wir leben im Zeitalter der Technik.	We live in the age of technology.
+Zeitarbeit	die	Ein fester Job ist besser als Zeitarbeit.	A permanent job is better than a temporary one.
+Zeitbombe	die	Die Zeitbombe tickt.	The time bomb is ticking.
+Zeitdruck	der	Ich stehe unter Zeitdruck.	I'm pressed for time.
+Zeiteinteilung	die	Deine Zeiteinteilung war wirklich beschissen.	Your timing really sucks.
+Zeitgeber	der	Die Knopfbatterie des Zeitgebers in meinem Rechner hat sich verbraucht.	The button battery for my computer's timer died.
+Zeitgeber (äußerer Reiz)	der	Die Knopfbatterie des Zeitgebers in meinem Rechner hat sich verbraucht.	The button battery for my computer's timer died.
+Zeitgefühl	das	Ich hatte keinerlei Zeitgefühl.	I had lost all sense of time.
+Zeitgeist	der	Englisch hat kein Wort für Zeitgeist.	English has no word for "Zeitgeist".
+Zeitgenosse	der	Er war ein Zeitgenosse Goethes.	He was a contemporary of Goethe.
+Zeitlupe	die	Es war wie ein Film in Zeitlupe.	It was like watching a slow motion movie.
+Zeitmangel	der	Ich bin durch Zeitmangel eingeschränkt.	I am constrained by lack of time.
+Zeitnehmer	der	Wir brauchen einen Zeitnehmer.	We need a timekeeper.
+Zeitnot	die	Ich bin in Zeitnot.	I am pressed for time.
+Zeitplan	der	Wir liegen im Zeitplan.	We're on schedule.
+Zeitplanung	die	Zeitplanung ist alles.	Timing is everything.
+Zeitpunkt	der	Tom kam zum richtigen Zeitpunkt.	Tom came along at the right time.
+Zeitraum	der	Ein Jahrzehnt ist ein Zeitraum von zehn Jahren.	A decade is a span of ten years.
+Zeitreise	die	Die Photographie ist eine Form der Zeitreise.	Photography is a form of time travel.
+Zeitschrift	die	Ich lese gern Zeitschriften.	I like reading magazines.
+Zeitumstellung	die	Ich habe die Zeitumstellung vergessen.	I forgot that the clocks had changed.
+Zeitung	die	Er las nur Zeitung.	He did nothing but read newspapers.
+Zeitungsartikel	der	Tom zeigte Maria einen alten Zeitungsartikel.	Tom showed Mary an old newspaper article.
+Zeitungsausträger	der	Er verdiente Geld als Zeitungsausträger.	He earned money by delivering newspapers.
+Zeitungsjunge	der	Tom ist ein Zeitungsjunge.	Tom is a paperboy.
+Zeitungspapier	das	Wickle den Fisch nicht in Zeitungspapier.	Don't wrap the fish in newspaper.
+Zeitungsständer	der	Bringen Sie die Zeitungsständer nach drinnen, es beginnt zu regnen.	Bring the newspaper racks inside. It's starting to rain.
+Zeitunterschied	der	Es gibt zwischen Buenos Aires und New Jersey einen zweistündigen Zeitunterschied.	There's a two hour time difference between Buenos Aires and New Jersey.
+Zeitverlust	der	Lassen Sie uns ohne Zeitverlust beginnen.	Let's start without wasting time.
+Zeitverschwendung	die	Das ist Zeitverschwendung.	It's a waste of time.
+Zeitvertreib	der	Es ist ein netter Zeitvertreib.	It's a fun way to spend a couple of hours.
+Zeitverzug	der	Wir sind im Zeitverzug.	We are behind schedule.
+Zeitwert	der	Verstehst du das Konzept des Zeitwerts des Geldes?	Do you understand the concept of the time value of money?
+Zeitwert (des Geldes)	der	Verstehst du das Konzept des Zeitwerts des Geldes?	Do you understand the concept of the time value of money?
+Zeitwert (von Wertpapieren)	der	Verstehst du das Konzept des Zeitwerts des Geldes?	Do you understand the concept of the time value of money?
+Zeitwort	das	Ich beuge gerne schwierige Zeitwörter.	I like to conjugate difficult verbs.
+Zeitzone	die	Rußland hat elf Zeitzonen.	Russia has eleven time zones.
+Zelle	die	Ein Ei ist eine Zelle.	An egg is a cell.
+Zellkern	der	Prokaryotische Zellen haben keinen Zellkern.	Prokaryotic cells have no nuclei.
+Zellulitis (Entzündung)	die	Ich habe Zellulitis.	I have cellulitis.
+Zelt	das	Ich verkaufe Zelte.	I sell tents.
+Zelter	der	Die Zelter sangen am Lagerfeuer Lieder.	The campers sang songs around the campfire.
+Zement	der	Der Zement ist grau.	The cement is gray.
+Zenit	der	Die Sonne steht im Zenit.	The sun is at its zenith.
+Zenit (eines Reifens)	der	Die Sonne steht im Zenit.	The sun is at its zenith.
+Zensur	die	Zensur ist nicht immer etwas Schlechtes.	Censorship is not always a bad thing.
+Zentner	der	Zehn zahme Ziegen ziehen zehn Zentner Zucker zum Züricher Zentralbahnhof.	Ten tame goats pull ten hundredweights of sugar to Zurich main station.
+Zentrale	die	Unsere Zentrale ist in Ōsaka.	Our main office is in Osaka.
+Zentralbank	die	Er arbeitet bei der Europäischen Zentralbank.	He works at the European Central Bank.
+Zentralheizung	die	Hat dieses Gebäude eine Zentralheizung?	Is there central heating in this building?
+Zentrifugalkraft	die	Die Zentrifugalkraft ist eine Scheinkraft.	Centrifugal force is a fictitious force.
+Zentrum	das	Er wohnte im Zentrum von London.	He lived in the center of London.
+(geografisches) Zentrum	das	Wir sind weit vom Zentrum entfernt.	We are a long way from the center.
+Zeppelin	der	Der Zeppelin fing Feuer.	The Zeppelin caught on fire.
+Zeremonie	die	Er liebt Zeremonien.	He loves ceremonies.
+Zerfall	der	Einige glauben, dass der Zerfall Algeriens unvermeidlich ist.	Some people think Algeria's collapse is inevitable.
+Zerfall (von radioaktivem Material)	der	Einige glauben, dass der Zerfall Algeriens unvermeidlich ist.	Some people think Algeria's collapse is inevitable.
+Zerreißprobe	die	Bob muss diese Zerreißprobe allein durchstehen.	Bob has to get through this ordeal on his own.
+Zerrbild	das	Das ist ein Zerrbild der Gerechtigkeit.	This is a travesty of justice.
+Zerrung (eines Muskels usw.)	die	Ich habe mir eine Zerrung zugezogen.	I pulled a muscle.
+Zersiedlung	die	Man sagt, dass Zersiedlung in erheblichem Maße zur Erderwärmung beiträgt.	Urban sprawl is said to be a major contributor to global warming.
+Zerstörer (Kriegsschiff)	der	Nun bin ich der Tod geworden, der Zerstörer der Welten.	Now I am become death, the destroyer of worlds.
+Zerstörung	die	Diese Regenzeit bringt viel Zerstörung.	This rainy season brings a lot of destruction.
+Zerstreuung	die	Meine einzige Zerstreuung ist das Go-Spiel.	My only distraction is the game of Go.
+Zerwürfnis	das	Das Zerwürfnis zwischen Tom und Maria scheint endgültig zu sein.	The rift between Tom and Mary seems permanent.
+Zeug	das	Pack dein Zeug.	Pack your gear.
+Zeuge	der	Ich bin Zeuge.	I'm a witness.
+Zeugenstand	der	Tom ist im Zeugenstand.	Tom is in the witness box.
+Zeugenvernehmung	die	Die Polizisten führten eine Zeugenvernehmung durch.	The detectives interviewed witnesses.
+Zeugnis	das	Morgen kriegen wir unser Zeugnis.	Tomorrow we'll get our proof.
+Zickzack	der	Der Pfad führte im Zickzack den steilen Hang hoch.	The path zigzagged up the steep slope.
+Ziege	die	Tom hat Ziegen.	Tom has goats.
+Ziegel	der	Der Windstoß riss zahlreiche Ziegel vom Dach.	The gust of wind ripped a large number of tiles off the roof.
+Ziegeldach	das	Unser Haus hat ein Ziegeldach.	Our house has a tiled roof.
+Ziegenbock	der	Der Ziegenbock meckert.	The billy goat is bleating.
+Ziegenfleisch	das	Ziegenfleisch ist schmackhaft und kann auf verschiedene Weise zubereitet werden.	Goat meat is tasty and can be prepared in different ways.
+(sachbezogenes, messbares) Ziel	das	Das ist das Ziel.	That is the goal.
+Ziel	das	Zielen Sie höher!	Aim higher.
+Zielfernrohr	das	Tom blickte durch das Zielfernrohr seines Gewehres.	Tom looked through the scope on his rifle.
+Zielgerade (auf einer Rennstrecke)	die	Hör jetzt nicht auf! Du bist doch schon auf der Zielgeraden.	Don't stop now! You're almost at the finish line.
+Zielgruppe	die	Die Plakatkampagne hat ihre Zielgruppe nicht erreicht.	The poster campaign didn't reach its target audience.
+Ziellinie	die	Man muss die Ziellinie überqueren.	You need to cross the finish line.
+Zielort	der	Der Zielort ist Blackpool.	The destination is Blackpool.
+Zielscheibe	die	Tom hat die Zielscheibe getroffen.	Tom hit the target.
+Zielsprache	die	Esperanto ist sowohl Zielsprache als auch Ausgangssprache von Übersetzungen.	Esperanto is both a target language as well as a source language for translations.
+Zielstrebigkeit	die	Die Zielstrebigkeit, mit der er durchs Leben geht, ist wahrlich zu bewundern.	The single-minded way he gets on with his life is truly admirable.
+Zielvorstellung	die	Je klarer die Zielvorstellung, desto klarer der Erfolg.	The clearer the vision, the clearer the success.
+Zier	die	Sparsamkeit ist eine Zier.	Frugality is a virtue.
+Zierband	das	Binde die Schachtel mit Zierband zu.	Do up the box with decorative tape.
+Ziesel ( ) (Spermophilus)	der	Siehst du den Ziesel? Nein? Ich auch nicht. Aber er ist da!	Can you see the gopher? No? Neither can I. But it's there!
+Ziffer	die	Wie viele Stellen hat die Ziffer?	How many digits does that number have?
+Ziffer (in mehrstelliger Zahl)	die	Eine Zahl ist eine Menge, und eine Ziffer ist ein Symbol.	A number is an amount, and a digit is a symbol.
+Zigarette	die	Er kauft Zigaretten.	He buys cigarettes.
+Zigarettenanzünder	der	Dieses Auto hat einen Zigarettenanzünder.	This car has a cigarette lighter.
+Zigarettenrauch	der	Ich hasse Zigarettenrauch.	I hate cigarette smoke.
+Zigarettenstummel	der	In der Tonne waren feuchte Zigarettenstummel.	There were soggy cigarette butts in the can.
+Zigarre	die	Ich rauchte Zigarren.	I smoked cigars.
+Zigeuner	der	Die Zigeuner tanzten um das Freudenfeuer herum.	The gypsies danced around the bonfire.
+Zimmer	das	Komm ins Zimmer.	Come into the room.
+Zimmerdecke	die	Er starrte an die Zimmerdecke.	He stared at the ceiling.
+Zimmergenosse	der	Ich bin Paul, Ihr Zimmergenosse.	I'm Paul, your room mate.
+Zimmermädchen	das	Sie hat ein Zimmermädchen entlassen.	She fired a maid.
+Zimmernummer	die	Ich habe die Zimmernummer 5.	My room number is 5.
+Zimmerpflanze	die	Mir gehen ständig die Zimmerpflanzen ein.	My indoor plants keep dying.
+Zimmerschlüssel	der	Den Zimmerschlüssel, bitte.	The room key, please.
+Zimmerservice	der	Tom bestellte den Zimmerservice.	Tom ordered room service.
+Zimmertemperatur	die	In Wisconsin schmilzt Butter gewöhnlich nicht bei Zimmertemperatur.	Butter usually does not melt at room temperature in Wisconsin.
+Zimt	der	Tom gibt oft Zimt in seinen Kaffee.	Tom often puts cinnamon in his coffee.
+Zimtstange	die	Der Koch nahm für seinen Schaschlik Zimtstangen als Spieße.	The chef made kabab by using cinnamon sticks as skewers.
+Zink	der	Zink ist ein Metall.	Zinc is a metal.
+Zinsen		Die Zinsen werden schrittweise steigen.	Gradually the interest rate will increase.
+Zinseszins	der	Was ist die größte Erfindung des menschlichen Geistes? – Die Zinseszinsen!	"What is the greatest invention of the human mind?" "The compound interest!"
+Zinssatz	der	Das Darlehen hat einen Zinssatz von 5,5%.	The loan carries 5.5% interest.
+Zionismus	der	Viele Juden sind gegen den Zionismus.	Many Jews are against Zionism.
+Zirkel (Sternbild)	der	Er zog mit einem Zirkel einen Kreis.	He drew a circle with a compass.
+Zirkus	der	Was für ein Zirkus!	What a hassle!
+Zirkuszelt	das	Auf der Wiese wird ein Zirkuszelt aufgebaut.	A big top is being put up in the field.
+Zisterne	die	Die Zisterne ist leer.	The cistern is empty.
+Zitadelle	die	Wer kann mir Zugang zur Zitadelle verschaffen?	Who can grant me access to the citadel?
+(wörtliches) Zitat	das	Ich übersetze gerne Zitate.	I like to translate quotations.
+Zitat	das	Das ist ein Zitat aus dem Buch.	It's a quote from the book.
+(sinngemäßes) Zitat (von jdm./aus etw.)		Das ist ein Zitat aus der Bibel.	This is a quote from the Bible.
+Zither	die	Ist die Zither ein schwer zu erlernendes Instrument?	Is the zither a hard instrument to learn?
+Zitrone (Frucht)	die	Schäl die Zitrone.	Peel the lemon.
+Zitronenbaum	der	Das ist ein Zitronenbaum.	That's a lemon tree.
+Zitronenduft	der	Frischer Zitronenduft erfüllt die Luft.	The air is filled with the fresh smell of lemons.
+Zitronensäure	die	Zitronen enthalten Zitronensäure.	Lemons contain citric acid.
+Zitronentee	der	Ich mag Zitronentee.	I like lemon tea.
+Zitrusfrucht	die	Zitronen sind Zitrusfrüchte.	Lemons are citrus fruits.
+Zittern	das	Sami war am Zittern.	Sami was trembling.
+Zivilbevölkerung	die	Wir sollten die Zivilbevölkerung schützen.	We should defend the civilian population.
+Zivilisation	die	Liebe ist das Wunder der Zivilisation.	Love is the miracle of civilization.
+Zivilist	der	Einige Zivilisten wurden getötet.	Some civilians were killed.
+Zivilkleidung	die	Diese Soldaten tragen Zivilkleidung.	These soldiers are wearing civilian clothes.
+Zögerlichkeit	die	Befreien Sie sich von unbegründeter Zögerlichkeit!	Free yourself of unwarranted hesitation.
+Zögern	das	Tom fing unter Zögern an.	Tom began hesitantly.
+Zölibat		Die lutherische Lehre schaffte das Zölibat und die Bilderverehrung ab.	Lutheran doctrine abolished celibacy and the worship of images.
+Zoll (Längeneinheit: 2,54 cm)	das	Wo ist der Zoll?	Where is Customs?
+Zollamt	das	Wo ist das Zollamt?	Where is the Customs Service?
+Zollgebühr	die	Präsident Arthur wollte die Zollgebühren senken.	President Arthur wanted to reduce the tariffs.
+Zombie	der	Ich bin ein Zombie!	I'm a zombie!
+Zone	die	Diese Zone leidet an Wasserknappheit.	This area suffers from water shortages.
+Zoologe	der	Tom ist Zoologe.	Tom is a zoologist.
+Zoologie	die	Zoologie ist mein Lieblingsfach.	Zoology is my favourite subject.
+Zoomobjektiv	das	Sie nahm ein Zoomobjektiv.	She used a zoom lens.
+Zooplankton	das	Seepferdchen ernähren sich von Zooplankton.	Seahorses feed on zooplankton.
+Zoowärter	der	Tom ist Zoowärter.	Tom is a zookeeper.
+Zorn	der	Er wurde rot vor Zorn.	He was red from anger.
+Zubehör	das	Das Auto kam mit allem Zubehör.	This car came fully loaded.
+Zubehör (zu einer Wohnung)	das	Das Auto kam mit allem Zubehör.	This car came fully loaded.
+Zubereitung	die	Die Zubereitung ist leicht.	Preparing this is easy.
+Zubringerbus	der	Wann fährt der Zubringerbus zum Flughafen ab?	What time does the shuttle bus leave for the airport?
+Zucchini	die	Zucchini sind grün.	Courgettes are green.
+Zuchtperle	die	Japanische Zuchtperlen dominieren inzwischen an die 60% des weltweiten Perlenmarktes.	Japanese cultured pearls have come to monopolise as much as 60% of the world pearl market.
+Zucker	der	Zucker ist süß.	Sugar is sweet.
+Zuckerdose	die	Tom langte nach der Zuckerdose.	Tom reached for the sugar bowl.
+Zuckerrohr	das	Ist Zuckerrohr Obst?	Is sugar cane a fruit?
+Zuckertopf	der	Der Zuckertopf ist leer.	There is no sugar left in the pot.
+Zuckerwatte	die	Tom hat zu viel Zuckerwatte gegessen.	Tom ate too much cotton candy.
+(reflexartige) Zuckung	die	Sie hat Zuckungen.	She has convulsions.
+Zügel (Pferdedressur)	der	Zügel deine Impulse.	Restrain your impulses.
+Zügel	der	Wenn du die Zügel loslässt, kann dir das Pferd wegrennen.	If you let go of the reins, the horse might run away.
+Zünder	der	Sie entfernten den Zünder, bevor die Bombe explodieren konnte.	They defused the bomb before it could blow up.
+Zündkerze	die	Die Zündkerze muss ausgewechselt werden.	The spark plug needs to be changed.
+Zündschlüssel	der	Leonid drehte am Zündschlüssel, und der Motor sprang an.	Leonid turned the key and the engine started.
+Zufälligkeit	die	Der Zufallssatz bei Tatoeba gefällt mir. Er bereitet Freude durch seine Zufälligkeit!	I like Tatoeba's random sentence. It's fun because it's random!
+Zufahrtsweg	der	Alle Zufahrtswege zum Bahnhof sind versperrt.	All the approach roads to the station are blocked.
+der Zufall (vom Menschen unbeeinflusstes Geschehen)	der	Es gibt weder Zufall noch freien Willen.	There is neither contingency nor free will.
+Zufall	der	Was für ein Zufall!	What a coincidence!
+(glücklicher) Zufall	der	Es ist kein Zufall.	It's not a coincidence.
+Zufallsprinzip	das	Die sind nach dem Zufallsprinzip ausgewählt worden.	They were chosen at random.
+Zufallsgenerator	der	Der Zufallsgenerator hat Sie als möglichen Gewinner ausgewählt!	Our random selection has chosen you as a possible winner!
+Zuflucht	die	Mein Handeln ist meine Zuflucht.	My action is my refuge.
+Zufluchtsort	der	Ich habe keinen anderen Zufluchtsort.	I don't have anywhere else to go.
+Zufriedenheit	die	Zufriedenheit ist Gold.	Satisfaction is worth its weight in gold.
+Zufriedenheitsgarantie	die	Zufriedenheitsgarantie. Sonst bekommen Sie Ihr Geld zurück.	Satisfaction is guaranteed, or we'll give you your money back.
+Zug	der	Ich mag Züge.	I like trains.
+Zug (beim Schwimmen)	der	Der Zug kommt!	Here comes the train!
+Zug (beim Rauchen)	der	Ich mag Züge!	I like trains!
+Zug (am Turngerät)	der	Der Zug kommt.	The train is coming.
+(mechanischer) Zug	der	Du bist am Zug.	It's your move.
+Zug (Schornstein)	der	Der Zug ist da.	The train is in.
+Zug (Kesselbau)	der	Der Zug wartet.	The train is waiting.
+Zug (Blasinstrument)	der	Das ist Ihr Zug.	This is your train.
+Zug (Ziehvorgang beim Drahtziehen)	der	Da kommt der Zug.	Here comes the train.
+Zugabe	die	Alles andere ist Zugabe.	Everything else is gravy.
+Zugang	der	Hast du Zugang zu ihm?	Do you have access to him?
+Zugang (zu etw.)	der	Tom hat keinen Zugang zum Labor.	Tom is not allowed in the lab.
+(leichter) Zugang	der	Sie haben Zugang zur Bibliothek.	They have access to the library.
+Zugangsdaten		Haben Sie Ihre Zugangsdaten parat?	Do you have your login details to hand?
+Zugangsdaten (z. B. für eine Webseite)		Haben Sie Ihre Zugangsdaten parat?	Do you have your login details to hand?
+Zugeständnis (an)	das	Ich mache keine Zugeständnisse.	I don't make concessions.
+Zugfahrplan	der	Tom sah sich den Zugfahrplan an.	Tom looked at the train timetable.
+Zugfahrt	die	Die Zugfahrt dauerte drei Stunden.	The train ride was three hours.
+Zugführer	der	Der Zugführer gibt mit seiner Trillerpfeife das Abfahrtsignal.	The train driver signals the departure with his whistle.
+Zugriff (auf etw.)	der	Die Schüler haben Zugriff auf diese Computer.	Students have access to these computers.
+Zugriff (Losschlagen bei einem Polizeieinsatz)	der	Die Studenten haben Zugriff auf diese Computer.	Students have access to these computers.
+Zugspitze	die	Die Zugspitze ist der höchste Berg Deutschlands.	The Zugspitze is Germany's highest mountain.
+Zugverbindung	die	Das ist die schnellste Zugverbindung der Welt.	It's the fastest railroad in the world.
+Zugverkehr	der	Der Zugverkehr wurde wegen umgestürzter Bäume auf der Strecke unterbrochen.	Rail services are suspended because of fallen trees on the line.
+Zugvogel	der	Der Mauersegler ist ein kleiner Zugvogel aus der Familie der Apodidae.	The swift is a small migratory bird of the family Apodidae.
+Zugzwang	der	Entsprechende Felder sind Felder des reziproken Zugzwangs.	Corresponding squares are squares of reciprocal zugzwang.
+Zugzwang (Schach)	der	Entsprechende Felder sind Felder des reziproken Zugzwangs.	Corresponding squares are squares of reciprocal zugzwang.
+Zuhälter	der	Bist du ihr Zuhälter?	Are you her pimp?
+Zuhilfenahme	die	Erst unter Zuhilfenahme einer Lupe konnte man das Kleingedruckte lesen.	The small print was readable only with the aid of a magnifying glass.
+Zuhörer	der	Er ist ein guter Zuhörer.	He's a good listener.
+Zuhörerschaft	die	Der Redner bat die Zuhörerschaft um Ruhe.	The speaker requested that the audience remain silent.
+Zukunft	die	Schau in die Zukunft!	Look into the future!
+Zukunftsmusik	die	Das ist noch Zukunftsmusik.	That's still a long way off.
+Zukunftsplan	der	Ich hatte Zukunftspläne.	I had plans for the future.
+Zukunftsroman	der	Dieser Zukunftsroman ist sehr interessant.	This science-fiction novel is very interesting.
+Zulage	die	Die Sozialbedürftigen erhalten eine Zulage.	The socially needy receive an additional allowance.
+Zulassung (zu einem Tätigkeitsbereich/Veranstaltungsangebot)	die	Tom hat die Zulassung bekommen.	Tom got approved.
+Zulassungsprüfung	die	Nächste Woche habe ich eine Zulassungsprüfung für die Uni.	Next week, I will sit a university entrance examination.
+Zulu		Der Stamm der Zulu in Südafrika hat seine eigene Sprache.	The Zulu tribe in South Africa has its own language.
+Zunahme	die	Die Zunahme jugendlicher Straftaten ist ein ernstes Problem.	The rise in juvenile delinquency is a serious problem.
+Zumutung	die	Das ist eine Zumutung.	It's completely unreasonable.
+Zunder	der	Zunder ist ein leichtentzündliches Material.	Tinder is a material that is easily ignited.
+Zunder (oxidierte Metalloberfläche)	der	Als Zunder zum Feuermachen verwendete Tom trockenes Moos.	Tom used dry moss as tinder to start the fire.
+Zunft	die	Der Schmied war Mitglied einer Zunft.	The blacksmith was a member of a guild.
+Zunge	die	Zeig mir deine Zunge.	Let me see your tongue.
+Zunge (Blasinstrument)	die	Hüte deine Zunge, Tom!	Tom, watch your mouth!
+Zunge (Orgelregister)	die	Sie hat eine böse Zunge.	She has a wicked tongue.
+Zunge (einer Orgelpfeife)	die	Er hat eine spitze Zunge.	He has a sharp tongue.
+Zunge (Teilstück geschlachteter Tiere)	die	Hüte deine scharfe Zunge!	Put that sharp tongue back in the drawer!
+Zungenbrecher	der	Sein Nachname ist ein Zungenbrecher.	His surname is a tongue-twister.
+Zungenpiercing	das	Er hat sich ein Zungenpiercing machen lassen.	He got his tongue pierced.
+Zungenschlag	der	Tom hat einen guten Zungenschlag.	Tom has the gift of the gab.
+Zurechnungsfähigkeit	die	Die dünne Linie zwischen Zurechnungsfähigkeit und Wahnsinn ist feiner geworden.	The thin line between sanity and madness has gotten finer.
+(gutes) Zureden	das	Bei einem Kartoffelchip nützt alles gute Zureden nichts.	You cannot reason with a potato chip.
+(vorsichtige) Zurückhaltung	die	Ich schätze Ihre Zurückhaltung.	I appreciate your restraint.
+Zurückhaltung	die	Ich schätze Ihre Zurückhaltung.	I appreciate your restraint.
+(moralische) Zurückweisung	die	Zurückweisung tut weh.	Rejection hurts.
+Zurückweisung	die	Zurückweisung tut weh.	Rejection hurts.
+Zusage (auf eine Einladung)	die	Tom hat seine Zusage anscheinend nicht eingehalten.	Tom apparently didn't do what he said he would do.
+Zusammenarbeit	die	Unsere Zusammenarbeit war fruchtbar.	Our collaboration was fruitful.
+Zusammenbruch	der	Sie verursachte den Zusammenbruch.	She caused the breakdown.
+Zusammenfassung	die	Lies die Zusammenfassung!	Read the summary.
+Zusammenfluss (Punkt des Zusammentreffens)	der	Koblenz liegt am Zusammenfluss von Rhein und Mosel.	Koblenz lies on the confluence of the Rhine and Moselle rivers.
+Zusammenhang	der	Der Zusammenhang ist wichtig.	The context is important.
+Zusammenkunft	die	Die Zusammenkunft findet nicht statt.	The meeting isn't taking place.
+Zusammenprall (zweier sich bewegender Objekte)	der	Das Auto explodierte kurz nach dem Zusammenprall.	The car exploded a few moments after the collision.
+Zusammenschluss	der	Der Zusammenschluss wurde im Verhältnis 50:50 umgesetzt.	The merger was implemented on a 50-50 ratio.
+Zusammenschluss (von jdm.)	der	Aus dem Zusammenschluss ging die größte Bank Japans hervor.	The merger created the largest bank in Japan.
+(privatwirtschaftlicher) Zusammenschluss	der	Es besteht keine Aussicht auf einen Zusammenschluss der beiden Länder.	There is no chance of a union between the two countries.
+Zusammensein	das	Ich genieße das Zusammensein mit dir sehr.	I really enjoy your company.
+Zusammensetzung (von etw.)	die	Ich habe über die Zusammensetzung deines Teams nachgedacht.	I've been thinking about the composition of your team.
+Zusammensetzung	die	Ich habe über die Zusammensetzung deines Teams nachgedacht.	I've been thinking about the composition of your team.
+Zusammenspiel	der	Er ist kein Mensch des Zusammenspiels.	He's not a team player.
+Zusammenspiel	das	Jeder Muskel zeigt ein perfektes Zusammenspiel.	Each muscle shows perfect teamwork.
+(musikalisches) Zusammenspiel	das	Er ist kein Mensch des Zusammenspiels.	He's not a team player.
+Zusammenstoß	der	Der Zusammenstoß zerstörte mein Auto.	My car was wrecked in the crash.
+Zusammentreffen	das	Das war ein formloses Zusammentreffen.	It was an informal meeting.
+Zusammentreffen (von Ereignissen)	das	Das war unser letztes Zusammentreffen.	That was the last time we saw each other.
+Zusatz (zu etw.) (Ergänzung zu einem Text)	der	Ich schlage vor, diesen Zusatz zu tilgen.	I suggest paying for these additions.
+Zusatz	der	Ich schlage vor, diesen Zusatz zu tilgen.	I suggest paying for these additions.
+Zusatz (zu einem Gesetz/Rechtsdokument)	der	Ich schlage vor, diesen Zusatz zu tilgen.	I suggest paying for these additions.
+Zusatzmodul	das	Ich lade gerade ein Zusatzmodul herunter.	I'm downloading a plugin.
+Zuschauer	der	Die Zuschauer kommen.	The spectators are arriving.
+Zuschlag (Versicherung)	der	Wird das einen Zuschlag kosten?	Will there be an extra charge for that?
+Zuschuss	der	Ich habe einen Zuschuss für meine Studiengebühren erhalten.	I got a grant for my tuition.
+Zustand	der	Sein Zustand ist kritisch.	His condition is critical.
+Zuständigkeit	die	Das fällt in Ihre Zuständigkeit.	That's your responsibility.
+Zuständigkeitsbereich	der	Das fällt nicht in meinen Zuständigkeitsbereich.	That is outside my purview.
+Zustellbezirk	der	Die Zustellbezirke und die Gemeindebezirke sind nicht deckungsgleich.	Postal districts don't cover the same areas as council wards.
+Zusteller	der	Der Zusteller hat die Postleitzahl falsch gelesen.	The postman misread the postcode.
+Zustimmung	die	Das findet meine Zustimmung.	This has my approval.
+Zustimmung (zu etw.)	die	Schweigen bedeutet Zustimmung.	Silence gives consent.
+Zutaten		Alle Zutaten sind bio.	All the ingredients are organic.
+Zutat (für ein Kochrezept)	die	Was sind die Zutaten?	What are the ingredients?
+Zutat	die	Eine Zutat felht in Ihrer Suppe. Vielleicht etwas Salz?	An ingredient is missing from your soup. Maybe some salt?
+Zutrauen (zu etw.)	das	Misstrauen bringt weiter als Zutrauen.	Distrust gets you further than trust.
+Zutritt (zu einem Ort/einer Veranstaltung)	der	Zutritt nur für Studenten.	Admission to students only.
+Zutritt (zu etw.)	der	Du hast hier keinen Zutritt!	You aren't allowed in here.
+Zuvorkommen	das	Schenk ihr ein paar Blumen als Dank für ihr Zuvorkommen.	Give her some flowers in return for her kindness.
+Zuvorkommenheit	die	Ich weiß deine Zuvorkommenheit und deine Mühe für mich zu schätzen.	I appreciate your graciousness and efforts on my behalf.
+Zuweisung	die	Die Zuweisung ist unzureichend.	The allotment is inadequate.
+Zuwendung	die	Er braucht einfach etwas Zuwendung.	He merely needs a little affection.
+Zwang	der	Ich habe das nur aus Zwang getan.	I only did that because I was forced to.
+Zwangsarbeit	die	Kinderzeugen ist keine Zwangsarbeit.	Making babies is not hard labor.
+Zwangsjacke	die	Wir stecken sie in Zwangsjacken.	We put them in straitjackets.
+Zwangsmittel	das	Die Polizei wendete bei der Befragung von Verdächtigen Zwangsmittel an.	The police used coercive techniques when questioning suspects.
+Zwangsräumung (einer Wohnung)	die	Ihm droht eine Zwangsräumung.	He's in danger of being evicted.
+Zwangsstörung	die	Tom hat eine Zwangsstörung.	Tom has OCD.
+Zwangsurlaub	der	Die meisten Regierungsangestellten sind im Zwangsurlaub.	Most government workers are on furlough.
+Zwanzig	die	Sie ist Anfang Zwanzig.	She's in her early twenties.
+Zwanziger (Banknote mit dem Nennwert zwanzig)	der	Wo ist dein Zwanziger? Ich gebe dir fünf Dollar dafür.	Where is your twenty? I'll give you five bucks for it.
+Zwanzigjährige		Sie könnte als Zwanzigjährige durchgehen.	She could pass for twenty.
+Zweck	der	Es hat keinen Zweck.	It's no use.
+Zwecke	die	Diese Pfanne dient verschiedenen Zwecken.	This pan has several uses.
+Zweckverband	der	Ist die EU nur ein ökonomischer Zweckverband?	Is the EU just a grouping of economic interests?
+Zwei	die	Zwei Eis, bitte.	Two ice creams, please.
+Zweibettzimmer	das	Ich brauche ein Zweibettzimmer.	I need a room for two people.
+Zweideutigkeit	die	Maria erklärte Tom, dass der Witz auf einer Zweideutigkeit beruhte.	Mary explained to Tom that the joke relied on a double entendre.
+Zweidrittelmehrheit	die	Die Partei gewann die Zweidrittelmehrheit.	The party won a 2/3 majority.
+Zweifel	der	Ich habe Zweifel.	I have doubts.
+Zweifelsfall	der	Im Zweifelsfall den Ball wegtreten!	If in doubt, kick it out.
+Zweifüßler	der	Der Mensch ist ein federloser Zweifüßler.	Man is a featherless biped.
+Zweig	der	Einige Zweige sind kahl.	Some of the branches are bare.
+(kleiner) Zweig	der	Brich die Zweige nicht ab.	Don't break the branches.
+(biegsamer) Zweig	der	Blätter wachsen auf Zweigen.	Leaves grow on branches.
+Zweig (eines Leitungsnetzes)	der	Tom hörte einen Zweig brechen.	Tom heard a twig crack.
+Zweigniederlassung	die	Ihre Firma hat in jeder Stadt Zweigniederlassungen.	Her company has branches in every city.
+Zweite		Der Zweite Weltkrieg endete 1945.	World War II ended in 1945.
+Zweitklässler	der	Alle Zweitklässler versammeln sich vor dem Musiksaal!	All the second-graders gather outside the music hall.
+Zweitschlüssel	der	Tom ließ sich einen Zweitschlüssel anfertigen.	Tom had a duplicate key made.
+Zweitschrift	die	Das ist eine Zweitschrift.	This is a duplicate copy.
+Zweitsprache	die	Esperanto ist meine Zweitsprache.	Esperanto is my second language.
+Zweitwagen	der	Immer mehr Leute legen sich einen Zweitwagen zu.	More and more people are purchasing a second car.
+Zweizimmerwohnung	die	Ich will eine Zweizimmerwohnung mieten.	I want to rent a flat with two rooms.
+Zwerchfell	das	Das Zwerchfell ist ein Muskel.	The diaphragm is a muscle.
+Zwerg	der	Tom ist ein Zwerg.	Tom is a dwarf.
+Zwickmühle	die	Es ist eine Zwickmühle.	It's a chicken-and-egg problem.
+Zwiebel	die	Ich mag Zwiebeln.	I like onions.
+Zwiebelring	der	Diese Zwiebelringe sind köstlich.	These onion rings are delicious.
+Zwiebelsuppe	die	Ich will keine Zwiebelsuppe.	I don't want onion soup.
+Zwilling	der	Sami ist Zwilling.	Sami is a Gemini.
+Zwillinge		Wir sind Zwillinge.	We're twins.
+Zwillinge (Sternzeichen)		Sami ist Zwillinge.	Sami is a Gemini.
+Zwillingsbruder	der	Tim ist Toms Zwillingsbruder.	Tim is Tom's twin brother.
+Zwillingsschwester	die	Ich habe eine Zwillingsschwester.	I have a twin sister.
+Zwinge	die	Zwinge mich nicht zu gehen.	Don't make me go.
+Zwinger	der	Unser Hund ist im Zwinger.	Our dog is in the kennel.
+Zwinger (einer Burg)	der	Unser Hund ist im Zwinger.	Our dog is in the kennel.
+Zwirn	der	Himmel, Arsch und Zwirn!	Bloody hell!
+Zwischenablage	die	Wer hat die Zwischenablage erfunden?	Who invented the clipboard?
+Zwischenbericht	der	Ich verlange umgehend einen Zwischenbericht.	I want a progress report right now.
+Zwischenfall	der	Die Polizei untersucht den Zwischenfall.	The police are looking into the incident.
+Zwischenhändler	der	Wir sind der einzige autorisierte Zwischenhändler für dieses Produkt.	We are the only authorized distributor for this product.
+Zwischenlandung	die	Dieser Flug geht ohne Zwischenlandung nach Tōkyō.	This is a non-stop flight bound for Tokyo.
+Zwischenlösung	die	Es war nur als Zwischenlösung gedacht.	It was only supposed to be an interim solution.
+Zwischenmahlzeit	die	Maria erhielt den ärztlichen Rat, die Zwischenmahlzeiten einzustellen.	Mary's doctor advised her not to eat between meals.
+Zwischenprüfung	die	Tom hat die Zwischenprüfung mit Bravour bestanden.	Tom aced his midterms.
+Zwischenrufer	der	Da sind Zwischenrufer im Publikum.	There are hecklers in the audience.
+Zwischenzeit	die	In der Zwischenzeit ging er angeln.	He went fishing in between.
+Zwölf	die	Zwölf ist eine grade Zahl.	Twelve is an even number.
+Zyklop	das	Wie viele Augen hatte der Zyklop?	How many eyes had the Cyclops?
+Zyklone	die	Zyklone können sehr gefährlich sein.	Cyclones can be very dangerous.
+Zylinder	der	Dieser Motor hat 4 Zylinder.	This engine has 4 cylinders.
+Zyniker	der	Es ist unfassbar, was für ein Zyniker Tom ist!	It's unbelievable what a cynic Tom is.
+Zynismus	der	Was hier Gift spritzt, ist dein Zynismus.	What is toxic is your cynicism.
+Zypressen (Cupressus) (botanische Gattung)		Das Haus ist von einer Mauer umgeben, jenseits derer Zypressen wachsen.	The house is surrounded by a wall, on the other side of which cypresses grow.
+zu entlassen		Ich wies Tom an, Sie zu entlassen.	I told Tom to fire you.
+zu (einer Gruppe) zählen		Beginnen Sie zu zählen.	Start counting.
+ziemlich groß		Es ist ziemlich groß.	It's quite large.
+zu haben sein		Fossile Brennstoffe werden nicht ewig zu haben sein.	Fossil fuels won't be available forever.
+zur Hälfte		Ich bin zur Hälfte Japaner.	I'm half Japanese.
+ziemlich klein		Er ist ziemlich klein.	He's quite small.
+zu uns kommen		Sie werden zu uns kommen.	They'll come to us.
+zueinander passen		Maria und Elke waren zueinander passend gekleidet.	Mary and Alice wore matching outfits.
+zueinander passend		Tom und Maria sind immer zueinander passend gekleidet.	Tom and Mary always wear matching clothes.
+zeitlich		Zeitlich muss alles stimmen.	The timing is critical.
+zu mieten		Es ist mir nicht gelungen, ein Auto zu mieten.	I wasn't able to rent a car.
+zu viert		Wir waren zu viert.	We were in four.
+zu wenig		Du isst zu wenig Gemüse.	You don't eat enough vegetables.
+zackig		Komm hier rüber, aber ein bisschen zackig!	Get over here and be quick about it!
+zaghaft		Zaghaft hob er die Hand.	He timidly put up his hand.
+zäh		Tom ist zäh.	Tom's tough.
+zäh (Fleisch)		Du bist zäh.	You're tough.
+zähflüssig		Blut ist etwa drei bis vier mal zähflüssiger als Wasser.	Blood is three to four times more viscous than water.
+zählen		Zählt bis zehn!	Count to ten, everyone.
+zu jdm. zählen		Kein Grund mehr zu zählen.	No need to count anymore.
+zärtlich		Er küsste sie zärtlich.	He kissed her gently.
+zahlbar		Die Studiengebühren sind zahlbar bis zum 25. dieses Monats.	Tuition fees must be paid not later than the 25th of this month.
+zahlen		Tom zahlt gut.	Tom pays well.
+zahlenmäßig		Die Toten sind den Lebenden zahlenmäßig überlegen.	The dead outnumber the living.
+zahllos		Er kennt zahllose Orte.	He knows countless places.
+zahlreich		Du hast zahlreiche Bücher.	You have a lot of books.
+zahlungsfähig		Ich bin dafür verantwortlich, die Firma zahlungsfähig zu halten.	My responsibility is to keep the company solvent.
+zahlungsunfähig		Das Unternehmen wird bald zahlungsunfähig sein.	The company will soon be insolvent.
+zahm		Dieser Löwe ist sehr zahm.	This lion is very tame.
+zahm (Pferd)		Tycho hatte einen zahmen Elch.	Tycho had a tame elk.
+zahnen		Das Kind zahnt nun.	The child is teething.
+sich zanken		Hört auf zu zanken.	Stop squabbling.
+zanken		Die Kinder zanken sich.	The kids are fighting.
+(sich) zanken		Hören Sie auf zu zanken.	Stop squabbling.
+zapfen		Am Zapfen sparen und am Spundloch herauslassen spart nicht.	Using the taps is worth it and releasing the vents is not.
+zappeln		Hör auf zu zappeln!	Don't fidget.
+zart		Das Fleisch war zart.	The meat was tender.
+zart (Weingeschmack)		Dieses Fleisch ist zart.	This meat is tender.
+zartbesaitet		Sie ist zartbesaitet.	She's highly sensitive.
+zauberhaft		Das war zauberhaft.	That was magic.
+zaubern		Er kann zaubern.	He can do magic.
+zehn		Wir waren zehn.	There were ten of us.
+zehn Cent		Kannst du mir mal zehn Cent leihen?	Can you lend me a dime?
+zehnfach		Ist nicht ein helfendes Leben ein zehnfaches?	Is not a helping life ten times magnified?
+zehnjährig		Sie haben einen zehnjährigen Sohn.	They have a ten-year-old son.
+zehnköpfig (Personenzahl)		Meine Großmutter zog eine zehnköpfige Familie auf.	My grandmother raised a family of ten.
+zehnstündig		Nach einer zehnstündigen Nachtfahrt sind wir am Morgen erschöpft zu Hause angekommen.	After a ten-hour night trip we arrived home exhausted in the morning.
+zehntägig		Sie machte mir ihren Freunden eine zehntägige Europareise.	She took a ten-day trip to Europe with her friends.
+zehnte		Ich komme am Zehnten zurück.	I'll come back on the tenth.
+zeigen		Jim zeigte auf.	Jim raised his hand.
+sich zeigen		Zeigen Sie sich!	Show yourself.
+zeitgemäß		Solcherlei Methoden sind nicht mehr zeitgemäß.	Those kinds of methods are out of date.
+zeitgenössisch		Er studiert zeitgenössische Literatur.	He studies contemporary literature.
+zeitlebens		Meine Tante erfreute sich zeitlebens einer guten Gesundheit.	My aunt enjoyed good health all her life.
+zeitlos		Dieses Lied ist zeitlos.	This song is timeless.
+zeitnah		Ich brauche eine zeitnahe Antwort.	I need a timely response.
+zeitweise		Zeitweise schlafe ich sehr gut.	At times I sleep very well.
+zelten		Tom zeltet gerne.	Tom likes camping.
+zensieren		Ich zensiere ihre Artikel nicht.	I don't censor their articles.
+zentral		Unsere Zentrale ist in Boston.	Our head office is in Boston.
+zentrale Lage		Die zentrale Lage erlaubt leichten Zugang zu Geschäften und Büros.	The central location gives easy access to stores and offices.
+zerbersten		Der Wasserdruck führte zum Zerbersten des Rohrs.	The water pressure caused the pipe to burst.
+zerbrechen		Es würde zerbrechen, wenn du es fallen ließest.	It would break if you dropped it.
+zerbrechlich		Glas ist zerbrechlich.	Glass is fragile.
+zerbröckeln		Plastik zerbröckelt irgendwann.	Plastic crumbles at some point.
+zeremoniell		England selbst ist in 48 zeremonielle Grafschaften unterteilt.	England proper is divided into 48 ceremonial counties.
+zerfallen		Algerien wird nicht zerfallen.	Algeria will not crumble.
+zerfetzen		Die Wachhunde würden dich zerfetzen.	Those guard dogs would tear you to shreds.
+zerfurchen		Klingonen haben eine zerfurchte Stirn.	Klingons have ridged foreheads.
+zerfurcht		Klingonen haben eine zerfurchte Stirn.	Klingons have ridged foreheads.
+zergehen		Dieses Fleisch zergeht auf der Zunge.	This meat is really tender.
+zerhacken		Er zerhackt Eis mit seiner Achsel.	He crushes ice with his armpit.
+zerkleinern		Tom hat den Salat zerkleinert.	Tom shredded the lettuce.
+zerklüftet		Sie kletterten die zerklüfteten Felsen empor.	They climbed up the jagged rocks.
+zerknirscht		Sie zappelte und wirkte spürbar zerknirscht.	She fidgeted, looking noticeably contrite.
+zerknittert		Sein blauer Mantel war schmutzig und zerknittert.	His blue coat was dirty and wrinkled.
+zerkratzen		Ich zerkratzte meine Schallplatten.	I scratched my records.
+zerlegen (Fleisch)		Du zerlegtest den Motor.	You dismantled the engine.
+zerlegen		Hilf mir, das zu zerlegen.	Help me take this apart.
+zerlumpt		Ein zerlumpter Mantel kann einen ehrlichen Mann bedecken.	A ragged coat may cover an honest man.
+zerreißen		Ich kann dich mit meinen bloßen Händen zerreißen.	I can rip you apart with my bare hands.
+zerren		Ich musste ihn aus dem Bett zerren.	I had to drag him out of bed.
+zerrissen		Ihr Kleid war zerrissen.	Her dress was torn.
+zerrütten		Ich komme aus zerrütteten Familienverhältnissen.	I come from a broken home.
+zerrüttet (Ehe)		Ich komme aus zerrütteten Familienverhältnissen.	I come from a broken home.
+zerschellen		Das Schiff zerschellte an dem Felsen.	The ship crashed on the rocks.
+zerschlagen		Hast du dein Sparschwein zerschlagen?	Did you break your piggy bank?
+zerschneiden		Du solltest dein Fleisch zerschneiden, bevor du es isst.	You should cut up your meat before you eat it.
+sich zersetzen		Der Rost zersetzt das Eisen.	The rust is eating away the iron.
+zersetzen		Der Rost zersetzt das Eisen.	The rust is eating away the iron.
+zerspringen		Mein Leben zerspringt in Stücke.	My life is falling apart.
+zerstören		Zerstöre diesen Tempel.	Destroy this temple.
+zerstörerisch		Ich bin sehr zerstörerisch.	I am very destructive.
+zerstört (das Innere eines Raums, Gebäudes)		Zerstört diesen Tempel.	Destroy this temple.
+(sich) zerstreuen		Er ist zerstreut.	He's absent-minded.
+zerstreuen		Tom wurde zerstreut.	Tom became absent-minded.
+(Zweifel) zerstreuen		Tom ist zerstreut geworden.	Tom has become absent-minded.
+(Verdacht, Befürchtungen, Sorgen) zerstreuen		Es heißt, du seiest zerstreut.	They tell me that you're absent-minded.
+sich zerstreuen		Sie wurden in alle Richtungen zerstreut.	They were scattered in all directions.
+zerstreut		Er ist zerstreut.	He's absent-minded.
+(eine Leiche) zerstückeln		Sie wurde zerstückelt aufgefunden.	She was found hacked to death.
+(Erz) zerstückeln		Er wurde zerstückelt aufgefunden.	He was found hacked to death.
+(Land) zerstückeln		Sie wurde zerstückelt aufgefunden.	She was found hacked to death.
+zerstückelt		Das Obst muss fein zerstückelt werden, bevor es in die Presse kommt.	The fruit must be finely fragmented, before it can go into the press.
+zertifizieren		Die einzige zertifizierte Schlampe bist du.	The only certified slut is you.
+zertrümmern		Tom zertrümmerte sein Sparschwein mit einem Hammer.	Tom smashed his piggy bank with a hammer.
+(Haar) zerzausen		Zerzause mir nicht das Haar!	Don't ruffle my hair.
+zerzaust		Seine Haare waren zerzaust.	His hair was tousled.
+zeugen		Wir haben Zeugen.	We have witnesses.
+zeugen (Säugetier)		Ich war ein Zeuge.	I was a witness.
+ziehen		Tom zieht ein.	Tom is moving in.
+(heftig) ziehen		Der Tee zieht.	The tea is brewing.
+zielstrebig		Maria ist sehr zielstrebig.	Mary is very single-minded.
+ziemlich		Er ist ziemlich gut.	He's rather good.
+ziemlich jung		Tom ist ziemlich jung.	Tom is quite young.
+ziemlich oft		Ich sehe ihn ziemlich oft.	I see him pretty often.
+zierlich		Er ist zierlich.	He is delicate.
+zigeunern		Er hatte keine Freunde außer den umherfahrenden Zigeunern.	He had no friends at all save the wandering gypsies.
+zimmern (Zimmererarbeiten verrichten)		Tom hat ein Haus mit zwei Zimmern.	Tom has a house with two rooms.
+zinsfrei		Ich lieh ihr zinsfrei 500 Dollar.	I lent her 500 dollars free of interest.
+zirkulieren		Blut zirkuliert im Körper.	Blood circulates in the body.
+zirpen (Insekt)		Die Grillen zirpten.	Crickets were chirping.
+zischen		Tom hörte es zischen.	Tom heard a hiss.
+zischen (Lebensmittel/Flüssigkeiten beim Braten oder Kochen)		Es zischt sehr laut.	It's hissing very loudly.
+(durch die Luft) zischen		Tom hörte es zischen.	Tom heard a hiss.
+zitronengelb		Maria hat einen zitronengelben Hut.	Mary's got a lemon-yellow hat.
+zittern		Meine Hände zittern.	My hands are shaking.
+zittern (vor Kälte)		Du zitterst ja noch.	You're still shaking.
+zittern (Stimme)		Er zitterte vor Wut.	His body was shaking in anger.
+zitternd		Er hatte zitternde Hände.	His hands were trembling.
+zivil		Ein Polizist in Zivil hat Tom festgenommen.	A plainclothes police officer arrested Tom.
+zivilisieren		Wir leben in einer zivilisierten Gesellschaft.	We live in a civilized society.
+zivilisiert		Du könntest dich bemühen, etwas zivilisierter zu sein.	You could try and be a bit more civilized.
+zögerlich		Tom sah zögerlich aus.	Tom looked hesitant.
+zögern		Tom zögerte nie.	Tom never hesitated.
+zögernd		Sie willigte zögernd in unseren Vorschlag ein.	She reluctantly agreed to our proposal.
+zögert		Das Mädchen zögerte.	The girl hesitated.
+zollfrei		An Bord kann man zollfrei einkaufen.	While on board, you can shop duty free.
+zollpflichtig		Diese Kamera ist zollpflichtig.	This camera is dutiable.
+zoologisch		In den zoologischen Gärten des Mars gibt es Tiere von der Erde.	In the zoological gardens of Mars, there are animals from Earth.
+zornig		Jane war zornig.	Jane was boiling.
+zornig sein		Tom ballte zornig seine Faust.	Tom clenched his fists angrily.
+zottelig		Dieser Hund ist zottelig.	This dog is shaggy.
+zottig		Der Hund ist groß, zottig und sehr freundlich.	The dog is big, shaggy and very kind.
+zu		Hör mir zu.	Listen to me.
+zu Ende gehen		Alles muss einmal zu Ende gehen.	All good things must come to an end.
+zu bestätigen		Ich bat Tom, meine Ergebnisse zu bestätigen.	I asked Tom to confirm my findings.
+zu lange		Es dauert zu lange.	It's taking too long.
+zu verkaufen		Ist das zu verkaufen?	Is that for sale?
+zubereiten		Ich werde das Huhn zubereiten.	I'll prepare the chicken.
+zubinden		Tom kann sich nicht die Schuhe zubinden.	Tom doesn't know how to tie his shoes.
+(seine Zeit mit etw.) zubringen		Ich will nicht mein ganzes Leben hier zubringen.	I don't want to spend my whole life here.
+zucken		Er zuckte zusammen.	He flinched.
+zuckerfrei		Reichen Sie auch zuckerfreie Getränke?	Do you serve any sugar-free beverages?
+zuckerhaltig		Trinke keine zuckerhaltigen Cocktails.	Don't drink sugary cocktails.
+zuckerkrank		Mein Stiefvater war zuckerkrank.	My stepfather was diabetic.
+zudecken		Für fünfzehn Minuten zudecken.	Cover for fifteen minutes.
+züchten		Ich züchte Fische.	I raise fish.
+züchtig		Meine Frau ist fromm und züchtig.	My wife is chaste and pious.
+(Waffe) zücken		Tom zückte sein Schlaufon.	Tom whipped out his smartphone.
+zügellos		Sie führen ein zügelloses Leben.	They are leading a loose life.
+(Pferd) zügeln		Ihr müßt eure Wut zügeln lernen.	You need to learn to keep your anger in check.
+zueinander		Sie passen zueinander.	They suit each other.
+zügig		Das Schiff fuhr recht zügig.	The ship traveled at a good speed.
+zünden		Zünde die Kerzen an.	Light the candles.
+zufallen		Alle Ausgaben werden dem Geldgeber zufallen.	All the expenses will fall on the sponsor.
+zufällig		Es geschah zufällig.	It happened by accident.
+(Aufgabe) zufallen		Alle Ausgaben werden dem Geldgeber zufallen.	All the expenses will fall on the sponsor.
+zufrieden		Ich bin zufrieden.	I'm satisfied.
+zufrieden (mit)		Tom war zufrieden.	Tom was content.
+zufriedengestellt		Tom wirkte zufriedengestellt.	Tom seemed to be satisfied.
+zufriedenstellend		Es ist sehr zufriedenstellend.	It's very satisfying.
+zugangsbeschränkt		Tom und Maria brachen in den zugangsbeschränkten Bibliotheksbereich ein.	Tom and Mary broke into the restricted section of the library.
+zugänglich		Die Höhle ist leicht zugänglich.	The cave is easy to access.
+zugänglich (Person, Sache)		Tom ist einfach sehr zugänglich.	Tom is just so approachable.
+zugegebenermaßen		Zugegebenermaßen kann Fernsehen entspannen.	Granted, watching TV can be relaxing.
+zugehörig		Sind Sie einer Religion zugehörig?	Do you have any religious affiliation?
+zugeknöpft		Sie trägt eine bis nach oben hin zugeknöpfte Bluse.	She's wearing a buttoned-up blouse.
+zügeln		Ich konnte meine Wut nicht zügeln.	I couldn't control my anger.
+zugelassen		Bin ich zugelassen?	Am I approved?
+zugeschrieben		Das Tor wurde Ali zugeschrieben.	Ali was credited with the goal.
+zugesichert		Er hat mir seine Hilfe zugesichert.	He assured me of his help.
+zugetan		Er ist ihr zugetan.	He is fond of her.
+zugig		Es ist ein zugiges Haus.	It is a draughty house.
+zugleich		Es ist gut und billig zugleich.	It is both good and cheap.
+zugrunde gehen		Der stolze Held wollte siegen oder aber zugrunde gehen.	The proud hero wanted to win or die.
+zuhaben		Sie werden schon zuhaben.	They'll have closed.
+zuhalten		Er ist stets bemüht, sich auf dem Laufendem zuhalten.	He is trying to keep up with the current of the times.
+(ein Kleidungsstück) zuknöpfen		Ich muss meine Jacke zuknöpfen.	I have to button my jacket.
+zukünftig		Er ist ein zukünftiger Arzt.	He's a future doctor.
+(für einen bestimmten Zweck) zulässig		Der Fahrschein ist für zwei Personen zulässig.	The ticket admits two persons.
+zulässig		Die Ladung überstieg das zulässige Höchstgewicht.	The load exceeded the maximum weight permitted.
+(um etw.) zulegen		Du musst mal ’nen Zahn zulegen.	You need to speed up.
+zuletzt		Er lachte zuletzt.	He had the last laugh.
+zumindest		Zumindest lebe ich noch.	At least I'm still alive.
+zunageln		Die Fenster bitte zunageln!	Please nail the windows shut.
+zunächst einmal		Du solltest wohl zunächst einmal tanken.	I think the first thing you might want to do is put some gasoline in your car.
+zunächst		Er antwortete zunächst nicht.	He didn't answer at first.
+zunähen		Frag sie, ob sie das Loch in deiner Jeans zunäht.	Ask her if she'll sew up the hole in your jeans.
+zunehmen		Ich will nicht zunehmen.	I don't want to gain weight.
+zunehmend		Es ist zunehmender Mond.	The moon is waxing.
+(Hoffnungen) zunichte machen		Er wollte Weihnachten zunichte machen.	He wanted to ruin Christmas.
+(Unkraut) zupfen		Zupfe dir die Augenbrauen.	Pluck your eyebrows.
+zupfen		Sie zupfte sich die Augenbrauen.	She tweezed her eyebrows.
+zurechnen		Ich werde es Ihrem Konto zurechnen.	I will put it down to your account.
+sich zurechtfinden		Ich weiß, wie ich mich in einem Urwald zurechtfinde.	I know how to find my way in a jungle.
+zurechtkommen (mit etw.)		Tom wird zurechtkommen.	Tom'll manage.
+sich zurechtmachen		Ich muss meine Haare zurechtmachen.	I've got to fix my hair.
+(Lebensmittel) zurechtmachen		Ich muss meine Haare zurechtmachen.	I've got to fix my hair.
+zurück		Gib es zurück!	Give it back!
+zurückgeblieben (in der Entwicklung)		Das Mädchen war zurückgeblieben.	The girl was retarded.
+zurückbekommen		Du wirst dein Geld zurückbekommen.	You'll get your money back.
+zurückbilden		Wie viele Tage wird es dauern, bis sich die Schwellung zurückbildet?	How many days will it take until the swelling goes down?
+sich zurückbilden		Wie viele Tage wird es dauern, bis sich die Schwellung zurückbildet?	How many days will it take until the swelling goes down?
+zurückfahren		Sie sollten zurückfahren.	You should go back.
+zurückfallen		Sie ließ sich ächzend in den Sessel zurückfallen.	She flopped into the armchair with a groan.
+zurückführen		Viele Rückenprobleme lassen sich auf eine schlechte Sitzhaltung zurückführen.	A lot of back problems can be attributed to poor sitting posture.
+zurückgeben		Ich muß diese Jacke zurückgeben.	I need to return this jacket.
+(eine Eingabe/Anforderung) zurückgeben		Du mußt dieses Buch zurückgeben.	You've got to return this book.
+zurückgeblieben		Er ist ein bisschen zurückgeblieben.	He is a little bit of a retard.
+zurückhaltend		Tom ist zurückhaltend.	Tom is reluctant.
+zurückgehen		Lass uns zurückgehen.	Let's turn back.
+zurückgewinnen		Ich muss mein Geld zurückgewinnen.	I have to win my money back.
+zurückgezogen		Er hat das Angebot zurückgezogen.	I withdrew the offer.
+zurückhalten		Ich will dich nicht zurückhalten.	I don't want to hold you back.
+sich zurückhalten		Ich konnte mich kaum zurückhalten.	I could hardly contain myself.
+zurückhaltend (Person)		Tom ist sehr zurückhaltend.	Tom is very private.
+(vorsichtig) zurückhaltend		Ich bin sehr zurückhaltend.	I am very reserved.
+zurückholen		Eine vergangene Zeit kann niemand zurückholen.	No one can bring back a bygone era.
+(Anrufe) zurückholen		Verlorene Zeit kann man nicht zurückholen.	Once lost, time cannot be recalled.
+(eine Versicherung) zurückkaufen		Ich möchte mein Auto zurückkaufen.	I want to buy my car back.
+(zum Ursprünglichen) zurückkehren		Ich kann nicht zurückkehren.	I can't go back.
+zurückkehren		Er wird in Kürze zurückkehren.	He will be back before long.
+(an einen Ort/zu einer Person) zurückkehren		Er will ins Dorf zurückkehren.	He wants to go back to the country.
+zurückkommen		Du musst zurückkommen.	We need you back.
+zurücklassen		Ich kann dich nicht zurücklassen!	I can't leave you behind!
+zurücklegen		Können Sie diesen Anzug für mich zurücklegen?	Could you put aside this suit for me?
+(länger/lange) zurückliegen (zeitlich)		Mach dich nicht wegen etwas, was Jahre zurückliegt, fertig!	You can't keep beating yourself up over things that happened years ago.
+(gegenüber jdm.) (um/bei etw.) zurückliegen (im Wettbewerb)		Mach dich nicht wegen etwas, was Jahre zurückliegt, fertig!	You can't keep beating yourself up over things that happened years ago.
+zurücknehmen		Sie werden Tom nicht zurücknehmen.	They won't take Tom back.
+zurückrufen		Ich muss Tom zurückrufen.	I need to call Tom back.
+zurückschlagen		Wir müssen zurückschlagen.	We need to retaliate.
+zurückschneiden		Es ist das erste Mal, dass ich diesen Zwetschenbaum zurückschneide.	This is the first time I've ever pruned this plum tree.
+zurückschrecken		Er ist kein Mann, der vor Gefahr zurückschreckt.	He is not such a man as to flinch from danger.
+zurückschreiben		Ich halte es für höchst unwahrscheinlich, dass Tom zurückschreibt.	I think it's highly unlikely that Tom will write back.
+zurück sein		Er wird bald zurück sein.	He will be back soon.
+zurücktreten		Tom wird zurücktreten.	Tom is going to resign.
+zurücktreten (als)		Ich will zurücktreten.	I want to resign.
+(einen Schritt) zurücktreten		Du musst zurücktreten.	You need to resign.
+zurücktun		Du solltest alles dahin zurücktun, wo du es gefunden hast.	You should put things back where you found them.
+zurückverfolgbar		Der Anruf ist nicht zurückverfolgbar.	The call is untraceable.
+zurückverfolgen		Wir haben unsere Schritte zurückverfolgt.	We retraced our steps.
+zurückversetzen (in andere Zeit)		Das hat mich in längst vergangene Tage zurückversetzt.	This takes me back a few years.
+sich zurückversetzen (in)		Das sollte in den Originalzustand zurückversetzt werden.	This should be reverted back to the original.
+zurückweichend		Tom hat einen zurückweichenden Haaransatz.	Tom has a receding hairline.
+zurückwerfen		Tom wollte, dass ich den Ball zu ihm zurückwerfe.	Tom asked me to throw the ball back to him.
+zurückzahlen		Ich kann dir das Geld zurückzahlen.	I can pay you back.
+zurückziehen		Unser Sohn will zu uns zurückziehen.	Our son wants to move back in with us.
+sich zurückziehen (von, aus)		Wir können uns jetzt nicht zurückziehen.	We can't pull back now.
+sich zurückziehen		Was gesagt ist, kann man nicht mehr zurückziehen.	What is said cannot be taken back.
+sich (in die eigenen vier Wände) zurückziehen		Die USA wollen sich komplett aus dem Irak zurückziehen.	The USA wants to completely withdraw from Iraq.
+zurückweisen		Ich muss deine Anfrage zurückweisen.	I must reject your request.
+zusätzlich		Wir brauchen zusätzliche Hilfe.	We need extra help.
+zusagen		Tom würde zusagen.	Tom would accept.
+zusammen		Er fuhr zusammen.	He flinched.
+zusammen mit		Wir essen oft zusammen mittags.	We often have lunch together.
+zusammenarbeiten		Lass uns zusammenarbeiten.	Let's cooperate.
+(Zähne) zusammenbeißen		Zähne zusammenbeißen, bitte.	Clench your teeth, please.
+zusammenbleiben		Wir müssen zusammenbleiben.	We need to stay together.
+zusammenbrechen		Es wird gleich zusammenbrechen.	It's going to collapse.
+zusammenbringen		Du solltest Theorie und Praxis zusammenbringen.	You should combine theory with practice.
+zusammenfassen		Laßt mich kurz zusammenfassen, was passiert ist!	Let me briefly summarize what happened.
+zusammenfassend		Zusammenfassend schätzte der Vorstand das erreichte Ergebnis als unbefriedigend ein.	In summary, the committee judged the result achieved to be unsatisfactory.
+zusammenfügen (mit)		Ist es nicht wunderbar, wie sich alles zusammenfügt?	Isn't it wonderful how things work out?
+zusammenfügen		Ist es nicht wunderbar, wie sich alles zusammenfügt?	Isn't it wonderful how things work out?
+sich zusammenfügen		Chirurgen können mit dem Klebstoff Haut und Gewebe im Körperinneren wieder zusammenfügen.	Surgeons can use the adhesive to reconnect skin and tissue inside the body.
+zusammengefügt		Was denn Gott zusammengefügt hat, soll der Mensch nicht scheiden.	What therefore God hath joined together, let not man put asunder.
+zusammengeführt		Das Schicksal hat uns zusammengeführt.	Destiny brought us together.
+zusammengefasst		Diese Punkte der Tagesordnung wurden zusammengefasst zur Diskussion gestellt.	Those agenda items were taken up en bloc for discussion.
+zusammengeklebt		Ich habe es wieder zusammengeklebt.	I glued it back together.
+zusammengepfercht		Die Passagiere in den Stadtbussen sind wie Ölsardinen zusammengepfercht.	Passengers are packed in like sardines on city buses.
+zusammengesetzt		Einige Möbel werden mit Leim zusammengesetzt.	Some furniture is put together with glue.
+zusammenhalten		Wir sollten alle zusammenhalten.	We should all stick together.
+zusammenhalten (Personen)		Tom und ich müssen zusammenhalten.	Tom and I have to stick together.
+zusammenhängen (mit)		Ich glaube, dass diese Dinge zusammenhängen.	I think these things are connected.
+zusammenhängend		Ohne Kaffee kann ich keine zusammenhängenden Wörter formulieren.	I cannot coherently formulate words without coffee.
+zusammenhanglos		Tausend zusammenhanglose Ideen wirbelten mir durch den Kopf.	A thousand incoherent ideas swirled around my mind.
+zusammenklappbar		Wir brauchen zusammenklappbare Stühle.	We need some collapsible chairs.
+zusammenkommen		Wann können wir zusammenkommen?	When can we get together?
+zusammenlaufen		Der würzige Duft seiner Speisen ließ allen das Wasser im Mund zusammenlaufen.	The piquant aroma of his food made everyone's mouth water.
+(als Paar) zusammenleben		Wir werden zusammenleben.	We'll live together.
+zusammenlegen (eine Summe gemeinsam aufbringen)		Wollen wir zusammenlegen?	Shall we club together?
+(seinen Mut) zusammennehmen		Willst du lieber abwaschen oder die Wäsche zusammennehmen?	Do you want to do the dishes or fold the laundry?
+sich zusammennehmen		Willst du lieber abwaschen oder die Wäsche zusammennehmen?	Do you want to do the dishes or fold the laundry?
+zusammenpassen		Wähle Farben, die gut zusammenpassen.	Choose colours that go well together.
+zusammenrechnen		Kannst du diese Zahlen zusammenrechnen?	Can you add these numbers?
+zusammenrollen		Das Katzenjunge schnurrte leis, als es sich auf ihrem Schoß zusammenrollte.	The kitten purred softly as it curled up on her lap.
+sich zusammenrollen		Das Katzenjunge schnurrte leis, als es sich auf ihrem Schoß zusammenrollte.	The kitten purred softly as it curled up on her lap.
+sich zusammenschließen (fusionieren)		Wir müssen uns zu einem Team zusammenschließen.	We have to come together as a team.
+sich zusammenschließen		Wir müssen uns zu einem Team zusammenschließen.	We have to come together as a team.
+zusammen sein		Wir sollten zusammen sein.	We're supposed to be together.
+zusammensitzen (mit)		Mit wem möchtest du zusammensitzen?	Who do you want to sit with?
+zusammenspielen		Die Holzbläser müssen zusammenspielen.	The woodwinds need to play together.
+zusammenstehen		Es ist sehr wichtig, dass ihr jetzt zusammensteht.	It's very important that you be united at this time.
+zusammengestellt		Wer hat diese Liste zusammengestellt?	Who compiled this list?
+zusammensuchen		Kannst du sämtliche Dokumente zusammensuchen?	Can you gather all of the papers together?
+zusammentreffen		Das war ein formloses Zusammentreffen.	It was an informal meeting.
+sich zusammentun		Ich finde, ihr solltet euch wieder mit Tom zusammentun.	I think you should team up with Tom again.
+zusammengewürfelt		Sie sind ein zusammengewürfelter Haufen.	They're a motley crew.
+zusammengewürfelter Haufen	der	Sie sind ein zusammengewürfelter Haufen.	They're a motley crew.
+sich (mit jdm.) zusammentun		Ich finde, Sie wollten sich wieder mit Tom zusammentun.	I think you should team up with Tom again.
+zusammenzählen		Wenn man 3 und 3 zusammenzählt, erhält man 6.	If you add 3 to 3, you get 6.
+zusammenziehen		Mit ihm zusammenziehen sollte sie auf gar keinen Fall.	The last thing she should do is shack up with him.
+sich zusammenziehen (Körperteil)		Sie sollte auf gar keinen Fall mit ihm zusammenziehen.	The last thing she should do is shack up with him.
+zusammenzucken		Der Knall, mit dem das kaputt ging, ließ uns zusammenzucken.	The bang it made when it broke down made us jump.
+zuschieben		Wieso Tom die Schuld zuschieben?	Why blame Tom?
+zuschlagen		Nicht die Tür zuschlagen!	Don't bang the door shut.
+zuschnüren		Ich muss mir eben die Schuhe zuschnüren.	I've just got to do up my shoes.
+zuschütten		Darf ich Sie mit Infos über Bienen zuschütten?	Can I infodump to you about bees?
+zusehen		Tom wird zusehen.	Tom is going to watch.
+zuständig		Ich bin der Zuständige.	I'm the one in charge.
+zustimmend		Er nickte zustimmend.	He nodded his head in approval.
+zuteilen		Sehen wir einmal, wie viel Zeit sie euch zuteilen.	Let's see how much time they allot you.
+(Arbeit) zuteilen		Sehen wir einmal, wie viel Zeit sie Ihnen zuteilen.	Let's see how much time they allot you.
+zutiefst		Sie war zutiefst bewegt.	She was deeply moved.
+zutraulich		Toms Hund ist sehr zutraulich.	Tom's dog loves people.
+zutreffen		Er ist jemand, auf den die Bezeichnung Bücherwurm zutreffen würde.	He is what you might call a bookworm.
+zutreffend		Vladimirs Brief war zutreffend.	Vladimir's letter was accurate.
+zutreffend (auf jdn./etw.)		Wir halten das nicht für zutreffend.	We don't think that's true.
+zuunterst		Wieso muss es immer ganz zuunterst in der Tasche sein?	How is it that it's always at the bottom of the bag?
+zuverlässig		Du bist zuverlässig.	You're reliable.
+zuversichtlich		Tom ist zuversichtlich.	Tom is confident.
+zuvorkommend		Tom ist zuvorkommend.	Tom is courteous.
+zwängen (in)		Tom leidet unter Zwängen.	Tom has OCD.
+zwanghaft		Er ist ein zwanghafter Spieler.	He is a compulsive gambler.
+zwanglos		Der Wein lockerte die Zungen und bald plauschten alle in zwangloser Unterhaltung.	The wine loosened tongues, and soon everyone was chatting away freely.
+zwangsläufig		Eine Tafel muss nicht zwangsläufig schwarz sein.	A blackboard doesn't have to be black.
+zwanzig		Sie ist zwanzig.	She's twenty.
+zwanzigste		Am zwanzigsten Juli ist mein Geburtstag.	The twentieth of July is my birthday.
+zwecklos		Der Versuch ist zwecklos.	It's useless to try.
+zwecks		Sie ging zwecks eines Literaturstudiums nach Italien.	She went to Italy to study literature.
+zwei		Komm um zwei!	Come at two.
+zweibändig		Das Wörterbuch ist zweibändig.	The dictionary comes in two volumes.
+zweibeinig		Alle Vögel sind zweibeinig.	All birds are bipedal.
+zweideutig		Das ist ein zweideutiges Wort.	That's an ambiguous word.
+zweidimensional		In einer zweidimensionalen Welt ist es schwierig, sich drei Dimensionen vorzustellen.	In a two dimensional world, it's hard to imagine three dimensions.
+zweifach		Wir verfolgen ein zweifaches Ziel.	Our objective is twofold.
+zweifelhaft		Das ist zweifelhaft.	That's doubtful.
+zweifellos		Das stimmt zweifellos.	This is without a doubt true.
+zweifeln (an)		Er zweifelte kurz.	He hesitated for a moment.
+zweifelnd		Sie sah ihn zweifelnd an und seufzte schließlich.	She looked at him in doubt and eventually sighed.
+zweihöckrig		Zweihöckrige Kamele können bis zu 57 Liter Wasser auf einmal trinken.	Bactrian camels can drink up to 57 liters of water at once.
+zweihundert		Er hatte zweihundert Rinder.	He had two hundred head of cattle.
+zweijährig		Es ist ein zweijähriges Projekt.	It is a two-year project.
+zweiköpfig (Personenzahl)		Die Kuh hat ein zweiköpfiges Kalb geworfen.	The cow gave birth to a calf with two heads.
+zweimal		Tom traf zweimal.	Tom scored twice.
+zweimalig		Nach zweimaligem Scheitern wollte Wilhelm es kein weiteres Mal versuchen.	Having failed twice, William didn't want to try again.
+zweireihig		Er trug eine zweireihige Jacke.	He was wearing a double-breasted jacket.
+zweischneidig		Das ist ein zweischneidiges Schwert.	It's a two-edged sword.
+zweiseitig		Alle Tests wurden zweiseitig mit einem Signifikanzniveau von 5% durchgeführt.	All tests were carried out two-tailed with a significance level of 5%.
+zweisprachig		Er ist zweisprachig.	He's bilingual.
+zweistellig		Die Arbeitslosenquote ist zweistellig.	The unemployment rate is in the double digits.
+zweistöckig		Ich wohne in einem zweistöckigen Gebäude.	I live in a two-storey building.
+zweistündig		Nach zweistündiger Diskussion kamen wir zu einer Einigung.	We arrived at an agreement after two hours' discussion.
+zweite		Tom war Zweiter.	Tom was second.
+zweit		Tom wurde Zweiter.	Tom came second.
+zweitägig		Die Vermittlung der notwendigen Kenntnisse erfolgt durch einen zweitägigen Kursus.	The skills required are taught in a two-day course.
+zweitbeste		Lachen ist das zweitbeste Heilmittel. Das beste ist die Arznei.	Laughter is the second best medicine. The best is medicine.
+zweitens		Erstens habe ich kein Geld. Zweitens habe ich keine Zeit.	First, I don't have any money. Second, I don't have the time.
+zweite Klasse		Hier ist mein Zugfahrschein für die zweite Klasse.	Here's my train ticket for second class.
+zweitgrößte		Osaka ist die zweitgrößte Stadt Japans.	Osaka is the second largest city of Japan.
+zweitklassig		Er ist ein zweitklassiger Künstler.	He is a second class artist.
+zweiundzwanzig		Ich bin zweiundzwanzig.	I'm 22.
+zweiundzwanzigste		Die Feier fand am zweiundzwanzigsten Mai statt.	The party was held on May 22nd.
+zweiwöchig		Tom und Mary machten eine zweiwöchige Hochzeitsreise nach Hawaii.	Tom and Mary went on a fortnight's honeymoon to Hawaii.
+zwergenhaft		Normalgroße Menschen erscheinen neben Tom geradezu zwergenhaft klein.	People of average height appear positively pint-sized next to Tom.
+zwielichtig		Tom wirkt zwielichtig.	Tom looks dubious.
+zwingen		Zwingt uns nicht dazu!	Don't make us do that.
+(durch Drohung) zwingen		Niemand zwingt dich dazu.	No one is forcing you to do this.
+zwingend		Das ist nicht zwingend erforderlich.	That's not mandatory.
+(mit den Augen) zwinkern		Tom hat gezwinkert.	Tom blinked his eyes.
+(mit einem Auge) zwinkern		Tom zwinkert Ken zu.	Tom is winking at Ken.
+zwinkern		Er zwinkerte mir zu.	He gave me a wink.
+zwischendurch		Was ist zwischendurch passiert?	What's happened in the meantime?
+zwischenstaatlich		Zwischenstaatlich organisiert sind in Europa nur das Verbrechen und der Kapitalismus.	In Europe, only crime and capitalism are organized internationally.
+zwitschern		Die Vögel zwitschern.	The birds are whistling.
+zwölf		Sie ist zwölf.	She's 12 years old.
+zwölfjährig		Meine Schwester hat einen zwölfjährigen Sohn.	My sister has a twelve-year-old son.
+zwölfte		Heute ist der zwölfte August.	Today is the twelfth of August.
+zylindrisch		Die Säule ist zylindrisch.	The column is cylindrical.
+zynisch		Tom ist zynisch.	Tom is cynical.
+Zypern	das	Zypern ist eine Insel.	Cyprus is an island.
+Zypriot	der	Er ist Zypriot.	He's Cypriot.
+Zürich (Stadt in der Schweiz)		Ist Zürich in Schweiz?	Is Zurich in Switzerland?
+Zagreb (Hauptstadt von Kroatien)		Zagreb ist die Hauptstadt Kroatiens.	Zagreb is the capital of Croatia.
+Zinn	das	Zinn ist weicher als Eisen.	Tin is softer than iron.
+Zink	das	Dieses Metall heißt Zink.	This metal is called zinc.
+zentrale Lage	die	Die zentrale Lage erlaubt leichten Zugang zu Geschäften und Büros.	The central location gives easy access to stores and offices.
+Zuschauerraum	der	Was meinst du, wie viele Leute im Zuschauerraum sind?	How many people do you think are in the audience?
+zusammenspielen (Faktoren, etc.)		Die Blechbläser müssen zusammenspielen.	The brass need to play together.
+zwischen		Er stand zwischen uns.	He stood between us.
+Zahlungssystem	das	Zahlungssysteme sind labil – Bargeld ist sicher.	Payment systems are delicate and unstable - Cash is safer.
+(weit) zerstreut (Personengruppen)		Tom wurde zerstreut.	Tom became absent-minded.
+Ziegenmilch	die	Der Käse ist aus Ziegenmilch gemacht.	That cheese is made from goat's milk.
+Zloty (Währung in Polen)	der	Dieses Buch kostet zum Sonderpreis 10 Zloty.	The price of this book after discount is 10 zloty.
+Zubereitungsart	die	Diese Zubereitungsart ist dem Vergessen anheimgefallen.	This cooking technique has passed into oblivion.
+Zitronenlimonade	die	Ich mag Zitronenlimonade lieber als Orangenlimonade.	I like lemonade more than orangeade.
+zu gewinnen		Tom hoffte zu gewinnen.	Tom hoped to win.
+Zusammenleben	das	Tom und Maria führen ein einträchtiges Zusammenleben.	Tom and Mary live together harmoniously.
+zu großzügig		Du bist zu großzügig.	You're too generous.
+zuschlagen (eine günstige Gelegenheit nutzen)		Tom hörte die Haustür zuschlagen.	Tom heard the front door slam.
+zur Hand (sein)		Geh uns zur Hand!	Lend us a hand.
+zerbombt		Mein Haus wurde während des Krieges zerbombt.	My house was bombed during the war.
+zehntausende		Jedes Jahr werden Zehntausende Elefanten ihrer Stoßzähne aus Elfenbein wegen erlegt.	Tens of thousands of elephants are killed every year for their ivory tusks.
+(irgendwo) zuziehen		Würden Sie die Vorhänge zuziehen?	Would you draw the curtains?
+Zirkel	der	Er schlug mit dem Zirkel einen Kreis.	He drew a circle with the compass.
+sich zurückhalten (im Ausdruck)		Ich konnte mich nicht zurückhalten.	I couldn't restrain myself.
+Ziehen (leichter Schmerz)	das	Ziehen Sie sich an!	Get your clothes on.
+zuschauen		Ich möchte zuschauen.	I want to watch.
+zweiundvierzig		Er ist zweiundvierzig Jahre alt.	He's forty-two years old.
+Zimmertür	die	Er schloß seine Zimmertür.	He shut the door of his room.
+(mit jdm.) zusammenarbeiten		Ihr müsst zusammenarbeiten.	You need to work together.
+zermürbend		Toms Besprechung mit seinem Chef war sehr zermürbend.	Tom's meeting with his boss was very tense.
+(kurzer) Zeitraum	der	Wenn wir es nicht schaffen, müssen wir den Zeitraum verlängern.	If we don't make it we need to prolong the period of time.
+Zufall (mit positivem Ergebnis)	der	Es war kein Zufall.	It was not a coincidence.
+zum Ende hin		Da musste ich einfach nur lachen, vor allem zum Ende hin.	This just made me laugh, especially towards the end!
+zerzaust (Haare)		Seine lange, zerzauste Frisur wirkte wie eine Löwenmähne.	His long, untidy hair resembled a lion's mane.
+Zaunkönig (Troglodytes troglodytes)	der	Ein Zaunkönig hüpfte auf Futtersuche im Schnee umher.	A wren was hopping about in the snow, looking for food.
+Zeisige (Carduelis) (zoologische Gattung)		Zeisige haben gelbes Gefieder.	Siskins have yellow feathers.
+zerfressen		Tom war von Hass zerfressen.	Tom was consumed by hatred.
+zuführen (Fördergutströme)		Vitamin D kann man sich unter anderem durch Sonnenschein zuführen.	One way to get vitamin D is from sunshine.
+Ziffer		25 mal 6 macht 1_0. Wie lautet die fehlende Ziffer?	25 times 6 equals 1_0. What is the missing digit?
+zu spät		Es ist zu spät.	It is too late.

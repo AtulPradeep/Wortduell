@@ -1,0 +1,161 @@
+C	das	Orangen sind reich an Vitamin C.	Oranges contain a lot of vitamin C.
+Cabrio	das	Sie hat ein Cabrio.	She has a convertible.
+Cache	der	Versuch mal, deinen Cache zu leeren.	Try clearing your cache.
+Cadillac	der	Er fährt einen pinken Cadillac.	He drives a pink Cadillac.
+Cafeteria	die	Tom aß in der Cafeteria zu Mittag.	Tom had his lunch at the cafeteria.
+Camembert	der	Camembert ist ihr bevorzugter Käse.	Camembert is her preferred cheese.
+Camp	das	Wie kommen wir zurück zum Camp?	How do we get back to camp?
+Camping	das	Viele Leute interessieren sich für Camping.	A lot of people are interested in camping.
+Campingausrüstung	die	Ich habe gar keine Campingausrüstung.	I don't have any camping equipment.
+Campingplatz	der	Der Campingplatz ist schon voll.	The campsite is already full.
+Campingwagen	der	Tom wohnt im Campingwagen.	Tom lives in a caravan.
+Canasta	das	Tom und Mary spielen Canasta.	Tom and Mary are playing Canasta.
+Cappuccino	der	Für mich bitte einen Cappuccino.	I'll have a cappuccino, please.
+CD-Spieler	der	Die Fabrik stellt CD-Spieler her.	This factory produces CD players.
+Celsius (Temperaturmaßsystem)		Wasser kocht bei 100 Grad Celsius.	Water boils at 100 degrees Celsius.
+Cembalo	das	Tom spielt Cembalo.	Tom plays the harpsichord.
+Cent (Währung)	der	Sie bekommen keinen Cent.	They won't be getting a penny.
+Chamäleon	das	Das Chamäleon kann seine Hautfarbe ändern.	The chameleon can change its skin color.
+Chamäleon (Sternbild)	das	Das Chamäleon kann jede beliebige Farbe annehmen.	The chameleon can take on any color.
+Champagner	der	Tom trinkt Champagner.	Tom is drinking champagne.
+Champignons		Ich habe ein Omelett mit Champignons zubereitet.	I've made a mushroom omelette.
+Champions League	die	Die Tickets für Champions League sind immer teuer.	The tickets for Champions League are always expensive.
+Chanson	der	Dieses Chanson gefällt den Schülern.	The pupils like this song.
+Chaos	das	Was für ein Chaos!	What a glorious mess!
+Chaot	der	Tom ist ein Chaot.	Tom is a slob.
+Charakter	der	Ich mag Toms Charakter.	I like Tom's personality.
+Charaktereigenschaft	die	Charaktereigenschaften sind ein Leben lang recht stabil.	Character traits are quite stable throughout life.
+Charakterzug	der	Die grundlegenden Charakterzüge dieser Frau waren Stolz, Entschlussfreude und Mut.	The fundamental character traits of this woman were pride, decisiveness, and courage.
+Charge	die	Diese Charge ist abgelaufen.	This batch is expired.
+Charme	der	Sie versprüht Charme.	She emanates charm.
+Charmeur	der	Tom ist ein Charmeur.	Tom's a charmer.
+Chauffeur	der	Er ist Chauffeur.	He's a chauffeur.
+Chauvinismus	der	Tom kennt nicht den Unterschied zwischen Patriotismus und Chauvinismus.	Tom doesn't know the difference between patriotism and chauvinism.
+Chauvinist	der	Du redest wie ein weißer Chauvinist.	You are speaking like a white supremacist.
+Cheddarkäse	der	Ich habe ein Sandwich mit einer dicken Scheibe Cheddarkäse gegessen.	I had a sandwich with a thick slice of Cheddar.
+Cheerleader	der	Sie ist Cheerleader.	She is a cheerleader.
+Cheeseburger	der	Mag Tom Cheeseburger?	Does Tom like cheeseburgers?
+Chef	der	Er ist ihr Chef.	He's her boss.
+Cheftrainer	der	Tom wurde zum Cheftrainer ernannt.	Tom has been named head coach.
+Chemie	die	Er mag Chemie.	He likes chemistry.
+Chemiefabrik	die	Unser Betrieb plant, in Russland eine neue Chemiefabrik zu bauen.	Our company is planning to build a new chemical plant in Russia.
+Chemikalie	die	Es enthielt schädliche Chemikalien.	It contained harmful chemicals.
+Chemiker	der	Er ist Chemiker.	He is a chemist.
+Chemotherapie	die	Welche Nebeneffekte hat eine Chemotherapie?	What are some of the side effects of chemotherapy?
+Cherokee		Ich lerne Cherokee.	I'm learning Cherokee.
+Chihuahua (Hunderasse)	der	Ich habe einen Chihuahua.	I have a chihuahua.
+Chilischote	die	Nach dem Schneiden einer Chilischote sollte man sich nie die Augen reiben.	Never rub your eyes after cutting a hot pepper.
+Chinakohl	der	Schneide den geviertelten Chinakohl in breite Streifen.	Cut the quartered Chinese cabbage into wide strips.
+Chinchilla	das	Sami hat Chinchillas.	Sami has chinchillas.
+Chinesisch	das	Er kann Chinesisch.	He can speak Chinese.
+Chirurg	der	Er ist Chirurg.	He's a surgeon.
+Chlamydien (Bakteriengattung)		Tom hat sich bei Maria mit Chlamydien angesteckt.	Tom caught chlamydia from Mary.
+Chlorophyll	das	Chlorophyll ist grün.	Chlorophyll is green.
+Cholera	die	Stecke das Gebiet mit Cholera an.	Infect the area with cholera.
+Cholesterinspiegel	der	Ich habe einen hohen Cholesterinspiegel.	I have high cholesterol.
+Chor (Gemeinschaft von Singenden)	der	Sie singt im Chor.	She sings in the choir.
+Chor (Teil einer Komposition/Aufführung)	der	Sie sangen im Chor.	They sang in chorus.
+Chor (bei Zungeninstrumenten)	der	Alle sangen im Chor.	Everyone sang the chorus.
+Chor	der	Sie sangen alle im Chor.	They all sang in chorus.
+Choreograph	der	Tom ist Choreograph.	Tom is a choreographer.
+Chorprobe	die	Heute Abend habe ich Chorprobe.	I have choir practice tonight.
+Christ	der	Er ist Christ.	He's a Christian.
+Christus		Christus ist auferstanden!	Christ is risen!
+Christbaum	der	Habt ihr euren Christbaum schon aufgestellt?	Have you put up your Christmas tree already?
+Christentum	das	Er trat zum Christentum über.	He turned Christian.
+Christkind	das	Na klar, und ich bin das Christkind.	Sure, and I'm Santa Claus.
+Chromosom	das	Wie viele Chromosomen hat ein Mensch?	How many chromosomes does a human being have?
+Chronik	die	Er rennt nach Hause, um die Chronik in seinem Browser zu löschen.	He is racing home to clear his browser history.
+Chrysanthemen		Chrysanthemen riechen gut.	Chrysanthemums smell nice.
+Chuzpe	die	Ich weiß nicht, ob ich die Chuzpe habe, das zu versuchen.	I don't know whether I've got the chutzpah to try it.
+Cisgender	der	Tom ist Cisgender.	Tom is cisgender.
+Clown (Unterhaltungskünstler im Zirkus usw.)	der	Tom ist ein Clown.	Tom is a clown.
+Cockpit	das	Rauch füllte das Cockpit.	Smoke filled the cockpit.
+Cocktail	der	Tom reichte Maria einen Cocktail.	Tom handed a cocktail to Mary.
+Code	der	Sprache ist ein Code	Language is a code.
+Cola	die	Eine Cola bitte.	A coke, please.
+Collage (Komposition aus verschiedeartigem Material)	die	Wenn der Herbst kommt, kleben die Kinder aus schönen Laubblättern Collagen.	When autumn comes, the children paste beautiful leaves into collages.
+Computer	der	Ich mag Computer.	I like computers.
+Computerlinguistik	die	Er studiert Computerlinguistik.	He studies computational linguistics.
+Computerprogramm	das	Ein Informatiker schreibt Computerprogramme.	A software engineer writes computer programs.
+Computerraum	der	Der Computerraum wird renoviert.	The computer room is being renovated.
+Computersimulation	die	Leben wir in einer Computersimulation?	Are we living in a computer simulation?
+Computerspiel	das	Ich spiele ein Computerspiel.	I am playing a computer game.
+Computervirus	das	Ich denke, man sollte Computerviren als Lebensform betrachten.	I think computer viruses should count as life.
+Computerzubehör	das	Computerzubehör ist in Japan ziemlich teuer.	Computer supplies are very expensive in Japan.
+Containern	das	Containern sollte keine Staftat sein.	Dumpster diving should not be a crime.
+Containerschiff	das	Das Containerschiff machte außerhalb des Hafens halt, bis das Lotsenboot kam.	The container ship kept station outside the harbor until the pilot boat arrived.
+Cookie	das	Toms Hund heißt Cookie.	Tom's dog's name is Cookie.
+Cornflakes		Ich esse Cornflakes zum Frühstück.	I eat cornflakes for breakfast.
+Countdown	das	Der Countdown zum neuen Jahr hat schon begonnen.	The countdown for the New Year has begun.
+Country-Musik	die	Ich mag Country-Musik.	I like country music.
+Courage	die	Er bewunderte Toms Courage.	He admired Tom's courage.
+Cousin	der	Wir sind Cousins.	We are cousins.
+Cousine	die	Sie waren Cousinen.	They were cousins.
+Creme (Kosmetik)	die	Sie kauft Creme.	She's buying medical cream.
+Creme	die	Woraus besteht die Creme?	What is the cream made of?
+Croissant	das	Sie aß ein Croissant.	She ate a croissant.
+Curie (Einheit der Radioaktivität, Einheitenzeichen Ci)	das	Marie Curie war Polin, keine Französin.	Marie Curie was Polish, not French.
+Currywurst	die	An Autobahnraststätten in Deutschland essen viele Leute Currywurst mit Pommes.	At highway rest stops in Germany, many people eat currywurst with fries.
+Cyberspace	der	Willkommen im Cyberspace.	Welcome to Cyberspace!
+chemische Formel	die	Die chemische Formel für Wasser ist H₂O.	The chemical formula for water is H₂O.
+chemische Reaktion	die	Katalysatoren machen chemische Reaktionen bei niedrigen Temperaturen möglich.	Catalysts make chemical reactions possible at low temperatures.
+chemische Reinigung	die	Es ist nötig, diese Wildlederweste in die chemische Reinigung zu bringen.	I need to bring this suede vest to the dry-cleaner's.
+chemische Verbindung	die	Die Pflanzen stellen komplizierte chemische Verbindungen her.	The plants manufacture complex chemical compounds.
+chaotisch		Es war chaotisch.	It was chaotic.
+chaotisch (Person)		Das war ein chaotisches Spiel!	That was a chaotic match!
+charakterisieren		Er charakterisierte sie als lebhaft.	He characterized her as lively.
+charakteristisch		Das ist für ihn charakteristisch.	It is characteristic of him.
+charakteristisch (für jdn./etw.)		Das ist sehr charakteristisch für ihn.	That's very characteristic of him.
+charakterlich		Sie ist das charakterliche Ebenbild ihrer Mutter.	She is her mother's match in character.
+charismatisch		Du bist charismatisch.	You're charismatic.
+charmant		Tom ist charmant.	Tom is charming.
+chartern		Ich möchte gerne eine Jacht chartern.	I would like to charter a yacht.
+chemisch		Tränengas ist eine chemische Waffe.	Tear gas is a chemical weapon.
+christlich		Tom ist christlicher Missionar.	Tom is a Christian missionary.
+chronisch		Meine Schmerzen sind chronisch.	My pain is chronic.
+circa		In circa zwei Wochen.	In about two weeks.
+clever		Tom war clever.	Tom was clever.
+computergesteuert		Tom schmückte sein Haus mit 100 000 computergesteuerten Lichtern.	Tom decorated his house with 100,000 computer-controlled lights.
+cremig		Die Milch wird cremig.	The milk is getting creamy.
+cremeweiß		Ich würde mein Zimmer gern cremeweiß streichen.	I'd like to paint my room off white.
+Chile (Kfz:)	das	Er wohnt in Chile.	He lives in Chile.
+China	das	Ich mag China.	I like China.
+Costa Rica	das	Alberto kommt aus Costa Rica. Er ist Costaricaner.	Alberto is from Costa Rica. He is Costa Rican.
+Chilene	der	Vincente kommt aus Chile. Er ist Chilene.	Vicente is from Chile. He is Chilean.
+chilenisch		Ich habe einen chilenischen Pass.	I have a Chilean passport.
+Chinese	der	Er ist Chinese.	He's Chinese.
+chinesisch		Es ist chinesisch.	It is Chinese.
+Churchill (Fluss)	der	Das britische Volk wandte sich einem neuen Führer zu: Winston Churchill.	The British people turned to a new leader, Winston Churchill.
+Colorado (Fluss)	der	Marijuana ist in Colorado jetzt legal.	Marijuana is now legal in Colorado.
+Columbia (Fluss)	der	Ich komme aus Columbia.	I am from Columbia.
+Cornwall	das	Wo ist Cornwall?	Where is Cornwall?
+Chicago (Stadt in den USA)		Carol lebt in Chicago.	Carol lives in Chicago.
+Chennai		Ich bin Tamilin und komme aus Chennai.	I'm Tamil and I come from Chennai.
+Caracas (Hauptstadt von Venezuela)		Caracas ist die Hauptstadt von Venezuela.	Caracas is the capital of Venezuela.
+Canberra (Hauptstadt von Australien)		Canberra ist Australiens Hauptstadt.	Canberra is Australia's capital.
+Curitiba (Stadt in Brasilien)		Curitiba ist die Hauptstadt von Paraná.	Curitiba is the capital of Paraná.
+Colombo (Hauptstadt von Sri Lanka)		Colombo war früher die Hauptstadt von Sri Lanka.	Colombo used to be the capital of Sri Lanka.
+Cincinnati (Stadt in den USA)		Fiona kam im Januar 2017 im Zoo von Cincinnati zur Welt.	Fiona was born at the Cincinnati Zoo in January 2017.
+Charkiw		Fährt er nach Charkiw?	Is he going to Kharkiv?
+Charlotte (Stadt in den USA)		Wie viele Sprachen spricht Charlotte?	How many languages does Charlotte know?
+Cambridge (Stadt in England)	das	Sie hat in Cambridge Deutsch studiert.	She graduated in German at Cambridge.
+Cardiff (Hauptstadt von Wales)	das	Er wohnt in Cardiff.	He lives in Cardiff.
+Calcium (Kalzium)	das	In Milch ist viel Calcium.	Milk is a good source of calcium.
+Chlor	das	Ich reinige die Seesterne mit Chlor.	I use chlorine to clean the starfish.
+Colonia (Siedlung außerhalb von Rom im Römischen Reich)	der	Wusstest du, dass die Colonia Agrippinensis ein Aquädukt hat?	Did you know the Colonia Agrippinensis has an aqueduct?
+Computerbranche	die	Er hat einen guten Job in der Computerbranche.	He has a good job in the computer industry.
+Computerindustrie	die	Die Gesellschaft hat in der Computerindustrie Eindruck gemacht.	The company has cut a figure in the computer industry.
+Chanukka (jüdisches Lichtfest)		Chanukka ist auch als Lichterfest bekannt.	Hanukkah is also known as the Festival of Lights.
+Couscous		Er hat Couscous gegessen.	He ate couscous.
+Chardonnay (weiße Rebsorte)	der	Wir ließen den Abend mit einem Gläschen Chardonnay ausklingen.	We ended the evening with a glass of Chardonnay.
+Cytosin (Nukleinbase)	das	Die DNS ist aus vier Nukleinbasen aufgebaut: Adenin, Thymin, Cytosin und Guanin.	DNA is composed of four nucleotides: adenine, thymine, cytosine and guanine.
+Chlamydien		Sind Sie schon einmal gegen Chlamydien behandelt worden?	Have you ever received treatment for chlamydia?
+Cowboystiefel	der	Tom trug Cowboystiefel und -hut.	Tom wore cowboy boots and a cowboy hat.
+Charon (Mond Plutos)		Pluto und Charon liegen auf der Seite.	Pluto and Charon are tipped on their sides.
+Computerfirma	die	Tom arbeitet für eine Computerfirma.	Tom works for a computer company.
+Cannes (Stadt in Provence-Alpes-Côte d'Azur, Frankreich)		Der Film räumte beim Filmfestival in Cannes drei Preise ab.	The film scooped up three awards at the Cannes film festival.
+chancenlos		Sie ist chancenlos.	She doesn't stand a chance.
+Computertisch	der	Tom hat, passend zu seinem neuen Computertisch, einen neuen Drehstuhl gekauft.	Tom bought a new swivel chair to go with his new computer desk.
+Christstollen	der	Christstollen gehören zu den traditionellen, weihnachtlichen Backwaren.	Christmas stollen is one of the traditional Christmas baked goods.
+Crumpet (Hefegebäck)	der	Er isst einen Crumpet.	He's eating a crumpet.

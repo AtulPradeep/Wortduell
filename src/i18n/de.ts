@@ -293,7 +293,7 @@ export const DE: Record<string, string | Fn> = {
   'Translate a word': 'Wort übersetzen', 'Tools': 'Werkzeuge', 'German ⇄ English dictionary, offline': 'Wörterbuch Deutsch ⇄ Englisch, offline',
   // season
   'Snowflakes for 10 seconds when you open the app, until 26 December.': 'Schneeflocken für 10 Sekunden beim Öffnen der App, bis zum 26. Dezember.',
-  'Fireworks 🎆': 'Feuerwerk 🎆', 'Fireworks for 10 seconds when you open the app, until 6 January.': 'Feuerwerk für 10 Sekunden beim Öffnen der App, bis zum 6. Januar.',
+  'Dictionary:': 'Wörterbuch:', 'Fireworks 🎆': 'Feuerwerk 🎆', 'Fireworks for 10 seconds when you open the app, until 6 January.': 'Feuerwerk für 10 Sekunden beim Öffnen der App, bis zum 6. Januar.',
 }
 
 /** Texts built by the database with names or numbers in them. */

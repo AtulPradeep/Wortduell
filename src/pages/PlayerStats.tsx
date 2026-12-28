@@ -46,7 +46,7 @@ export default function PlayerStats() {
   if (loading && !data) return <PageSkeleton />
   if (error && !data) return (
     <div>
-      <PageHeader title={tr('Player stats')} back="/leaderboard" />
+      <PageHeader title={tr('Player stats')} back />
       <ErrorState message={error} onRetry={() => void reload()} />
     </div>
   )
@@ -66,7 +66,7 @@ function StatsView({ d }: { d: PlayerProfile }) {
 
   return (
     <div>
-      <PageHeader title={d.is_me ? tr('Your stats') : p.display_name} subtitle={`@${p.username}`} back="/leaderboard" />
+      <PageHeader title={d.is_me ? tr('Your stats') : p.display_name} subtitle={`@${p.username}`} back />
 
       <Card className="mesh p-5">
         <div className="flex items-center gap-4">

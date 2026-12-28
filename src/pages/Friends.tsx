@@ -170,13 +170,15 @@ export default function Friends() {
             <Card className="!p-0 overflow-hidden">
               {data.friends.map((u) => (
                 <div key={u.id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
-                  <Avatar emoji={u.avatar_emoji} tone="p2" />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate font-extrabold">{u.display_name}</div>
-                    <div className="truncate text-sm font-semibold text-ink-soft">
-                      @{u.username} · <span className="text-gold">{tr('{0} XP', (u.xp ?? 0).toLocaleString(locale))}</span> · <StreakBadge days={u.daily_streak} />
+                  <Link to={`/player/${u.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                    <Avatar emoji={u.avatar_emoji} tone="p2" />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-extrabold">{u.display_name}</div>
+                      <div className="truncate text-sm font-semibold text-ink-soft">
+                        @{u.username} · <span className="text-gold">{tr('{0} XP', (u.xp ?? 0).toLocaleString(locale))}</span> · <StreakBadge days={u.daily_streak} />
+                      </div>
                     </div>
-                  </div>
+                  </Link>
                   <Link to={`/challenges/new?to=${u.id}`} aria-label={tr('Challenge {0}', u.display_name)} className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand">
                     <Target className="size-5" />
                   </Link>

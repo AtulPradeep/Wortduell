@@ -237,30 +237,31 @@ function CircleCard({ me, friends }: { me: PlayerSummary; friends: PlayerSummary
       ) : (
         <ol className="mt-3 space-y-2">
           {ranked.map((p, i) => (
-            <motion.li
-              key={p.id}
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0, transition: { delay: i * 0.04 } }}
-              className={clsx('flex items-center gap-3 rounded-2xl bg-elev/80 px-3 py-2', p.id === me.id && 'ring-2 ring-p1/40')}
-            >
-              <span className="w-5 text-center font-display font-extrabold text-ink-faint">{i + 1}</span>
-              <div className="relative">
-                <Avatar emoji={p.avatar_emoji} tone={tone(p.id)} size="sm" />
-                {leaderId === p.id && <Crown className="absolute -top-3 left-1/2 size-4 -translate-x-1/2 fill-gold text-gold" />}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5">
-                  <span className="truncate font-extrabold">{p.id === me.id ? tr('You') : p.display_name}</span>
-                  {p.stats.current_streak > 0 && <span className="shrink-0 text-[11px] font-extrabold text-ink-faint" title={tr('Win streak')}>⚔️{p.stats.current_streak}</span>}
+            <motion.li key={p.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0, transition: { delay: i * 0.04 } }}>
+              <Link
+                to={`/player/${p.id}`}
+                className={clsx('flex items-center gap-3 rounded-2xl bg-elev/80 px-3 py-2 transition active:scale-[0.99]', p.id === me.id && 'ring-2 ring-p1/40')}
+              >
+                <span className="w-5 text-center font-display font-extrabold text-ink-faint">{i + 1}</span>
+                <div className="relative">
+                  <Avatar emoji={p.avatar_emoji} tone={tone(p.id)} size="sm" />
+                  {leaderId === p.id && <Crown className="absolute -top-3 left-1/2 size-4 -translate-x-1/2 fill-gold text-gold" />}
                 </div>
-                <DayDots days={p.last_days} />
-              </div>
-              <div className="text-right">
-                <div className={clsx('font-display text-lg font-extrabold tabular', p.id === me.id ? 'text-p1' : 'text-p2')}>
-                  <AnimatedNumber value={p.stats.xp} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="truncate font-extrabold">{p.id === me.id ? tr('You') : p.display_name}</span>
+                    {p.stats.current_streak > 0 && <span className="shrink-0 text-[11px] font-extrabold text-ink-faint" title={tr('Win streak')}>⚔️{p.stats.current_streak}</span>}
+                  </div>
+                  <DayDots days={p.last_days} />
                 </div>
-                <StreakBadge days={p.daily_streak} className="text-sm" />
-              </div>
+                <div className="text-right">
+                  <div className={clsx('font-display text-lg font-extrabold tabular', p.id === me.id ? 'text-p1' : 'text-p2')}>
+                    <AnimatedNumber value={p.stats.xp} />
+                  </div>
+                  <StreakBadge days={p.daily_streak} className="text-sm" />
+                </div>
+                <ChevronRight className="size-4 shrink-0 text-ink-faint" />
+              </Link>
             </motion.li>
           ))}
         </ol>

@@ -162,7 +162,7 @@ function CircleRow({ m, rank, total }: { m: CircleMember; rank: number | null; t
   const tone = useTone()
   const hidden = m.finished && m.score === null
   return (
-    <div className={clsx('flex items-center gap-3 px-4 py-3', m.is_me && 'bg-p1-soft/50')}>
+    <Link to={`/player/${m.id}`} className={clsx('flex items-center gap-3 px-4 py-3 active:bg-sunken', m.is_me && 'bg-p1-soft/50')}>
       <span className="w-6 text-center font-display font-extrabold text-ink-faint tabular">{rank ?? '–'}</span>
       <Avatar emoji={m.avatar_emoji} tone={tone(m.id)} size="sm" />
       <div className="min-w-0 flex-1">
@@ -194,7 +194,8 @@ function CircleRow({ m, rank, total }: { m: CircleMember; rank: number | null; t
           </>
         ) : null}
       </div>
-    </div>
+      <ChevronRight className="size-4 shrink-0 text-ink-faint" />
+    </Link>
   )
 }
 

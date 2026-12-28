@@ -1,8 +1,8 @@
 import { tr } from '../lib/i18n'
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, X } from 'lucide-react'
+import { Check, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
 import { GRAMMAR, type GrammarExercise } from '../content/grammar'
 import { generatedGrammar } from '../content/grammarGenerated'
@@ -14,6 +14,8 @@ import { freshFirst, markSeen } from '../lib/recent'
 import { api } from '../lib/api'
 import { shuffle } from '../lib/text'
 import { haptic } from '../lib/haptics'
+import { readAloudOn, speak } from '../lib/tts'
+import { recordGrammar } from '../lib/learnStats'
 import { saveMistake } from '../lib/mistakes'
 import { useAuth } from '../stores/auth'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -54,6 +56,17 @@ function filled(ex: GrammarExercise, value: string) {
     .join('')
 }
 
+/** The sentence as it is read aloud. */
+function spoken(ex: GrammarExercise) {
+  const fill = blanks(ex, ex.answer)
+  return ex.prompt
+    .split('___')
+    .map((p, k) => p + (k < fill.length ? fill[k] : ''))
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 /** A round only ever uses the chosen level (and topic); it is shorter rather than mixing in other levels. */
 function buildRound(level: GLevel, topic: string | null, corpus: GrammarExercise[]): GrammarExercise[] {
   const atLevel = (l: GLevel) => [...ALL, ...corpus].filter((g) => g.level === l && (!topic || g.topic === topic))
@@ -85,8 +98,10 @@ interface Answer {
 export default function Grammar() {
   const navigate = useNavigate()
   const prefs = useAuth((s) => s.prefs)
-  const [level, setLevel] = useState<GLevel>(defaultLevel(prefs?.learning_level))
-  const [topic, setTopic] = useState<string | null>(null)
+  // the Progress page can open a level and topic directly ("Practise this")
+  const preset = useLocation().state as { level?: GLevel; topic?: string } | null
+  const [level, setLevel] = useState<GLevel>(preset?.level && LEVELS.includes(preset.level) ? preset.level : defaultLevel(prefs?.learning_level))
+  const [topic, setTopic] = useState<string | null>(preset?.topic ?? null)
   const [round, setRound] = useState<GrammarExercise[] | null>(null)
   const [i, setI] = useState(0)
   const [answers, setAnswers] = useState<Answer[]>([])
@@ -120,6 +135,8 @@ export default function Grammar() {
     markSeen(SEEN_KEY, ex.id)
     setLastXp(0)
     haptic(correct ? 'success' : 'error')
+    recordGrammar(ex.level, ex.topic, correct)
+    if (readAloudOn()) speak(spoken(ex))
     setAnswers((a) => [...a, { ex, picked: opt, correct }])
     if (!correct) saveMistake({ source: 'grammar', question: ex.english ? `${ex.prompt} (${ex.english})` : ex.prompt, context: `${ex.level} · ${ex.topic}`, given: opt, correct: ex.answer, why: ex.explanation })
     api
@@ -199,7 +216,12 @@ export default function Grammar() {
             <div className="space-y-2">
               {mistakes.map((m) => (
                 <Card key={m.ex.id} className="py-3">
-                  <div className="font-bold">{filled(m.ex, m.ex.answer)}</div>
+                  <div className="flex items-start gap-2">
+                    <div className="min-w-0 flex-1 font-bold">{filled(m.ex, m.ex.answer)}</div>
+                    <button onClick={() => speak(spoken(m.ex))} className="shrink-0 text-brand" aria-label={tr('Listen')}>
+                      <Volume2 className="size-5" />
+                    </button>
+                  </div>
                   {m.ex.english && <div className="text-sm font-semibold italic text-ink-faint">{m.ex.english}</div>}
                   <div className="mt-1 text-sm font-semibold text-bad">{tr('You chose: {0}', m.picked)}</div>
                   <div className="text-sm font-semibold text-ink-soft">{m.ex.explanation}</div>
@@ -277,6 +299,9 @@ export default function Grammar() {
                 <div className="text-sm font-semibold text-ink-soft">{ex.explanation}</div>
               </div>
               {lastXp > 0 && <div className="font-display font-extrabold text-gold">{tr('+{0} XP', lastXp)}</div>}
+              <button onClick={() => speak(spoken(ex))} className="grid size-10 shrink-0 place-items-center rounded-full bg-elev text-brand" aria-label={tr('Listen')}>
+                <Volume2 className="size-5" />
+              </button>
             </div>
             <Button block size="lg" className="mt-4" variant={correct ? 'good' : 'danger'} onClick={next} autoFocus>
               {i + 1 >= round.length ? tr('See results') : tr('Continue')}

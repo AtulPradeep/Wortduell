@@ -7,6 +7,7 @@ import type { AcademyExercise } from '../../content/academy'
 import { api } from '../../lib/api'
 import { normalize, shuffle } from '../../lib/text'
 import { haptic } from '../../lib/haptics'
+import { recordAnswer } from '../../lib/learnStats'
 import { speak } from '../../lib/tts'
 import { addMistake, clearMistake, recordCombo } from '../../lib/academy'
 import { exerciseById } from '../../content/academy'
@@ -58,6 +59,7 @@ export function AcademyQuiz({ items, onDone, title }: { items: QuizItem[]; onDon
     setChecked(ok)
     setLastXp(0)
     haptic(ok ? 'success' : 'error')
+    recordAnswer(ok)
     if (!step.retry) {
       if (ok) {
         stats.current.correct++

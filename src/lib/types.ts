@@ -597,3 +597,11 @@ export interface Note {
   created_at: string
   updated_at: string
 }
+
+/** This week's Survival top list (you and your friends). */
+export interface SurvivalBoard {
+  week: string
+  best: number
+  all_time: number
+  top: { id: string; name: string; emoji: string; color: string; best: number; words: number; is_me: boolean }[]
+}

@@ -159,6 +159,12 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
    of overflowing it. */
 .word-fit { min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 
+/* Article colours (Settings): der blue, die pink, das green; html[data-gender] is off | article | full */
+.g-der, html[data-gender='full'] .gn-der { color: var(--p1); }
+.g-die, html[data-gender='full'] .gn-die { color: var(--p2); }
+.g-das, html[data-gender='full'] .gn-das { color: var(--good); }
+html[data-gender='off'] :is(.g-der, .g-die, .g-das) { color: inherit; }
+
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
 

@@ -17,6 +17,7 @@ import { Input, Label, Textarea } from '../components/ui/Field'
 import { Sheet } from '../components/ui/Sheet'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/States'
 import type { Note, NoteColor } from '../lib/types'
+import { GenderWord } from '../components/ui/GenderWord'
 
 const COLORS: Record<NoteColor, string> = {
   yellow: 'bg-[#fff4c2] text-[#4a3b00] dark:bg-[#4a3f12] dark:text-[#fff2c0]',
@@ -166,7 +167,7 @@ export default function Notes() {
                       <Volume2 className="size-4" />
                     </button>
                     <div className="min-w-0 flex-1">
-                      <div className="font-extrabold">{w.vocabulary!.article ? `${w.vocabulary!.article} ` : ''}{w.vocabulary!.german} <span className="font-semibold text-ink-soft">· {w.vocabulary!.english}</span></div>
+                      <div className="font-extrabold"><GenderWord article={w.vocabulary!.article} german={w.vocabulary!.german} /> <span className="font-semibold text-ink-soft">· {w.vocabulary!.english}</span></div>
                       <div className="mt-0.5 whitespace-pre-line text-sm font-semibold text-ink-soft">📝 {w.note}</div>
                     </div>
                   </div>

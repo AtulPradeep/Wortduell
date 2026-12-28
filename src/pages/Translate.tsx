@@ -2,7 +2,7 @@ import { tr } from '../lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeftRight, Copy, Globe, NotebookPen, Plus, Sparkles, Volume2, X } from 'lucide-react'
-import clsx from 'clsx'
+import { articleColor, nounColor } from '../lib/text'
 import { api } from '../lib/api'
 import { errorMessage } from '../lib/supabase'
 import { guessDir, lookup, translateOnline, type DictHit, type Dir } from '../lib/translate'
@@ -228,8 +228,8 @@ export default function Translate() {
                     </button>
                     <div className="min-w-0 flex-1">
                       <div className="font-display text-xl font-extrabold">
-                        {h.article && <span className={clsx(h.article === 'der' ? 'text-p1' : h.article === 'die' ? 'text-flame' : 'text-good')}>{h.article} </span>}
-                        {h.german}
+                        {h.article && <span className={articleColor[h.article]}>{h.article} </span>}
+                        <span className={nounColor[h.article ?? '']}>{h.german}</span>
                         {h.plural && <span className="ml-1.5 text-sm font-bold text-ink-faint">· {tr('pl.')} {h.plural}</span>}
                       </div>
                       <div className="font-bold text-ink-soft">{h.english}</div>

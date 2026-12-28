@@ -19,11 +19,12 @@ import { best, defaultLevel, full, gameWords, LEVELS, plainWord, rewardWin, save
 import { ArticleRain } from './games/ArticleRain'
 import { MemoryPairs } from './games/MemoryPairs'
 import { Blitz } from './games/Blitz'
+import { Survival } from './games/Survival'
 import { WordSearch } from './games/WordSearch'
 
 // Optional games with the built-in words. Just for fun: no XP, no streaks, no penalties.
 
-type Game = 'search' | 'hunt' | 'tiles' | 'rain' | 'pairs' | 'blitz'
+type Game = 'search' | 'hunt' | 'tiles' | 'rain' | 'pairs' | 'blitz' | 'survival'
 const LIVES = 6
 const TILE_SECONDS = 90
 const KEYS = ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnmß']
@@ -32,6 +33,7 @@ const GAMES: { id: Game; icon: string; title: string; desc: string }[] = [
   { id: 'search', icon: '🔍', title: tr('Wortsuche'), desc: tr('A new word-search board every day') },
   { id: 'rain', icon: '🌧️', title: tr('Artikel-Regen'), desc: tr('Catch falling words with der, die or das') },
   { id: 'hunt', icon: '🔎', title: tr('Wortjagd'), desc: tr('Guess the hidden word letter by letter') },
+  { id: 'survival', icon: '❤️‍🔥', title: tr('Überleben'), desc: tr('One mistake and it is over · weekly top list') },
   { id: 'blitz', icon: '⚡', title: tr('Blitz'), desc: tr('Right or wrong? 60 seconds, go!') },
   { id: 'pairs', icon: '🃏', title: tr('Wortpaare'), desc: tr('Flip cards, match German and English') },
   { id: 'tiles', icon: '🧩', title: tr('Buchstabensalat'), desc: tr('Unscramble letter tiles against the clock') },
@@ -79,6 +81,7 @@ export default function WordGames() {
               <div className="flex items-start justify-between">
                 <div className="text-4xl">{x.icon}</div>
                 {x.id === 'search' && <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-extrabold text-white">{tr('Daily')}</span>}
+                {x.id === 'survival' && <span className="rounded-full bg-flame px-2.5 py-1 text-xs font-extrabold text-white">{tr('New')}</span>}
               </div>
               <div className="mt-2 font-display text-lg font-extrabold">{x.title}</div>
               <div className="text-sm font-semibold leading-snug text-ink-soft">{x.desc}</div>
@@ -94,6 +97,7 @@ export default function WordGames() {
           {game === 'rain' && <ArticleRain key={level} level={level} />}
           {game === 'pairs' && <MemoryPairs key={level} level={level} />}
           {game === 'blitz' && <Blitz key={level} level={level} />}
+          {game === 'survival' && <Survival key={level} level={level} />}
         </>
       )}
     </div>

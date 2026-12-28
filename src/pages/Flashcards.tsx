@@ -6,7 +6,8 @@ import { Flag, Heart, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
 import { api } from '../lib/api'
 import { speak } from '../lib/tts'
-import { articleColor, withArticle } from '../lib/text'
+import { articleColor, nounColor, withArticle } from '../lib/text'
+import { recordAnswer, recordLearned } from '../lib/learnStats'
 import { haptic } from '../lib/haptics'
 import { errorMessage } from '../lib/supabase'
 import { useAsync } from '../hooks/useAsync'
@@ -122,6 +123,8 @@ export default function Flashcards() {
   const onGrade = useCallback(
     (grade: Grade) => {
       if (!card) return
+      recordAnswer(grade > 0)
+      if (grade > 0) recordLearned(card.id)
       if (common) gradeLocal(card.id, grade)
       else {
         api.recordReview(card.id, grade).catch((e) => toast({ title: tr('Review not saved'), body: errorMessage(e), tone: 'error' }))
@@ -392,7 +395,7 @@ function Front({ v, mode, guess, onGuess }: { v: Vocab; mode: Mode; guess: strin
           <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(v.word_type)}</div>
           <div lang="de" className={clsx('word-fit mt-2 w-full font-display font-extrabold leading-tight', fitText(v.german, 'hero'))}>
             {v.article && <span className={clsx('mr-2', articleColor[v.article])}>{v.article}</span>}
-            {v.german}
+            <span className={nounColor[v.article ?? '']}>{v.german}</span>
           </div>
           {v.pronunciation && <div className="mt-2 font-semibold text-ink-faint">/{v.pronunciation.replace(/^\/|\/$/g, '')}/</div>}
           <div className="mt-6">
@@ -430,7 +433,7 @@ function Back({ v, mode, guess }: { v: Vocab; mode: Mode; guess: string | null }
         <div className="min-w-0 flex-1">
           <div lang="de" className={clsx('word-fit font-display font-extrabold leading-tight', fitText(v.german, 'lg'))}>
             {v.article && <span className={clsx('mr-2', articleColor[v.article])}>{v.article}</span>}
-            {v.german}
+            <span className={nounColor[v.article ?? '']}>{v.german}</span>
           </div>
           {v.pronunciation && <div className="font-semibold text-ink-faint">/{v.pronunciation.replace(/^\/|\/$/g, '')}/</div>}
         </div>

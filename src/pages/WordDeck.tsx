@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
 import { loadWords } from '../lib/words'
 import { haptic } from '../lib/haptics'
-import { articleColor, withArticle } from '../lib/text'
+import { articleColor, nounColor, withArticle } from '../lib/text'
 import { speak } from '../lib/tts'
 import { useAsync } from '../hooks/useAsync'
 import { useAuth } from '../stores/auth'
@@ -111,7 +111,7 @@ function BrowseCard({ word, isMine, addedBy, onPrev, onNext }: { word: Vocab; is
             <div className="text-xs font-extrabold uppercase tracking-wider text-ink-faint">{tr(word.word_type)} · {word.level}</div>
             <div lang="de" className="mt-2 font-display font-extrabold leading-tight">
               {word.article && <div className={clsx('text-2xl', articleColor[word.article])}>{word.article}</div>}
-              <div className={clsx('word-fit', fitText(word.german, 'lg'))}>{word.german}</div>
+              <div className={clsx('word-fit', nounColor[word.article ?? ''], fitText(word.german, 'lg'))}>{word.german}</div>
             </div>
             {word.plural && <div className="mt-1 text-sm font-semibold text-ink-faint">{tr('Plural: {0}', word.plural)}</div>}
             <div lang="en" className={clsx('word-fit mt-3 font-bold text-ink-soft', word.english.length > 50 ? 'text-base' : 'text-xl')}>{word.english}</div>

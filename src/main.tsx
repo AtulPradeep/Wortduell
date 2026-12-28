@@ -7,10 +7,12 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { lang } from './lib/i18n'
 import { keepAppUpdated } from './lib/appUpdate'
 import { applySeason } from './lib/season'
+import { applyGenderMode } from './lib/genderColors'
 import { hideSplash } from './lib/splash'
 
 document.documentElement.lang = lang
 applySeason()
+applyGenderMode()
 keepAppUpdated()
 
 createRoot(document.getElementById('root')!).render(

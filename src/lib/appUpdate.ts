@@ -1,6 +1,9 @@
 // Keeps the installed app up to date. iOS resumes Home Screen apps from memory instead of
 // reloading them, so we look for a new version on every resume and reload once it is active.
 
+/** Fired when a new version is active but the page could not reload by itself yet (shows a banner). */
+export const UPDATE_EVENT = 'wd-update-ready'
+
 /** Screens where a reload would interrupt something or lose input. */
 const BUSY = [/^\/duel\/(play|practice)/, /^\/learn\/./, /^\/vocabulary\/add/, /^\/challenges\/./, /^\/words/]
 
@@ -29,6 +32,8 @@ export function keepAppUpdated() {
     clearInterval(timer)
     timer = setInterval(reloadWhenIdle, 3000)
     reloadWhenIdle()
+    // still here: in a duel, typing or a dialog. Offer a button instead of waiting silently.
+    window.dispatchEvent(new Event(UPDATE_EVENT))
   })
 
   const check = () => {
@@ -39,4 +44,6 @@ export function keepAppUpdated() {
   }
   document.addEventListener('visibilitychange', check)
   window.addEventListener('pageshow', check)
+  // apps that stay open for hours (a laptop tab) also look every 30 minutes
+  setInterval(check, 30 * 60 * 1000)
 }

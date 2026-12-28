@@ -12,7 +12,7 @@ import { haptic } from '../lib/haptics'
 import { COMMON_CATEGORIES, COMMON_WORDS } from '../content/common'
 import { guessDir } from '../lib/translate'
 import { exampleFor, plainWord, searchDictionary, type DictRow, type Example } from '../lib/dictionary'
-import { articleColor, normalize } from '../lib/text'
+import { articleColor, nounColor, normalize } from '../lib/text'
 import { speak } from '../lib/tts'
 import { flaggedIds, toggleFlag } from '../lib/localProgress'
 import type { Level, Vocab } from '../lib/types'
@@ -200,7 +200,7 @@ export default function CommonWords() {
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-extrabold">
                     {w.article && <span className={clsx('mr-1.5', articleColor[w.article])}>{w.article}</span>}
-                    {w.german}
+                    <span className={nounColor[w.article ?? '']}>{w.german}</span>
                   </div>
                   <div className="truncate text-sm font-semibold text-ink-soft">{w.english}</div>
                 </div>
@@ -262,7 +262,7 @@ export default function CommonWords() {
               <div className="min-w-0 flex-1">
                 <div lang="de" className="font-display font-extrabold leading-tight">
                   {open.article && <div className={clsx('text-xl', articleColor[open.article])}>{open.article}</div>}
-                  <div className={clsx('word-fit', fitText(open.german, 'md'))}>{open.german}</div>
+                  <div className={clsx('word-fit', nounColor[open.article ?? ''], fitText(open.german, 'md'))}>{open.german}</div>
                 </div>
                 <div lang="en" className="word-fit mt-1 text-xl font-extrabold text-brand">{open.english}</div>
               </div>
@@ -354,7 +354,7 @@ function FullDictionary({ q, exclude }: { q: string; exclude: Vocab[] }) {
               <div className="min-w-0 flex-1">
                 <div className="truncate font-extrabold">
                   {r.article && <span className={clsx('mr-1.5', articleColor[r.article])}>{r.article}</span>}
-                  {r.german}
+                  <span className={nounColor[r.article ?? '']}>{r.german}</span>
                 </div>
                 <div className="truncate text-sm font-semibold text-ink-soft">{r.english}</div>
                 {r.ex && <div className="truncate text-xs font-semibold italic text-ink-faint">{r.ex.de}</div>}

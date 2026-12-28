@@ -10,7 +10,7 @@ import { useAsync } from '../hooks/useAsync'
 import { useRealtime } from '../hooks/useRealtime'
 import { useAuth, usePlayer, useTone } from '../stores/auth'
 import { toast } from '../stores/ui'
-import { articleColor, formatDate, normalize, withArticle } from '../lib/text'
+import { articleColor, nounColor, formatDate, normalize, withArticle } from '../lib/text'
 import { download, parseCsv, toCsv } from '../lib/csv'
 import { speak } from '../lib/tts'
 import { checkWord, corrected, draftOf, issueText } from '../lib/wordCheck'
@@ -264,7 +264,7 @@ function WordRow({ w, state, tone, player, onClick }: {
       <div className="min-w-0 flex-1">
         <div className="truncate text-lg font-extrabold">
           {w.article && <span className={clsx('mr-1', articleColor[w.article])}>{w.article}</span>}
-          {w.german}
+          <span className={nounColor[w.article ?? '']}>{w.german}</span>
         </div>
         <div className="truncate text-sm font-semibold text-ink-soft">{w.english}</div>
       </div>
@@ -378,7 +378,7 @@ function WordSheetBody({ word, state, onClose, onChanged, onUpdated }: {
             <div className="min-w-0 flex-1">
               <div className="break-words font-display text-4xl font-extrabold leading-tight">
                 {word.article && <span className={clsx('mr-2', articleColor[word.article])}>{word.article}</span>}
-                {word.german}
+                <span className={nounColor[word.article ?? '']}>{word.german}</span>
               </div>
               {word.plural && <div className="mt-1 font-bold text-ink-soft">{tr('Plural: die {0}', word.plural)}</div>}
               {word.pronunciation && <div className="mt-1 font-mono text-sm text-ink-faint">/{word.pronunciation.replace(/^\/|\/$/g, '')}/</div>}

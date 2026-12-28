@@ -1,11 +1,14 @@
 import { tr, trServer } from '../../lib/i18n'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Delete, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
 import type { Question } from '../../lib/types'
 import { fitText } from '../../lib/fitText'
-import { speak } from '../../lib/tts'
+import { readAloudOn, speak } from '../../lib/tts'
+import { recordAnswer } from '../../lib/learnStats'
+import { articleColor } from '../../lib/text'
+import { GenderWord } from '../ui/GenderWord'
 import { Button } from '../ui/Button'
 import { Input } from '../ui/Field'
 import { optionMeaning } from '../../lib/translate'
@@ -30,6 +33,12 @@ const TYPE_LABEL: Record<Question['qtype'], string> = {
   true_false: tr('True or false'),
   fill_typed: tr('Fill the gap'),
   open: tr('Open question'),
+}
+
+/** "der Hund" → coloured article (Settings → Article colours); anything else unchanged. */
+function tinted(text: string): ReactNode {
+  const m = /^(der|die|das) (\S.*)$/.exec(text)
+  return m ? <GenderWord article={m[1]} german={m[2]} /> : text
 }
 
 /**
@@ -59,6 +68,17 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
       return () => clearTimeout(t)
     }
   }, [question.id, question.qtype, p.tts])
+
+  // each answered question counts once for the Progress page; optionally read the German aloud
+  const counted = useRef<string | null>(null)
+  useEffect(() => {
+    if (!feedback || counted.current === question.id) return
+    counted.current = question.id
+    recordAnswer(feedback.correct)
+    if (!readAloudOn() || question.qtype === 'listening') return
+    const german = p.tts ?? (['en_de', 'typing'].includes(question.qtype) ? feedback.correct_answer : null)
+    if (german) speak(german)
+  }, [feedback, question.id, question.qtype, p.tts])
 
   const locked = !!feedback || !!submitting
   const choose = (opt: string) => {
@@ -114,7 +134,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
           ) : (
             <div className="flex items-start gap-3">
               <p className={clsx('word-fit flex-1 font-display font-extrabold leading-tight', (p.prompt?.length ?? 0) > 40 ? 'text-2xl' : fitText(p.prompt, 'lg'))}>
-                {question.qtype === 'fill_blank' || question.qtype === 'fill_typed' ? <FillBlank text={p.prompt ?? ''} answer={feedback?.correct_answer} /> : p.prompt}
+                {question.qtype === 'fill_blank' || question.qtype === 'fill_typed' ? <FillBlank text={p.prompt ?? ''} answer={feedback?.correct_answer} /> : question.qtype === 'de_en' ? tinted(p.prompt ?? '') : p.prompt}
               </p>
               {p.tts && (
                 <button onClick={() => speak(p.tts!)} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft text-brand" aria-label={tr('Listen')}>
@@ -151,7 +171,7 @@ export function QuestionView({ question, feedback, submitting, onAnswer, onConti
                     !isCorrect && !isWrongPick && selected !== opt && 'border-line bg-elev shadow-[0_3px_0_0_var(--line)]',
                   )}
                 >
-                  {question.qtype === 'true_false' ? tr(opt) : opt}
+                  {question.qtype === 'true_false' ? tr(opt) : feedback ? opt : question.qtype === 'article' ? <span className={articleColor[opt]}>{opt}</span> : question.qtype === 'en_de' ? tinted(opt) : opt}
                   {meaningOf(opt) && (
                     <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} lang={optionLang === 'en' ? 'de' : 'en'} className="mt-0.5 block text-sm font-semibold opacity-75">
                       = {meaningOf(opt)}

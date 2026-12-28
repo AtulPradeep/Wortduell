@@ -1,10 +1,25 @@
 import { motion } from 'framer-motion'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
+import { haptic } from '../../lib/haptics'
 
 const COLORS = ['#7C5CFF', '#FF4F8B', '#2F8CFF', '#FFC83D', '#16B67A', '#FF6B2C']
 
-/** Lightweight DOM confetti burst. Render it conditionally to replay. */
-export function Confetti({ count = 80 }: { count?: number }) {
+/**
+ * Lightweight DOM confetti burst with a short fanfare. Render it conditionally to replay.
+ * `once`: a key for celebrations shown on every visit (a won duel), so the fanfare only plays the first time.
+ */
+export function Confetti({ count = 80, once }: { count?: number; once?: string }) {
+  useEffect(() => {
+    if (once) {
+      try {
+        if (localStorage.getItem('wd-cheered') === once) return
+        localStorage.setItem('wd-cheered', once)
+      } catch {
+        /* storage unavailable: play it */
+      }
+    }
+    haptic('win')
+  }, [once])
   const pieces = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => ({

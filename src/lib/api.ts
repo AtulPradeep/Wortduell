@@ -7,7 +7,7 @@ import type {
   DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
   StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
   Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, BlockedUser, ContentReport, HomeExtras, PasswordRequest, ReportTarget, Usage, WeeklyRecap, WordFix, WordReport, WordSocial,
-  YearChallenge, Certificate, PlayerProfile, Note,
+  YearChallenge, Certificate, PlayerProfile, Note, SurvivalBoard,
 } from './types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -91,6 +91,8 @@ export const api = {
   /** XP for winning a word game (10, or 15 for a great win; 100 a day). Returns the XP actually given. */
   gameXp: (game: string, great: boolean) => rpc<number>('award_game_xp', { p_game: game, p_great: great }),
   gameXpToday: () => rpc<{ earned: number; cap: number }>('get_game_xp_today'),
+  survivalBoard: () => rpc<SurvivalBoard>('get_survival_board'),
+  submitSurvival: (score: number, words: number) => rpc<SurvivalBoard>('submit_survival', { p_score: score, p_words: words }),
   wordOfTheDay: () => rpc<Vocab | null>('get_word_of_the_day'),
   challenges: () => rpc<DailyChallenge[]>('get_daily_challenges'),
   claimChallenge: (key: string) => rpc<number>('claim_daily_challenge', { p_key: key }),

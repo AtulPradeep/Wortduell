@@ -71,7 +71,7 @@ export default function Duel() {
 
   return (
     <div>
-      {won && <Confetti />}
+      {won && <Confetti once={`duel-win:${s.quiz_date}`} />}
       <PageHeader title={tr('Daily Duel')} subtitle={formatDate(s.quiz_date, { weekday: 'long', day: 'numeric', month: 'long' })} />
 
       {s.friend_count === 0 && (

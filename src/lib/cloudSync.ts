@@ -3,14 +3,16 @@
 // Each side is merged, never simply overwritten, so finishing a lesson on the
 // laptop and another one on the phone keeps both.
 import { supabase } from './supabase'
+import { mergeStats, STATS_KEY, type LearnStats } from './learnStats'
 
-type SyncKey = 'academy' | 'common_progress' | 'common_flags' | 'mistakes'
+type SyncKey = 'academy' | 'common_progress' | 'common_flags' | 'mistakes' | 'stats'
 
 const LOCAL: Record<SyncKey, string> = {
   academy: 'wd-academy-v1',
   common_progress: 'wd-common-progress-v1',
   common_flags: 'wd-common-flags-v1',
   mistakes: 'wd-mistakes-v1',
+  stats: STATS_KEY,
 }
 /** Removed mistakes / unflagged words, so a merge doesn't bring them back. */
 const TOMBSTONES = 'wd-sync-removed-v1'
@@ -129,6 +131,8 @@ function merge(key: SyncKey, local: unknown, remote: Remote | undefined): { valu
       const gone = mergeRemoved(r.mistakes, remote?.removed)
       return { value: mergeMistakes(local as Mistake[], (remote?.data as Mistake[]) ?? [], gone), removed: gone }
     }
+    case 'stats':
+      return { value: remote ? mergeStats(local as LearnStats, remote.data as LearnStats) : local }
   }
 }
 
@@ -166,9 +170,12 @@ async function syncKeys(keys: SyncKey[]) {
       if (JSON.stringify(payload) !== JSON.stringify(rem)) upserts.push({ key, data: payload })
     }
     if (userId !== uid) return // signed out meanwhile
-    if (upserts.length) {
-      const { error: e2 } = await supabase.from('player_sync').upsert(upserts.map((u) => ({ key: u.key, data: u.data })), { onConflict: 'user_id,key' })
-      if (e2) throw e2
+    // stats are saved on their own: until migration 24 runs the server refuses that key, and that must not stop the others
+    for (const batch of [upserts.filter((u) => u.key !== 'stats'), upserts.filter((u) => u.key === 'stats')]) {
+      if (!batch.length) continue
+      const { error: e2 } = await supabase.from('player_sync').upsert(batch.map((u) => ({ key: u.key, data: u.data })), { onConflict: 'user_id,key' })
+      if (e2 && batch[0].key === 'stats') dirty.add('stats')
+      else if (e2) throw e2
     }
     if (changedLocal) window.dispatchEvent(new Event(SYNCED_EVENT))
   } catch {

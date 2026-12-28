@@ -13,6 +13,7 @@ import { Avatar } from '../components/ui/Avatar'
 import { ProgressBar } from '../components/ui/Progress'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/ui/States'
 import type { PlayerProfile } from '../lib/types'
+import { GenderWord } from '../components/ui/GenderWord'
 
 const QTYPE: Record<string, { label: string; icon: string }> = {
   de_en: { label: tr('German → English'), icon: '🇩🇪' },
@@ -161,7 +162,7 @@ function StatsView({ d }: { d: PlayerProfile }) {
             <div key={w.id} className="flex items-center gap-3 px-4 py-3">
               <span className="w-6 text-center font-display font-extrabold text-ink-faint">{i + 1}</span>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-extrabold">{w.article ? `${w.article} ` : ''}{w.german}</div>
+                <div className="truncate font-extrabold"><GenderWord article={w.article} german={w.german} /></div>
                 <div className="truncate text-sm font-semibold text-ink-soft">{w.english}</div>
               </div>
               <span className="rounded-full bg-bad-soft px-2.5 py-1 text-xs font-extrabold tabular text-bad">✗ {w.wrong}</span>
@@ -205,7 +206,7 @@ function StatsView({ d }: { d: PlayerProfile }) {
             <ul className="divide-y divide-line/60">
               {d.words.recent.map((w) => (
                 <li key={w.id} className="flex items-center gap-2 py-2 text-sm">
-                  <span className="min-w-0 flex-1 truncate font-extrabold">{w.article ? `${w.article} ` : ''}{w.german}</span>
+                  <span className="min-w-0 flex-1 truncate font-extrabold"><GenderWord article={w.article} german={w.german} /></span>
                   <span className="min-w-0 flex-1 truncate text-right font-semibold text-ink-soft">{w.english}</span>
                 </li>
               ))}

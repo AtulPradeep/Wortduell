@@ -6,7 +6,7 @@ import { ArrowRight, BookMarked, Brain, Check, ChevronRight, Ear, Flag, Gamepad2
 import clsx from 'clsx'
 import { api } from '../lib/api'
 import { speak } from '../lib/tts'
-import { articleColor } from '../lib/text'
+import { articleColor, nounColor } from '../lib/text'
 import { useAsync } from '../hooks/useAsync'
 import { useAuth } from '../stores/auth'
 import { toast } from '../stores/ui'
@@ -100,7 +100,7 @@ export default function Learn() {
             <div className="min-w-0 flex-1">
               <div className="font-display text-4xl font-extrabold leading-tight break-words">
                 {wotd.data.article && <span className={clsx('mr-2', articleColor[wotd.data.article])}>{wotd.data.article}</span>}
-                {wotd.data.german}
+                <span className={nounColor[wotd.data.article ?? '']}>{wotd.data.german}</span>
               </div>
               {wotd.data.pronunciation && <div className="mt-1 font-semibold text-ink-faint">/{wotd.data.pronunciation.replace(/^\/|\/$/g, '')}/</div>}
               <div className="mt-1 text-lg font-bold text-ink-soft">{wotd.data.english}</div>
@@ -156,6 +156,18 @@ export default function Learn() {
 
       {/* Everything answered wrong, to revise */}
       <MistakesLink />
+
+      {/* Progress dashboard */}
+      <Link to="/progress" className="mt-3 block">
+        <Card interactive className="flex items-center gap-3">
+          <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-good-soft text-2xl">📈</div>
+          <div className="min-w-0 flex-1">
+            <div className="font-extrabold">{tr('Progress')}</div>
+            <div className="truncate text-sm font-semibold text-ink-soft">{tr('Words per week, weakest grammar topics')}</div>
+          </div>
+          <ChevronRight className="size-5 text-ink-faint" />
+        </Card>
+      </Link>
 
       {/* Grammar Academy (from level 3) */}
       <AcademyCard />
@@ -297,7 +309,7 @@ export default function Learn() {
       {/* Optional games */}
       <SectionTitle>{tr('Games')}</SectionTitle>
       <div className="space-y-3">
-        <PracticeLink to="/learn/games" icon={<Gamepad2 className="size-6" />} tone="bg-p1-soft text-p1" title={tr('Word games')} desc={tr('Six games — win for up to 100 XP a day')} />
+        <PracticeLink to="/learn/games" icon={<Gamepad2 className="size-6" />} tone="bg-p1-soft text-p1" title={tr('Word games')} desc={tr('Seven games — win for up to 100 XP a day')} />
       </div>
     </div>
   )

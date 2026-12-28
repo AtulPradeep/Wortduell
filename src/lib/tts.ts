@@ -88,3 +88,21 @@ export function speak(text: string, opts: { rate?: number; onEnd?: () => void } 
 export function stopSpeaking() {
   if (ttsSupported()) window.speechSynthesis.cancel()
 }
+
+const READ_KEY = 'wd-read-aloud'
+/** Read the German answer aloud after each answer (Settings, per device; off by default). */
+export function readAloudOn(): boolean {
+  try {
+    return localStorage.getItem(READ_KEY) === 'on'
+  } catch {
+    return false
+  }
+}
+export function setReadAloud(on: boolean) {
+  try {
+    if (on) localStorage.setItem(READ_KEY, 'on')
+    else localStorage.removeItem(READ_KEY)
+  } catch {
+    /* storage unavailable */
+  }
+}

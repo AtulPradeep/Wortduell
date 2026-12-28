@@ -9,6 +9,9 @@ import { errorMessage } from '../lib/supabase'
 import { api } from '../lib/api'
 import { download } from '../lib/csv'
 import { feedbackOn, haptic, setFeedback } from '../lib/haptics'
+import { readAloudOn, setReadAloud, speak } from '../lib/tts'
+import { genderMode, setGenderMode, type GenderMode } from '../lib/genderColors'
+import { GenderWord } from '../components/ui/GenderWord'
 import { hasSpeechConsent, setSpeechConsent } from '../lib/speech'
 import { PasswordForm } from '../components/account/PasswordForm'
 import { DeleteAccount } from '../components/account/DeleteAccount'
@@ -45,6 +48,8 @@ export default function Settings() {
 
   const [sounds, setSounds] = useState(() => feedbackOn('sounds'))
   const [vibration, setVibration] = useState(() => feedbackOn('vibration'))
+  const [readAloud, setReadAloudState] = useState(readAloudOn)
+  const [gender, setGender] = useState<GenderMode>(genderMode)
   const [exporting, setExporting] = useState(false)
   const [speechOk, setSpeechOk] = useState(true)
 
@@ -242,6 +247,23 @@ export default function Settings() {
           checked={prefs.german_only}
           onChange={(v) => void update({ german_only: v })}
         />
+        <div>
+          <Label>{tr('Article colours')}</Label>
+          <Segmented
+            value={gender}
+            onChange={(v) => {
+              setGenderMode(v)
+              setGender(v)
+            }}
+            options={[{ value: 'off', label: tr('Off') }, { value: 'article', label: tr('Article') }, { value: 'full', label: tr('Article + noun') }]}
+          />
+          <div lang="de" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 px-1 font-display text-lg font-extrabold">
+            <span><GenderWord article="der" german="Tisch" /></span>
+            <span><GenderWord article="die" german="Lampe" /></span>
+            <span><GenderWord article="das" german="Buch" /></span>
+          </div>
+          <p className="mt-1 px-1 text-xs font-semibold text-ink-faint">{tr('Blue for der, pink for die, green for das. Colours help you remember the gender. On this device.')}</p>
+        </div>
       </Card>
 
       <SectionTitle>{tr('Sound & vibration')}</SectionTitle>
@@ -264,6 +286,16 @@ export default function Settings() {
             setFeedback('vibration', v)
             setVibration(v)
             if (v) haptic('tap')
+          }}
+        />
+        <Toggle
+          label={tr('Read answers aloud')}
+          description={tr('After each answer in duels, practice and grammar, the German is read aloud.')}
+          checked={readAloud}
+          onChange={(v) => {
+            setReadAloud(v)
+            setReadAloudState(v)
+            if (v) speak('Richtig!')
           }}
         />
       </Card>

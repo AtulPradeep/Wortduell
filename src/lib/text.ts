@@ -41,10 +41,17 @@ export function withArticle(w: { article: string | null; german: string }) {
   return w.article ? `${w.article} ${w.german}` : w.german
 }
 
+/** Colours for der / die / das (blue, pink, green). Settings → Article colours can turn them off (see index.css). */
 export const articleColor: Record<string, string> = {
-  der: 'text-p1',
-  die: 'text-p2',
-  das: 'text-good',
+  der: 'g-der',
+  die: 'g-die',
+  das: 'g-das',
+}
+/** The noun itself takes its article's colour only when "Article + noun" is chosen. */
+export const nounColor: Record<string, string> = {
+  der: 'gn-der',
+  die: 'gn-die',
+  das: 'gn-das',
 }
 
 export function formatDuration(ms: number | null | undefined) {

@@ -1,5 +1,5 @@
 // Vibration and short tones for taps, swipes and answers. Both can be switched off in Settings (per device).
-type Kind = 'tap' | 'swipe' | 'success' | 'error'
+type Kind = 'tap' | 'swipe' | 'success' | 'error' | 'win' | 'tick'
 type Setting = 'vibration' | 'sounds'
 
 export function feedbackOn(s: Setting): boolean {
@@ -25,8 +25,18 @@ export function haptic(kind: Kind = 'tap') {
   if (kind !== 'tap' && feedbackOn('sounds')) tone(kind)
 }
 
+/** A short rising tone for a combo: the pitch climbs with each answer in a row (Survival). */
+export function comboTone(step: number) {
+  if (!feedbackOn('sounds')) return
+  const a = audio()
+  if (!a || a.state !== 'running') return
+  const f = 523 * Math.pow(2, Math.min(step, 24) / 12)
+  note(a, f, 0, 0.08)
+  note(a, f * 1.5, 0.06, 0.12)
+}
+
 // ------------------------------------------------------------ vibration
-const PATTERN: Record<Kind, number | number[]> = { tap: 8, swipe: 14, success: [10, 40, 20], error: [30, 40, 30] }
+const PATTERN: Record<Kind, number | number[]> = { tap: 8, swipe: 14, success: [10, 40, 20], error: [30, 40, 30], win: [20, 60, 20, 60, 40], tick: 5 }
 let iosSwitch: HTMLLabelElement | undefined
 
 function vibrate(kind: Kind) {
@@ -73,7 +83,13 @@ function tone(kind: Exclude<Kind, 'tap'>) {
   const a = audio()
   if (!a || a.state !== 'running') return
   if (kind === 'swipe') note(a, 520, 0, 0.09, 'sine', 260)
-  else if (kind === 'success') {
+  else if (kind === 'tick') note(a, 1100, 0, 0.05)
+  else if (kind === 'win') {
+    // C – E – G – C fanfare
+    ;[523, 659, 784].forEach((f, i) => note(a, f, i * 0.11, 0.14))
+    note(a, 1047, 0.33, 0.45)
+    note(a, 784, 0.33, 0.45, 'triangle')
+  } else if (kind === 'success') {
     note(a, 660, 0, 0.1)
     note(a, 880, 0.09, 0.16)
   } else {

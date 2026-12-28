@@ -4,6 +4,7 @@ import { useAuth } from './stores/auth'
 import { supabaseConfigured } from './lib/supabase'
 import { AppShell } from './components/layout/AppShell'
 import { Toaster } from './components/ui/Toaster'
+import { UpdateBanner } from './components/UpdateBanner'
 import { PageSkeleton } from './components/ui/States'
 import Login from './pages/Login'
 import SetupNeeded from './pages/SetupNeeded'
@@ -45,6 +46,7 @@ const Profile = lazy(() => import('./pages/Profile'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
 const PlayerStats = lazy(() => import('./pages/PlayerStats'))
 const Notes = lazy(() => import('./pages/Notes'))
+const Progress = lazy(() => import('./pages/Progress'))
 const Translate = lazy(() => import('./pages/Translate'))
 const Punishments = lazy(() => import('./pages/Punishments'))
 const Settings = lazy(() => import('./pages/Settings'))
@@ -77,6 +79,7 @@ export default function App() {
   return (
     <>
       <Toaster />
+      <UpdateBanner />
       {!session ? (
         <Login />
       ) : !me ? (
@@ -99,6 +102,7 @@ export default function App() {
               <Route path="learn/games" element={<WordGames />} />
               <Route path="learn/academy" element={<Academy />} />
               <Route path="mistakes" element={<Mistakes />} />
+              <Route path="progress" element={<Progress />} />
               <Route path="learn/academy/:id" element={<AcademyLesson />} />
               <Route path="learn/sentences" element={<SentenceBuilder />} />
               <Route path="learn/speaking" element={<Speaking />} />

@@ -7,6 +7,7 @@ import { markSeen } from '../../lib/recent'
 import { speak } from '../../lib/tts'
 import { haptic } from '../../lib/haptics'
 import { Button } from '../../components/ui/Button'
+import { GenderWord } from '../../components/ui/GenderWord'
 import { Card } from '../../components/ui/Card'
 import { Confetti } from '../../components/ui/Confetti'
 import type { Vocab } from '../../lib/types'
@@ -144,7 +145,7 @@ export function ArticleRain({ level }: { level: GLevel }) {
             <div className="flex flex-wrap gap-2">
               {missed.map((w) => (
                 <button key={w.id} onClick={() => speak(`${w.article} ${w.german}`)} className="rounded-full bg-sunken px-3 py-1.5 text-sm font-bold">
-                  <span className={clsx(w.article === 'der' ? 'text-p1' : w.article === 'die' ? 'text-p2' : 'text-good')}>{w.article}</span> {w.german}
+                  <GenderWord article={w.article} german={w.german} />
                 </button>
               ))}
             </div>

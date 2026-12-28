@@ -1,6 +1,7 @@
-// Per-device spaced repetition for the built-in common words. Deliberately local:
+// Spaced repetition for the built-in common words, kept on the device and synced to the account (lib/cloudSync). Local only in the sense that:
 // these words are for learning only and never touch the database or scores.
 import type { Vocab } from './types'
+import { markDirty, markRemoved, unmarkRemoved } from './cloudSync'
 
 interface Entry { due: string; interval: number; ease: number; reps: number; seen: number; known: number }
 const KEY = 'wd-common-progress-v1'
@@ -27,6 +28,7 @@ function save(all: Record<string, Entry>) {
   } catch {
     /* storage unavailable (private mode) — progress just isn't remembered */
   }
+  markDirty('common_progress')
 }
 
 const FLAG_KEY = 'wd-common-flags-v1'
@@ -49,6 +51,9 @@ export function toggleFlag(id: string): boolean {
   } catch {
     /* storage unavailable: the flag just isn't remembered */
   }
+  if (ids.has(id)) unmarkRemoved('common_flags', [id])
+  else markRemoved('common_flags', [id])
+  markDirty('common_flags')
   return ids.has(id)
 }
 

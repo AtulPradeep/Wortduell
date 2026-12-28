@@ -8,11 +8,14 @@ import { academyState, ACADEMY_UNLOCK, activeToday, nextLesson, streak, totals, 
 import { useAcademyAccess } from '../../hooks/useAcademyAccess'
 import { ProgressBar } from '../ui/Progress'
 import { Skeleton } from '../ui/States'
+import { useSynced } from '../../hooks/useSynced'
 
 /** The Grammar Academy entry in Learn: locked teaser below German Explorer, progress and streak above. */
 export function AcademyCard() {
   const access = useAcademyAccess()
-  const s = useMemo(() => academyState(), [])
+  const synced = useSynced()
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-read after a sync
+  const s = useMemo(() => academyState(), [synced])
   if (access.loading) return <Skeleton className="mt-4 h-28 w-full rounded-[1.5rem]" />
   if (access.error) return null
 

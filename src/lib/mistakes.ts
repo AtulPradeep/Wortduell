@@ -1,8 +1,9 @@
-// "My mistakes": every question answered wrong anywhere in the app, kept on this device
+// "My mistakes": every question answered wrong anywhere in the app, kept on this device (and synced to the account)
 // until the player removes it. The same question again only updates the entry.
 import { useSyncExternalStore } from 'react'
 import { tr, trServer } from './i18n'
 import type { Question } from './types'
+import { markDirty, markRemoved, unmarkRemoved, SYNCED_EVENT } from './cloudSync'
 
 export type MistakeSource = 'academy' | 'grammar' | 'sentence' | 'practice' | 'duel' | 'challenge'
 
@@ -53,7 +54,16 @@ function save(list: Mistake[]) {
   } catch {
     /* storage unavailable: kept for this session only */
   }
+  markDirty('mistakes')
   listeners.forEach((l) => l())
+}
+
+// another device's mistakes arrived
+if (typeof window !== 'undefined') {
+  window.addEventListener(SYNCED_EVENT, () => {
+    cache = null
+    listeners.forEach((l) => l())
+  })
 }
 
 function keyFor(source: MistakeSource, question: string, correct: string) {
@@ -77,12 +87,15 @@ export function saveMistake(m: Omit<Mistake, 'id' | 'at' | 'count'>) {
 }
 
 export function removeMistake(id: string) {
+  markRemoved('mistakes', [id])
   save(load().filter((x) => x.id !== id))
 }
 export function restoreMistake(m: Mistake) {
+  unmarkRemoved('mistakes', [m.id])
   save([m, ...load().filter((x) => x.id !== m.id)].sort((a, b) => b.at.localeCompare(a.at)))
 }
 export function clearMistakes(source?: MistakeSource) {
+  markRemoved('mistakes', load().filter((x) => !source || x.source === source).map((x) => x.id))
   save(source ? load().filter((x) => x.source !== source) : [])
 }
 

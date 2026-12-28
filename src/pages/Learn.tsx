@@ -218,7 +218,7 @@ export default function Learn() {
 
       {/* Built-in common words: learning only */}
       <SectionTitle action={<Link to="/learn/words" className="text-sm font-extrabold text-brand">{tr('Browse all')}</Link>}>{tr('Common German words')}</SectionTitle>
-      <p className="-mt-1 mb-3 px-1 text-xs font-bold text-ink-faint">{tr('{0} built-in words · learning only, never in the duel or scores · progress saved on this device', COMMON_WORDS.length.toLocaleString(locale))}</p>
+      <p className="-mt-1 mb-3 px-1 text-xs font-bold text-ink-faint">{tr('{0} built-in words · learning only, never in the duel or scores · progress syncs across your devices', COMMON_WORDS.length.toLocaleString(locale))}</p>
       <div className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
         {(['A1', 'A2', 'B1', 'B2', 'C1', 'all'] as const).map((l) => (
           <Chip key={l} active={commonLevel === l} onClick={() => setCommonLevel(l)}>

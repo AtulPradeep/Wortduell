@@ -1,7 +1,8 @@
-// Grammar Academy progress, kept on this device like the common-word progress.
+// Grammar Academy progress, kept on this device and synced to the account (lib/cloudSync).
 // XP still goes through the server (log_activity 'grammar').
 import { PLAYER_LEVELS } from './levels'
 import { ACADEMY, type AcademyLevel, type AcademyLesson } from '../content/academy'
+import { markDirty } from './cloudSync'
 
 /** Level 3, German Explorer */
 export const ACADEMY_UNLOCK = PLAYER_LEVELS[2]
@@ -41,6 +42,7 @@ function save(s: State) {
   } catch {
     /* storage unavailable: progress just isn't remembered */
   }
+  markDirty('academy')
 }
 
 export const academyState = load

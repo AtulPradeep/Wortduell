@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { stopSync } from '../lib/cloudSync'
 import type { RealtimeChannel, Session } from '@supabase/supabase-js'
 import { supabase, supabaseConfigured, errorMessage } from '../lib/supabase'
 import { api } from '../lib/api'
@@ -105,6 +106,7 @@ export const useAuth = create<AuthState>((set, get) => ({
   },
 
   signOut: async () => {
+    stopSync()
     await supabase.auth.signOut()
   },
 

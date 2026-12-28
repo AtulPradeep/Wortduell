@@ -14,6 +14,7 @@ import { ProgressBar } from '../components/ui/Progress'
 import { Button } from '../components/ui/Button'
 import { ErrorState, PageSkeleton } from '../components/ui/States'
 import { AcademyLocked, Stars } from '../components/academy/AcademyParts'
+import { useSynced } from '../hooks/useSynced'
 
 export default function Academy() {
   const access = useAcademyAccess()
@@ -35,7 +36,9 @@ export default function Academy() {
 
 function AcademyMap() {
   const navigate = useNavigate()
-  const s = useMemo(() => academyState(), [])
+  const synced = useSynced()
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-read after a sync
+  const s = useMemo(() => academyState(), [synced])
   const next = nextLesson(s)
   const [level, setLevel] = useState<AcademyLevel>(next.level)
   const t = totals(s)
@@ -149,7 +152,7 @@ function AcademyMap() {
           )
         })}
       </div>
-      <p className="px-1 text-center text-xs font-semibold text-ink-faint">{tr('Correct answers give +2 XP (up to 40 XP a day with grammar challenges). Progress is saved on this device.')}</p>
+      <p className="px-1 text-center text-xs font-semibold text-ink-faint">{tr('Correct answers give +2 XP (up to 40 XP a day with grammar challenges). Progress is saved to your account and syncs across your devices.')}</p>
       <Button className="mt-4" block variant="ghost" onClick={() => navigate('/learn')}>{tr('Back to Learn')}</Button>
     </div>
   )

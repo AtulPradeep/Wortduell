@@ -95,6 +95,7 @@ function Datenschutz() {
         <li><b>Spiel und Lernen:</b> von dir hinzugefügte Wörter, Antworten, Punkte, Serien, Lernstand, Duelle, Herausforderungen, Nachrichten zu falschen Antworten, Reaktionen, Merkhilfen, Meldungen, Blockierungen, Strafen, Nutzungszeit pro Tag (nur für dich sichtbar).</li>
         <li><b>Kontakte in der App:</b> Freundschaften und Freundschaftsanfragen.</li>
         <li><b>Notizen:</b> Wörter, Bedeutungen und Texte, die du in deinen Notizen speicherst.</li>
+        <li><b>Lernstand zum Abgleich zwischen deinen Geräten:</b> Fortschritt in der Grammatik-Akademie, Lernstand und Markierungen der eingebauten Wörter und deine gespeicherten Fehler („Meine Fehler“). Nur du kannst diese Daten sehen.</li>
         <li><b>Neujahrs-Challenge:</b> deine Antworten, Punkte, Platzierung und deine Urkunde.</li>
         <li><b>Einstellungen:</b> Sprache, Design, Lernniveau, Erinnerungszeiten.</li>
         <li><b>Technische Daten:</b> IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browserangaben in Server-Protokollen.</li>
@@ -148,7 +149,7 @@ function Datenschutz() {
       <Ul>
         <li><b>Anmeldung:</b> deine Sitzung bei Supabase, damit du angemeldet bleibst (bis zur Abmeldung).</li>
         <li><b>Einstellungen:</b> Sprache, Design, Ton und Vibration, Erinnerungen, Feuerwerk/Schneefall, Zustimmung zur Spracherkennung.</li>
-        <li><b>Lernen:</b> Lernstand und Markierungen der eingebauten Wörter, gespeicherte Fehler, Fortschritt in Akademie und Spielen, zuletzt gesehene Grammatik- und Satzübungen (damit sich nichts wiederholt).</li>
+        <li><b>Lernen:</b> Lernstand und Markierungen der eingebauten Wörter, gespeicherte Fehler, Fortschritt in Akademie und Spielen, zuletzt gesehene Grammatik- und Satzübungen (damit sich nichts wiederholt). Akademie-Fortschritt, Lernstand und Markierungen der eingebauten Wörter und gespeicherte Fehler werden zusätzlich in deinem Konto gespeichert, damit du auf allen Geräten denselben Stand hast (siehe Abschnitt 2).</li>
         <li><b>Übersetzer:</b> deine letzten 10 Übersetzungen und von der KI geschriebene Beispielsätze (höchstens 300).</li>
         <li><b>App-Dateien und Wörterbuch:</b> die App selbst und bereits geladene Teile des Wörterbuchs, damit die App schnell startet und offline funktioniert.</li>
         <li><b>Begrüßung:</b> ein Hinweis für die laufende Sitzung, dass die Startanimation schon gezeigt wurde.</li>

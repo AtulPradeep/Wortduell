@@ -1,4 +1,5 @@
 import { tr } from '../../lib/i18n'
+import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { BookOpen, GraduationCap, Home, NotebookPen, Swords, User, Trophy, Scale, Settings, Target, Users, ShieldCheck } from 'lucide-react'
@@ -11,6 +12,7 @@ import { SEASON_ICON, useSeason } from '../../lib/season'
 import { Snowfall } from '../ui/Snowfall'
 import { Fireworks } from '../ui/Fireworks'
 import { DailyTasksPopup } from '../DailyTasksPopup'
+import { startSync } from '../../lib/cloudSync'
 
 const tabs: { to: string; label: string; icon: typeof Home; end?: boolean; center?: boolean }[] = [
   { to: '/', label: tr('Home'), icon: Home, end: true },
@@ -39,6 +41,9 @@ export function AppShell() {
   useNotificationsFeed()
   useReminders()
   useUsageTime()
+  useEffect(() => {
+    if (me?.id && me.status === 'approved') startSync(me.id)
+  }, [me?.id, me?.status])
   const hideNav = immersive.some((r) => r.test(location.pathname))
   const season = useSeason((s) => s.season)
 

@@ -108,7 +108,7 @@ export default function Mistakes() {
                 {source === 'all' ? tr('Remove all mistakes') : tr('Remove all in “{0}”', tr(SOURCE_LABEL[source].label))}
               </button>
             )}
-            <p className="mt-2 text-xs font-semibold text-ink-faint">{tr('Saved on this device.')}</p>
+            <p className="mt-2 text-xs font-semibold text-ink-faint">{tr('Saved to your account, on all your devices.')}</p>
           </div>
         </>
       )}

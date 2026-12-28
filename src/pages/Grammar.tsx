@@ -6,6 +6,7 @@ import { Check, X } from 'lucide-react'
 import clsx from 'clsx'
 import { GRAMMAR, type GrammarExercise } from '../content/grammar'
 import { generatedGrammar } from '../content/grammarGenerated'
+import { moreGrammar } from '../content/grammarMore'
 import { GRAMMAR_ENGLISH } from '../content/grammarEnglish'
 import { freshFirst, markSeen } from '../lib/recent'
 import { api } from '../lib/api'
@@ -33,7 +34,7 @@ function defaultLevel(l?: Level): GLevel {
 }
 
 // hand-written exercises plus ones generated from the word bank
-const ALL: GrammarExercise[] = [...GRAMMAR.map((g) => ({ ...g, english: g.english ?? GRAMMAR_ENGLISH[g.id] })), ...generatedGrammar()]
+const ALL: GrammarExercise[] = [...GRAMMAR.map((g) => ({ ...g, english: g.english ?? GRAMMAR_ENGLISH[g.id] })), ...generatedGrammar(), ...moreGrammar()]
 
 /** What goes in each blank: "stehe … auf" fills two blanks, "—" means the blank stays empty. */
 function blanks(ex: GrammarExercise, value: string): string[] {
@@ -51,10 +52,9 @@ function filled(ex: GrammarExercise, value: string) {
     .join('')
 }
 
+/** A round only ever uses the chosen level (and topic); it is shorter rather than mixing in other levels. */
 function buildRound(level: GLevel, topic: string | null): GrammarExercise[] {
-  const idx = LEVELS.indexOf(level)
-  const byTopic = (g: GrammarExercise) => !topic || g.topic === topic
-  const atLevel = (l: GLevel) => ALL.filter((g) => g.level === l && byTopic(g))
+  const atLevel = (l: GLevel) => ALL.filter((g) => g.level === l && (!topic || g.topic === topic))
 
   // one queue per topic, unseen exercises first; take turns between topics
   // so a mixed round covers many topics instead of ten article questions
@@ -69,12 +69,6 @@ function buildRound(level: GLevel, topic: string | null): GrammarExercise[] {
     for (const q of queues) {
       const g = q.shift()
       if (g && pool.length < ROUND) pool.push(g)
-    }
-  }
-  // top up with lower levels (then higher) so a round always has enough questions
-  for (let d = 1; pool.length < ROUND && d < LEVELS.length; d++) {
-    for (const l of [LEVELS[idx - d], LEVELS[idx + d]]) {
-      if (l && pool.length < ROUND) pool.push(...freshFirst(atLevel(l), SEEN_KEY).slice(0, ROUND - pool.length))
     }
   }
   return shuffle(pool).map((g) => ({ ...g, options: shuffle(g.options) }))
@@ -98,7 +92,11 @@ export default function Grammar() {
   const [xpGained, setXpGained] = useState(0)
   const [lastXp, setLastXp] = useState(0)
 
-  const topics = useMemo(() => Array.from(new Set(ALL.filter((g) => g.level === level).map((g) => g.topic))), [level])
+  const topics = useMemo(() => {
+    const count = new Map<string, number>()
+    for (const g of ALL) if (g.level === level) count.set(g.topic, (count.get(g.topic) ?? 0) + 1)
+    return [...count].sort((a, b) => a[0].localeCompare(b[0]))
+  }, [level])
 
   const start = () => {
     setRound(buildRound(level, topic))
@@ -146,15 +144,15 @@ export default function Grammar() {
           <div className="mb-2 mt-5 text-sm font-extrabold text-ink-soft">{tr('Topic')}</div>
           <div className="flex flex-wrap gap-2">
             <Chip active={!topic} onClick={() => setTopic(null)}>{tr('Mixed')}</Chip>
-            {topics.map((t) => (
+            {topics.map(([t, n]) => (
               <Chip key={t} active={topic === t} onClick={() => setTopic(t)}>
-                {t}
+                {t} <span className="opacity-60">{n}</span>
               </Chip>
             ))}
           </div>
         </Card>
         <div className="mt-6">
-          <Button block size="lg" onClick={start}>{tr('Start {0} questions', ROUND)}</Button>
+          <Button block size="lg" onClick={start}>{tr('Start {0} questions', Math.min(ROUND, topic ? (topics.find(([t]) => t === topic)?.[1] ?? 0) : ROUND))}</Button>
         </div>
         <p className="mt-3 text-center text-xs font-semibold text-ink-faint">{tr('+2 XP per correct answer (up to 40 XP a day). Counts toward the daily grammar challenge.')}</p>
       </div>

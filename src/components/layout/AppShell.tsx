@@ -7,8 +7,9 @@ import { useAuth } from '../../stores/auth'
 import { useNotificationsFeed } from '../../hooks/useNotificationsFeed'
 import { useReminders } from '../../hooks/useReminders'
 import { useUsageTime } from '../../hooks/useUsageTime'
-import { useSeason } from '../../lib/season'
+import { SEASON_ICON, useSeason } from '../../lib/season'
 import { Snowfall } from '../ui/Snowfall'
+import { Fireworks } from '../ui/Fireworks'
 import { DailyTasksPopup } from '../DailyTasksPopup'
 
 const tabs: { to: string; label: string; icon: typeof Home; end?: boolean; center?: boolean }[] = [
@@ -39,7 +40,7 @@ export function AppShell() {
   useReminders()
   useUsageTime()
   const hideNav = immersive.some((r) => r.test(location.pathname))
-  const festive = useSeason((s) => s.festive)
+  const season = useSeason((s) => s.season)
 
   return (
     <div className="min-h-dvh lg:flex">
@@ -48,7 +49,7 @@ export function AppShell() {
         <div className="mb-8 flex items-center gap-2 px-2">
           <img src="/favicon.svg" alt="" className="size-9" />
           <span className="font-display text-xl font-extrabold tracking-tight">{tr('Wortduell')}</span>
-          {festive && <span className="text-xl" aria-hidden>🎄</span>}
+          {season && <span className="text-xl" aria-hidden>{SEASON_ICON[season]}</span>}
         </div>
         <nav className="flex flex-col gap-1">
           {[...tabs, ...extra.filter((x) => !x.admin || me?.is_admin)].map((t) => (
@@ -77,7 +78,7 @@ export function AppShell() {
         <NavLink to="/" aria-label={tr('Home')} className="flex h-12 items-center gap-2">
           <img src="/favicon.svg" alt="" className="size-7" />
           <span className="font-display text-lg font-extrabold tracking-tight">Wortduell</span>
-          {festive && <span className="text-lg" aria-hidden>🎄</span>}
+          {season && <span className="text-lg" aria-hidden>{SEASON_ICON[season]}</span>}
         </NavLink>
       </header>
 
@@ -97,6 +98,7 @@ export function AppShell() {
 
       {!hideNav && <BottomNav />}
       <Snowfall />
+      <Fireworks />
       <DailyTasksPopup paused={hideNav || location.pathname === '/guide'} />
     </div>
   )

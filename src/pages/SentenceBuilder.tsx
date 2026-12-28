@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Delete, Volume2, X } from 'lucide-react'
 import clsx from 'clsx'
 import { SENTENCES, type SentenceItem } from '../content/sentences'
+import { generatedSentences } from '../content/sentencesGenerated'
+import { freshFirst, markSeen } from '../lib/recent'
 import { api } from '../lib/api'
 import { normalize, shuffle } from '../lib/text'
 import { saveMistake } from '../lib/mistakes'
@@ -23,18 +25,27 @@ import type { Level } from '../lib/types'
 const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const
 type SLevel = (typeof LEVELS)[number]
 const ROUND = 8
+const SEEN_KEY = 'sentences'
+const HAND_PER_ROUND = 2
 
 function defaultLevel(l?: Level): SLevel {
   if (!l) return 'A1'
   return (LEVELS as readonly string[]).includes(l) ? (l as SLevel) : 'B2'
 }
 
+const rank = (l: Level) => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(l)
+
+// Unseen sentences first (remembered per device), so rounds don't repeat: a couple of the
+// hand-written ones (with alternatives and tricky decoys) plus sentences from the word bank.
 function buildRound(level: SLevel): SentenceItem[] {
-  const rank = (l: Level) => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(l)
   const target = rank(level)
-  const exact = shuffle(SENTENCES.filter((s) => rank(s.level) === target || (level === 'B2' && rank(s.level) > target)))
-  const lower = shuffle(SENTENCES.filter((s) => rank(s.level) < target))
-  return [...exact, ...lower].slice(0, ROUND)
+  const atLevel = (list: SentenceItem[]) => list.filter((s) => rank(s.level) === target || (level === 'B2' && rank(s.level) > target))
+  const lower = (list: SentenceItem[]) => list.filter((s) => rank(s.level) < target)
+  const hand = freshFirst(atLevel(SENTENCES), SEEN_KEY).slice(0, HAND_PER_ROUND)
+  const gen = generatedSentences()
+  const pool = [...hand, ...freshFirst(atLevel(gen), SEEN_KEY)].slice(0, ROUND)
+  if (pool.length < ROUND) pool.push(...freshFirst([...lower(SENTENCES), ...lower(gen)], SEEN_KEY).slice(0, ROUND - pool.length))
+  return shuffle(pool)
 }
 
 interface Token {
@@ -74,6 +85,7 @@ export default function SentenceBuilder() {
     if (!item) return
     const built = picked.map((id) => tokens.find((t) => t.id === id)!.text).join(' ')
     const ok = [item.german, ...(item.alternatives ?? [])].some((s) => normalize(s) === normalize(built))
+    markSeen(SEEN_KEY, item.id)
     setResult(ok)
     haptic(ok ? 'success' : 'error')
     if (!ok)

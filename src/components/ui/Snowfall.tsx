@@ -22,9 +22,9 @@ const FLAKES = Array.from({ length: 36 }, (_, i) => {
   }
 })
 
-/** Snowflakes for the first 10 seconds after opening the app during the festive season (clicks pass through). */
+/** Snowflakes for the first 10 seconds after opening the app at Christmas (clicks pass through). */
 export function Snowfall() {
-  const { festive, snow } = useSeason()
+  const { season, effects } = useSeason()
   const [phase, setPhase] = useState<'on' | 'fading' | 'off'>('on')
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export function Snowfall() {
     }
   }, [])
 
-  if (!festive || !snow || phase === 'off') return null
+  if (season !== 'christmas' || !effects || phase === 'off') return null
   return (
     <div className="snowfall" data-fading={phase === 'fading' || undefined} aria-hidden>
       {FLAKES.map((f) => (

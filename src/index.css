@@ -169,7 +169,7 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 }
 
 /* ------------------------------------------------------------------
-   Christmas season (1 Dec – 6 Jan): .xmas is set on <html> by lib/season.ts.
+   Christmas season (1–26 Dec): .xmas is set on <html> by lib/season.ts.
    Brand turns festive red, gradients run red → gold → fir green.
    Player colours (p1/p2) stay so players are still told apart.
    ------------------------------------------------------------------ */
@@ -237,6 +237,86 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
 }
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
+}
+
+/* ------------------------------------------------------------------
+   New Year season (27 Dec – 6 Jan): .newyear is set on <html> by lib/season.ts.
+   Brand turns midnight violet, gradients run violet → magenta → champagne gold.
+   Player colours (p1/p2) stay so players are still told apart.
+   ------------------------------------------------------------------ */
+.newyear {
+  --bg: #f6f4fb;
+  --bg-sunken: #eeeaf7;
+  --line: #e2dcf0;
+  --brand: #6a3df0;
+  --brand-strong: #5128d0;
+  --brand-soft: #ebe4ff;
+  --gold: #d99a06;
+  --gold-soft: #fff1c9;
+  --shadow-pop: 0 2px 0 rgb(23 20 43 / 0.08), 0 18px 40px -16px rgb(106 61 240 / 0.45);
+}
+.newyear.dark {
+  --bg: #0b0b1d;
+  --bg-elev: #15152e;
+  --bg-sunken: #0f0f24;
+  --line: #26264a;
+  --brand: #a68bff;
+  --brand-strong: #c0aeff;
+  --brand-soft: #2a2152;
+  --gold: #ffc83d;
+  --gold-soft: #3a2f10;
+  --shadow-pop: 0 2px 0 rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(166 139 255 / 0.4);
+}
+.newyear .brand-gradient { background: linear-gradient(135deg, #3b1fa8 0%, #7a3cf0 40%, #d23f9a 75%, #f0b429 100%); }
+.newyear .mesh {
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in oklab, #6a3df0 24%, transparent) 0%, transparent 55%),
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, #d23f9a 20%, transparent) 0%, transparent 55%),
+    radial-gradient(90% 80% at 50% 120%, color-mix(in oklab, var(--gold) 32%, transparent) 0%, transparent 60%),
+    var(--bg-elev);
+}
+/* a row of twinkling gold and violet sparkles under the app header */
+.newyear .app-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 6px; pointer-events: none;
+  background:
+    radial-gradient(circle, #ffd34d 2px, transparent 2.5px) 0 0 / 40px 6px repeat-x,
+    radial-gradient(circle, #a68bff 1.5px, transparent 2px) 13px 0 / 40px 6px repeat-x,
+    radial-gradient(circle, #ff6fb1 1.5px, transparent 2px) 26px 0 / 40px 6px repeat-x;
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+.fireworks {
+  position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden;
+  transition: opacity 1.5s ease-out;
+}
+.fireworks[data-fading] { opacity: 0; }
+.fw-burst { position: absolute; width: 0; height: 0; }
+/* the rocket climbs from the bottom of the screen, then the sparks fly out */
+.fw-rocket {
+  position: absolute; left: -1.5px; top: 0; width: 3px; height: 14px; border-radius: 3px;
+  background: linear-gradient(to bottom, #fff, var(--c) 60%, transparent);
+  box-shadow: 0 0 6px var(--c);
+  animation: fw-rise var(--t) var(--d) infinite ease-out both;
+}
+.fw-spark {
+  position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 6px 1px var(--c);
+  animation: fw-spark var(--t) var(--d) infinite cubic-bezier(0.15, 0.75, 0.3, 1) both;
+}
+@keyframes fw-rise {
+  0%   { transform: translateY(var(--rise)); opacity: 0; }
+  4%   { opacity: 1; }
+  28%  { transform: translateY(0); opacity: 1; }
+  30%, 100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes fw-spark {
+  0%, 28% { transform: rotate(var(--a)) translateY(0) scale(0.6); opacity: 0; }
+  30%  { opacity: 1; }
+  75%  { opacity: 0.9; }
+  100% { transform: rotate(var(--a)) translateY(calc(var(--r) * -1)) translateX(0) scale(0.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fireworks { display: none; }
 }
 
 /* Printing a certificate: only the certificate, on A4 landscape (see components/Certificate.tsx) */

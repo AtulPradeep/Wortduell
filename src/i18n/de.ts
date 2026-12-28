@@ -264,6 +264,36 @@ export const DE: Record<string, string | Fn> = {
   'Your answers are saved and you can continue until midnight. But the clock for the current question keeps running, so leaving now costs you the speed bonus.': 'Deine Antworten sind gespeichert und du kannst bis Mitternacht weitermachen. Die Uhr für die aktuelle Frage läuft aber weiter, du verlierst also den Tempobonus.',
   'Take part in the {0} to earn your first certificate. The winner gets the champion certificate.': 'Nimm an der {0} teil und hol dir deine erste Urkunde. Wer gewinnt, bekommt die Champion-Urkunde.',
   'Open certificate': 'Urkunde öffnen', '{0} · {1} of {2}': '{0} · {1} von {2}', 'Print or save as PDF': 'Drucken oder als PDF speichern',
+  // player stats
+  'Flashcard reviews': 'Karteikarten', 'Nouns': 'Nomen', 'Verbs': 'Verben', 'Adjectives': 'Adjektive', 'Adverbs': 'Adverbien', 'Phrases': 'Redewendungen',
+  'Prepositions': 'Präpositionen', 'Pronouns': 'Pronomen', 'Conjunctions': 'Konjunktionen', 'Other': 'Sonstige',
+  'Player stats': 'Spielerstatistik', 'Your stats': 'Deine Statistik', 'Joined {0}': 'Dabei seit {0}', 'XP · 30 days': 'XP · 30 Tage',
+  'Best score': 'Bestes Duell', 'Avg answer': 'Ø Antwort', 'Longest win streak': 'Längste Siegesserie', 'You vs {0}': 'Du gegen {0}',
+  '{0} draws': '{0} Unentschieden', '{0} losses': '{0} Niederlagen', 'Mistakes by question type': 'Fehler nach Fragetyp',
+  'No duel answers yet': 'Noch keine Duellantworten', 'Stats appear after the first finished duel.': 'Die Statistik erscheint nach dem ersten beendeten Duell.',
+  'Most mistakes: {0} — {1}% correct': 'Die meisten Fehler: {0} – {1} % richtig', '{0} wrong of {1}': '{0} von {1} falsch', 'avg {0} per answer': 'Ø {0} pro Antwort',
+  'Most missed words': 'Am häufigsten falsch', 'No missed words yet': 'Noch keine falschen Wörter', 'words on {0} days': 'Wörter an {0} Tagen',
+  'Latest words': 'Neueste Wörter', 'No practice yet': 'Noch nicht geübt', '{0}% correct': '{0} % richtig', 'Tap a player to see all their stats.': 'Tippe auf einen Spieler, um seine ganze Statistik zu sehen.',
+  // notes
+  'Notes': 'Notizen', 'Important words to remember': 'Wichtige Wörter zum Merken', 'Search notes…': 'Notizen durchsuchen …', 'No notes yet': 'Noch keine Notizen',
+  'Write down words you want to remember: tricky articles, mnemonics, example sentences.': 'Schreib dir Wörter auf, die du dir merken willst: knifflige Artikel, Eselsbrücken, Beispielsätze.',
+  'Add your first note': 'Erste Notiz anlegen', 'No matching notes': 'Keine passenden Notizen', 'Notes on your words': 'Notizen zu deinen Wörtern',
+  'Look up a word in the translator': 'Ein Wort im Übersetzer nachschlagen', 'Edit note': 'Notiz bearbeiten', 'New note': 'Neue Notiz',
+  'Word': 'Wort', 'e.g. die Rechnung': 'z. B. die Rechnung', 'Look up': 'Nachschlagen', 'Meaning': 'Bedeutung', 'e.g. the bill': 'z. B. the bill',
+  'Note': 'Notiz', 'Colour': 'Farbe', 'Save note': 'Notiz speichern', 'Unpin': 'Lösen', 'Pin to top': 'Oben anheften', 'Delete the note “{0}”?': 'Notiz „{0}“ löschen?',
+  // translator
+  'Translator': 'Übersetzer', 'German ⇄ English': 'Deutsch ⇄ Englisch', 'Swap languages': 'Sprachen tauschen',
+  'Type a German word or sentence…': 'Deutsches Wort oder Satz eingeben …', 'Type an English word or sentence…': 'Englisches Wort oder Satz eingeben …',
+  'Translate online': 'Online übersetzen', 'The dictionary works offline. Online translation sends the text to MyMemory.': 'Das Wörterbuch funktioniert offline. Beim Online-Übersetzen geht der Text an MyMemory.',
+  'Online translation': 'Online-Übersetzung', 'Online translation is not available right now.': 'Die Online-Übersetzung ist gerade nicht verfügbar.',
+  'The daily limit is reached. Try again tomorrow.': 'Das Tageslimit ist erreicht. Versuch es morgen wieder.', 'Saved to your notes': 'In deinen Notizen gespeichert',
+  'Copied': 'Kopiert', 'Copy': 'Kopieren', 'Save to notes': 'In Notizen speichern', 'Not in the dictionary': 'Nicht im Wörterbuch',
+  'Tap “Translate online” for sentences and rare words.': 'Für Sätze und seltene Wörter tippe auf „Online übersetzen“.', 'pl.': 'Pl.',
+  'Added by a player': 'Von einem Spieler hinzugefügt', 'Add to words': 'Zu den Wörtern', 'Recent': 'Zuletzt', 'Translate a word…': 'Wort übersetzen …',
+  'Translate a word': 'Wort übersetzen', 'Tools': 'Werkzeuge', 'German ⇄ English dictionary, offline': 'Wörterbuch Deutsch ⇄ Englisch, offline',
+  // season
+  'Snowflakes for 10 seconds when you open the app, until 26 December.': 'Schneeflocken für 10 Sekunden beim Öffnen der App, bis zum 26. Dezember.',
+  'Fireworks 🎆': 'Feuerwerk 🎆', 'Fireworks for 10 seconds when you open the app, until 6 January.': 'Feuerwerk für 10 Sekunden beim Öffnen der App, bis zum 6. Januar.',
 }
 
 /** Texts built by the database with names or numbers in them. */
@@ -292,4 +322,5 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^💸 −(\d+) XP for daily tasks on (.+)$/, '💸 −$1 XP für Tagesaufgaben am $2'], [/^(\d+) of your daily tasks were not done \(−(\d+) XP each\)\. Find them under Learn → Daily challenges\.$/, '$1 deiner Tagesaufgaben wurden nicht erledigt (je −$2 XP). Du findest sie unter Lernen → Tagesaufgaben.'],
   [/^💸 −(\d+) XP for (.+)$/, '💸 −$1 XP für den $2'], [/^You missed your (\d+) words and the duel\.$/, 'Du hast deine $1 Wörter und das Duell verpasst.'], [/^You did not add your (\d+) words\.$/, 'Du hast deine $1 Wörter nicht hinzugefügt.'], [/^You did not play the duel\.$/, 'Du hast das Duell nicht gespielt.'],
   [/^Request already sent\.$/, 'Die Anfrage wurde schon gesendet.'], [/^Request not found\.$/, 'Anfrage nicht gefunden.'], [/^You are already friends\.$/, 'Ihr seid schon befreundet.'], [/^You cannot add yourself\.$/, 'Du kannst dich nicht selbst hinzufügen.'], [/^User not found\.?$/, 'Nutzer nicht gefunden.'], [/^You cannot change your own status\.$/, 'Du kannst deinen eigenen Status nicht ändern.'], [/^🚩 New report$/, '🚩 Neue Meldung'], [/^Please check it\.$/, 'Bitte prüfen.'], [/^You sent a lot of reports today\. Try again tomorrow\.$/, 'Du hast heute viel gemeldet. Versuche es morgen wieder.'], [/^This cannot be reported\.$/, 'Das lässt sich nicht melden.'], [/^Report not found\.$/, 'Meldung nicht gefunden.'], [/^Admins only\.$/, 'Nur für Admins.'], [/^Only the admin can change the rules\.$/, 'Nur der Admin kann die Regeln ändern.'], [/^Admin passwords cannot be reset here\.$/, 'Admin-Passwörter können hier nicht zurückgesetzt werden.'], [/^You are the only admin\. The account can be deleted in the Supabase dashboard\.$/, 'Du bist der einzige Admin. Dein Konto kannst du im Supabase-Dashboard löschen.'], [/^A punishment was already chosen\.$/, 'Es wurde schon eine Strafe gewählt.'], [/^Punishment not available\.$/, 'Diese Strafe ist nicht verfügbar.'],
+  [/^You can only see the stats of your friends\.$/, 'Du kannst nur die Statistik deiner Freunde sehen.'], [/^You can keep up to 2000 notes\.$/, 'Du kannst bis zu 2000 Notizen speichern.'],
 ]

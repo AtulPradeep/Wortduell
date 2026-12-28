@@ -14,6 +14,7 @@ import type { Dashboard, PlayerSummary } from '../lib/types'
 import { DayDots, StreakBadge } from '../components/ui/Streak'
 import { HomeExtras } from '../components/HomeExtras'
 import { YearChallengeBanner } from '../components/YearChallengeCard'
+import { QuickTranslate } from '../components/QuickTranslate'
 import { Card, SectionTitle } from '../components/ui/Card'
 import { Avatar } from '../components/ui/Avatar'
 import { AnimatedNumber } from '../components/ui/AnimatedNumber'
@@ -84,6 +85,8 @@ function DashboardView({ d, onChanged }: { d: Dashboard; onChanged: () => void }
           </div>
         </div>
       </Link>
+
+      <QuickTranslate />
 
       <YearChallengeBanner />
 

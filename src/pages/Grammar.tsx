@@ -6,6 +6,7 @@ import { Check, X } from 'lucide-react'
 import clsx from 'clsx'
 import { GRAMMAR, type GrammarExercise } from '../content/grammar'
 import { generatedGrammar } from '../content/grammarGenerated'
+import { GRAMMAR_ENGLISH } from '../content/grammarEnglish'
 import { freshFirst, markSeen } from '../lib/recent'
 import { api } from '../lib/api'
 import { shuffle } from '../lib/text'
@@ -32,7 +33,23 @@ function defaultLevel(l?: Level): GLevel {
 }
 
 // hand-written exercises plus ones generated from the word bank
-const ALL: GrammarExercise[] = [...GRAMMAR, ...generatedGrammar()]
+const ALL: GrammarExercise[] = [...GRAMMAR.map((g) => ({ ...g, english: g.english ?? GRAMMAR_ENGLISH[g.id] })), ...generatedGrammar()]
+
+/** What goes in each blank: "stehe … auf" fills two blanks, "—" means the blank stays empty. */
+function blanks(ex: GrammarExercise, value: string): string[] {
+  const n = ex.prompt.split('___').length - 1
+  const parts = n > 1 ? value.split(' … ') : [value]
+  return Array.from({ length: n }, (_, k) => (parts[k] ?? '').replace(/^—$/, ''))
+}
+
+/** The sentence with the given answer filled in. */
+function filled(ex: GrammarExercise, value: string) {
+  const fill = blanks(ex, value)
+  return ex.prompt
+    .split('___')
+    .map((p, k) => p + (k < fill.length ? `[${fill[k]}]` : ''))
+    .join('')
+}
 
 function buildRound(level: GLevel, topic: string | null): GrammarExercise[] {
   const idx = LEVELS.indexOf(level)
@@ -100,7 +117,7 @@ export default function Grammar() {
     setLastXp(0)
     haptic(correct ? 'success' : 'error')
     setAnswers((a) => [...a, { ex, picked: opt, correct }])
-    if (!correct) saveMistake({ source: 'grammar', question: ex.prompt, context: `${ex.level} · ${ex.topic}`, given: opt, correct: ex.answer, why: ex.explanation })
+    if (!correct) saveMistake({ source: 'grammar', question: ex.english ? `${ex.prompt} (${ex.english})` : ex.prompt, context: `${ex.level} · ${ex.topic}`, given: opt, correct: ex.answer, why: ex.explanation })
     api
       .logActivity('grammar', correct)
       .then((xp) => {
@@ -174,7 +191,8 @@ export default function Grammar() {
             <div className="space-y-2">
               {mistakes.map((m) => (
                 <Card key={m.ex.id} className="py-3">
-                  <div className="font-bold">{m.ex.prompt.replace('___', `[${m.ex.answer}]`)}</div>
+                  <div className="font-bold">{filled(m.ex, m.ex.answer)}</div>
+                  {m.ex.english && <div className="text-sm font-semibold italic text-ink-faint">{m.ex.english}</div>}
                   <div className="mt-1 text-sm font-semibold text-bad">{tr('You chose: {0}', m.picked)}</div>
                   <div className="text-sm font-semibold text-ink-soft">{m.ex.explanation}</div>
                 </Card>
@@ -194,6 +212,7 @@ export default function Grammar() {
   // ------------------------------------------------------------ play
   const ex = round[i]
   const parts = ex.prompt.split('___')
+  const fill = blanks(ex, ex.answer)
   const correct = picked ? picked === ex.answer : null
 
   return (
@@ -207,12 +226,13 @@ export default function Grammar() {
               {p}
               {k < parts.length - 1 && (
                 <span className={clsx('mx-1 inline-block min-w-14 border-b-4 px-1 text-center', picked ? (correct ? 'border-good text-good' : 'border-bad text-bad') : 'border-brand text-transparent')}>
-                  {picked ? ex.answer : '___'}
+                  {picked ? fill[k] || '–' : '___'}
                 </span>
               )}
             </span>
           ))}
         </p>
+        {ex.english && <p className="mt-3 text-base font-semibold italic text-ink-soft">🇬🇧 {ex.english}</p>}
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {ex.options.map((opt) => {
             const isAnswer = picked && opt === ex.answer

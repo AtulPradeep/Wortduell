@@ -33,7 +33,7 @@ export default function Settings() {
   const { me, prefs, setPrefs, setProfile } = useAuth()
   const tone = useTone()
   const { theme, setTheme } = useUi()
-  const { festive, snow, setSnow } = useSeason()
+  const { season, effects, setEffects } = useSeason()
   const { data: dash } = useAsync(() => api.dashboard())
   const [name, setName] = useState(me?.display_name ?? '')
   const [savingName, setSavingName] = useState(false)
@@ -202,9 +202,14 @@ export default function Settings() {
             { value: 'dark', label: <span className="flex items-center justify-center gap-1.5"><Moon className="size-4" />{tr('Dark')}</span> },
           ]}
         />
-        {festive && (
+        {season === 'christmas' && (
           <div className="mt-4">
-            <Toggle label={tr('Falling snow ❄️')} description={tr('Snowflakes for 10 seconds when you open the app, until 6 January.')} checked={snow} onChange={setSnow} />
+            <Toggle label={tr('Falling snow ❄️')} description={tr('Snowflakes for 10 seconds when you open the app, until 26 December.')} checked={effects} onChange={setEffects} />
+          </div>
+        )}
+        {season === 'newyear' && (
+          <div className="mt-4">
+            <Toggle label={tr('Fireworks 🎆')} description={tr('Fireworks for 10 seconds when you open the app, until 6 January.')} checked={effects} onChange={setEffects} />
           </div>
         )}
       </Card>

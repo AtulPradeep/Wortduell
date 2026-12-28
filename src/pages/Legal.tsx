@@ -100,7 +100,8 @@ function Datenschutz() {
       <H>4. Wer deine Daten sieht</H>
       <Ul>
         <li><b>Alle angemeldeten Spieler:</b> Name, Benutzername, Avatar, deine Wörter, Merkhilfen und die Anzahl der Reaktionen. Wer deine vollständige E-Mail-Adresse kennt, kann dich darüber finden.</li>
-        <li><b>Deine Freunde:</b> zusätzlich Punkte, Serien, Duellergebnisse sowie Antworten und Nachrichten, sobald sie selbst gespielt haben.</li>
+        <li><b>Deine Freunde:</b> zusätzlich Punkte, Serien, Duellergebnisse sowie Antworten und Nachrichten, sobald sie selbst gespielt haben, und deine Spielerstatistik (zum Beispiel Fehler je Fragetyp und deine häufigsten falschen Wörter aus vergangenen Duellen).</li>
+        <li><b>Nur du:</b> deine Notizen.</li>
         <li><b>Der Administrator:</b> zusätzlich E-Mail-Adresse, Kontostatus sowie Meldungen mit dem gemeldeten Inhalt und dem Namen der meldenden Person. Auf deine Anfrage setzt er ein vorläufiges Passwort, das du sofort ändern musst.</li>
       </Ul>
 
@@ -108,6 +109,7 @@ function Datenschutz() {
       <Ul>
         <li><b>Supabase</b> (Supabase, Inc.): Anmeldung, Datenbank und Live-Aktualisierung. Speicherort: {operator.dataRegion || '[Region fehlt]'}.</li>
         <li><b>Netlify</b> (Netlify, Inc., USA): Auslieferung der App. Dabei fallen technische Daten an. Netlify kann ein Skript für das Hinweisfeld „Powered by Netlify“ einbinden.</li>
+        <li><b>MyMemory</b> (Translated srl, Italien): nur wenn du im Übersetzer auf „Online übersetzen“ tippst. Dann geht der eingegebene Text an diesen Dienst. Das eingebaute Wörterbuch funktioniert ohne ihn.</li>
       </Ul>
       <p>
         Die Anbieter haben ihren Sitz in den USA, eine Verarbeitung dort ist daher möglich. Sie erfolgt nur, soweit die Voraussetzungen der Art. 44 ff. DSGVO

@@ -43,6 +43,9 @@ const Guide = lazy(() => import('./pages/Guide'))
 const AddWord = lazy(() => import('./pages/AddWord'))
 const Profile = lazy(() => import('./pages/Profile'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
+const PlayerStats = lazy(() => import('./pages/PlayerStats'))
+const Notes = lazy(() => import('./pages/Notes'))
+const Translate = lazy(() => import('./pages/Translate'))
 const Punishments = lazy(() => import('./pages/Punishments'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Notifications = lazy(() => import('./pages/Notifications'))
@@ -115,6 +118,9 @@ export default function App() {
               <Route path="guide" element={<Guide />} />
               <Route path="profile" element={<Profile />} />
               <Route path="leaderboard" element={<Leaderboard />} />
+              <Route path="player/:id" element={<PlayerStats />} />
+              <Route path="notes" element={<Notes />} />
+              <Route path="translate" element={<Translate />} />
               <Route path="punishments" element={<Punishments />} />
               <Route path="settings" element={<Settings />} />
               <Route path="notifications" element={<Notifications />} />

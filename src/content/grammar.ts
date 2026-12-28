@@ -40,6 +40,8 @@ export interface GrammarExercise {
   options: string[]
   answer: string
   explanation: string
+  /** English meaning of the full sentence. */
+  english?: string
 }
 
 export const GRAMMAR: GrammarExercise[] = [

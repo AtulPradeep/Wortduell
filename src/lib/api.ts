@@ -7,7 +7,7 @@ import type {
   DuelState, MatchHistoryItem, Preferences, Profile, Punishment, PunishmentCase, StartDuelResult,
   StatsOverview, UserAchievement, Vocab, WordState, WordSuggestion, WordType, Article, Level,
   Challenge, ChallengeAnswer, ChallengeDetail, CustomQuestion, BlockedUser, ContentReport, HomeExtras, PasswordRequest, ReportTarget, Usage, WeeklyRecap, WordFix, WordReport, WordSocial,
-  YearChallenge, Certificate,
+  YearChallenge, Certificate, PlayerProfile, Note,
 } from './types'
 
 async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
@@ -109,6 +109,19 @@ export const api = {
 
   // ------------------------------------------------------------ stats & achievements
   stats: () => rpc<StatsOverview>('get_stats_overview'),
+  playerProfile: (userId: string) => rpc<PlayerProfile>('get_player_profile', { p_user: userId }),
+
+  // ------------------------------------------------------------ notes (private to the owner, protected by RLS)
+  notes: async () =>
+    unwrap(await supabase.from('notes').select('*').order('pinned', { ascending: false }).order('updated_at', { ascending: false })) as Note[],
+  addNote: async (n: Pick<Note, 'word'> & Partial<Pick<Note, 'meaning' | 'body' | 'vocab_id' | 'color' | 'pinned'>>) =>
+    unwrap(await supabase.from('notes').insert(n).select().single()) as Note,
+  updateNote: async (id: string, patch: Partial<Pick<Note, 'word' | 'meaning' | 'body' | 'color' | 'pinned'>>) =>
+    unwrap(await supabase.from('notes').update(patch).eq('id', id).select().single()) as Note,
+  deleteNote: async (id: string) => {
+    const { error } = await supabase.from('notes').delete().eq('id', id)
+    if (error) throw error
+  },
   achievements: async () => unwrap(await supabase.from('achievements').select('*').order('sort_order')) as Achievement[],
   unlocked: async () => unwrap(await supabase.from('user_achievements').select('*')) as UserAchievement[],
 

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import clsx from 'clsx'
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { UserPlus } from 'lucide-react'
+import { ChevronRight, UserPlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAsync } from '../hooks/useAsync'
 import { useOnResume, useRealtime } from '../hooks/useRealtime'
@@ -69,6 +69,7 @@ export default function Leaderboard() {
       )}
 
       <SectionTitle>{tr('Your circle')}</SectionTitle>
+      <p className="-mt-1 mb-2 px-1 text-xs font-semibold text-ink-faint">{tr('Tap a player to see all their stats.')}</p>
       <Podium players={players} meId={me.id} />
       <StatTable players={players} meId={me.id} />
 
@@ -143,27 +144,30 @@ function Podium({ players, meId }: { players: PlayerSummary[]; meId: string }) {
     <Card className="mesh mb-3 p-4">
       <ol className="space-y-2">
         {players.map((p, i) => (
-          <li
-            key={p.id}
-            className={clsx('flex items-center gap-3 rounded-2xl px-3 py-2', p.id === meId ? 'bg-brand-soft ring-2 ring-brand/40' : 'bg-elev/70')}
-          >
-            <span className="w-7 text-center font-display text-lg font-extrabold tabular text-ink-soft">
-              {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}
-            </span>
-            <Avatar emoji={p.avatar_emoji} tone={tone(p.id)} size="sm" />
-            <div className="min-w-0 flex-1">
-              <div className="truncate font-extrabold">
-                {p.display_name}
-                {p.id === meId && <span className="ml-1 text-xs text-ink-faint">{tr('(you)')}</span>}
+          <li key={p.id}>
+            <Link
+              to={`/player/${p.id}`}
+              className={clsx('flex items-center gap-3 rounded-2xl px-3 py-2 transition active:scale-[0.99]', p.id === meId ? 'bg-brand-soft ring-2 ring-brand/40' : 'bg-elev/70 hover:bg-elev')}
+            >
+              <span className="w-7 text-center font-display text-lg font-extrabold tabular text-ink-soft">
+                {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}
+              </span>
+              <Avatar emoji={p.avatar_emoji} tone={tone(p.id)} size="sm" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-extrabold">
+                  {p.display_name}
+                  {p.id === meId && <span className="ml-1 text-xs text-ink-faint">{tr('(you)')}</span>}
+                </div>
+                <div className="truncate text-xs font-semibold text-ink-faint">
+                  @{p.username} · {levelFor(p.stats.xp).current.icon} {levelFor(p.stats.xp).current.name}
+                </div>
               </div>
-              <div className="truncate text-xs font-semibold text-ink-faint">
-                @{p.username} · {levelFor(p.stats.xp).current.icon} {levelFor(p.stats.xp).current.name}
+              <div className="text-right">
+                <div className="font-display font-extrabold tabular">{tr('{0} XP', p.stats.xp.toLocaleString(locale))}</div>
+                <StreakBadge days={p.daily_streak} className="text-xs" />
               </div>
-            </div>
-            <div className="text-right">
-              <div className="font-display font-extrabold tabular">{tr('{0} XP', p.stats.xp.toLocaleString(locale))}</div>
-              <StreakBadge days={p.daily_streak} className="text-xs" />
-            </div>
+              <ChevronRight className="size-4 shrink-0 text-ink-faint" />
+            </Link>
           </li>
         ))}
       </ol>
@@ -214,7 +218,9 @@ function StatTable({ players, meId }: { players: PlayerSummary[]; meId: string }
               return (
                 <tr key={p.id} className={clsx('border-t border-line/60', mine && 'bg-brand-soft')}>
                   <td className={clsx('sticky left-0 z-10 max-w-36 truncate px-4 py-2.5 font-extrabold', mine ? 'bg-brand-soft' : 'bg-elev')}>
-                    {p.avatar_emoji} {p.display_name.split(' ')[0]}
+                    <Link to={`/player/${p.id}`} className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-brand">
+                      {p.avatar_emoji} {p.display_name.split(' ')[0]}
+                    </Link>
                   </td>
                   {cols.map((c, i) => {
                     const v = c.get(p)
@@ -250,7 +256,7 @@ function HeadToHeadList({ data }: { data: StatsOverview }) {
           <Card key={h.friend_id} className="!p-4">
             <div className="flex items-center gap-3">
               <Avatar emoji={p?.avatar_emoji ?? '🙂'} tone={tone(h.friend_id)} size="sm" />
-              <div className="min-w-0 flex-1 truncate font-extrabold">{tr('vs {0}', p?.display_name ?? tr('Friend'))}</div>
+              <Link to={`/player/${h.friend_id}`} className="min-w-0 flex-1 truncate font-extrabold">{tr('vs {0}', p?.display_name ?? tr('Friend'))}</Link>
               <div className="font-display font-extrabold tabular">
                 <span className="text-good">{h.wins}</span>
                 <span className="text-ink-faint"> – </span>

@@ -559,3 +559,41 @@ export interface Certificate {
   held_on: string
   display_name: string
 }
+
+/** Full stats of one player (yourself or a friend), opened from the leaderboard. */
+export interface PlayerProfile {
+  player: PlayerSummary
+  is_me: boolean
+  joined: string
+  champion_years: number[]
+  achievements: number
+  xp_30: number
+  best_score: number | null
+  avg_answer_ms: number | null
+  words: {
+    total: number
+    days: number
+    by_level: { key: string; n: number }[]
+    by_type: { key: string; n: number }[]
+    recent: { id: string; german: string; english: string; article: Article | null; date: string }[]
+  }
+  question_types: { qtype: string; answered: number; correct: number; avg_ms: number }[]
+  most_missed: { id: string; german: string; english: string; article: Article | null; wrong: number; seen: number }[]
+  practice: { kind: string; total: number; correct: number; graded: number }[]
+  head_to_head: { wins: number; losses: number; draws: number } | null
+}
+
+export type NoteColor = 'yellow' | 'blue' | 'green' | 'pink' | 'purple'
+
+export interface Note {
+  id: string
+  user_id: string
+  word: string
+  meaning: string | null
+  body: string | null
+  vocab_id: string | null
+  color: NoteColor
+  pinned: boolean
+  created_at: string
+  updated_at: string
+}

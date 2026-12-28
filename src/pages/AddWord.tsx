@@ -1,6 +1,6 @@
 import { tr } from '../lib/i18n'
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BookOpen, ChevronDown, Info, Sparkles, Volume2 } from 'lucide-react'
@@ -58,7 +58,9 @@ function validate(f: Form): Errors {
 
 export default function AddWord() {
   const { data: dash, error, loading, reload } = useAsync(() => api.dashboard())
-  const [form, setForm] = useState<Form>(EMPTY)
+  // the translator can open this page with a word filled in
+  const prefill = (useLocation().state as { prefill?: Partial<Form> } | null)?.prefill
+  const [form, setForm] = useState<Form>(() => ({ ...EMPTY, ...prefill, plural: prefill?.plural ?? '', example_de: prefill?.example_de ?? '', example_en: prefill?.example_en ?? '' }))
   const [errors, setErrors] = useState<Errors>({})
   const [aiFields, setAiFields] = useState<Set<Field>>(new Set())
   const [typeTouched, setTypeTouched] = useState(false)

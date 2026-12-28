@@ -38,6 +38,12 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: { cacheName: 'wd-dictionary-v1', expiration: { maxEntries: 60 } },
           },
+          {
+            // grammar exercises from real sentences, one file per level
+            urlPattern: ({ url }) => url.pathname.startsWith('/grammar/'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'wd-grammar-v1', expiration: { maxEntries: 10 } },
+          },
         ],
         // never cache Supabase API responses — data must always be live
       },

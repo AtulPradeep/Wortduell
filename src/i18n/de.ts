@@ -237,7 +237,7 @@ export const DE: Record<string, string | Fn> = {
   'Show answers': 'Antworten zeigen', 'No mistakes saved': 'Keine Fehler gespeichert',
   'When you answer wrong in the Academy, grammar, sentences, word practice, the daily duel or a challenge, the question is saved here so you can revise it.': 'Wenn du in der Akademie, bei Grammatik, Sätzen, Wortübungen, im Tagesduell oder in einer Herausforderung falsch antwortest, wird die Frage hier zum Wiederholen gespeichert.',
   'Test mode: answers hidden — tap a card to reveal': 'Testmodus: Antworten verborgen – Karte antippen zum Aufdecken', 'Tip: hide the answers to test yourself': 'Tipp: Verberge die Antworten und teste dich selbst',
-  'Remove all mistakes': 'Alle Fehler entfernen', 'Remove all in “{0}”': 'Alle in „{0}“ entfernen', 'Saved to your account, on all your devices.': 'In deinem Konto gespeichert, auf allen deinen Geräten.',
+  'Remove all mistakes': 'Alle Fehler entfernen', 'Remove all in “{0}”': 'Alle in „{0}“ entfernen', 'Saved to your account, on all your devices.': 'In deinem Konto gespeichert, auf allen deinen Geräten.', 'Loading more exercises…': 'Weitere Übungen werden geladen…', 'Many sentences come from': 'Viele Sätze stammen von',
   'Removed — nice, you learned it!': 'Entfernt – stark, du kannst es!', '{0}× wrong': '{0}× falsch', 'Think of the answer, then tap to check': 'Überleg dir die Antwort, dann tippe zum Prüfen',
   'Your answer:': 'Deine Antwort:', 'Learned it': 'Kann ich jetzt', '{0} questions to revise': (n) => `${n} ${pl(n, 'Frage', 'Fragen')} zum Wiederholen`, 'See my mistakes': 'Meine Fehler ansehen',
   'Word practice': 'Wortübung', 'Daily duel': 'Tagesduell',

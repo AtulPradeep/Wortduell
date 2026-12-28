@@ -7,6 +7,8 @@ import clsx from 'clsx'
 import { GRAMMAR, type GrammarExercise } from '../content/grammar'
 import { generatedGrammar } from '../content/grammarGenerated'
 import { moreGrammar } from '../content/grammarMore'
+import { loadGrammarLevel } from '../content/grammarCorpus'
+import { useAsync } from '../hooks/useAsync'
 import { GRAMMAR_ENGLISH } from '../content/grammarEnglish'
 import { freshFirst, markSeen } from '../lib/recent'
 import { api } from '../lib/api'
@@ -53,8 +55,8 @@ function filled(ex: GrammarExercise, value: string) {
 }
 
 /** A round only ever uses the chosen level (and topic); it is shorter rather than mixing in other levels. */
-function buildRound(level: GLevel, topic: string | null): GrammarExercise[] {
-  const atLevel = (l: GLevel) => ALL.filter((g) => g.level === l && (!topic || g.topic === topic))
+function buildRound(level: GLevel, topic: string | null, corpus: GrammarExercise[]): GrammarExercise[] {
+  const atLevel = (l: GLevel) => [...ALL, ...corpus].filter((g) => g.level === l && (!topic || g.topic === topic))
 
   // one queue per topic, unseen exercises first; take turns between topics
   // so a mixed round covers many topics instead of ten article questions
@@ -92,14 +94,18 @@ export default function Grammar() {
   const [xpGained, setXpGained] = useState(0)
   const [lastXp, setLastXp] = useState(0)
 
+  // real-sentence exercises for this level (loaded on demand; the built-in ones work without them)
+  const { data: corpusData, loading: corpusLoading } = useAsync(() => loadGrammarLevel(level), [level])
+  const corpus = useMemo(() => corpusData ?? [], [corpusData])
+
   const topics = useMemo(() => {
     const count = new Map<string, number>()
-    for (const g of ALL) if (g.level === level) count.set(g.topic, (count.get(g.topic) ?? 0) + 1)
+    for (const g of [...ALL, ...corpus]) if (g.level === level) count.set(g.topic, (count.get(g.topic) ?? 0) + 1)
     return [...count].sort((a, b) => a[0].localeCompare(b[0]))
-  }, [level])
+  }, [level, corpus])
 
   const start = () => {
-    setRound(buildRound(level, topic))
+    setRound(buildRound(level, topic, corpus))
     setI(0)
     setAnswers([])
     setPicked(null)
@@ -150,11 +156,15 @@ export default function Grammar() {
               </Chip>
             ))}
           </div>
+          {corpusLoading && <p className="mt-3 text-xs font-semibold text-ink-faint">{tr('Loading more exercises…')}</p>}
         </Card>
         <div className="mt-6">
           <Button block size="lg" onClick={start}>{tr('Start {0} questions', Math.min(ROUND, topic ? (topics.find(([t]) => t === topic)?.[1] ?? 0) : ROUND))}</Button>
         </div>
         <p className="mt-3 text-center text-xs font-semibold text-ink-faint">{tr('+2 XP per correct answer (up to 40 XP a day). Counts toward the daily grammar challenge.')}</p>
+        <p className="mt-2 text-center text-[11px] font-semibold text-ink-faint">
+          {tr('Many sentences come from')} <a className="underline" href="https://tatoeba.org" target="_blank" rel="noreferrer">Tatoeba</a> (CC BY 2.0 FR).
+        </p>
       </div>
     )
   }
